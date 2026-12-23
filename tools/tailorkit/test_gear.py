@@ -565,6 +565,132 @@ class DetailTest(unittest.TestCase):
         self.assertTrue((padded[2][np.abs(padded[0][:, 2] - 0.52 - tailor.LEG_WORD[0]) < 0.01] == L['leather1']).any())  # with pads, in the gang's colour
 
 
+class WornTest(unittest.TestCase):
+    """Baggy and in tatters (user, 2026-12-22: "they aren't baggy or tattered enough")."""
+    _leg = DetailTest._leg
+    _tube = DetailTest._tube
+    STREET = DetailTest.STREET
+
+    def test_baggy_legs_have_their_ease_outside_and_hug_a_tall_boot(self):
+        hip, knee, ankle = np.array([0.1, 0.0, 0.95]), np.array([0.1, 0.0, 0.52]), np.array([0.1, 0.0, 0.14])
+        z = np.linspace(0.94, 0.53, 40)
+        v = np.stack([np.full(40, 0.1), np.zeros(40), z], axis=1)
+        outside, inside = np.tile([1.0, 0.0, 0.0], (40, 1)), np.tile([-1.0, 0.0, 0.0], (40, 1))
+        thigh = tailor.baggy_ease(hip, knee, 1.0, tailor.BAGGY['thigh'][0], tailor.LEG['thigh'][0], from_share=tailor.BAGGY['thigh'][1])
+        self.assertLess(thigh(v, outside)[0], tailor.LEG['thigh'][0] + 0.002)  # at the hip as it was cut: the pelvis is not baggy
+        self.assertAlmostEqual(thigh(v, outside)[-1], tailor.BAGGY['thigh'][0])
+        self.assertTrue((np.diff(thigh(v, outside)) >= -1e-12).all())  # eased out, no shelf
+        self.assertLessEqual(thigh(v, inside).max(), tailor.BAGGY['inside'] + 1e-12)  # the other leg is there
+        self.assertAlmostEqual(tailor.baggy_ease(hip, knee, -1.0, 0.036, 0.017)(v, inside)[-1], 0.036)  # the left leg's outside is -x
+        z = np.linspace(0.51, 0.15, 40)
+        v = np.stack([np.full(40, 0.1), np.zeros(40), z], axis=1)
+        low, high, hugged = tailor.BAGGY['boot']
+        shin = tailor.baggy_ease(knee, ankle, 1.0, tailor.BAGGY['shin'][0], tailor.LEG['shin'][0], boot=float(ankle[2]))(v, outside)
+        self.assertTrue(np.allclose(shin[z < ankle[2] + low], hugged))
+        self.assertTrue(np.allclose(shin[z > ankle[2] + high], tailor.BAGGY['shin'][0]))
+        self.assertGreater(tailor.BOOT_TOP[0] - tailor.HEM_UNDER, low - 0.04)  # the blouse begins about where the boot's shaft ends
+        wide = tailor.baggy_ease(knee, ankle, 1.0, tailor.BAGGY['shin'][0], tailor.LEG['shin'][0])(v, outside)
+        self.assertTrue(np.allclose(wide, tailor.BAGGY['shin'][0]))  # with no tall boot, wide to the hem
+
+    def test_baggy_legs_are_painted_with_deeper_folds(self):
+        fitted, baggy = self._leg('legl'), self._leg('legl', baggy=True)
+        self.assertGreater(baggy[3].std(), fitted[3].std() * 1.15)
+
+    def test_rags_are_more_holes_and_hang_over_the_boot(self):
+        torn, rags = self._leg('legr', torn=True), self._leg('legr', torn=True, rags=True)
+        dark = lambda made: (made[2] == L['skin']).mean()  # the wearer's leg seen in each rip
+        self.assertTrue(((torn[2] == L['cloth2']) & (torn[3] > 185)).any())  # threads left across a hole, and its frayed edge
+        self.assertEqual(dark(self._leg('legr')), 0.0)
+        self.assertGreater(dark(torn), 0.03)
+        self.assertGreater(dark(rags), dark(torn) * 1.4)
+        self.assertLess(dark(rags), 0.5)  # in rags, not gone
+        self.assertTrue(any('rags' in reason for reason in tailor.unbuilt_settings(self._designed(trousers={'rags': True, 'torn': False}))))
+        points, ring, layer, _ = self._leg('shinr', boot_tops=True, torn=True, rags=True)
+        up = points[:, 2] - (TrousersTest.LEGS['r']['ankle'][2] - tailor.HEM_UNDER)
+        top = (up < tailor.BOOT_TOP[0] - 0.002) & (up > tailor.BOOT_TOP[0] - tailor.TORN_HEAVY[4])
+        boot = np.isin(layer[top], [L['leather2'], L['metal1']]).mean()
+        self.assertTrue(0.3 < boot < 0.95, boot)  # rags hung over it, the boot seen between them
+        self.assertTrue(np.isin(layer[up < tailor.BOOT_TOP[0] - tailor.TORN_HEAVY[4] - 0.004], [L['leather2'], L['metal1']]).all())
+
+    def _designed(self, shirt=None, trousers=None):
+        designed = copy.deepcopy(design.load('gang-zombies'))
+        designed['garments']['shirt'].update(shirt or {})
+        designed['garments']['trousers'].update(trousers or {})
+        return designed
+
+    def test_a_ragged_shirts_tails_hang_over_the_trousers(self):
+        points, ring = self._tube(0.0, 0.90, 1.06, 0.16)
+        shell = np.full(len(points), tailor.ROLES.index('shell'))
+        paint = lambda **cut: tailor.paint_trousers('pelvis', points, shell, ring, {**MARKS, 'shirt': _shirt('tee'), 'trousers': {**self.STREET, **cut}}, TrousersTest.LEGS, wear=0.0)
+        plain, tails = paint(), paint(shirt_tails=True)
+        waist = MARKS['waist'][2]
+        mine = (tails[1] == L['cloth1']) & (plain[1] != L['cloth1'])
+        self.assertTrue(mine.any())
+        down = waist - points[mine, 2]
+        self.assertGreater(down.min(), 0.0)
+        self.assertLess(down.max(), tailor.SHIRT_TAILS[0] + tailor.SHIRT_TAILS[1] + 0.03)
+        just_under = (waist - points[:, 2] > 0.004) & (waist - points[:, 2] < tailor.SHIRT_TAILS[0] * 0.5)
+        self.assertGreater((tails[1][just_under] == L['cloth1']).mean(), 0.6)  # all round under the waist, but for its holes
+        low = np.abs(waist - points[:, 2] - tailor.SHIRT_TAILS[0] - tailor.SHIRT_TAILS[1] * 0.6) < 0.01
+        self.assertTrue(0.02 < (tails[1][low] == L['cloth1']).mean() < 0.8)  # ragged: some strips reach there, some do not
+
+    def test_rags_hang_off_the_legs_and_a_shirts_tails_off_the_hips(self):
+        tube = lambda x, low, high, radius: dict(zip(('v', 'f'), trunk(radius=radius, low=low, high=high, rings=25))) | {}
+        parts = {}
+        for side, x in (('l', -0.1), ('r', 0.1)):
+            for token, low, high in (('leg', 0.52, 0.95), ('shin', 0.14, 0.52)):
+                v, f = trunk(radius=0.07, low=low, high=high, rings=25)
+                parts[token + side] = {'v': v + np.array([x, 0.0, 0.0]), 'f': f, 'role': np.full(len(f), tailor.ROLES.index('shell'))}
+        v, f = trunk(radius=0.16, low=0.90, high=1.06, rings=13)
+        parts['pelvis'] = {'v': v, 'f': f, 'role': np.full(len(f), tailor.ROLES.index('shell'))}
+        before = {token: (len(part['v']), len(part['f'])) for token, part in parts.items()}
+        legs = copy.deepcopy(TrousersTest.LEGS)
+        hung = tailor.ragged(parts, legs, MARKS, {'rags': True, 'shirt_tails': True})
+        self.assertEqual(hung, {'legl': 3, 'shinl': 4, 'legr': 3, 'shinr': 4, 'pelvis': 6})
+        rag = tailor.ROLES.index('rag')
+        for token, part in parts.items():
+            mine = part['role'] == rag
+            self.assertEqual(int(mine.sum()), len(part['f']) - before[token][1])
+            self.assertLess(len(part['f']) - before[token][1], tailor.ROOM + 150, token)  # within what a part cut from the body keeps free, and the hips' 250 more
+            added = part['v'][before[token][0]:]
+            x = 0.0 if token == 'pelvis' else -0.1 if token[-1] == 'l' else 0.1
+            radius = 0.16 if token == 'pelvis' else 0.07
+            away = np.hypot(added[:, 0] - x, added[:, 1])
+            self.assertGreater(away.max(), radius + tailor.RAG_STRIPS['off'])  # hung clear of the cloth
+            self.assertGreater(away.min(), radius - 0.012)  # only its top sunk into it
+            if token != 'pelvis':  # a leg's are short of its end (a shirt's tails hang past the hips' own)
+                self.assertGreater(added[:, 2].min(), part['v'][:before[token][0], 2].min() + 0.01, token)
+            corners = part['v'][part['f'][mine]]
+            volume = np.einsum('ij,ij->i', corners[:, 0], np.cross(corners[:, 1], corners[:, 2])).sum() / 6
+            self.assertGreater(volume, 0.0, token)  # closed sheets, faced outward
+        self.assertTrue(tailor.worn_parts(parts)['shinl']['pad'][parts['shinl']['role'] == rag].all())
+        full = {'v': parts['pelvis']['v'][:before['pelvis'][0]], 'f': np.tile(parts['pelvis']['f'][:1], (tailor.bake.BUDGET['slot'] - 300, 1)), 'role': np.zeros(tailor.bake.BUDGET['slot'] - 300, int)}
+        self.assertEqual(len(tailor.rag_strips(full, np.array([0.0, 0.0, 1.0]), np.array([0.0, 0.0, 0.7]), 1.0, tailor.RAG_STRIPS['pelvis'])), 4)  # a dense part takes what it has room for
+        self.assertLessEqual(len(full['f']), tailor.bake.BUDGET['slot'])
+        self.assertEqual(len(tailor.ragged(copy.deepcopy(parts), copy.deepcopy(TrousersTest.LEGS), MARKS, {'rags': True, 'shin_guards': True})), 4)
+        guarded = {t: {'v': p['v'][:before[t][0]], 'f': p['f'][:before[t][1]], 'role': p['role'][:before[t][1]]} for t, p in parts.items()}
+        self.assertEqual(tailor.ragged(guarded, copy.deepcopy(TrousersTest.LEGS), MARKS, {'rags': True, 'shin_guards': True})['shinl'], 3)  # none before a shin guard
+        # painted: the legs' in the trousers' cloth, the hips' in the shirt's (the pocket bags' channel), pale at their torn ends
+        part = parts['shinr']
+        points = part['v'][part['f'][part['role'] == rag]].mean(axis=1)
+        ring = np.tile([1.0, 0.0, 0.0], (len(points), 1))
+        shade, layer, _ = tailor.paint_trousers('shinr', points, np.full(len(points), rag), ring, {**MARKS, 'trousers': {**self.STREET, 'torn': True, 'rags': True, 'boot_tops': True, 'marks': True}}, legs, wear=0.0)
+        self.assertTrue((layer == L['cloth2']).all())
+        part = parts['pelvis']
+        points = part['v'][part['f'][part['role'] == rag]].mean(axis=1)
+        _, layer, _ = tailor.paint_trousers('pelvis', points, np.full(len(points), rag), np.tile([0.0, 1.0, 0.0], (len(points), 1)), {**MARKS, 'shirt': _shirt('tee'), 'trousers': {**self.STREET, 'shirt_tails': True, 'chain': True}}, legs, wear=0.0)
+        self.assertTrue((layer == L['cloth1']).all())
+
+    def test_a_torn_shirt_is_holed_but_its_print_is_whole(self):
+        plain = _shirt('tee', stripe=None, patch=None, print='skull')
+        sound, torn = _chest(plain, step=0.002), _chest({**plain, 'torn': True}, step=0.002)
+        holed = torn[1] == L['skin']  # the wearer's skin in each hole
+        self.assertTrue((torn[1][~holed] == sound[1][~holed]).all())
+        self.assertFalse((sound[1] == L['skin']).any())
+        self.assertTrue(0.01 < holed.mean() < 0.3)
+        self.assertFalse(holed[sound[1] == L['cloth2']].any())
+
+
 class StreetJacketTest(unittest.TestCase):
     def test_it_is_cut_off_at_the_waist_and_the_other_kinds_are_not(self):
         self.assertIn('crop', jacket.KINDS['street jacket'])

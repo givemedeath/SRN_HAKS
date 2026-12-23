@@ -28,7 +28,8 @@
   "Forearms: strips of cloth wound round each from under the elbow to the wrist, every other one a yellow-green or a purple (the sheet's striped arm warmers). Hands: black fingerless gloves, a strap and snap across each.",
   "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): three vials hung from the belt before the left hip, their liquids a yellow-green and a pink, and a flapped pouch strapped to the left thigh.",
   "Trousers: dark work trousers, torn: ragged holes, a yellow-green patch and a purple one sewn on each leg with big stitches, THRILL painted across the right thigh by hand in white, the gang's marks daubed on the legs in purple; cargo pockets, a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots, yellow-green laces.",
-  "Glow: the patch on the cut-off's back and the badge on its front glow green (user, 2026-12-22: glow on outfits where it suits them)."
+  "Glow: the patch on the cut-off's back and the badge on its front glow green (user, 2026-12-22: glow on outfits where it suits them).",
+  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops; the legs in rags, threads hung from every hole; the T-shirt holed, its ragged tails hung out over the trousers (user, 2026-12-22: \"they aren't baggy or tattered enough\")."
  ],
  "garments": {
   "shirt": {
@@ -48,7 +49,8 @@
    "print": "grin",
    "ink": "dark",
    "dark_vest": true,
-   "vest_detail": true
+   "vest_detail": true,
+   "torn": true
   },
   "forearms": {
    "kind": "arm wraps"
@@ -67,9 +69,12 @@
    "flames": false,
    "patches": true,
    "torn": true,
+   "rags": true,
    "boot_tops": true,
    "marks": true,
-   "lettering": "THRILL"
+   "lettering": "THRILL",
+   "baggy": true,
+   "shirt_tails": true
   },
   "feet": {
    "kind": "work boots"

@@ -212,7 +212,10 @@ class TrousersTest(unittest.TestCase):
             self.assertTrue(patch.any() and (normals[patch][:, 1] > 0.0).all(), token)
             self.assertEqual(len(set(layer[patch])), 1, token)
             self.assertIn(set(layer[patch]).pop(), (L['cloth1'], L['leather1']), token)
-        np.testing.assert_array_equal(self._leg('legl', {**street, 'torn': True})[2], self._leg('legl', dict(street))[2])  # a rip is the cloth's own, in shadow
+        torn, whole = self._leg('legl', {**street, 'torn': True})[2], self._leg('legl', dict(street))[2]
+        seen = torn == L['skin']  # the wearer's leg in each rip; the rest is the cloth's own
+        self.assertTrue(0.01 < seen.mean() < 0.2)
+        np.testing.assert_array_equal(torn[~seen], whole[~seen])
 
     def test_work_trousers_are_painted_as_before(self):
         plain = self._leg('legr', {'kind': 'work trousers'})[2]

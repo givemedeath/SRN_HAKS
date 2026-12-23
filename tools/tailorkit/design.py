@@ -70,6 +70,7 @@ DEFAULTS = {
             'dark_vest': False,  # its cut-off a black or dark leather: the hide drawn low (`tailor.DARK_VEST`)
             'vest_detail': False,  # its cut-off made as a jacket: lapels, a zip's teeth, pockets, a patch, a badge, pins (`tailor.VEST_DETAIL`)
             'lettering': None,  # a word painted by hand under the print (`motif.lettered`), in the print's channel
+            'torn': False,  # ragged holes in it, frayed (`tailor.SHIRT_TORN`)
             'dark': False,  # a black shirt: drawn low, for the neutral grey row (cloth 60), which alone reads black in the game
         },
         # a hooded sweatshirt: a fleece zipped down the front, its hood bunched round the neck and down the back (the
@@ -78,7 +79,7 @@ DEFAULTS = {
         'hoodie': {
             'sleeve': {'to': 1.0, 'end': 'long'}, 'collar': True, 'placket': True, 'zip': True, 'pocket': None, 'hood': True, 'neck': 'buttoned',
             'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'right', 'pouch': True, 'vest': 'none',
-            'print': None, 'ink': 'light', 'dark_vest': False, 'dark': False, 'vest_detail': False, 'lettering': None,  # as a tee's
+            'print': None, 'ink': 'light', 'dark_vest': False, 'dark': False, 'vest_detail': False, 'lettering': None, 'torn': False,  # as a tee's
             'forearm_gear': None,  # `guards` strapped over its long sleeves' forearms or `wraps` wound round them (`tailor.forearm_gear`)
         },
     },
@@ -114,7 +115,10 @@ DEFAULTS = {
                             # `shin_guards`: a moulded plate strapped to each shin; `boot_tops`: a tall laced boot's shaft drawn up each shin, the leg bloused
                             # over it (in the knee pads' channel); `marks`: the gang's marks daubed on the legs (the stripe's channel); `lettering`: a word
                             # painted across the right thigh
-                            'shin_guards': False, 'boot_tops': False, 'marks': False, 'lettering': None},  # printed flames up each leg (the stripe's channel), sewn patches, rips and a tattered hem
+                            'shin_guards': False, 'boot_tops': False, 'marks': False, 'lettering': None,
+                            # `baggy`: the legs cut with ease and grown before they fall (`tailor.BAGGY`), bloused over `boot_tops`; `rags`: torn
+                            # legs in rags (`tailor.TORN_HEAVY`); `shirt_tails`: a ragged shirt's tails hung out over the trousers (the pocket bags' channel)
+                            'baggy': False, 'rags': False, 'shirt_tails': False},  # printed flames up each leg (the stripe's channel), sewn patches, rips and a tattered hem
     },
     'feet': {
         'work boots': {},
