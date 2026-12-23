@@ -2500,7 +2500,8 @@ opening being under the 2.2 m the converter takes for head height: it is built 6
 longer claims to be walked under. The triage desk blocks at its counter and its wall alone, its lamp panel raised over head
 height. The cargo scanner's green strips stand still and its blue screen alone moves (`blue` in
 `docs/placeables/screen-motion.json`, a third mode of `srn_screenp_fs.shd`). The arch and
-the desk were seen again by night (c7rva); walking through them was not tried.
+the desk were seen again by night (c7rva); walking through them was not tried. A second look lit the arch's two corner
+tubes and its control panel's screen and lamp, which had stayed dark, and it was seen so by night (c7rvc).
 
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 
