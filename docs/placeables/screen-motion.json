@@ -1,5 +1,5 @@
 {
- "note": "What moves on lit screens (tools/tilekit/motion.py). contents: the kind of every screen picture of screens.json, whose boxes are that list's; textures: other screens, each a list of {box: [left, top, right, bottom] in shares of the upright picture, kind}; glowing: envkit materials whose blue and green light is a screen; pulsing: envkit materials whose whole light moves, of whatever colour (a DJ booth's pink waveform and strips).",
+ "note": "What moves on lit screens (tools/tilekit/motion.py). contents: the kind of every screen picture of screens.json, whose boxes are that list's; textures: other screens, each a list of {box: [left, top, right, bottom] in shares of the upright picture, kind}; glowing: envkit materials whose blue and green light is a screen; blue: those whose blue light alone is, with green lamps beside it that stand still (a scanner's strips); pulsing: envkit materials whose whole light moves, of whatever colour (a DJ booth's pink waveform and strips).",
  "kinds": [
   "interface",
   "trace",
@@ -80,6 +80,9 @@
    "ek_bk_casxray",
    "ek_bk_navideo",
    "ek_bk_ggwall"
+ ],
+ "blue": [
+  "ek_bk_wxarch"
  ],
  "pulsing": [
   "ek_hs_djbooth",
