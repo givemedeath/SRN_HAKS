@@ -126,6 +126,8 @@ blueprints (at stage 1; since moved to `srn_envprop`, now 220 `.utp` blueprints)
   Whether the Toolset shows nested tile categories is tried in the stage 3 Toolset check; until it is shown to work,
   the prefix is the categorization.
 - Categories: Streets, Ground, Water, Barrens, Residential, Commercial, Corporate, Industrial, Civic, Arcology, Joins.
+  Security was added on 2026-12-22 (user) for law enforcement: the police station (terrain and group) and the Eagle
+  Security, Knight Errant and ZDF posts, which had no district yet.
 
 **Pictures** (ignored `output/tilekit/`; every group laid assembled, one view each, day):
 - `s1-udp1g/sheets/groups-1.jpg` to `groups-9.jpg`: the 106 udp1 groups;

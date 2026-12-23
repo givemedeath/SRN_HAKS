@@ -610,7 +610,7 @@ colour, glow and relief picture each. `ek_es_post` is Eagle Security (group `Eag
 Precinct 3x3`), `ek_ke_post` Knight Errant (`Knight_Errant`, `Knight Errant Post 3x3`) and `ek_zd_post` the Zone
 Defense Force (`ZDF_Command`, `ZDF Command Post 3x3`); each is a 3 by 3 group with the depot's footprint, walkmesh
 and door hook (type 58), offered in D20 Modern Exterior (`dgt04` tiles 579-605, groups 70-72), D20 Suburbs (`udp1`
-tiles 802-828, groups 118-120) and the merged `srx01` (under Corporate). No existing tile or group number changes.
+tiles 802-828, groups 118-120) and the merged `srx01` (under Security since 2026-12-22). No existing tile or group number changes.
 Each model's nine compiled tiles, walkmeshes, area-map pictures, material, maps (colour and relief at 4096, shine,
 roughness, glow, halo, fence wire) and lights-out material live in `srn_t_common` (39 files each).
 
