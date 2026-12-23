@@ -173,6 +173,21 @@ class Native(unittest.TestCase):
             with self.assertRaises(ValueError): hn.normalize(self.data, NAME, {**IDENTITY, 'patches': [bad]})
         with self.assertRaises(ValueError): hn.normalize(self.data, NAME, {**IDENTITY, 'patches': [cover, cover]})
 
+    def test_two_patches_cannot_share_a_vertex(self):
+        faces = self.mesh['faces'].astype(int); first = self.cover(); mine = set(first['vertices'])
+        beside = next(f for f in faces.tolist() if len(set(f) & mine) == 1)
+        touched = [int(i) for i in np.flatnonzero(np.isin(faces, beside).any(1)) if i not in first['faces']]
+        second = {**first, 'vertices': beside, 'faces': touched, 'corners': [[0, 1, 2]] * len(touched)}
+        with self.assertRaisesRegex(ValueError, 'two patches use one vertex'):
+            hn.normalize(self.data, NAME, {**IDENTITY, 'patches': [first, second]})
+
+    def test_check_leaves_out_rows_without_a_result_hash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            plan = Path(folder) / 'plan.json'; row = {'head': NAME, 'fromSHA256': hn.sha256(self.data), **IDENTITY}
+            write = lambda *rows: plan.write_text(json.dumps({'schemaVersion': 1, 'kind': 'SRN-head-normalization', 'heads': list(rows)}))
+            write(row); self.assertEqual(hn.main(['check', '--plan', str(plan)]), 0)
+            write({**row, 'sha256': '0' * 64}); self.assertEqual(hn.main(['check', '--plan', str(plan)]), 1)
+
     def test_apply_refuses_other_sources(self):
         with tempfile.TemporaryDirectory() as folder:
             plan = Path(folder) / 'plan.json'; row = {'head': NAME, 'fromSHA256': '0' * 64, 'sha256': '0' * 64, **IDENTITY}

@@ -1005,7 +1005,6 @@
       "tools/headbatch/reference_record.py",
       "tools/headbatch/workspace.py",
       "tools/headkit/common.py",
-      "tools/headkit/palette.py",
       "tools/headkit/render_device.py",
       "tools/shared_tools.py"
     ],
@@ -1032,6 +1031,8 @@
       "tools/headbatch/workspace.py"
     ],
     "tools/headbatch/publish_library.py": [
+      "tools/headbatch/guards.py",
+      "tools/headbatch/head_setup.py",
       "tools/headbatch/library-crops.json"
     ],
     "tools/headbatch/reference_record.py": [
@@ -1343,6 +1344,7 @@
       "tools/headkit/gltf.py",
       "tools/headkit/gpu_lock.py",
       "tools/headkit/native.py",
+      "tools/headkit/palette.py",
       "tools/headkit/review_images.py",
       "tools/headkit/runner.py",
       "tools/heads/build_head_trial.py"
@@ -7306,6 +7308,7 @@
       "srn_body"
     ],
     "tools/headbatch/test_publish_library.py": [
+      "srn_body",
       "srn_head"
     ],
     "tools/heads/build_head_fixture.py": [

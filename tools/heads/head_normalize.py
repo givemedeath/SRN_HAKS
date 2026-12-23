@@ -132,14 +132,15 @@ def patch(mesh, points, normal, row):
     """Close holes: every patch moves vertices and triangles that no view of the head shows. `vertices` are only used by
     `faces` (checked), so nothing visible changes."""
     uv, faces = mesh['uv'].copy(), mesh['faces'].astype(int).copy()
-    points, normal, used = points.copy(), normal.copy(), set()
+    points, normal, used, placed = points.copy(), normal.copy(), set(), set()
     for item in row['patches']:
         vertices, chosen = np.asarray(item['vertices'], int), np.asarray(item['faces'], int)
         corners = np.asarray(item['corners'], int)
         require(len(set(item['vertices'])) == len(vertices) and len(set(item['faces'])) == len(chosen) == len(corners)
                 and corners.min() >= 0 and corners.max() < len(vertices), 'patch lists differ')
         require(not used & set(item['faces']), 'two patches use one triangle')
-        used |= set(item['faces'])
+        require(not placed & set(item['vertices']), 'two patches use one vertex')
+        used |= set(item['faces']); placed |= set(item['vertices'])
         touched = np.isin(mesh['faces'], vertices).any(1)
         touched[list(used)] = False
         require(not touched.any(), 'a patch vertex belongs to a triangle outside the patch')
@@ -285,8 +286,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     heads, necks = rows(args.plan)
     if args.command == 'check':
-        wrong = [r['head'] for r in heads if sha256((args.heads / f"{r['head']}.mdl").read_bytes()) != r['sha256']]
-        print(f"{len(heads) - len(wrong)} heads match" + (f"; differ: {', '.join(wrong)}" if wrong else ''))
+        known = [r for r in heads if r.get('sha256')]
+        wrong = [r['head'] for r in known if sha256((args.heads / f"{r['head']}.mdl").read_bytes()) != r['sha256']]
+        print(f"{len(known) - len(wrong)} heads match" + (f"; differ: {', '.join(wrong)}" if wrong else '')
+              + (f"; not compared, no sha256 in the plan: {len(heads) - len(known)}" if len(known) < len(heads) else ''))
         return 1 if wrong else 0
     require(args.output is not None, 'apply needs --output')
     args.output.mkdir(parents=True, exist_ok=False)

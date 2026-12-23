@@ -323,6 +323,39 @@ class SurfaceOperations(Base):
         spot = texels.points[small[m]][0].tolist()
         self.assertTrue((run(dict(op, keep=[spot+[.02]]))[1][small] == 0).all(), 'a kept patch stays')
 
+    def test_islands_take_the_shades_of_a_patch_moved_just_before(self):
+        # A skin patch in hair, and a tattoo patch inside it: the skin goes to hair first, then the tattoo does.
+        shades, layers = self.planes(100, 1); layers[28:36, 28:36] = 0; shades[28:36, 28:36] = 220
+        layers[31:33, 31:33] = 8; shades[31:33, 31:33] = 30
+        value = dict(self.value, positions=self.value['positions']*.3); texels = pr.Texels(value, SIZE)
+        op = {'name': 'i', 'op': 'islands', 'when': {'any': [{'channel': 0}, {'channel': 8}]}, 'cell': .01, 'maxArea': 25}
+        out, lay, _ = pr.repair(spec(op), value, header(), shades, layers, self.pal, texels)
+        m = np.zeros_like(texels.mapped); m[28:36, 28:36] = True; m &= texels.mapped
+        self.assertTrue((lay[m] == 1).all()); self.assertTrue((out[m] == 100).all())
+
+    def test_level_and_relief_never_end_on_shades_drawn_dark(self):
+        shades, layers = self.planes(250)
+        for op in ({'op': 'relief', 'radius': .15, 'gain': 60}, {'op': 'level', 'radius': .1, 'strength': 0, 'detail': 4}):
+            source = shades.copy(); source[::5] = 253
+            out = self.run_spec(spec({'name': 'b', 'when': {'channel': 1}, 'maxFraction': 1, **op}), source, layers)[0]
+            self.assertEqual(int(out[self.texels.mapped].max()), 253)
+
+    def test_later_operations_do_not_bring_dark_shades_back(self):
+        shades, layers = self.planes(250); layers[30:33, 30:33] = 0; shades[30:33, 30:33] = 120
+        relief = {'name': 'r', 'op': 'relief', 'when': {'channel': 1}, 'radius': .15, 'gain': 60, 'maxFraction': 1}
+        for op in ({'op': 'fill', 'when': {'channel': 0}, 'channel': 1}, {'op': 'relabel', 'when': {'channel': 0}},
+                   {'op': 'despeckle', 'when': {'channel': 1}, 'threshold': 1, 'maxFraction': 1}):
+            with self.subTest(op['op']):
+                out = self.run_spec(spec(relief, {'name': 'x', **op}), shades, layers)[0]
+                self.assertEqual(int(out[self.texels.mapped].max()), 253)
+        # An explicit shade wins, and a spec without level or relief keeps the shades it copies.
+        white = {'name': 's', 'op': 'shade', 'when': {'channel': 1}, 'shade': 255, 'maxFraction': 1}
+        out, lay, _ = self.run_spec(spec(relief, white), shades, layers)
+        self.assertTrue((out[self.texels.mapped & (lay == 1)] == 255).all())
+        shades[layers == 1] = 254
+        out = self.run_spec(spec({'name': 'x', 'op': 'fill', 'when': {'channel': 0}, 'channel': 1}), shades, layers)[0]
+        self.assertTrue((out[self.texels.mapped] == 254).all())
+
     def test_outward_tells_inner_walls_from_outer_ones(self):
         shades, layers = self.planes(100)
         flipped = dict(self.value, faces=self.value['faces'][:, ::-1], uv=self.value['uv'][:, ::-1])
