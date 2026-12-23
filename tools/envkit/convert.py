@@ -2656,8 +2656,8 @@ def load_models(path):
                                           and placed and not tiles and not model.get('underfoot') and not model.get('walkUnder')),
                 'blocks are convex polygons, each three or more [x, y] corners in metres on the finished model, that a placeable blocks the ground with in place of '
                 'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
-        require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot'))),
-                'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group nor laid underfoot: ' + name)
+        require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot') or model.get('lift'))),
+                f'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group, laid underfoot nor lifted (what hangs is walked under from {OVERHEAD} metres up by itself): ' + name)
         require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps', 'least'} and isinstance(tiles['sets'], dict) and tiles['sets']
                                   and all(isinstance(value, str) and value for value in (tiles['ground'], tiles['group'], tiles['label'], *tiles['sets'], *tiles['sets'].values()))),
                 'Tiles need a ground texture, a group name, a palette label and the terrain in each tileset: ' + name)

@@ -311,7 +311,7 @@
    },
    "measuredAt": {
     "height": 0.6,
-    "lift": 1.9
+    "lift": 2.2
    },
    "lit": [
     {
@@ -320,12 +320,12 @@
       [
        -0.8,
        -0.6,
-       1.9
+       2.2
       ],
       [
        0.8,
        0.6,
-       2.5
+       2.8
       ]
      ],
      "hue": [
@@ -343,12 +343,12 @@
       [
        -0.05,
        0.08,
-       1.93
+       2.23
       ],
       [
        0.2,
        0.32,
-       2.06
+       2.36
       ]
      ],
      "hue": [
@@ -361,8 +361,7 @@
      "value": 0.35
     }
    ],
-   "lift": 1.9,
-   "walkUnder": true
+   "lift": 2.2
   },
   "ek_bk_ecexambe": {
    "source": "evo-clinic/meshy/models/evo-exam-bed-a1",

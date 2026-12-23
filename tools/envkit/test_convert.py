@@ -1599,7 +1599,7 @@ class WalkUnderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / 'set.json'; crane = {'source': 'meshy/x', 'height': 12.0, 'walkUnder': True, 'placeable': {'label': 'X', 'sound': 28}}
             path.write_text(json.dumps({'models': {'ek_x': crane}}), encoding='utf-8'); self.assertIs(convert.load_models(path)['ek_x']['walkUnder'], True)
-            for change in ({'walkUnder': False}, {'placeable': None}, {'underfoot': True}):
+            for change in ({'walkUnder': False}, {'placeable': None}, {'underfoot': True}, {'lift': 1.9}):  # a drone hung at 1.9 m shut the floor below it (review, 2026-12-22)
                 path.write_text(json.dumps({'models': {'ek_x': {key: value for key, value in {**crane, **change}.items() if value is not None}}}), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, 'walkUnder is true'):
                     convert.load_models(path)

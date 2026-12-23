@@ -1289,7 +1289,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   its whole footprint; user, 2026-11-15: "the crane placeable should NOT block walking underneath it"). State
   `"walkUnder": true`: the placeable gets a block for each part of it that stands under head height, told apart
   where 0.6 m of clear ground lies between (`convert.standing`), and the report's `walkBlocks` says how many. Only
-  the `.pwk` changes. Every prop that spans something is asked this when its set is written.
+  the `.pwk` changes. Every prop that spans something is asked this when its set is written, and so is one that
+  leans out over the ground (a street light's arm). A thing that hangs states no `walkUnder`: it is walked under by
+  itself from 2.2 m up (`convert.OVERHEAD`), and hung lower it blocks the floor below it (a drone at 1.9 m, 2026-12-22).
 - **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
   as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
   unless its set states `"underfoot": true`, which is for what stands no higher than the knee (0.45 m). `envkit

@@ -9149,6 +9149,7 @@
    "source": "built/weekday-eclipse--street-light",
    "height": 4.2,
    "colour": 1024,
+   "walkUnder": true,
    "lit": [
     {
      "part": "lamp, front",
