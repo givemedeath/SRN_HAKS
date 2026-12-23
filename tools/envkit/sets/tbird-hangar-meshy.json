@@ -1,0 +1,9 @@
+{
+  "set": "tbird-hangar",
+  "prefix": "tbird",
+  "props": {
+    "service-tug": {
+      "triangles": 10000
+    }
+  }
+}

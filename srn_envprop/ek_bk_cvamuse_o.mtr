@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_cvamuse
+texture1 ek_bk_cvamuse_n
+texture2 ek_bk_cvamuse_s
+texture3 ek_bk_cvamuse_r
+texture4 null
+texture5 null

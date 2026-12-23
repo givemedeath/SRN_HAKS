@@ -8882,6 +8882,640 @@
     "category": 214,
     "light": null
    }
+  },
+  "ek_bk_habeacon": {
+   "source": "built/hub-access--beacon",
+   "height": 0.38,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "red glass",
+     "box": [
+      [
+       -0.13,
+       -0.13,
+       0.137
+      ],
+      [
+       0.13,
+       0.13,
+       0.38
+      ]
+     ],
+     "value": 0.2,
+     "saturation": 0.5
+    }
+   ],
+   "measuredAt": {
+    "height": 0.38,
+    "square": false
+   },
+   "placeable": {
+    "label": "Hub Access, Warning Beacon",
+    "sound": 28,
+    "category": 209,
+    "light": null
+   }
+  },
+  "ek_bk_pldrumta": {
+   "source": "built/penrose-library--drum-table",
+   "height": 0.4,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 0.4,
+    "square": false
+   },
+   "placeable": {
+    "label": "Penrose Library, Drum Table",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dnpressu": {
+   "source": "built/denver-nexus--pressure-tank",
+   "height": 2.4,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.4,
+    "square": false
+   },
+   "placeable": {
+    "label": "Denver Nexus, Pressure Tank",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_dfvase": {
+   "source": "built/draco-foundation--vase",
+   "height": 0.85,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 0.85,
+    "square": false
+   },
+   "placeable": {
+    "label": "Draco Foundation, Vase",
+    "sound": 25,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_cvstanch": {
+   "source": "built/chavez-casino--velvet-stanchions",
+   "height": 1.0,
+   "colour": 1024,
+   "measuredAt": 1.0,
+   "placeable": {
+    "label": "Chavez Casino, Velvet Stanchions",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_sdcytube": {
+   "source": "built/street-doc--cyberware-tubes",
+   "height": 2.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lit ceiling of case 1",
+     "box": [
+      [
+       0.37,
+       -0.27,
+       1.83
+      ],
+      [
+       0.91,
+       0.27,
+       1.8605
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lit floor of case 1",
+     "box": [
+      [
+       0.37,
+       -0.27,
+       0.3505
+      ],
+      [
+       0.91,
+       0.27,
+       0.375
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lit ceiling of case 2",
+     "box": [
+      [
+       -0.27,
+       -0.27,
+       1.83
+      ],
+      [
+       0.27,
+       0.27,
+       1.8605
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lit floor of case 2",
+     "box": [
+      [
+       -0.27,
+       -0.27,
+       0.3505
+      ],
+      [
+       0.27,
+       0.27,
+       0.375
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lit ceiling of case 3",
+     "box": [
+      [
+       -0.91,
+       -0.27,
+       1.83
+      ],
+      [
+       -0.37,
+       0.27,
+       1.8605
+      ]
+     ],
+     "value": 0.5
+    },
+    {
+     "part": "lit floor of case 3",
+     "box": [
+      [
+       -0.91,
+       -0.27,
+       0.3505
+      ],
+      [
+       -0.37,
+       0.27,
+       0.375
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "glass": [
+    {
+     "part": "glass of case 1",
+     "tube": [
+      0.64,
+      0.0,
+      0.35,
+      1.86,
+      0.285
+     ],
+     "colour": [
+      165,
+      200,
+      210
+     ],
+     "strength": 0.1
+    },
+    {
+     "part": "glass of case 2",
+     "tube": [
+      0.0,
+      0.0,
+      0.35,
+      1.86,
+      0.285
+     ],
+     "colour": [
+      165,
+      200,
+      210
+     ],
+     "strength": 0.1
+    },
+    {
+     "part": "glass of case 3",
+     "tube": [
+      -0.64,
+      0.0,
+      0.35,
+      1.86,
+      0.285
+     ],
+     "colour": [
+      165,
+      200,
+      210
+     ],
+     "strength": 0.1
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Street Doc, Cyberware Tubes",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 1,
+     "at": [
+      0.0,
+      0.2,
+      1.25
+     ]
+    }
+   }
+  },
+  "ek_bk_westreet": {
+   "source": "built/weekday-eclipse--street-light",
+   "height": 4.2,
+   "colour": 1024,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "lamp, front",
+     "box": [
+      [
+       -0.9,
+       0.0,
+       3.85
+      ],
+      [
+       0.14,
+       0.25,
+       4.02
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.4
+    },
+    {
+     "part": "lamp, rear",
+     "box": [
+      [
+       -0.9,
+       -0.25,
+       3.85
+      ],
+      [
+       0.14,
+       0.0,
+       4.02
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": 4.2,
+   "placeable": {
+    "label": "Weekday Eclipse, Street Light",
+    "sound": 28,
+    "category": 209,
+    "light": {
+     "colour": 6,
+     "at": [
+      -0.38,
+      0.0,
+      3.8
+     ]
+    }
+   }
+  },
+  "ek_bk_cvamuse": {
+   "source": "built/chavez-casino--amusement-arch",
+   "height": 4.1693,
+   "colour": 1024,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "bulbs and star",
+     "box": [
+      [
+       -1.8,
+       -0.15,
+       1.7
+      ],
+      [
+       1.8,
+       0.15,
+       4.2
+      ]
+     ],
+     "value": 0.86
+    }
+   ],
+   "measuredAt": 4.1693,
+   "placeable": {
+    "label": "Chavez Casino, Amusement Arch",
+    "sound": 27,
+    "category": 217,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.25,
+      3.4
+     ]
+    }
+   }
+  },
+  "ek_bk_dfstonea": {
+   "source": "built/draco-foundation--stone-arch",
+   "height": 3.2,
+   "colour": 1024,
+   "walkUnder": true,
+   "measuredAt": 3.2,
+   "placeable": {
+    "label": "Draco Foundation, Stone Arch",
+    "sound": 26,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_hsholopo": {
+   "source": "built/horizon-studio--holo-podium",
+   "height": 2.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "hologram",
+     "box": [
+      [
+       -0.6,
+       -0.05,
+       1.0
+      ],
+      [
+       0.6,
+       0.05,
+       2.0
+      ]
+     ],
+     "value": 0.3
+    },
+    {
+     "part": "strips",
+     "box": [
+      [
+       -0.5,
+       -0.31,
+       0.0
+      ],
+      [
+       0.5,
+       0.31,
+       0.9
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": 2.0,
+   "placeable": {
+    "label": "Horizon Studio, Holo Podium",
+    "sound": 28,
+    "category": 208,
+    "light": {
+     "colour": 22,
+     "at": [
+      0.0,
+      0.0,
+      0.97
+     ]
+    }
+   }
+  },
+  "ek_bk_cvneonpy": {
+   "source": "built/chavez-casino--neon-pylon",
+   "height": 2.7944,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "neon",
+     "box": [
+      [
+       -0.5,
+       -0.3,
+       0.42
+      ],
+      [
+       0.5,
+       0.3,
+       2.8
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.35
+    }
+   ],
+   "measuredAt": 2.7944,
+   "placeable": {
+    "label": "Chavez Casino, Neon Pylon",
+    "sound": 27,
+    "category": 208,
+    "light": {
+     "colour": 22,
+     "at": [
+      0.0,
+      0.4,
+      1.7
+     ]
+    }
+   }
+  },
+  "ek_bk_fcdocume": {
+   "source": "built/focused-consulting--document-cart",
+   "height": 0.996,
+   "colour": 1024,
+   "measuredAt": 0.996,
+   "placeable": {
+    "label": "Focused Consulting, Document Cart",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_dntapedr": {
+   "source": "built/denver-nexus--tape-drive",
+   "height": 1.75,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "indicator lamps",
+     "box": [
+      [
+       -0.24,
+       0.0,
+       0.8
+      ],
+      [
+       0.24,
+       0.42,
+       1.0
+      ]
+     ],
+     "value": 0.62
+    }
+   ],
+   "measuredAt": 1.75,
+   "placeable": {
+    "label": "Denver Nexus, Tape Drive",
+    "sound": 28,
+    "category": 214,
+    "light": null
+   }
+  },
+  "ek_bk_wrpipema": {
+   "source": "built/water-reclamation--pipe-manifold",
+   "height": 1.813,
+   "colour": 1024,
+   "measuredAt": 1.813,
+   "placeable": {
+    "label": "Water Reclamation, Pipe Manifold",
+    "sound": 28,
+    "category": 215,
+    "light": null
+   }
+  },
+  "ek_bk_sttunnel": {
+   "source": "built/smuggling-tunnel--tunnel-arch",
+   "height": 2.7401,
+   "colour": 1024,
+   "walkUnder": true,
+   "measuredAt": 2.7401,
+   "placeable": {
+    "label": "Smuggling Tunnel, Tunnel Wall",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_wedjcons": {
+   "source": "built/weekday-eclipse--dj-console",
+   "height": 1.385,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       0.23,
+       0.0,
+       0.99
+      ],
+      [
+       0.87,
+       0.41,
+       1.385
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "decks, front",
+     "box": [
+      [
+       -0.7,
+       0.0,
+       0.96
+      ],
+      [
+       0.55,
+       0.41,
+       0.99
+      ]
+     ],
+     "value": 0.3,
+     "saturation": 0.4
+    },
+    {
+     "part": "decks, rear",
+     "box": [
+      [
+       -0.7,
+       -0.41,
+       0.96
+      ],
+      [
+       0.55,
+       0.0,
+       0.99
+      ]
+     ],
+     "value": 0.3,
+     "saturation": 0.4
+    },
+    {
+     "part": "laptop screen",
+     "box": [
+      [
+       -0.81,
+       -0.41,
+       0.97
+      ],
+      [
+       -0.37,
+       -0.235,
+       1.225
+      ]
+     ],
+     "value": 0.12,
+     "saturation": 0.3
+    },
+    {
+     "part": "moon and strips",
+     "box": [
+      [
+       -1.05,
+       0.0,
+       0.05
+      ],
+      [
+       1.05,
+       0.41,
+       0.87
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": 1.385,
+   "placeable": {
+    "label": "Weekday Eclipse, DJ Console",
+    "sound": 28,
+    "category": 214,
+    "light": {
+     "colour": 22,
+     "at": [
+      0.0,
+      0.45,
+      0.5
+     ]
+    }
+   }
   }
  }
 }

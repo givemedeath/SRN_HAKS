@@ -69,7 +69,7 @@ class SheetTests(unittest.TestCase):
 
     def test_submit_sends_each_call_once_and_nothing_when_the_sheet_cannot_be_finished(self):
         plan = self.plan(); fake = FakeMeshy(); ledger = meshy.Ledger.create(self.root / 'ledger.json', 100)
-        self.assertEqual(sheet.cost(ledger, plan), 15 + 15 + 30 + 5)
+        self.assertEqual(sheet.cost(ledger, plan), 20 + 20 + 30 + 5)
         self.assertEqual(sheet.submit(ledger, plan, self.selected, self.work, run=fake, say=self.say), ['yd-desk-a1', 'yd-gate-a2', 'yd-building-a1'])
         building = next(call for call in fake.calls if call[0] == 'multi-image-to-3d')
         self.assertEqual(len(building[building.index('--image-urls') + 1].split(',')), 2)  # both views, in the plan's order
@@ -78,7 +78,7 @@ class SheetTests(unittest.TestCase):
         self.assertEqual(sheet.cost(ledger, plan), 5)  # the remesh is still to come
         # Every reference is found and the whole of what is unsent fits under the cap before anything is sent.
         short = meshy.Ledger.create(self.root / 'short.json', 40); fake = FakeMeshy()
-        with self.assertRaisesRegex(ValueError, 'needs 65 more credits and the ledger has 40 left'):
+        with self.assertRaisesRegex(ValueError, 'needs 75 more credits and the ledger has 40 left'):
             sheet.submit(short, plan, self.selected, self.work, run=fake, say=self.say)
         (self.selected / 'gate-s101-b0.png').unlink(); fresh = meshy.Ledger.create(self.root / 'fresh.json', 100)
         with self.assertRaisesRegex(ValueError, 'One selected reference is needed for gate'):
@@ -117,7 +117,7 @@ class SheetTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, said):
                 self.plan(building=None, **changes)
         fake = FakeMeshy(); ledger = meshy.Ledger.create(self.root / 'ledger.json', 200)
-        self.assertEqual(sheet.cost(ledger, plan), 15 + 15 + 2 * (30 + 5))
+        self.assertEqual(sheet.cost(ledger, plan), 20 + 20 + 2 * (30 + 5))
         self.assertEqual(sheet.submit(ledger, plan, self.selected, self.work, run=fake, say=self.say), ['yd-desk-a1', 'yd-gate-a2', 'yd-building-west-a1', 'yd-building-east-a1'])
         told = sheet.collect(ledger, plan, self.work, self.models, self.masters, run=fake, say=self.say)
         self.assertEqual(told['failed'], []); self.assertTrue((self.masters / 'yd-building-east-a1' / 'model.glb').is_file())

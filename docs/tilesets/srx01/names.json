@@ -2255,11 +2255,11 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 100
+    "blueprints": 102
    },
    {
     "name": "Lights",
-    "blueprints": 9
+    "blueprints": 11
    },
    {
     "name": "Security",
@@ -2267,11 +2267,11 @@
    },
    {
     "name": "Barriers, Fences and Gates",
-    "blueprints": 33
+    "blueprints": 34
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 9
+    "blueprints": 13
    },
    {
     "name": "Rubble and Trash",
@@ -2279,11 +2279,11 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 23
+    "blueprints": 27
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 34
+    "blueprints": 37
    },
    {
     "name": "Storage and Cargo",
@@ -2291,11 +2291,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 70
+    "blueprints": 74
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 172
+    "blueprints": 184
    }
   ],
   "blueprints": [
@@ -5129,6 +5129,166 @@
    {
     "resref": "ek_bk_dntermin",
     "name": "Denver Nexus, Terminal Kiosk",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_csengine",
+    "name": "Chop Shop, Engine Hoist",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_csstripp",
+    "name": "Chop Shop, Stripped Car",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_dwtrauma",
+    "name": "DocWagon Station, Trauma Cart",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_hctreatm",
+    "name": "Hargreaves Clinic, Treatment Chair",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_hcwheelc",
+    "name": "Hargreaves Clinic, Wheelchair",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_mfworkdr",
+    "name": "Mesametric Facility, Work Drone",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_mfutilit",
+    "name": "Mesametric Facility, Utility Truck",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_thservic",
+    "name": "T-Bird Hangar, Service Tug",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_mlrobota",
+    "name": "Mitsuhama Lab, Robot Arm",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_ocsecuri",
+    "name": "Olympics Complex, Security Drone",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_ecexambe",
+    "name": "Evo Clinic, Exam Bed",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cistatue",
+    "name": "Casquilho Imports, Stone Idol",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_gwarcane",
+    "name": "Ghostwalker Compound, Arcane Lectern",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_acruined",
+    "name": "Aztechnology Compound, Ruined Sign",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_rncommsa",
+    "name": "Renraku Node, Comms Array",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_apmedsca",
+    "name": "Apex Plasmids, Medical Scanner",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_habeacon",
+    "name": "Hub Access, Warning Beacon",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_pldrumta",
+    "name": "Penrose Library, Drum Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dnpressu",
+    "name": "Denver Nexus, Pressure Tank",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_dfvase",
+    "name": "Draco Foundation, Vase",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cvstanch",
+    "name": "Chavez Casino, Velvet Stanchions",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_sdcytube",
+    "name": "Street Doc, Cyberware Tubes",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_westreet",
+    "name": "Weekday Eclipse, Street Light",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_cvamuse",
+    "name": "Chavez Casino, Amusement Arch",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_dfstonea",
+    "name": "Draco Foundation, Stone Arch",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_hsholopo",
+    "name": "Horizon Studio, Holo Podium",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_cvneonpy",
+    "name": "Chavez Casino, Neon Pylon",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_fcdocume",
+    "name": "Focused Consulting, Document Cart",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dntapedr",
+    "name": "Denver Nexus, Tape Drive",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_wrpipema",
+    "name": "Water Reclamation, Pipe Manifold",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_sttunnel",
+    "name": "Smuggling Tunnel, Tunnel Wall",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_wedjcons",
+    "name": "Weekday Eclipse, DJ Console",
     "to": "Shadowrun City > Machines and Vending"
    }
   ]
