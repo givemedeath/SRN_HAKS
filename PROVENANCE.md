@@ -2456,6 +2456,8 @@ signs and the stairs (over the camera's view), and use in an area.
 Mended after the review of 2026-12-23: the cashier cage's neon, the anchor desk's strips, the casino sign's lettering and
 the apron lamp's lanterns light whole and light nothing beside them; the platform canopy's bracket holes are dark, not
 white; the apron lamp's post has its own paint between the lanterns; the traffic wall's back is closed.
+Seen so in the client by night (the first four, c5nig) and by day (the canopy, the lamp and the wall, c5day). The tops of
+the lamp and of the casino sign are over the camera's view and were seen in renders alone.
 
 ## Machines, vehicles and medical equipment through Meshy (`srn_envprop`, `srn_2da`; 2026-12-22)
 
