@@ -2056,6 +2056,9 @@
       "tools/headkit/templates/export.json",
       "tools/heads/head_workflow.py"
     ],
+    "tools/heads/head_normalize.py": [
+      "tools/headkit/native_reader.py"
+    ],
     "tools/heads/head_workflow.py": [
       "tools/heads/audit_slots.py",
       "tools/heads/verify_head_hak.py"
@@ -2207,6 +2210,10 @@
     ],
     "tools/heads/test_head_holes.py": [
       "tools/heads/cap_head_holes.py"
+    ],
+    "tools/heads/test_head_normalize.py": [
+      "docs/heads/library-review-v1/normalization.json",
+      "tools/heads/head_normalize.py"
     ],
     "tools/heads/test_head_pipeline.py": [
       "tools/heads/head_export.py",
@@ -7267,10 +7274,16 @@
       "srn_body",
       "srn_head"
     ],
+    "tools/heads/head_normalize.py": [
+      "srn_head"
+    ],
     "tools/heads/head_workflow.py": [
       "srn_head"
     ],
     "tools/heads/publish_head_pack.py": [
+      "srn_head"
+    ],
+    "tools/heads/test_head_normalize.py": [
       "srn_head"
     ],
     "tools/heads/test_head_pipeline.py": [
@@ -7906,6 +7919,7 @@
     "tools/heads/test_fixture_rig.py",
     "tools/heads/test_geometry_guards.py",
     "tools/heads/test_head_holes.py",
+    "tools/heads/test_head_normalize.py",
     "tools/heads/test_head_pipeline.py",
     "tools/heads/test_head_trial.py",
     "tools/heads/test_meshy_dispatch.py",

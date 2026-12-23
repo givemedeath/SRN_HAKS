@@ -31,6 +31,7 @@ Selections use the headkit predicates (`all`, `any`, `not`, `region`, `mask`, `c
   - The ears sit at `{"of": "x", "center": 0.5, "gt": 0.4}`.
 - **Texture coordinates:** `u` and `v`, top-down.
 - **Current texel:** `channel` and `shade`.
+- **Side:** `outward` is 1 where the surface faces away from the box centre and 0 on hidden inner walls. Heads are double-walled, so a box around a hole in the hair also needs `{"of": "outward", "lt": 1}` to reach only the wall behind it.
 - **Decoded colour** under the spec's `previewRows`: `r`, `g`, `b`, `lum`, `sat`, `red`, `rb`, `gb`.
 - **Outlines:** `mask:NAME` for each `surfaceOutlines` entry.
 
@@ -48,9 +49,14 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 | `curve` | Remaps shades through piecewise-linear `points`, from 0 to 255. Use it to compress baked highlights or shadows without losing detail. |
 | `clamp` | Clips shades to absolute `lo` and `hi`, or to `percentiles` of a `reference` selection, not both. |
 | `relabel` | Majority vote over `neighbours` (1..256) nearest texels: a texel whose neighbours mostly (`minShare`) belong to another channel moves to that channel. `to` limits the target channels. Use it for skin flecks in hair and hair bits on skin. |
+| `level` | Evens out broad tone and keeps detail. The tone is the mean shade of the channel within about `radius` metres; it moves `strength` of the way to `target` (default: the selection's median). `detail` scales what is left above and below the tone, and `limit` (`[darker, lighter]`) eases off the extremes. Use it for blotches, baked light and front-to-rear tone jumps. |
+| `relief` | Shades flat paint from the model's own shape: raised texels get lighter, recessed ones darker, by `gain` shades. Use it on hair or horns that were published as one flat tone. |
+| `islands` | Moves connected patches smaller than `maxArea` square centimetres to the channel that borders them most. Use it for holes and stray patches too large for `relabel`. |
 | `channel`, `shade` | Set the channel, or set an absolute shade. |
 
-`match` and `curve` take an optional `ramp` that feathers the weight from 0 at `from` to 1 at `to`. `center` measures the distance from that value, and a list of ramps multiplies. Use a ramp wherever a selection edge would otherwise show a hard step.
+`match`, `curve`, `level` and `relief` take an optional `ramp` that feathers the weight from 0 at `from` to 1 at `to`. `center` measures the distance from that value, and a list of ramps multiplies. Use a ramp wherever a selection edge would otherwise show a hard step.
+
+`level`, `relief` and `islands` take `keep`, a list of `[x, y, z, radius]` spheres in metres (headkit frame). Put one on each eye and on the mouth so they aren't smoothed away.
 
 ## Guards
 
@@ -71,3 +77,4 @@ Operations run in order. Each acts only on mapped texels that its `when` selects
 ## Repair records
 
 - [plt-repairs/pr86-v1](plt-repairs/pr86-v1/README.md): nine heads published in PR 86.
+- [library-review-v1](library-review-v1/README.md): all 118 published heads, repaired and then normalized.

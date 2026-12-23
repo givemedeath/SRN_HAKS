@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "model": "pmg0_head025",
+ "head": "pmg0_head025",
+ "defect": "",
+ "source": {"plt": {"path": "srn_head/pmg0_head025.plt", "sha256": "7069a4846e1cac85b31e38a40be38a32587d775d844039b47bf281ea6d9eaafc"}, "mdl": {"path": "srn_head/pmg0_head025.mdl", "sha256": "b07623c085804eee3618f3c3a267a6e611ea4693e3f0db82557693f3dbfd1a44"}},
+ "surfaceOutlines": {},
+ "previewRows": {"0": 75, "1": 62, "2": 5, "3": 5, "4": 0, "5": 0, "6": 0, "7": 0, "8": 123, "9": 120},
+ "operations": [
+  {"name": "hair-drawn-on-skin", "op": "islands", "when": {"all": [{"channel": 0}, {"of": "shade", "lt": 40}, {"of": "y", "gt": 0.27}]}, "to": [1], "maxArea": 8, "minShare": 0.5, "keep": [[-0.0236, 0.0944, 0.2117, 0.0391], [0.0681, 0.0945, 0.1994, 0.0391], [0.0253, -0.0267, 0.2806, 0.0528]], "allowEmpty": true},
+  {"name": "skin-holes-in-hair", "op": "islands", "when": {"channel": 0}, "to": [1], "maxArea": 8, "minShare": 0.7, "allowEmpty": true},
+  {"name": "hair-flecks-on-skin", "op": "islands", "when": {"channel": 1}, "to": [0], "maxArea": 0.12, "minShare": 0.7, "allowEmpty": true},
+  {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.045, "strength": 0.8, "target": 120, "limit": [95, 40], "keep": [[-0.0236, 0.0944, 0.2117, 0.0254], [0.0681, 0.0945, 0.1994, 0.0254], [0.0253, -0.0267, 0.2806, 0.0343]], "maxFraction": 1},
+  {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.018, "strength": 0.45, "target": 120, "keep": [[-0.0236, 0.0944, 0.2117, 0.0391], [0.0681, 0.0945, 0.1994, 0.0391], [0.0253, -0.0267, 0.2806, 0.0528]], "maxFraction": 1},
+  {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.237}]}, "radius": 0.012, "strength": 0.75, "target": 120, "limit": [95, 25], "ramp": {"of": "y", "from": 0.237, "to": 0.194}, "maxFraction": 1, "allowEmpty": true},
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true},
+  {"name": "horn-roots-lighter", "op": "curve", "when": {"all": [{"channel": 9}, {"of": "y", "gt": 0.5}]}, "points": [[0, 62], [90, 112], [190, 196], [255, 255]], "maxFraction": 1}
+ ]
+}

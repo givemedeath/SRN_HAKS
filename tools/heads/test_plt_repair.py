@@ -273,6 +273,75 @@ class ReviewRegressions(Base):
             self.assertFalse((out/'test.plt').exists() or (out/'receipt.json').exists())
 
 
+class SurfaceOperations(Base):
+    """level, relief and islands average over the surface in metres; the strip is 1 m wide, so radii are large here."""
+
+    def test_level_moves_the_tone_and_keeps_detail(self):
+        shades, layers = self.planes(60); shades[:, 32:] = 160; shades[::4] += 10
+        s = spec({'name': 'l', 'op': 'level', 'when': {'channel': 1}, 'radius': .1, 'strength': 1, 'target': 100, 'maxFraction': 1})
+        out, lay, rep = self.run_spec(s, shades, layers); m = self.texels.mapped
+        far = np.zeros_like(m); far[:, 8:18] = far[:, 46:56] = True
+        self.assertLess(abs(np.median(out[far & m])-100), 6)
+        rows = np.arange(SIZE) % 4 == 0; block = out[8:56, 46:56].astype(int)
+        self.assertGreater(block[rows[8:56]].mean()-block[~rows[8:56]].mean(), 7, 'fine detail stays')
+        np.testing.assert_array_equal(lay, layers); self.assertIn('1', rep['operations'][0]['detail'])
+
+    def test_level_limit_and_detail_flatten_outliers(self):
+        shades, layers = self.planes(100); shades[30, 30] = 220
+        op = {'name': 'l', 'op': 'level', 'when': {'channel': 1}, 'radius': .1, 'strength': 0, 'maxFraction': 1}
+        self.assertGreater(self.run_spec(spec(op), shades, layers)[0][30, 30], 215)
+        self.assertLess(self.run_spec(spec(dict(op, limit=[40, 20])), shades, layers)[0][30, 30], 130)
+        self.assertLess(self.run_spec(spec(dict(op, detail=0)), shades, layers)[0][30, 30], 110)
+
+    def test_keep_protects_a_sphere(self):
+        shades, layers = self.planes(60)
+        centre = self.texels.points[self.texels.mapped[self.texels.mapped].nonzero()[0][len(self.texels.points)//2]].tolist()
+        s = spec({'name': 'l', 'op': 'level', 'when': {'channel': 1}, 'radius': .1, 'strength': 1, 'target': 120,
+                  'keep': [centre+[.2]], 'maxFraction': 1})
+        out = self.run_spec(s, shades, layers)[0][self.texels.mapped]
+        distance = np.linalg.norm(self.texels.points-centre, axis=1)
+        self.assertTrue((out[distance < .1] == 60).all()); self.assertTrue((out[distance > .21] == 120).all())
+
+    def test_relief_lightens_what_stands_out(self):
+        shades, layers = self.planes(100)
+        s = spec({'name': 'r', 'op': 'relief', 'when': {'channel': 1}, 'radius': .15, 'gain': 20, 'maxFraction': 1})
+        out = self.run_spec(s, shades, layers)[0]
+        self.assertGreater(int(out[32, 32]), int(out[32, 12]), 'the crest of the strip is lighter than its foot')
+
+    def test_islands_move_small_patches_only(self):
+        shades, layers = self.planes(100, 1); layers[30:34, 30:34] = 0; shades[30:34, 30:34] = 220
+        layers[4:24, 4:24] = 0; shades[4:24, 4:24] = 200
+        # One texel covers about (1/57.6)^2 square metres; the cell is finer than the allowed patch.
+        op = {'name': 'i', 'op': 'islands', 'when': {'channel': 0}, 'cell': .01, 'maxArea': 25}
+        value = dict(self.value, positions=self.value['positions']*.3); texels = pr.Texels(value, SIZE)
+        run = lambda o: pr.repair(spec(o), value, header(), shades, layers, self.pal, texels)
+        m = texels.mapped; small = np.zeros_like(m); small[30:34, 30:34] = True; small &= m; large = np.zeros_like(m); large[6:22, 6:22] = True
+        out, lay, rep = run(op)
+        self.assertTrue((lay[small] == 1).all()); self.assertTrue((out[small] == 100).all())
+        self.assertTrue((lay[large & m] == 0).all(), 'the large patch stays'); self.assertEqual(rep['operations'][0]['detail']['patches'], 1)
+        self.assertTrue((run(dict(op, to=[8]))[1][small] == 0).all())
+        spot = texels.points[small[m]][0].tolist()
+        self.assertTrue((run(dict(op, keep=[spot+[.02]]))[1][small] == 0).all(), 'a kept patch stays')
+
+    def test_outward_tells_inner_walls_from_outer_ones(self):
+        shades, layers = self.planes(100)
+        flipped = dict(self.value, faces=self.value['faces'][:, ::-1], uv=self.value['uv'][:, ::-1])
+        s = spec({'name': 'o', 'op': 'shade', 'shade': 9, 'when': {'of': 'outward', 'lt': 1}, 'maxFraction': 1, 'allowEmpty': True})
+        count = lambda value: pr.repair(s, value, header(), shades, layers, self.pal, pr.Texels(value, SIZE))[2]['operations'][0]['changed']
+        near, far = count(self.value), count(flipped); total = int(self.texels.mapped.sum())
+        self.assertGreater(abs(near-far), total//10); self.assertLessEqual(abs(near+far-total), total//50)
+
+    def test_validation(self):
+        base = {'name': 's', 'when': {'channel': 1}}
+        level = {**base, 'op': 'level', 'radius': .01, 'strength': .5}
+        pr.validate_spec(spec(level, {**base, 'name': 'i', 'op': 'islands', 'maxArea': 2}, {**base, 'name': 'r', 'op': 'relief', 'radius': .01, 'gain': 9}))
+        for op in ({**level, 'radius': 3}, {**level, 'strength': 2}, {**level, 'limit': [3]}, {**level, 'keep': [[0, 0, 0]]},
+                   {**level, 'detail': -1}, {**base, 'op': 'level', 'radius': .01}, {**base, 'op': 'islands'},
+                   {**base, 'op': 'islands', 'maxArea': 80}, {**base, 'op': 'islands', 'maxArea': 2, 'to': [12]},
+                   {**base, 'op': 'relief', 'radius': .01}, {**base, 'op': 'relief', 'radius': .01, 'gain': 400}):
+            with self.subTest(op=op), self.assertRaises(ValueError): pr.validate_spec(spec(op))
+
+
 class Guards(Base):
     def test_empty_selection_and_change_cap(self):
         shades, layers = self.planes()

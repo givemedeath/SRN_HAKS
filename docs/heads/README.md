@@ -10,7 +10,7 @@ Active head production uses:
 - **Batch orchestration (`tools/headbatch`):** [head-batch-orchestration.md](head-batch-orchestration.md) — multi-head workspace layout, GPU scheduling, guards, review sheets and spooler.
 - **Library publication (`tools/headbatch/publish_library.py`):** [head-library-publication.md](head-library-publication.md) — staging and verifying client-reviewed heads into `srn_head`.
 - **Race head sizing standard:** [race-head-standard-v1.md](race-head-standard-v1.md) — size and placement contract across all five races.
-- **Active `tools/heads/` utilities:** `build_head_trial.py` and `verify_head_trial.py` (client trial module builder and verifier), `client_capture_review.py` (automated client-capture inspection), `plt_repair.py` ([plt-repair.md](plt-repair.md), direct in-place PLT repair), and `reindex_head.py` (slot reindexing).
+- **Active `tools/heads/` utilities:** `build_head_trial.py` and `verify_head_trial.py` (client trial module builder and verifier), `client_capture_review.py` (automated client-capture inspection), `plt_repair.py` ([plt-repair.md](plt-repair.md), direct in-place PLT repair), `head_normalize.py` (turns, scales and places a published MDL in place; see [library-review-v1](library-review-v1/README.md)), and `reindex_head.py` (slot reindexing).
 
 ## Historical Meshy pilot pipeline (`tools/heads/`)
 

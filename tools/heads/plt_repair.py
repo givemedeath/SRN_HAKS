@@ -9,7 +9,7 @@ Commands (all paths explicit; nothing is written outside --out):
 
 Texel quantities for predicates (headkit.predicates.when): x, y, z (texel surface point in the model's unit bounding
 box: y up, z toward the face, x toward the anatomical left, the headkit glTF frame), u, v (top-down texture coordinates),
-channel, shade, mapped, the decoded colour r, g, b, lum, sat, red, rb, gb under the spec's preview rows, and
+channel, shade, mapped, outward (1 where the surface faces away from the box centre, 0 on hidden inner walls), the decoded colour r, g, b, lum, sat, red, rb, gb under the spec's preview rows, and
 mask:NAME for each spec surfaceOutlines entry ({"axes": "xy", "points": [[0..1, 0..1], ...]}).
 
 Operations, applied in order, each on the texels its "when" selects (mapped texels only):
@@ -31,6 +31,18 @@ Operations, applied in order, each on the texels its "when" selects (mapped texe
              inside another (skin specks in hair, hair bits on skin). "to" limits the channels texels may move to.
   channel    move texels to "channel" keeping their shades.
   shade      set an absolute "shade".
+  level      even out broad tone and keep detail. The tone is the mean shade of the texel's channel within about "radius"
+             metres on the surface; it moves "strength" of the way to "target" (default: the selection's median), and
+             what rises above or falls below the tone is multiplied by "detail" (default 1) and eased off beyond
+             "limit" shades ([darker, lighter]; 0 leaves that side alone). Repairs blotches, baked light and front/rear
+             tone jumps; feather with "ramp", and leave round spots such as eyes and lips alone with "keep"
+             ([[x, y, z, radius], ...] in metres, headkit glTF frame; full effect from the radius outward).
+  relief     shade flat paint by the model's own shape: texels standing out from the surface averaged over "radius" metres
+             get lighter and recessed ones darker, "gain" shades at the selection's 95th percentile of relief.
+  islands    connected patches of the selection (one channel at a time, joined across UV seams on a "cell" metre grid)
+             smaller than "maxArea" square centimetres move to the channel that borders them most ("to" limits it, at
+             least "minShare" of the border, default 0.6) and take its nearest shades. Repairs holes and stray patches
+             that are too large for relabel. A patch that reaches into a "keep" sphere stays as it is.
 The spec's optional "texture" names the texture the trimeshes sample and the output PLT (default: the model name).
 Every operation needs a unique "name" and takes only its documented keys; an operation that selects nothing refuses unless "allowEmpty" is true, and one
 that changes more than "maxFraction" (default 0.25) of the mapped texels refuses. Unmapped padding texels follow their
@@ -64,11 +76,12 @@ COMMON_KEYS = {'name', 'op', 'when', 'allowEmpty', 'maxFraction'}
 OP_KEYS = {'fill': {'channel', 'neighbours', 'donors'}, 'despeckle': {'neighbours', 'threshold', 'passes', 'side'},
            'match': {'reference', 'strength', 'ramp'}, 'clamp': {'reference', 'percentiles', 'lo', 'hi'},
            'curve': {'points', 'ramp'}, 'relabel': {'neighbours', 'minShare', 'to'}, 'channel': {'channel'},
-           'shade': {'shade'}}
+           'shade': {'shade'}, 'level': {'radius', 'strength', 'target', 'detail', 'limit', 'ramp', 'keep'},
+           'relief': {'radius', 'gain', 'ramp', 'keep'}, 'islands': {'maxArea', 'cell', 'to', 'minShare', 'keep'}}
 OPS = tuple(OP_KEYS)
 SPEC_KEYS = {'schemaVersion', 'model', 'texture', 'head', 'defect', 'source', 'previewRows', 'operations', 'regions',
              'surfaceOutlines'}
-QUANTITIES = {'x', 'y', 'z', 'u', 'v', 'channel', 'shade', 'mapped', 'r', 'g', 'b', 'lum', 'sat', 'red', 'rb', 'gb'}
+QUANTITIES = {'x', 'y', 'z', 'u', 'v', 'channel', 'shade', 'mapped', 'outward', 'r', 'g', 'b', 'lum', 'sat', 'red', 'rb', 'gb'}
 RESREF = re.compile(r'[a-z0-9_]{1,16}')
 
 
@@ -121,6 +134,13 @@ class Texels:
         lo, hi = value['positions'].min(0), value['positions'].max(0)
         self.unit = (points-lo)/np.maximum(hi-lo, 1e-12)
         self.unit[~self.mapped] = -1
+        # Metres and outward facing, for the operations that average over the surface.
+        self.points = points[self.mapped].astype(float)
+        a, b, c = (value['positions'][value['faces'][:, k]] for k in range(3))
+        cross = np.cross(b-a, c-a); cross /= np.maximum(np.linalg.norm(cross, axis=1, keepdims=True), 1e-20)
+        self.normals = cross[owners[self.mapped]]
+        self.areas = np.linalg.norm(np.cross(b-a, c-a), axis=1)/2
+        self.outward = np.einsum('ij,ij->i', self.normals, self.points-(lo+hi)/2) > 0
         self.nearest = distance_transform_edt(~self.mapped, return_distances=False, return_indices=True)
         self.size = size; self._trees = {}
 
@@ -128,8 +148,9 @@ class Texels:
         size = self.size; vv, uu = np.mgrid[0:size, 0:size]
         axis = lambda i: self.unit[..., i]
         extra = {'x': lambda: axis(0), 'y': lambda: axis(1), 'z': lambda: axis(2), 'mapped': lambda: self.mapped,
-                 'u': lambda: (uu+.5)/size, 'v': lambda: (vv+.5)/size, 'channel': lambda: layers,
+                 'outward': lambda: facing, 'u': lambda: (uu+.5)/size, 'v': lambda: (vv+.5)/size, 'channel': lambda: layers,
                  'shade': lambda: shades.astype(np.int16)}
+        facing = np.zeros(self.mapped.shape, np.uint8); facing[self.mapped] = self.outward
         for name, spec in (outlines or {}).items():
             def outline(spec=spec):
                 inside = np.zeros(self.mapped.shape, bool)
@@ -167,6 +188,27 @@ def knn_median(points, shades, queries, k):
     k = min(k, len(points)); _, index = cKDTree(points).query(queries, k=k)
     index = index.reshape(len(queries), -1)
     return np.median(shades[index], axis=1)
+
+
+def surface_mean(points, values, weights, radius):
+    """Gaussian-weighted mean of VALUES (n, c) within about RADIUS metres of every point, on a grid of half-radius cells."""
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    cell = radius/2; low = points.min(0)-3*cell
+    place = (points-low)/cell; shape = np.ceil(place.max(0)).astype(int)+4
+    require(np.prod(shape) < 4e7, 'radius is too small for this model')
+    index = np.ravel_multi_index(np.rint(place).astype(int).T, shape)
+    blur = lambda w: gaussian_filter(np.bincount(index, w, int(np.prod(shape))).reshape(shape), 1.0, mode='constant')
+    read = lambda grid: map_coordinates(grid, place.T, order=1)
+    total = np.maximum(read(blur(weights)), 1e-12)
+    return np.stack([read(blur(weights*v))/total for v in values.T], 1)
+
+
+def keep_weight(keep, points):
+    """0 inside 60% of a keep sphere, 1 from its radius outward."""
+    weight = np.ones(len(points))
+    for x, y, z, radius in keep or []:
+        t = np.clip((np.linalg.norm(points-[x, y, z], axis=1)/radius-.6)/.4, 0, 1); weight *= t*t*(3-2*t)
+    return weight
 
 
 def ramp_weight(ramp, values, target):
@@ -253,6 +295,55 @@ def operate(op, texels, shades, layers, selected, values, regions):
         out = np.interp(src, points[:, 0], points[:, 1])
         weight = ramp_weight(op.get('ramp'), values, selected)
         shades[selected] = np.clip(np.rint(src+(out-src)*weight), 0, 255).astype(np.uint8)
+    elif kind == 'level':
+        dark, light = op.get('limit', [0, 0]); detail = float(op.get('detail', 1))
+        ease = lambda v, limit: limit*np.tanh(v/limit) if limit else v
+        blend = ramp_weight(op.get('ramp'), values, selected)*keep_weight(op.get('keep'), texels.points[selected[mapped]])
+        weight = float(op['strength'])*blend; out = shades[selected].astype(float); own = layers[selected]
+        for channel in np.unique(own):
+            pool = (layers == channel)[mapped]; here = selected[mapped][pool]; k = own == channel
+            src = shades[mapped][pool].astype(float)
+            # Hidden inner walls lie millimetres behind the skin and carry unrelated paint: count them little.
+            tone = surface_mean(texels.points[pool], src[:, None], np.where(texels.outward[pool], 1., .05), float(op['radius']))[here, 0]
+            target = float(op.get('target', np.median(src[here]))); rest = src[here]-tone
+            shaped = np.where(rest < 0, -ease(-rest*detail, dark), ease(rest*detail, light))
+            out[k] = tone+(target-tone)*weight[k]+rest+(shaped-rest)*blend[k]
+            report[str(int(channel))] = {'target': target, 'tone': np.percentile(tone, [5, 50, 95]).round(1).tolist()}
+        shades[selected] = np.clip(np.rint(out), 0, 254).astype(np.uint8)
+    elif kind == 'relief':
+        here = selected[mapped]; mean = surface_mean(texels.points, texels.points, np.where(texels.outward, 1., .05), float(op['radius']))
+        height = np.einsum('ij,ij->i', texels.points-mean, texels.normals)[here]; height -= np.median(height)
+        scale = max(float(np.percentile(np.abs(height), 95)), 1e-9)
+        change = float(op['gain'])*np.clip(height/scale, -1.6, 1.6)*ramp_weight(op.get('ramp'), values, selected)*keep_weight(op.get('keep'), texels.points[here])
+        shades[selected] = np.clip(np.rint(shades[selected]+change), 0, 254).astype(np.uint8)
+        report['reliefMetres'] = round(scale, 5)
+    elif kind == 'islands':
+        from scipy.ndimage import binary_dilation, find_objects, label
+        from scipy.spatial import cKDTree
+        cell = float(op.get('cell', .0015)); share = float(op.get('minShare', .6)); allowed = op.get('to', list(range(10)))
+        place = np.floor((texels.points-texels.points.min(0))/cell).astype(int)+2; shape = place.max(0)+3
+        owners = texels.owners[mapped]; per_texel = (texels.areas/np.maximum(np.bincount(owners, minlength=len(texels.areas)), 1))[owners]
+        own = layers[mapped].copy(); shade = shades[mapped].copy(); chosen = selected[mapped]; ring = np.ones((3, 3, 3), bool); moved = 0
+        kept = keep_weight(op.get('keep'), texels.points) < 1
+        filed = np.ravel_multi_index(place.T, shape); order = np.argsort(filed, kind='stable'); filed = filed[order]
+        for channel in np.unique(own[chosen]):
+            here = chosen & (own == channel); grid = np.zeros(shape, bool); grid[tuple(place[here].T)] = True
+            names, count = label(grid, ring); ids = np.where(here, names[tuple(place.T)], 0)
+            area = np.bincount(ids, per_texel*1e4, count+1); boxes = find_objects(names)
+            for i in np.flatnonzero(area[1:] < float(op['maxArea']))+1:
+                box = tuple(slice(max(b.start-2, 0), b.stop+2) for b in boxes[i-1])
+                near = binary_dilation(names[box] == i, ring, 1)
+                cells = np.ravel_multi_index((np.argwhere(near)+[b.start for b in box]).T, shape)
+                first, last = np.searchsorted(filed, cells), np.searchsorted(filed, cells, 'right')
+                inside = order[np.concatenate([np.arange(f, l) for f, l in zip(first, last)])]; border = inside[ids[inside] != i]
+                votes = np.bincount(own[border], minlength=10); votes[channel] = 0; top = int(votes.argmax())
+                if not votes[top] or votes[top] < share*votes.sum() or top not in allowed: continue
+                patch = np.flatnonzero(ids == i)
+                if kept[patch].any(): continue
+                donor = border[own[border] == top]
+                _, index = cKDTree(texels.points[donor]).query(texels.points[patch], k=min(8, len(donor)))
+                shade[patch] = np.rint(np.median(shades[mapped][donor][index.reshape(len(patch), -1)], axis=1)); own[patch] = top; moved += 1
+        shades[mapped] = shade; layers[mapped] = own; report['patches'] = moved
     elif kind == 'clamp':
         if 'reference' in op:
             ref = when(op['reference'], values, regions) & mapped & ~selected
@@ -352,6 +443,26 @@ def validate_spec(spec):
             require(isinstance(to, list) and to and all(type(c) is int and 0 <= c <= 9 for c in to), name+': relabel to: channels 0..9')
         if op['op'] in ('channel',) or 'channel' in op:
             require(type(op.get('channel')) is int and 0 <= op['channel'] <= 9, op['name']+': channel 0..9')
+        if op['op'] in ('level', 'relief'):
+            radius = op.get('radius'); require(number(radius) and .001 <= radius <= .2, name+': radius 0.001 to 0.2 metres')
+        if 'keep' in op:
+            require(isinstance(op['keep'], list) and all(isinstance(k, list) and len(k) == 4 and all(number(v) for v in k) and k[3] > 0
+                                                         for k in op['keep']), name+': keep [[x, y, z, radius], ...]')
+        if op['op'] == 'islands':
+            cell = op.get('cell', .0015); require(number(cell) and .0005 <= cell <= .01, name+': islands cell 0.0005 to 0.01 metres')
+            area = op.get('maxArea'); require(number(area) and 0 < area <= 25, name+': islands maxArea up to 25 square centimetres')
+        if op['op'] in ('islands',):
+            share = op.get('minShare', .6); require(number(share) and 0 < share <= 1, name+': islands minShare in (0, 1]')
+            to = op.get('to', list(range(10)))
+            require(isinstance(to, list) and to and all(type(c) is int and 0 <= c <= 9 for c in to), name+': islands to: channels 0..9')
+        if op['op'] == 'relief': require(number(op.get('gain')) and 0 < abs(op['gain']) <= 120, name+': relief gain up to 120 shades')
+        if op['op'] == 'level':
+            strength = op.get('strength'); require(number(strength) and 0 <= strength <= 1, name+': level strength in [0, 1]')
+            target = op.get('target', 0); require(number(target) and 0 <= target <= 254, name+': level target 0..254')
+            detail = op.get('detail', 1); require(number(detail) and 0 <= detail <= 4, name+': level detail 0..4')
+            limit = op.get('limit', [0, 0])
+            require(isinstance(limit, list) and len(limit) == 2 and all(number(v) and 0 <= v <= 255 for v in limit),
+                    name+': level limit [darker, lighter] shades')
         if op['op'] == 'shade': require(type(op.get('shade')) is int and 0 <= op['shade'] <= 255, op['name']+': shade 0..255')
         if op['op'] == 'match': require(isinstance(op.get('reference'), dict), op['name']+': reference predicate required')
         if 'ramp' in op: validate_ramp(op['ramp'], op['name'], known)

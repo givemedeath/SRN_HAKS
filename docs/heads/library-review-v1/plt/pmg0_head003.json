@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "model": "pmg0_head003",
+ "head": "pmg0_head003",
+ "defect": "",
+ "source": {"plt": {"path": "srn_head/pmg0_head003.plt", "sha256": "f7a2a5782fd68085f1a9cf8118e612495246bb3b4c703dde0df7ccf261d1283a"}, "mdl": {"path": "srn_head/pmg0_head003.mdl", "sha256": "3add6e17ec121f65267056f7acea513ce9156245205c2e88d97f5d4a6fa541ef"}},
+ "surfaceOutlines": {"horn": {"axes": "zy", "points": [[0.795, 0.585], [0.792, 0.606], [0.783, 0.625], [0.769, 0.642], [0.75, 0.654], [0.728, 0.662], [0.705, 0.665], [0.682, 0.662], [0.66, 0.654], [0.641, 0.642], [0.627, 0.625], [0.618, 0.606], [0.615, 0.585], [0.618, 0.564], [0.627, 0.545], [0.641, 0.528], [0.66, 0.516], [0.682, 0.508], [0.705, 0.505], [0.728, 0.508], [0.75, 0.516], [0.769, 0.528], [0.783, 0.545], [0.792, 0.564]]}},
+ "previewRows": {"0": 119, "1": 60, "2": 5, "3": 5, "4": 0, "5": 0, "6": 0, "7": 0, "8": 115, "9": 120},
+ "operations": [
+  {"name": "horn-roots", "op": "fill", "channel": 8, "when": {"all": [{"channel": 0}, {"all": [{"any": [{"of": "x", "lt": 0.26}, {"of": "x", "gt": 0.74}]}, {"of": "mask:horn", "gt": 0.5}]}]}, "maxFraction": 0.4, "allowEmpty": true},
+  {"name": "hair-drawn-on-skin", "op": "islands", "when": {"all": [{"channel": 0}, {"of": "shade", "lt": 40}, {"of": "y", "gt": 0.162}]}, "to": [1], "maxArea": 8, "minShare": 0.5, "keep": [[-0.0485, 0.09, 0.1804, 0.0356], [0.0495, 0.09, 0.1806, 0.0356], [0.0006, -0.0204, 0.2172, 0.0481]], "allowEmpty": true},
+  {"name": "skin-holes-in-hair", "op": "islands", "when": {"channel": 0}, "to": [1], "maxArea": 0.8, "minShare": 0.7, "allowEmpty": true},
+  {"name": "hair-flecks-on-skin", "op": "islands", "when": {"channel": 1}, "to": [0], "maxArea": 0.12, "minShare": 0.7, "allowEmpty": true},
+  {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.045, "strength": 0.8, "target": 120, "limit": [95, 40], "keep": [[-0.0485, 0.09, 0.1804, 0.0231], [0.0495, 0.09, 0.1806, 0.0231], [0.0006, -0.0204, 0.2172, 0.0313]], "maxFraction": 1},
+  {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.018, "strength": 0.45, "target": 120, "keep": [[-0.0485, 0.09, 0.1804, 0.0356], [0.0495, 0.09, 0.1806, 0.0356], [0.0006, -0.0204, 0.2172, 0.0481]], "maxFraction": 1},
+  {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.134}]}, "radius": 0.012, "strength": 0.75, "target": 120, "limit": [95, 25], "ramp": {"of": "y", "from": 0.134, "to": 0.099}, "maxFraction": 1, "allowEmpty": true},
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true}
+ ]
+}

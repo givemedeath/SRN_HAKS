@@ -1,0 +1,18 @@
+{
+ "schemaVersion": 1,
+ "model": "pfe0_head024",
+ "head": "pfe0_head024",
+ "defect": "",
+ "source": {"plt": {"path": "srn_head/pfe0_head024.plt", "sha256": "572f84ac232ab2869534501b551084c7296f49d5c03ab79327e763191b1fd474"}, "mdl": {"path": "srn_head/pfe0_head024.mdl", "sha256": "95baef45774e15e286dc5338b7705bcdc2cdc0aeb44b2d018c940a26d97231b5"}},
+ "surfaceOutlines": {},
+ "previewRows": {"0": 116, "1": 63, "2": 5, "3": 5, "4": 0, "5": 0, "6": 0, "7": 0, "8": 132, "9": 0},
+ "operations": [
+  {"name": "hair-drawn-on-skin", "op": "islands", "when": {"all": [{"channel": 0}, {"of": "shade", "lt": 46}, {"of": "y", "gt": 0.258}]}, "to": [1], "maxArea": 8, "minShare": 0.5, "keep": [[-0.0262, 0.0467, 0.0981, 0.0216], [0.0324, 0.0463, 0.0971, 0.0216], [0.0033, -0.0205, 0.0996, 0.0292]], "allowEmpty": true},
+  {"name": "skin-holes-in-hair", "op": "islands", "when": {"channel": 0}, "to": [1], "maxArea": 0.8, "minShare": 0.7, "allowEmpty": true},
+  {"name": "hair-flecks-on-skin", "op": "islands", "when": {"channel": 1}, "to": [0], "maxArea": 0.12, "minShare": 0.7, "allowEmpty": true},
+  {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.03, "strength": 0.8, "target": 99, "limit": [95, 40], "keep": [[-0.0262, 0.0467, 0.0981, 0.014], [0.0324, 0.0463, 0.0971, 0.014], [0.0033, -0.0205, 0.0996, 0.019]], "maxFraction": 1},
+  {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.012, "strength": 0.45, "target": 99, "keep": [[-0.0262, 0.0467, 0.0981, 0.0216], [0.0324, 0.0463, 0.0971, 0.0216], [0.0033, -0.0205, 0.0996, 0.0292]], "maxFraction": 1},
+  {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.229}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.229, "to": 0.192}, "maxFraction": 1, "allowEmpty": true},
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true}
+ ]
+}

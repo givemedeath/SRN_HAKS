@@ -1,0 +1,23 @@
+{
+ "schemaVersion": 1,
+ "model": "pfg0_head004",
+ "head": "pfg0_head004",
+ "defect": "",
+ "source": {"plt": {"path": "srn_head/pfg0_head004.plt", "sha256": "098dd82a2c25c12d376c5b936a26dc203f6fece7b09ca6b3a0b8d40c6f08e399"}, "mdl": {"path": "srn_head/pfg0_head004.mdl", "sha256": "b1ab1ad545cc007881232e0b3db3ba913d060b90a230d49af3499b66a9f36f37"}},
+ "surfaceOutlines": {"tail": {"axes": "xy", "points": [[0.8, 0.74], [0.2, 0.74], [0.28, 0.6], [0.42, 0.48], [0.47, 0.42], [0.55, 0.42], [0.65, 0.55]]}},
+ "previewRows": {"0": 118, "1": 60, "2": 5, "3": 5, "4": 0, "5": 0, "6": 0, "7": 0, "8": 115, "9": 120},
+ "operations": [
+  {"name": "undercut-tail-pick", "op": "channel", "when": {"all": [{"any": [{"channel": 0}]}, {"all": [{"of": "mask:tail", "gt": 0.5}, {"of": "z", "lt": 0.22}]}]}, "channel": 7, "maxFraction": 0.4},
+  {"name": "undercut-tail-shades", "op": "level", "when": {"channel": 7}, "radius": 0.008, "strength": 0.95, "target": 160, "detail": 0.8, "limit": [45, 35], "maxFraction": 0.5},
+  {"name": "undercut-tail", "op": "channel", "when": {"channel": 7}, "channel": 1, "maxFraction": 0.4},
+  {"name": "hair-hem", "op": "channel", "when": {"all": [{"any": [{"channel": 0}, {"channel": 8}, {"channel": 9}]}, {"all": [{"all": [{"of": "y", "gt": 0.675}, {"of": "y", "lt": 0.76}]}, {"of": "z", "lt": 0.66}, {"all": [{"of": "x", "gt": 0.15}, {"of": "x", "lt": 0.85}]}]}]}, "channel": 1, "maxFraction": 0.4},
+  {"name": "nape-spots", "op": "fill", "channel": 0, "when": {"all": [{"of": "z", "lt": 0.2}, {"all": [{"of": "y", "gt": 0.47}, {"of": "y", "lt": 0.54}]}, {"any": [{"all": [{"of": "x", "gt": 0.32}, {"of": "x", "lt": 0.43}]}, {"all": [{"of": "x", "gt": 0.57}, {"of": "x", "lt": 0.68}]}]}, {"any": [{"channel": 8}, {"channel": 9}, {"channel": 2}]}]}, "maxFraction": 0.4, "allowEmpty": true},
+  {"name": "hair-drawn-on-skin", "op": "islands", "when": {"all": [{"channel": 0}, {"of": "shade", "lt": 40}, {"of": "y", "gt": 0.15}]}, "to": [1], "maxArea": 8, "minShare": 0.5, "keep": [[-0.042, 0.062, 0.1309, 0.0318], [0.042, 0.062, 0.1309, 0.0318], [0.0001, -0.0366, 0.1519, 0.0429]], "allowEmpty": true},
+  {"name": "skin-holes-in-hair", "op": "islands", "when": {"channel": 0}, "to": [1], "maxArea": 0.8, "minShare": 0.7, "allowEmpty": true},
+  {"name": "hair-flecks-on-skin", "op": "islands", "when": {"channel": 1}, "to": [0], "maxArea": 0.12, "minShare": 0.7, "allowEmpty": true},
+  {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.045, "strength": 0.8, "target": 99, "limit": [95, 40], "keep": [[-0.042, 0.062, 0.1309, 0.0207], [0.042, 0.062, 0.1309, 0.0207], [0.0001, -0.0366, 0.1519, 0.0279]], "maxFraction": 1},
+  {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.018, "strength": 0.45, "target": 99, "keep": [[-0.042, 0.062, 0.1309, 0.0318], [0.042, 0.062, 0.1309, 0.0318], [0.0001, -0.0366, 0.1519, 0.0429]], "maxFraction": 1},
+  {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.124}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.124, "to": 0.09}, "maxFraction": 1, "allowEmpty": true},
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true}
+ ]
+}
