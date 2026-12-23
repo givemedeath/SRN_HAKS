@@ -5060,9 +5060,10 @@
       "sourceResource": "sr65882fcd_018.tga",
       "approvedSourceSha256": "836dba64025e78b3b72ac520f539b9d739ad2f16d2f028fb48e092697ffd6ebb",
       "path": "srn_weapon/sr65882fcd_018.tga",
-      "sha256": "836dba64025e78b3b72ac520f539b9d739ad2f16d2f028fb48e092697ffd6ebb",
-      "bytes": 16777260,
-      "resourceType": 3
+      "sha256": "9ca6c968ea7460524385477658150c99446802a7ef3d0f3c4d52d221cbc3157b",
+      "bytes": 4194348,
+      "resourceType": 3,
+      "textureHalved": "PROVENANCE.md (2048 to 1024 px with its alpha reflection mask, under the NWSync 15 MiB file limit; user 2026-12-22: \"Shrink them\")"
     },
     {
       "item": "sr4-defiance-t-250-65882fcd83",

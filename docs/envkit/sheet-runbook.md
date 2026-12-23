@@ -133,19 +133,20 @@ is doubled.
 
 ## 2. Meshy
 
-The ledger holds the cap, which is the spending the user has approved. A prop costs 15 credits, a building 30 and
-its remesh 5. There is one ledger for every sheet, session and worktree: `envkit/meshy-ledger.json` in the shared
-tool root (`SRN_TOOLS_ROOT`, else the primary checkout's `.tools`), which every command finds by itself and which
-stays where it is when a worktree retires. Every change is made under a lock, so sessions may spend against it at
-once, and every change writes the day's copy to `envkit/meshy-ledger-copies/<date>.json` beside it: the tool root
-is in no repository and no archive, so read a lost ledger back from the latest copy: copy that file to
-`envkit/meshy-ledger.json`. Where copies lie beside a missing ledger, every command says so and `meshy init`
-refuses to start an empty one in its place, which would forget every credit counted. `--ledger <file>` names
-another ledger (a trial's own; an empty name is refused); do not keep the shared one in a worktree's output
-again. The paths an entry records (`task`, `downloaded`, the triangle counts) are where the files lay in the
-worktree that made the call, in full since 2026-11-17; older entries hold them as they were given, mostly from
-their worktree's root. A call is waited for and downloaded in one worktree, and a download elsewhere says where
-the task record lies. `status` and every `sheet` command print the `ledger` they worked under.
+The ledger holds the cap, which is the spending the user has approved. A prop costs 20 credits (15 until 2026-12-22),
+a building 30 and its remesh 5. Meshy now lands a prop at about twice the triangles asked for (11,600 for 6,000,
+18,500 to 23,800 for 10,000 to 12,000), so ask for half of what it may have. There is one ledger for every sheet,
+session and worktree: `envkit/meshy-ledger.json` in the shared tool root (`SRN_TOOLS_ROOT`, else the primary
+checkout's `.tools`), which every command finds by itself and which stays where it is when a worktree retires. Every
+change is made under a lock, so sessions may spend against it at once, and every change writes the day's copy to
+`envkit/meshy-ledger-copies/<date>.json` beside it: the tool root is in no repository and no archive, so read a lost
+ledger back from the latest copy: copy that file to `envkit/meshy-ledger.json`. Where copies lie beside a missing
+ledger, every command says so and `meshy init` refuses to start an empty one in its place, which would forget every
+credit counted. `--ledger <file>` names another ledger (a trial's own; an empty name is refused); do not keep the
+shared one in a worktree's output again. The paths an entry records (`task`, `downloaded`, the triangle counts) are
+where the files lay in the worktree that made the call, in full since 2026-11-17; older entries hold them as they were
+given, mostly from their worktree's root. A call is waited for and downloaded in one worktree, and a download
+elsewhere says where the task record lies. `status` and every `sheet` command print the `ledger` they worked under.
 
 ```
 envkit sheet status  --plan tools/envkit/sets/<sheet>-meshy.json --root <root>
@@ -493,6 +494,22 @@ a placeable (`…x`). What they taught:
   A side or top that is no plain rectangle (a counter before a wall, legs, a post on a base) is drawn over an outline
   made from the boxes, attached as a third image, so each box finds its own paint; a drawing is of the boxes and its
   `corners` are the whole elevation's, worked out from where the boxes lie in it.
+- **A prop with slopes, round parts or pipes is built too** (user, 2026-12-21: "Extend the builder"): a block of the
+  same `"shape": "blocks"` prop may be an `outline` carried through its box (seen from the front, side or top: a
+  console, a barrier, an arch, an eight-sided booth), `taper` to a roof or a tent, be `round` (`upright`, `across`,
+  `deep`, with `rings` for a dome or a rim) or be a `pipe` along a path. `tools/envkit/shapes.py` states every key.
+  Draw the same flat square-on elevations. Read an outline's points off the drawing that shows it and state them as
+  shares of the block's own box, and draw the box in until the outline reaches all its edges.
+  - Draw the side and the top of what is seen from all round: a slope is painted by the drawing it looks at most, and
+    a face with no drawing gets one flat colour, that of the drawn sides (a booth's roof needs its top view).
+  - A drum that stands upright shows its front four times round, so a tank's number is on all four sides; draw a
+    `side` where that is wrong. One that lies across is its front mirrored behind, as a pipe is: a lettered one states
+    `"rear": "same"`, and lettering on a pipe goes on a box in front of it.
+  - A pipe the drawing hides or leaves out takes its paint from another stretch with `paint`, or its own middle
+    colour with `"plain": true`.
+  - `envkit lengthen` draws out plain boxes only.
+  - The converter turns a model to its smallest footprint. An outline whose smallest box is not square to the prop (a
+    triangle, five sides) states `"square": false` in the game set, and in `measuredAt` where it has one.
 - **Before a batch goes to Meshy, audit it** (user, 2026-12-16: "I don't want to waste meshy credits on things we
   don't actually need or that have already been completed"). Map every catalogued prop back to its sheet asset, put
   the batch's drawings side by side, and sort them: what is flat stays as built, what is a box or a few (a cabinet, an
@@ -1272,7 +1289,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   its whole footprint; user, 2026-11-15: "the crane placeable should NOT block walking underneath it"). State
   `"walkUnder": true`: the placeable gets a block for each part of it that stands under head height, told apart
   where 0.6 m of clear ground lies between (`convert.standing`), and the report's `walkBlocks` says how many. Only
-  the `.pwk` changes. Every prop that spans something is asked this when its set is written.
+  the `.pwk` changes. Every prop that spans something is asked this when its set is written, and so is one that
+  leans out over the ground (a street light's arm). A thing that hangs states no `walkUnder`: it is walked under by
+  itself from 2.2 m up (`convert.OVERHEAD`), and hung lower it blocks the floor below it (a drone at 1.9 m, 2026-12-22).
 - **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
   as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
   unless its set states `"underfoot": true`, which is for what stands no higher than the knee (0.45 m). `envkit
@@ -1401,6 +1420,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   A fill is drawn between its rim's own corners, and where the picture draws those far apart it shows a streak of
   whatever lies between them (the wedge at the foot of the Chop Shop clinic's back wall, 2026-11-14): give the
   fill a `picture`, a point on the wall beside it, and it is drawn wholly in the wall's colour there.
+- **A torn aerial dish.** A generator leaves a hole round a dish's feed and draws its bowl in patches (the Renraku
+  comms array, 2026-12-22). Lay a clean bowl over it: `built` with `{"dish": [x, y, z], "facing": [x, y, z],
+  "radius", "depth", "picture"}` (`convert.bowl`), the lowest point of the bowl, the way it is open, and a pale point
+  of the dish for its colour. Fit a parabola to the dish's own faces, then set the bowl far enough forward to cover
+  all of them; the feed's arm stands through it. Look closely at every generated dish in the client: from five sides
+  at page size the hole passed as a dark hub.
 - **A sign spelt wrong.** Paint the stray strokes over in the sign's ground colour (`paint`), measured on a texel
   elevation of the letters (the rail yard's tower read "PREIGHT"; its P's bowl and bar were painted to make an F).
 - **Wavy handrails, missing stairs or a leg out of place.** A generator cannot hold a long thin rail straight, leaves
@@ -1471,7 +1496,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   glass too"). State the panes as `glass`: `[{"corners": [3 to 8 points round a flat pane]}]`, with a
   `colour` (`[r, g, b]`) and a `strength` (0 to 1) where the pale blue-grey sheen it has without them will not
   do. Read the corners from the frame's own vertices in the converted model's source file; a bowed bar takes two
-  panes. Each pane is a node of its own, seen from both sides, showing `<name>_g`, a picture added to what is
+  panes, and a round case one `tube`: `[x, y, foot, top, radius]` in the place of `corners`. Each pane is a node of its own, seen from both sides, showing `<name>_g`, a picture added to what is
   behind it: a pane laid over what is behind it (a node's `alpha`) hid the halo of the lights inside the case.
   A placeable only: a tile group does not draw it. See it in `check props` by day and by night, the halos of
   the lights behind it too.

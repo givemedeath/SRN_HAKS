@@ -16,7 +16,7 @@ rings, fittings, hem and feet keep their size (user, 2026-12-17: "the curtains a
 import numpy as np
 from PIL import Image
 
-from . import local
+from . import local, shapes
 from .convert import require
 
 DARK = (27.0, 28.0, 31.0)  # what a gap painted dark is painted, and the colour left under a see-through one
@@ -75,6 +75,8 @@ def lengthened(spec, bands, height):
     over its boxes: `grow` is what each band's height is multiplied by, `size` the prop's new measures, `fronts` each
     box's front in the new outline, top to bottom as before. The boxes must reach from above the first band to below
     the last, so what is drawn out lies between them."""
+    odd = [index for index, block in enumerate(spec['blocks']) if shapes.shaped(block)]
+    require(not odd, f'Only plain boxes are drawn out: block {", ".join(map(str, odd))} is an outline, a turned solid or a pipe, whose shape would be drawn out with it. Draw the prop at its new height instead')
     bands = _bands(bands); high = float(spec['size'][2]); fronts = [block['front'] for block in spec['blocks']]
     top, bottom = min(front[1] for front in fronts), max(front[3] for front in fronts)
     require(top <= bands[0][0] and bottom >= bands[-1][1], 'The bands lie within the prop\'s boxes, top to bottom')

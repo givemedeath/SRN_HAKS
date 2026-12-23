@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_escheckp
+texture1 ek_bk_escheckp_n
+texture2 ek_bk_escheckp_s
+texture3 ek_bk_escheckp_r
+texture4 null
+texture5 ek_bk_escheckp_i
