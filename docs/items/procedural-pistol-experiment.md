@@ -151,6 +151,21 @@ that lights itself (`SHINE`). After a lone shot the slide stays open until .11 s
 .125 s; bursts and full auto keep their timing. Compared in the client from 5 m: painted chrome alone showed, lighting
 itself made it clearer, the longer opening helped most. Check for every gun that nothing bright shows at rest.
 
+### Recreating a published pistol
+
+`tools/itemkit/traced_pistols.py` holds the guns: for each, rough areas over its catalogue picture that only separate
+the slide from the frame, the grip, the guard and so on. The outer edge is the picture's own. The size, the place in the
+hand and the thicknesses are measured on the published gun, so the new one replaces it at the same size with a level bore.
+
+    python -m tools.itemkit.traced_pistols GUN PICTURE MASK OUT [--left]     (diffuse.png and trace.json)
+    blender -b --python-exit-code 1 --python tools/itemkit/procgun_traced.py -- OUT [POSE:VIEW ...]
+
+- A slide with an ejection port moves over a barrel hood that stays; one that ends at a fixed front opens a gap there.
+  A gun whose picture shows no port (Light Fire 70) gets one along its own lines, closed at rest by the same picture.
+- Behind the port and under the slide's nose the barrel is bright. The worker prints `CHROME SEEN`: the share of the
+  bright surface nothing covers, seen from all round, with the slide closed and open. Closed it must be near nothing.
+- Trace the outer hammer as a part only where the picture shows one; the closing slide pushes it down and back.
+
 ## Moving slides on existing pistols
 
 The motion half carries over as it is: `procgun.key_nodes` needs only the parts' nodes and pivots. The geometry half is

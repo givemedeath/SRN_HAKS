@@ -110,14 +110,16 @@ def boxes(d):
 
 def chrome_mesh(bars):
     """The bright chamber: bars along the bore, ((y from, to), (z from, to), half width, cut of the upper edges), that the
-    closed slide covers and the open one shows. A side reads the picture by its height, the top reads its lightest band."""
+    closed slide covers and the open one shows; with no cut, a round one: ((y from, to), (z, z), radius, None). A side reads the picture by its height, the top reads its lightest band."""
     out = []
     for (y0, y1), (low, top), h, c in bars:
-        ring = [(h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c), (-h, low)]; high = lambda z: (z - low) / (top - low); faces = []
+        ring = [(h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c), (-h, low)] if c is not None else [(h * math.cos(a), low + h * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 29)[:-1]]
+        if c is None: low, top = low - h, low + h
+        high = lambda z: (z - low) / (top - low); faces = []
         for (xa, za), (xb, zb) in zip(ring, ring[1:] + ring[:1]):
             va, vb = (.86, .98) if za == zb else (high(za), high(zb)); corner = [((xa, y0, za), (0, va)), ((xb, y0, zb), (0, vb)), ((xb, y1, zb), (1, vb)), ((xa, y1, za), (1, va))]
             faces += [[corner[k] for k in tri] for tri in ((0, 1, 2), (0, 2, 3))]
-        for y in (y0, y1): faces += [[((x, y, z), (.5, high(z))) for x, z in (ring[0], ring[i], ring[i + 1])] for i in range(1, 5)]
+        for y in (y0, y1): faces += [[((x, y, z), (.5, high(z))) for x, z in (ring[0], ring[i], ring[i + 1])] for i in range(1, len(ring) - 1)]
         p, u = (np.array([[corner[k] for corner in face] for face in faces], float) for k in (0, 1)); inward = ((p.mean(1) - (0, (y0 + y1) / 2, (low + top) / 2)) * flat(p)[:, 0]).sum(1) < 0
         p[inward], u[inward] = p[inward][:, ::-1], u[inward][:, ::-1]; out.append((p, flat(p), u))
     return [np.concatenate(one) for one in zip(*out)]
@@ -274,7 +276,7 @@ def skin(picture, mask, out, size=2048):
     picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
     tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
-    if tall > .74: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .74 its picture would cover the plain squares')
+    if tall > .77: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .77 its picture would cover the plain squares')
     solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
