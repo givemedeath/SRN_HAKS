@@ -326,6 +326,16 @@ def in_body(placed, row, head):
     return (np.asarray(placed, float) + [0.0, float(row['axis'][1]), 0.0]) @ head[:3, :3].T + head[:3, 3]
 
 
+def around(whole, block):
+    """`whole` with `block`, the neck's, in its last quarter and the block's edge as padding in the two beside it; the
+    first quarter, the piece's, is left alone."""
+    half = len(block)
+    whole[half:, half:] = block
+    whole[:half, half:] = block[:1]
+    whole[half:, :half] = block[:, :1]
+    return whole
+
+
 def beside_neck(piece, tinted, skin, limit=1024):
     """(uv of the piece, uv of the neck, (shades, layers), relief, rough): one texture for the piece and the body's
     neck, the piece's maps in the first quarter and the neck's skin in the last, as `bodyskin.worn` lays a sleeve's."""
@@ -338,10 +348,7 @@ def beside_neck(piece, tinted, skin, limit=1024):
         whole = np.full((side, side) + mine.shape[2:], fill, dtype=float)
         whole[:half, :half] = bodyskin.resized(mine, half, kind).reshape((half, half) + mine.shape[2:])
         block = bodyskin.resized(theirs, half, kind).reshape((half, half) + mine.shape[2:])
-        whole[half:, half:] = block
-        whole[:half, half:] = block[:1]
-        whole[half:, :half] = block[:, :1]
-        return whole
+        return around(whole, block)
     shades = np.round(laid(tinted[0], skin['tint'][..., 0], 0.0)).astype(int)
     layers = np.round(laid(tinted[1], skin['tint'][..., 1], 0.0, 'pick')).astype(int)
     relief = laid(piece['relief'], skin['relief'], np.array([0.5, 0.5, 1.0]), 'normal')

@@ -5,8 +5,8 @@
                                      [--build] [--report FILE]
     python -m tools.armorkit logos [--trial ROOT | --dry-run] [--build] [--report FILE]
 
-`logos` is the one way a published file changes: it puts the kit's logo strip in place of the published one, for a
-new logo (`relogo`). The rest of this is `publish`.
+`logos` puts the kit's logo strip in place of the published one, for a new logo (`relogo`), and `neck-skin` the
+bodies' present neck skin into the published neck pieces (`neck_skin.py`). The rest of this is `publish`.
 
 REGISTRY is the whole part registry as it stands after the publication (`registry.py`): the parts already
 published, unchanged, and the new ones. Each `--bake` is the output folder of a bake compiled at the part's
@@ -123,6 +123,21 @@ def sha(path):
         for piece in iter(lambda: stream.read(1 << 20), b''):
             digest.update(piece)
     return digest.hexdigest()
+
+
+def replace(targets):
+    """Write {path: bytes}, all of them or none: a published file without its handoff would fail every later check."""
+    saved = {path: path.read_bytes() if path.is_file() else None for path in targets}
+    try:
+        for path, blob in targets.items():
+            path.write_bytes(blob)
+    except BaseException:
+        for path, blob in saved.items():
+            if blob is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_bytes(blob)
+        raise
 
 
 def failure(gate, model, reason):
@@ -1439,19 +1454,9 @@ def relogo(*, root=None, trial=False, dry_run=False, repo=REPO, write=logo.write
         targets = {root / PACK / name: (work / name).read_bytes() for name in changed}
         targets.update({root / pack_of(name) / name: path.read_bytes() for name, (path, _, _) in redrawn.items()})
         targets[root / HANDOFF] = (json.dumps(handoff, indent=1) + '\n').encode('utf-8')
-        saved = {path: path.read_bytes() if path.is_file() else None for path in targets}
-        try:
-            if trial:
-                (root / TRIAL).write_text(json.dumps({**TRIAL_MARK, 'written': True}) + '\n', encoding='utf-8')
-            for path, blob in targets.items():
-                path.write_bytes(blob)
-        except BaseException:  # put back as it was: a strip without its handoff would fail every later check
-            for path, blob in saved.items():
-                if blob is None:
-                    path.unlink(missing_ok=True)
-                else:
-                    path.write_bytes(blob)
-            raise
+        if trial:
+            (root / TRIAL).write_text(json.dumps({**TRIAL_MARK, 'written': True}) + '\n', encoding='utf-8')
+        replace(targets)
         report['written'] = True
         if trial:
             (root / 'publish-report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8', newline='\n')
@@ -1614,19 +1619,9 @@ def reprint(chests, *, root=None, trial=False, dry_run=False, repo=REPO, write=p
         targets.update({root / pack_of(name) / name: path.read_bytes() for name, (path, _, _) in redrawn.items()})
         targets[root / REGISTRY] = (json.dumps(document, indent=1) + '\n').encode('utf-8')
         targets[root / HANDOFF] = (json.dumps(handoff, indent=1) + '\n').encode('utf-8')
-        saved = {path: path.read_bytes() if path.is_file() else None for path in targets}
-        try:
-            if trial:
-                (root / TRIAL).write_text(json.dumps({**TRIAL_MARK, 'written': True}) + '\n', encoding='utf-8')
-            for path, blob in targets.items():
-                path.write_bytes(blob)
-        except BaseException:  # put back as it was: a model without its handoff would fail every later check
-            for path, blob in saved.items():
-                if blob is None:
-                    path.unlink(missing_ok=True)
-                else:
-                    path.write_bytes(blob)
-            raise
+        if trial:
+            (root / TRIAL).write_text(json.dumps({**TRIAL_MARK, 'written': True}) + '\n', encoding='utf-8')
+        replace(targets)
         report['written'] = True
         if trial:
             (root / 'publish-report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8', newline='\n')

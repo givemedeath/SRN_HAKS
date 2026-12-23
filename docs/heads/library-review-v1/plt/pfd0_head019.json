@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "cleanPadding": true,
+ "model": "pfd0_head019",
+ "head": "pfd0_head019",
+ "defect": "",
+ "source": {"plt": {"path": "srn_head/pfd0_head019.plt", "sha256": "98805ae181715993dde23e7d665626ab96b9495a6f503f6c945837f9df78db40"}, "mdl": {"path": "srn_head/pfd0_head019.mdl", "sha256": "4a9a70d1c59ad63f59aad8842afd0add80dc0cfac07c3390fe71f4d375b162b2"}},
+ "surfaceOutlines": {},
+ "previewRows": {"0": 118, "1": 173, "2": 5, "3": 5, "4": 0, "5": 0, "6": 0, "7": 0, "8": 173, "9": 0},
+ "operations": [
+  {"name": "hair-drawn-on-skin", "op": "islands", "when": {"all": [{"channel": 0}, {"of": "shade", "lt": 46}, {"of": "y", "gt": 0.296}]}, "to": [1], "maxArea": 8, "minShare": 0.5, "keep": [[-0.0198, 0.066, 0.0868, 0.0189], [0.0311, 0.0673, 0.0854, 0.0189], [0.0057, 0.0082, 0.1188, 0.0255]], "allowEmpty": true},
+  {"name": "skin-holes-in-hair", "op": "islands", "when": {"channel": 0}, "to": [1], "maxArea": 8, "minShare": 0.7, "allowEmpty": true},
+  {"name": "hair-flecks-on-skin", "op": "islands", "when": {"channel": 1}, "to": [0], "maxArea": 0.12, "minShare": 0.7, "allowEmpty": true},
+  {"name": "skin-tone", "op": "level", "when": {"channel": 0}, "radius": 0.03, "strength": 0.8, "target": 99, "limit": [95, 40], "keep": [[-0.0198, 0.066, 0.0868, 0.0123], [0.0311, 0.0673, 0.0854, 0.0123], [0.0057, 0.0082, 0.1188, 0.0166]], "maxFraction": 1},
+  {"name": "skin-blotches", "op": "level", "when": {"channel": 0}, "radius": 0.012, "strength": 0.45, "target": 99, "keep": [[-0.0198, 0.066, 0.0868, 0.0189], [0.0311, 0.0673, 0.0854, 0.0189], [0.0057, 0.0082, 0.1188, 0.0255]], "maxFraction": 1},
+  {"name": "chin-light", "op": "level", "when": {"all": [{"channel": 0}, {"of": "y", "lt": 0.269}]}, "radius": 0.012, "strength": 0.75, "target": 99, "limit": [95, 25], "ramp": {"of": "y", "from": 0.269, "to": 0.235}, "maxFraction": 1, "allowEmpty": true},
+  {"name": "hair-tone", "op": "level", "when": {"channel": 1}, "radius": 0.03, "strength": 0.45, "maxFraction": 1, "allowEmpty": true},
+  {"name": "skin-through-hair-gaps", "op": "fill", "channel": 1, "when": {"all": [{"channel": 0}, {"of": "outward", "lt": 1}, {"of": "y", "gt": 0.05}, {"any": [{"all": [{"all": [{"of": "x", "gt": 0.333}, {"of": "x", "lt": 0.423}]}, {"all": [{"of": "y", "gt": 0.596}, {"of": "y", "lt": 0.695}]}, {"all": [{"of": "z", "gt": 0.75}, {"of": "z", "lt": 0.85}]}]}, {"all": [{"all": [{"of": "x", "gt": 0.562}, {"of": "x", "lt": 0.641}]}, {"all": [{"of": "y", "gt": 0.671}, {"of": "y", "lt": 0.763}]}, {"all": [{"of": "z", "gt": 0.736}, {"of": "z", "lt": 0.82}]}]}, {"all": [{"all": [{"of": "x", "gt": 0.595}, {"of": "x", "lt": 0.695}]}, {"all": [{"of": "y", "gt": 0.606}, {"of": "y", "lt": 0.698}]}, {"all": [{"of": "z", "gt": 0.76}, {"of": "z", "lt": 0.864}]}]}, {"all": [{"all": [{"of": "x", "gt": 0.384}, {"of": "x", "lt": 0.452}]}, {"all": [{"of": "y", "gt": 0.324}, {"of": "y", "lt": 0.425}]}, {"all": [{"of": "z", "gt": 0.9}, {"of": "z", "lt": 0.968}]}]}, {"all": [{"all": [{"of": "x", "gt": 0.661}, {"of": "x", "lt": 0.722}]}, {"all": [{"of": "y", "gt": 0.302}, {"of": "y", "lt": 0.382}]}, {"all": [{"of": "z", "gt": 0.847}, {"of": "z", "lt": 0.915}]}]}, {"all": [{"all": [{"of": "x", "gt": 0.321}, {"of": "x", "lt": 0.435}]}, {"all": [{"of": "y", "gt": 0.584}, {"of": "y", "lt": 0.707}]}, {"all": [{"of": "z", "gt": 0.75}, {"of": "z", "lt": 0.85}]}]}, {"all": [{"all": [{"of": "x", "gt": 0.55}, {"of": "x", "lt": 0.653}]}, {"all": [{"of": "y", "gt": 0.659}, {"of": "y", "lt": 0.775}]}, {"all": [{"of": "z", "gt": 0.736}, {"of": "z", "lt": 0.82}]}]}, {"all": [{"all": [{"of": "x", "gt": 0.583}, {"of": "x", "lt": 0.707}]}, {"all": [{"of": "y", "gt": 0.594}, {"of": "y", "lt": 0.71}]}, {"all": [{"of": "z", "gt": 0.76}, {"of": "z", "lt": 0.864}]}]}]}]}, "maxFraction": 0.4, "allowEmpty": true},
+  {"name": "body-tone", "op": "curve", "when": {"channel": 0}, "points": [[0, 0], [50, 70], [99, 128], [160, 180], [252, 252], [255, 252]], "maxFraction": 1},
+  {"name": "shade-cap", "op": "curve", "when": {"of": "shade", "gt": 252}, "points": [[0, 0], [252, 252], [255, 252]], "maxFraction": 1, "allowEmpty": true}
+ ]
+}

@@ -44,6 +44,10 @@ same body and one `--job` per coat in that directory. Each job checks the bake g
 and exact contents of its top-level `resources/`. The 534 files include the belt variants in their parent
 outfits. The variant subfolders duplicate those files. Logs, ledgers and generated staging files are excluded.
 
+**Since 2026-12-23** `srn_body` has lighter neck skins ([neck tone](../phenomorpher/neck-tone.md)). A new build of vendor or
+office therefore differs from the v1 reference in one file per body, `<body>_neck4020.plt` or `<body>_neck5010.plt`. The v1
+hashes stay as recorded on 2026-12-19. The coats do not read these files.
+
 ## Timings and triangles
 
 The original serial run took about 51 minutes. Human male drapes may have been cached. Other bodies started
