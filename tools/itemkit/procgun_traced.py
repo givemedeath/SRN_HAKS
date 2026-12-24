@@ -19,7 +19,7 @@ from mathutils import Matrix
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import procgun_blender as pb
 
-HAMMERLI = {'scale': .315 / 1900, 'origin': (360, 775), 'bore': 155, 'stroke': 223, 'triggerPivot': (835, 392), 'triggerPull': 7.0, 'barrelBack': .004,
+HAMMERLI = {'scale': .315 / 1900, 'origin': (342, 836), 'bore': 155, 'stroke': 223, 'triggerPivot': (835, 392), 'triggerPull': 7.0, 'barrelBack': .004,
             'chrome': (((655, 742), (94, 262), .0104, .0022), ((742, 905), (164, 262), .0104, .0014), ((556, 655), (200, 262), .0104, .0014))}      # columns, rows, half width, cut: inside the closed slide's hollow
 INSET = .0024                                                   # how far inside the edge a surface facing up or forward reads the picture
 SWATCH = {'inside': 0, 'bore': 1, 'brass': 2, 'copper': 3, 'steel': 4}      # procgun.skin's squares under the picture
@@ -114,7 +114,7 @@ def recreated(t):
     d, k, plates, wall = t.d, t.k, t.d['plates'], t.d['wall']; slide, housing, body, thick = (v / 1000 for v in d['half']); travel = d['stroke']; radius, inner, tip = d['barrel']; bore = d['bore']; slope = .0095 / k
     top = d['top']; edge = d['port'][0][0] if 'port' in d else d['gap'][0]; hollow = slide - wall; made = []; opened = min(x for x, _ in d['port']) if 'port' in d else edge
     for key, half, bevel in (('body', body, .0014), ('guard', .0085, .0014), ('floor', thick + .0004, .0016), ('trigger', .0052, .0010), ('hammer', .0048, .0010), *((key, half, .0012) for key, half, _ in d.get('extras', []))):
-        if key in plates: made += loop_plate(t, key, plates[key], half, key if key in ('trigger', 'hammer') else 'frame', bevel)
+        if key in plates: made += loop_plate(t, key, plates[key], half, key if key in ('trigger', 'hammer') else 'slide' if key.startswith('slide ') else 'frame', bevel)
     if 'housing' in plates:
         for one in loop_plate(t, 'housing', plates['housing'], housing, 'frame'):
             t.sloped(one, housing, housing * .42, (top - 2, top + slope)); pb.cut(one, t.tube('c', bore, radius * k + .0004, (inner - 40, 1950), '', 'inside')); made.append(pb.bevel(one, .0010))
@@ -137,7 +137,8 @@ def recreated(t):
     for one in (barrel, *rings): made.append(pb.bevel(pb.cut(one, t.tube('c', bore, d['caliber'], (1700, 1950), '', 'inside', sides=20)), .0010))
     high, deep = d['rows']; made.append(t.block((back + 4, inner + 40), hollow - .0014, (deep - 10, deep + 24), 'bore', 'frame'))                 # the floor under the chamber
     made += [t.tube('round', high + .0052 / k, .0042, (opened - .92 * travel, opened - .50 * travel), 'frame', 'brass', sides=14), pb.bevel(t.tube('bullet', high + .0052 / k, .0036, (opened - .51 * travel, opened - .40 * travel), 'frame', 'copper', sides=14), .0014)]
-    base = lambda on: (slide, 'slide') if on in ('slide', 'hood') else (housing, 'frame') if on == 'housing' else (thick - .0004, 'frame') if on in ('grip', 'floor') else (dict((key, half) for key, half, _ in d.get('extras', [])).get(on, body), 'frame')
+    made.append(t.block((back + 4, opened - .40 * travel), .0012, (high, deep), 'bore', 'frame'))      # behind the round: no daylight from side to side
+    base = lambda on: (d['sights'][int(on[6:])][1], d['sights'][int(on[6:])][0]) if on.startswith('sight ') else (slide, 'slide') if on in ('slide', 'hood') else (housing, 'frame') if on == 'housing' else (thick - .0004, 'frame') if on in ('grip', 'floor') else (dict((key, half) for key, half, _ in d.get('extras', [])).get(on, body), 'frame')
     for x, y, r, height, on in d['knobs']: half, part = base(on); made += t.knob('knob', (x, y), r, half, height, part)
     for x, rows, height, on in d['buttons']: half, part = base(on); made += t.button('button', x, rows, half, height, part)
     made.append(grip(t, grip_rows(d, body, thick)))
@@ -156,9 +157,9 @@ def barrel_radius(d, k): return min(d['barrel'][0] * k, d['half'][0] / 1000 - d[
 
 def chamber(d, k):
     """The chrome of a recreated pistol, in the terms of procgun_traced.HAMMERLI plus round pieces (columns, row, radius)."""
-    (high, deep), travel, hollow = d['rows'], d['stroke'], d['half'][0] / 1000 - d['wall'] - .0009; x = min(x for x, _ in d['port']) if 'port' in d else d['gap'][0]; step = high + .0105 / k
+    (high, deep), travel, hollow = d['rows'], d['stroke'], d['half'][0] / 1000 - d['wall'] - .0009; x = min(x for x, _ in d['port']) if 'port' in d else d['gap'][0]; step = high + .0094 / k
     bars = [((x - .40 * travel, x - 12), (high, deep), hollow, CUT), ((x - .97 * travel, x - .40 * travel), (min(step, deep - 12), deep), hollow, max(.0014, CUT - max(0., (min(step, deep - 12) - d['top']) * k - .0040)))]
-    if 'under' in d: end, a, b = d['under']; bars.append(((end - .97 * travel, end - 34), (a, b), hollow, .0010))
+    if 'under' in d: end, a, b = d['under']; bars.append(((end - .97 * travel, end - 34), (a, b), hollow, max(.0010, CUT - max(0., (a - d['top']) * k - .0040))))
     tubes = [((d.get('sleeveFrom', d['sleeve'] - .97 * travel), d['sleeve']), d['bore'], barrel_radius(d, k) + .0005)] if 'sleeve' in d else []
     return bars, tubes
 
@@ -180,7 +181,7 @@ def corners(t, one):
         if t.d.get('name'): pass
         elif n[i, :, 2].min() > .97 and p[i, :, 2].min() > t.at(0, 78)[1] and one.name != 'barrel' and abs(p[i, :, 2] - t.at(0, 68)[1]).max() < .0015: name = 'steel'      # the flat top: the picture has only its bright edge
         if not t.d.get('name') and name == 'skin' and one.name == 'barrel' and t.at(745, 0)[0] < p[i, :, 1].mean() < t.at(1866, 0)[0] and np.hypot(p[i, :, 0], p[i, :, 2] - t.at(0, t.d['bore'])[1]).max() < .0105: name = 'bore'      # behind the windows: their painted edges would slide with it
-        if name in SWATCH: u[i] = np.stack([(SWATCH[name] + .1 + .8 * np.clip((p[i, :, 1] + .06) / .34, 0, 1)) / 5, .04 + .18 * np.clip((p[i, :, 2] + p[i, :, 0]) / .15, 0, 1)], -1)
+        if name in SWATCH: u[i] = np.stack([(SWATCH[name] + .1 + .8 * np.clip((p[i, :, 1] + .06) / .34, 0, 1)) / 5, .02 + .16 * np.clip((p[i, :, 2] + p[i, :, 0]) / .15, 0, 1)], -1)
     return p, n, u
 
 
@@ -214,7 +215,7 @@ def main():
     argv = [a for a in sys.argv[sys.argv.index('--') + 1:] if a != 'quick']; quick = 'quick' in sys.argv; out = Path(argv[0]); bpy.ops.wm.read_factory_settings(use_empty=True);
     if (out / 'trace.json').is_file():
         d = json.loads((out / 'trace.json').read_text(encoding='utf-8')); k = d['length'] / 1900; rows = [d['top'] + (d['wall'] + .0012) / k, max(p[1] for p in d['plates']['slide']['outer'][0]) - 4]
-        d = {**d, 'scale': k, 'origin': d['hand'], 'stroke': d['stroke'] / k, 'triggerPivot': d['pivot'], 'triggerPull': 12., 'barrelBack': .003, 'hammerDown': 50., 'caliber': min(.0056, .62 * d['barrel'][0] * k), 'rows': d.get('gap', [0])[1:] or [d.get('chamber', rows[0]), rows[1]]}
+        d = {**d, 'scale': k, 'origin': d['hand'], 'stroke': d['stroke'] / k, 'triggerPivot': d['pivot'], 'triggerPull': 12., 'barrelBack': .003, 'hammerDown': 50., 'caliber': min(.0056, .62 * d['barrel'][0] * k), 'rows': d.get('gap', [0])[1:] or [d.get('chamber', rows[0]), d.get('floorRow', rows[1])]}
         t = Traced(d); made = recreated(t)
     else: t = Traced(HAMMERLI); made = hammerli(t)
     for one in made:
@@ -236,6 +237,7 @@ def main():
     if t.d.get('name'):
         design = {'barrelPivot': (0., z), 'casePort': t.at(min(x for x, _ in t.d['port']) - .2 * t.d['stroke'] if 'port' in t.d else t.d['gap'][0] - .4 * t.d['stroke'], 0)[0], 'boreRadius': t.d['caliber'], 'shadow': shadow(t)}
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
+        if 'fires' in t.d: design['fires'] = t.d['fires']
         (out / 'design.json').write_text(json.dumps({'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'boreZ': z, 'muzzle': y, 'chrome': chrome, **design}, indent=1), encoding='utf-8')
     else: (out / 'design.json').write_text(json.dumps({
         'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'barrelPivot': (0., z), 'boreZ': z, 'muzzle': y, 'boreRadius': .0056,
@@ -252,7 +254,7 @@ def main():
     for shot in argv[1:] or ['rest:right', 'open:right', 'rest:three-quarter', 'open:three-quarter', 'rest:left', 'open:rear']:
         name, view = shot.split(':'); matrices = pose(t, *((1., 1.) if name == 'open' else (0., 0.)))
         for part, one in parts.items(): one.matrix_world = matrices[part]
-        pb.studio((1200, 800), (0, (t.at(950, 0)[0]), t.at(0, 570)[1]), 1.2, *((0, 0) if view == 'right' else pb.VIEWS[view]), .36)
+        pb.studio((1200, 800), (0, (t.at(950, 0)[0]), t.at(0, t.d.get('high', 1140) / 2)[1]), 1.2, *((0, 0) if view == 'right' else pb.VIEWS[view]), max(.36, 1.2 * t.d.get('length', 0)))
         if quick: scene.cycles.samples = 8; scene.render.resolution_percentage = 70
         scene.render.filepath = str((out / f'{name}-{view}.png').resolve()); bpy.ops.render.render(write_still=True)
 

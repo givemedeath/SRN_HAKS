@@ -77,6 +77,7 @@ The toolchain enforces strict immutable event ledgers, input SHA-256 hash pinnin
 - `[propose_material_masks.py:propose]`: Computes skin/hair microface masks and palette row selections.
 - `[publish_head_pack.py:publish]`: Stages verified assets and updates head pack manifests.
 - `[reindex_head.py:rename_native]`: In-place binary renaming of model and texture node references in MDL/PLT files.
+- `[large_heads.py]`: Copies of published heads for the Large bodies, where another model has the same number; `check` and `write`.
 - `[render_assembly.py:mesh]`: Blender script rendering assembled clay turnaround scenes.
 - `[render_donor.py]`: Blender turntable script rendering 12-angle 512x512 clay frames with fixed 4 threads.
 - `[retopologize_head.py]`: Blender voxel remeshing and smart-project UV generation.
