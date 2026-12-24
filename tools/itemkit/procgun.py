@@ -33,6 +33,7 @@ MOVING = ('slide', 'barrel', 'hammer', 'trigger')
 DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull': 16., 'barrelDrop': 1.6, 'barrelBack': .004,
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
 CASE = 'srn_shell_pst'                                          # the thrown model; its picture has the same name
+CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
@@ -43,11 +44,12 @@ def direction(vector): return np.asarray(vector, float) @ TURN.T
 def strokes(shots, length=1.):
     """(slide keys 0..1, barrel keys 0..1, hammer keys in turns of the design, trigger keys 0..1) for shots at these clip
     seconds. The slide leaves just before the flash, so the port is open while the case passes; a lone shot closes
-    slowly enough to be seen, shots closer than .15 s apart close before the next."""
+    slowly enough to be seen: its slide stays open for a tenth of a second, so the bright chamber shows from the game's
+    own camera distance (user, 2026-12-23). Shots closer than .21 s apart close before the next."""
     slide, barrel, hammer = [(0., 0.)], [(0., 0.)], [(0., 'cocked')]
     for index, t in enumerate(shots):
-        quick = (shots[index + 1] if index + 1 < len(shots) else length) - t < .15 or (index and t - shots[index - 1] < .15)
-        off = t - .008; back, dwell, home = (t + .014, t + .022, t + .046) if quick else (t + .018, t + .045, t + .125)
+        quick = (shots[index + 1] if index + 1 < len(shots) else length) - t < .21 or (index and t - shots[index - 1] < .21)
+        off = t - .008; back, dwell, home = (t + .014, t + .022, t + .046) if quick else (t + .018, t + .110, t + .190)
         slide += [(off, 0.), (back, 1.), (dwell, 1.), (home, 0.)]
         barrel += [(off, 0.), (off + .15 * (back - off), 1.), (home - .15 * (home - dwell), 1.), (home, 0.)]
         hammer += [(t - .0135, 'cocked'), (t - .0065, 'fallen'), (back, 'down'), (home, 'cocked')]
@@ -83,11 +85,11 @@ def welded(*arrays):
     return first, back.reshape(-1, 3)
 
 
-def mesh_node(name, root, p, n, u, bitmap, position=(0, 0, 0), orientation='0 0 0 0', shadow=0, render=1):
+def mesh_node(name, root, p, n, u, bitmap, position=(0, 0, 0), orientation='0 0 0 0', shadow=0, render=1, light=0.):
     first, faces = welded(p, n, u); p, n, u = p.reshape(-1, 3)[first], n.reshape(-1, 3)[first], u.reshape(-1, 2)[first]
     rows = lambda label, values, tail='': f'  {label} {len(values)}\n' + ''.join('    ' + ' '.join(f'{v:.6f}' for v in value) + tail + '\n' for value in values)
     return (f'node trimesh {name}\n  parent {root}\n  position ' + ' '.join(f'{v:.6f}' for v in position) + f'\n  orientation {orientation}\n  ambient 1 1 1\n  diffuse 1 1 1\n'
-            f'  specular 0 0 0\n  shininess 0\n  bitmap {bitmap}\n  render {render}\n  shadow {shadow}\n' + rows('verts', p) + rows('normals', n) + rows('tverts', u, ' 0')
+            f'  specular 0 0 0\n  shininess 0\n' + (f'  selfillumcolor {light} {light} {light}\n' if light else '') + f'  bitmap {bitmap}\n  render {render}\n  shadow {shadow}\n' + rows('verts', p) + rows('normals', n) + rows('tverts', u, ' 0')
             + f'  faces {len(faces)}\n' + ''.join(f'    {a} {b} {c} 1 {a} {b} {c} 1\n' for a, b, c in faces) + 'endnode\n')
 
 
@@ -104,6 +106,31 @@ def boxes(d):
         v = np.array([(sx * x, yy + lean * zz, zz) for zz in z for yy in y for sx in (-1, 1)])
         for a, b, c, e in ((0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)): out += [v[[a, b, c]], v[[a, c, e]]]
     return np.array(out)
+
+
+def chrome_mesh(bars):
+    """The bright chamber: bars along the bore, ((y from, to), (z from, to), half width, cut of the upper edges), that the
+    closed slide covers and the open one shows; with no cut, a round one: ((y from, to), (z, z), radius, None). A side reads the picture by its height, the top reads its upper half from edge to edge."""
+    out = []
+    for (y0, y1), (low, top), h, c in bars:
+        ring = [(h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c), (-h, low)] if c is not None else [(h * math.cos(a), low + h * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 29)[:-1]]
+        if c is None: low, top = low - h, low + h
+        high = lambda z: (z - low) / (top - low); faces = []
+        for (xa, za), (xb, zb) in zip(ring, ring[1:] + ring[:1]):
+            va, vb = (.60, 1.) if za == zb and za == top else (high(za), high(zb)); corner = [((xa, y0, za), (0, va)), ((xb, y0, zb), (0, vb)), ((xb, y1, zb), (1, vb)), ((xa, y1, za), (1, va))]
+            faces += [[corner[k] for k in tri] for tri in ((0, 1, 2), (0, 2, 3))]
+        for y in (y0, y1): faces += [[((x, y, z), (.5, high(z))) for x, z in (ring[0], ring[i], ring[i + 1])] for i in range(1, len(ring) - 1)]
+        p, u = (np.array([[corner[k] for corner in face] for face in faces], float) for k in (0, 1)); inward = ((p.mean(1) - (0, (y0 + y1) / 2, (low + top) / 2)) * flat(p)[:, 0]).sum(1) < 0
+        p[inward], u[inward] = p[inward][:, ::-1], u[inward][:, ::-1]; out.append((p, flat(p), u))
+    return [np.concatenate(one) for one in zip(*out)]
+
+
+def chrome_picture(size=128):
+    """What polished metal shows from any side: steel grey, a dark horizon and one thin bright streak. Daylight already shows a
+    picture at its full value, so a mostly light one comes out as white paint (user, 2026-12-23: "the chrome parts look white")."""
+    from PIL import Image
+    v, x = np.linspace(1, 0, size)[:, None], np.linspace(0, 2 * np.pi, size)[None]; sky = np.interp(v, (0, .14, .30, .40, .46, .52, .62, .72, .77, .81, .87, 1), (38, 84, 150, 116, 26, 34, 92, 132, 250, 250, 138, 66))
+    return Image.fromarray(np.stack([sky * (.98 + .02 * np.cos(x)), sky * (.99 + .01 * np.cos(x)), sky * 1.02 + 0 * x], -1).clip(0, 255).astype(np.uint8))
 
 
 def case_mesh(radius, length, sides=10):
@@ -177,13 +204,14 @@ def effects(d, root, old, **case):
 
 
 def model(baked, d, part, bitmap, old, **case):
-    """The whole gun as ASCII: static frame, four moving nodes, shadow, emitters, and a clip for every name it may be asked."""
+    """The whole gun as ASCII: static frame, four moving nodes, bright chamber, shadow, emitters, and a clip for every name it may be asked."""
     from . import firearm_fx_pilot as fx
     root = f'wbwsl_b_{part:03d}'; data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
     moving = [name for name in MOVING if f'{name}_p' in data]                         # a striker-fired design has no hammer
     for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
         nodes += mesh_node('gun' if name == 'frame' else name, root, p, n, data[f'{name}_u'], bitmap, at[name], turned(d['hammerCocked']) if name == 'hammer' else '0 0 0 0')
+    if d.get('chrome'): p, n, u = chrome_mesh(d['chrome']); nodes += mesh_node('chrome', root, native(p), direction(n), u, CHROME, light=SHINE)
     cast = native(boxes(d)); nodes += mesh_node('cast', root, cast, flat(cast), np.zeros((*cast.shape[:2], 2)), 'NULL', shadow=1, render=0)
     text = f'newmodel {root}\nsetsupermodel {root} NULL\nclassification Character\nsetanimationscale 1\nbeginmodelgeom {root}\nnode dummy {root}\n  parent NULL\nendnode\n{nodes}endmodelgeom {root}\n\ndonemodel {root}\n'
     fx_nodes = effects(d, root, old, **case); muzzle, fx.muzzle = fx.muzzle, lambda _text: native((0, d['muzzle'], d['boreZ']))
@@ -249,7 +277,7 @@ def skin(picture, mask, out, size=2048):
     picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
     tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
-    if tall > .74: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .74 its picture would cover the plain squares')
+    if tall > .77: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .77 its picture would cover the plain squares')
     solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
@@ -281,14 +309,22 @@ def package(resources, out, part, item, title):
     from .moving_gun_fixture import blueprint
     from .publish import REPO, Tools
     name = names(item, part); model = f'wbwsl_b_{part:03d}'; native_dir = Path(out).resolve() / 'native'
-    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga', f'{CASE}.mdl', f'{CASE}.tga'}; found = {p.name for p in Path(resources).iterdir()}
+    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga', f'{CASE}.mdl', f'{CASE}.tga'}; shown = Path(resources) / f'{model}.mdl'
+    if shown.is_file() and CHROME.encode() in shown.read_bytes(): expected.add(f'{CHROME}.tga')
+    found = {p.name for p in Path(resources).iterdir()}
     if found != expected: raise ValueError(f'The package holds exactly {sorted(expected)}, not {sorted(found)}')
     if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')
     if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE)): raise ValueError('The models are not compiled')
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
+    for shared in (f'{CASE}.mdl', f'{CASE}.tga'):       # every gun uses the published case; the compiler does not write the same bytes twice
+        if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
     item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title} pistol.'}
     with tempfile.TemporaryDirectory() as work:
-        tools.to_gff(item_blueprint, held / f'{name["blueprint"]}.uti', work)
+        shipped = REPO / 'srn_weapon' / f'{name["blueprint"]}.uti'       # a published gun is recreated under its own blueprint, byte for byte
+        if shipped.is_file():
+            shutil.copyfile(shipped, held / shipped.name); item_blueprint = tools.to_json(shipped, work)
+            if item_blueprint['ModelPart1']['value'] != part: raise ValueError(f'{shipped.name} shows part {item_blueprint["ModelPart1"]["value"]}, not {part}')
+        else: tools.to_gff(item_blueprint, held / f'{name["blueprint"]}.uti', work)
         if tools.to_json(held / f'{name["blueprint"]}.uti', work) != item_blueprint: raise ValueError('The blueprint did not read back as written')
     hak = native_dir / f'{name["hak"]}.hak'; tools.run('erf', '-c', '-e', 'HAK', '-f', hak, held)
     record = {'schemaVersion': 1, 'route': 'procedural (tools/itemkit/procgun.py)', 'item': item, 'baseItem': 61, 'hak': {'path': str(hak), 'sha256': hashlib.sha256(hak.read_bytes()).hexdigest()},
@@ -315,6 +351,7 @@ def main(argv=None):
         d = {**DESIGN, **(json.loads(a.design.read_text(encoding='utf-8')) if a.design else {})}; a.out.mkdir(parents=True, exist_ok=True)
         text = model(a.baked, d, a.part, a.name, a.old, **a.case); (a.out / f'wbwsl_b_{a.part:03d}.mdl').write_bytes(text.encode('ascii'))
         (a.out / f'{CASE}.mdl').write_bytes(case_model(d['boreRadius'], .029).encode('ascii')); case_picture().save(a.out / f'{CASE}.tga')
+        if d.get('chrome'): chrome_picture().save(a.out / f'{CHROME}.tga')
         Image.open(a.baked / 'diffuse.png').convert('RGB').save(a.out / f'{a.name}.tga')
         data = np.load(a.baked / 'parts.npz')
         print(json.dumps({'triangles': {k[:-2]: len(data[k]) for k in data if k.endswith('_p')}, 'case': len(case_mesh(1, 1)[0]), 'clips': len(re.findall(r'(?m)^newanim ', text)), 'grip': grip_sections(a.baked)}, indent=1))
