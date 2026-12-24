@@ -419,6 +419,26 @@ class BeltedTest(unittest.TestCase):
             at = np.arctan2(p[:, 0], p[:, 1]) + turned
             self.assertLess((np.hypot(p[:, 0], p[:, 1]) - 0.14 * (1 + 0.08 * np.cos(4 * at))).max(), 0.0)
 
+    def test_a_fit_shirt_curves_in_behind_its_belts_strap_and_leaves_the_buckle_clear(self):
+        from tools.armorkit.test_lanyard import cylinder
+        from tools.tailorkit import waist
+        trousers, now = cylinder((0.0, 0.0), 0.14, 0.7, 1.05, around=96), self.shirt()
+        with mock.patch.object(tailor.seams, 'plane', return_value=(self.WAIST, np.array([0.0, 0.0, 1.0]))):
+            tailor.belted(now, trousers, self.BONES, self.TOP, np.full(16, 0.152))  # held out to a waist wider than the buckle stands
+        was = now['v'].copy()
+        bones = {'belt_g': self.BONES['belt_g'] + np.array([[0] * 4, [0] * 4, [0, 0, 0, self.TOP - tailor.STRAP[0] / 2 + utility.DRESS_DROP - 1.0], [0] * 4])}
+        buckle = utility.made(bones, trousers, (), dress=True)[3]['buckle']
+        read = lambda: waist.buckled((now['v'], now['f']), buckle, self.WAIST)
+        self.assertIn('standing straight', ' '.join(waist.covered(read())))
+        with mock.patch.object(tailor.seams, 'plane', return_value=(self.WAIST, np.array([0.0, 0.0, 1.0]))):
+            self.assertGreater(tailor.rounded_in(now, trousers, self.BONES, self.TOP), 0.004)
+        self.assertEqual(waist.covered(read()), [])
+        line = now['v'][self.line(now)]
+        self.assertLess(np.hypot(*line[:, :2].T).max(), 0.14 + tailor.STRAP_OFF + tailor.STRAP[1])  # out from behind the strap's face, all round
+        np.testing.assert_array_equal(now['v'][:, 2], was[:, 2])
+        high = was[:, 2] > self.WAIST[2] + tailor.ROUNDED[0]
+        np.testing.assert_array_equal(now['v'][high], was[high])  # the belly stands as it stood
+
     def test_a_fold_the_line_doubles_back_in_is_drawn_up_too(self):
         from tools.tailorkit import waist
         now = self.shirt()
