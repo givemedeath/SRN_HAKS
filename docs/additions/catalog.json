@@ -9713,6 +9713,281 @@
    "added": "2026-12-23",
    "blueprint": "ek_bk_sdvitals",
    "category": 218
+  },
+  {
+   "row": 23419,
+   "model": "ek_bk_fcnegot",
+   "label": "[envkit]Focused Consulting, Negotiation Table",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_fcnegot",
+    "out": "ek_bk_fcnegot_o",
+    "glow": "ek_bk_fcnegot_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_fcnegot",
+   "category": 218
+  },
+  {
+   "row": 23420,
+   "model": "ek_bk_fcworks",
+   "label": "[envkit]Focused Consulting, Workstations",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_fcworks",
+    "out": "ek_bk_fcworks_o",
+    "glow": "ek_bk_fcworks_i"
+   },
+   "cast": "ek_bk_fcworks_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_fcworks",
+   "category": 218
+  },
+  {
+   "row": 23421,
+   "model": "ek_bk_plreadt",
+   "label": "[envkit]Penrose Library, Reading Table",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_plreadt",
+    "out": "ek_bk_plreadt_o",
+    "glow": "ek_bk_plreadt_i"
+   },
+   "cast": "ek_bk_plreadt_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_plreadt",
+   "category": 218
+  },
+  {
+   "row": 23422,
+   "model": "ek_bk_sdbed",
+   "label": "[envkit]Street Doc, Hospital Bed",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_sdbed",
+   "category": 218
+  },
+  {
+   "row": 23423,
+   "model": "ek_bk_sdivst",
+   "label": "[envkit]Street Doc, IV Stand",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_sdivst",
+    "out": "ek_bk_sdivst_o",
+    "glow": "ek_bk_sdivst_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_sdivst",
+   "category": 218
+  },
+  {
+   "row": 23424,
+   "model": "ek_bk_hscamera",
+   "label": "[envkit]Horizon Studio, Studio Camera",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hscamera",
+    "out": "ek_bk_hscamera_o",
+    "glow": "ek_bk_hscamera_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_hscamera",
+   "category": 214
+  },
+  {
+   "row": 23425,
+   "model": "ek_bk_hslights",
+   "label": "[envkit]Horizon Studio, Lamp Rig",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_hslights",
+    "out": "ek_bk_hslights_o",
+    "glow": "ek_bk_hslights_i"
+   },
+   "cast": "ek_bk_hslights_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_hslights",
+   "category": 209
+  },
+  {
+   "row": 23426,
+   "model": "ek_bk_tblight",
+   "label": "[envkit]T-Bird Hangar, Landing Light Mast",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_tblight",
+    "out": "ek_bk_tblight_o",
+    "glow": "ek_bk_tblight_i"
+   },
+   "cast": "ek_bk_tblight_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_tblight",
+   "category": 209
+  },
+  {
+   "row": 23427,
+   "model": "ek_bk_wcmast",
+   "label": "[envkit]Warpdrive Campus, Comms Mast",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_wcmast",
+    "out": "ek_bk_wcmast_o",
+    "glow": "ek_bk_wcmast_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_wcmast",
+   "category": 215
+  },
+  {
+   "row": 23428,
+   "model": "ek_bk_cvmoney",
+   "label": "[envkit]Chavez Casino, Money Counter",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvmoney",
+    "out": "ek_bk_cvmoney_o",
+    "glow": "ek_bk_cvmoney_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cvmoney",
+   "category": 214
+  },
+  {
+   "row": 23429,
+   "model": "ek_bk_cwweld",
+   "label": "[envkit]Chop Shop, Welder Cart",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cwweld",
+   "category": 215
+  },
+  {
+   "row": 23430,
+   "model": "ek_bk_mfweld",
+   "label": "[envkit]MesaMetric Facility, Welding Bench",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_mfweld",
+   "category": 215
+  },
+  {
+   "row": 23431,
+   "model": "ek_bk_sproof",
+   "label": "[envkit]Spiritech, Rooftop Unit with Orb",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_sproof",
+    "out": "ek_bk_sproof_o",
+    "glow": "ek_bk_sproof_i"
+   },
+   "cast": "ek_bk_sproof_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_sproof",
+   "category": 215
+  },
+  {
+   "row": 23432,
+   "model": "ek_bk_ocplatf",
+   "label": "[envkit]Olympics Complex, Broadcast Platform",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ocplatf",
+    "out": "ek_bk_ocplatf_o",
+    "glow": "ek_bk_ocplatf_i"
+   },
+   "cast": "ek_bk_ocplatf_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ocplatf",
+   "category": 217
+  },
+  {
+   "row": 23433,
+   "model": "ek_bk_cagpu",
+   "label": "[envkit]Centennial Airport, Ground Power Unit",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cagpu",
+    "out": "ek_bk_cagpu_o",
+    "glow": "ek_bk_cagpu_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cagpu",
+   "category": 212
+  },
+  {
+   "row": 23434,
+   "model": "ek_bk_cacarts",
+   "label": "[envkit]Centennial Airport, Baggage Carts",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cacarts",
+   "category": 212
+  },
+  {
+   "row": 23435,
+   "model": "ek_bk_usscan",
+   "label": "[envkit]Union Station, Baggage Scanner",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_usscan",
+    "out": "ek_bk_usscan_o",
+    "glow": "ek_bk_usscan_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_usscan",
+   "category": 210
   }
  ],
  "tileGroups": [

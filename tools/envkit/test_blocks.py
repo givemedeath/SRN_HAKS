@@ -254,6 +254,42 @@ class BlocksTests(unittest.TestCase):
             front = max(low for low, _, _ in spans)  # the counter's inner edge
             self.assertTrue(any(front - high >= 0.9 for _, high, wide in spans if wide < 0.5), key)
 
+    def test_a_block_that_states_its_paint_shows_that_material_on_every_face_and_not_what_is_drawn_where_it_stands(self):
+        # A chair before a desk (2026-12-24): the front elevation shows one thing at a place, so the chair wore the desk's drawers.
+        picture = Image.new('RGB', (440, 240), 'white'); draw = ImageDraw.Draw(picture); draw.rectangle((20, 20, 419, 219), fill=(40, 60, 200)); draw.rectangle((320, 20, 419, 59), fill=(200, 40, 40))
+        paint = [0.76, 0.02, 0.98, 0.18]; box = {'front': [0.1, 0.3, 0.6, 1.0], 'depth': [0.2, 0.7], 'paint': paint}
+        spec = lambda *blocks_: {'shape': 'blocks', 'size': [2.0, 1.0, 1.0], 'front': {'reference': 'a.png'}, 'blocks': list(blocks_)}
+        plain = {'front': [0.0, 0.5, 1.0, 1.0], 'depth': [0.7, 1.0]}
+        for block in (box, {**box, 'round': 'upright'}, {**box, 'outline': {'seen': 'side', 'points': [[0, 0], [1, 0.5], [1, 1], [0, 1]]}}):
+            one = spec(block, plain); blocks.check('chair', one); colour = blocks.maps(one, {'front': picture})['base_color']; spots, _ = blocks.layout(one)
+            for (index, way), (x, y, wide, high) in spots.items():
+                face = colour[y:y + high, x:x + wide].reshape(-1, 3)
+                if index == 0:
+                    self.assertLess(abs(face - np.array((200, 40, 40)) / 255).max(), 0.02, way)
+            x, y, wide, high = spots[(1, 'front')]; self.assertGreater(colour[y:y + high, x:x + wide, 2].mean(), 0.7)
+        for wrong in ({'plain': True}, {'rear': 'same'}, {'paint': [0.5, 0, 0.4, 1]}, {'paint': [0, 0, 1]}):
+            with self.assertRaises(ValueError):
+                blocks.check('chair', spec({**box, **wrong}))
+        # A stretch beside the drawing was built in the ground's white, unsaid, where a pipe's was refused (review, 2026-12-24).
+        narrow = Image.new('RGB', (440, 240), 'white'); draw = ImageDraw.Draw(narrow); draw.rectangle((20, 20, 219, 219), fill=(40, 60, 200)); draw.rectangle((400, 200, 419, 219), fill=(40, 60, 200))
+        for block in (box, {**box, 'round': 'upright'}, {'pipe': [[0.1, 0.5, 0.5], [0.4, 0.5, 0.5]], 'thick': 0.1}):
+            with self.assertRaisesRegex(ValueError, 'ground'):
+                blocks.maps(spec({**block, 'paint': [0.6, 0.1, 0.9, 0.5]}), {'front': narrow})
+
+    def test_a_part_that_hangs_in_the_air_is_named(self):
+        # Review, 2026-12-24: a camera's handle beside its head, floodlights over their bar, carts over their wheels, a
+        # mast's beacon between its legs.
+        spec = lambda *blocks_, **more: {'shape': 'blocks', 'size': [2.0, 1.0, 1.0], 'front': {'reference': 'a.png'}, 'blocks': list(blocks_), **more}
+        foot = {'front': [0.0, 0.5, 0.4, 1.0], 'depth': [0.2, 0.8]}; lamp = {'front': [0.1, 0.1, 0.3, 0.45], 'depth': [0.3, 0.7]}; post = {'pipe': [[0.2, 0.7, 0.5], [0.2, 0.3, 0.5]], 'thick': 0.05}
+        self.assertEqual(blocks.loose(spec(foot, lamp)), [([1], 0.05)])
+        for held in (spec(foot, lamp, post), spec(foot, {**lamp, 'front': [0.1, 0.1, 0.3, 0.5]}), spec(foot, {**foot, 'front': [0.6, 0.5, 1.0, 1.0]}), spec(foot, {**lamp, 'round': 'upright'}, post)):
+            self.assertEqual(blocks.loose(held), [])  # joined, touching, two that stand, a turned one on its post
+        self.assertEqual(blocks.loose(spec(foot, {**post, 'pipe': [[0.6, 0.7, 0.5], [0.6, 0.3, 0.5]]})), [([1], 0.375)])
+        self.assertEqual(blocks.loose(spec(lamp, hung=True)), [])  # what hangs on a wall
+        props = json.loads((Path(blocks.__file__).with_name('sets') / 'blocks-built.json').read_text(encoding='utf-8'))['props']
+        for name in ('horizon-studio--studio-camera', 'olympics-complex--broadcast-platform', 'centennial-airport--baggage-carts', 'warpdrive-campus--comms-mast'):
+            self.assertEqual(blocks.loose(props[name]), [], name)
+
     def test_no_shipped_prop_blocks_the_ground_under_its_overhang(self):
         # Review, 2026-12-23: a guard tower's balcony, four metres up, shut 0.7 m of open ground all round its shaft. What
         # stands out over a walker's head by half a metre or more says `walkUnder`, or states its `blocks`.
