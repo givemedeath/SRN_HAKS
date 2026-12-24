@@ -2092,6 +2092,7 @@
       "tools/heads/head_workflow.py"
     ],
     "tools/heads/large_heads.py": [
+      "docs/heads/large-body-copies.json",
       "docs/heads/large-body-heads-v1.json",
       "tools/heads/head_normalize.py"
     ],
@@ -2259,6 +2260,7 @@
       "tools/heads/verify_head_trial.py"
     ],
     "tools/heads/test_large_heads.py": [
+      "hakbuilder.json",
       "tools/heads/large_heads.py"
     ],
     "tools/heads/test_meshy_dispatch.py": [
