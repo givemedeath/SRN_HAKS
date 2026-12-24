@@ -149,6 +149,18 @@ class Model(unittest.TestCase):
         np.testing.assert_allclose(along / np.linalg.norm(along), procgun.direction((0, 1, 0)), atol=1e-3)
         with self.assertRaises(ValueError): procgun.model(self.root, {**procgun.DESIGN, 'fires': 'steam'}, 29, 'srn_needler', self.old)
 
+    def test_a_taser_throws_lightning(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'shock'}, 77, 'srn_taser', self.old); bolts = re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)
+        self.assertTrue(bolts); self.assertTrue(all(name.startswith('srn_flash') and 'fxpa_elect' in body and 'fxpa_flare' not in body for name, body in bolts)); self.assertNotIn(procgun.CASE, text)
+
+    def test_a_machine_pistol_is_a_middle_part_with_its_own_clips(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_smg'}, 'm_023', 'srn_smg', self.old); self.assertIn('newmodel wbwsl_m_023\n', text); names = set(re.findall(r'(?m)^newanim (\S+?)_[a-z]+ ', text)); self.assertLessEqual({'fire_smg', 'fire_smgs', 'fire_smgb', 'fire_smgt', 'fire_dsmg'}, names); self.assertNotIn('fire_pst', names)
+        self.assertEqual(procgun.names('ingram-smartgun-x', 'm_023'), {'blueprint': 'sre9a211be_3', 'texture': 'sre9a211be_023', 'hak': 'sre9a211beh'}); self.assertEqual((procgun.part_name('53'), procgun.part_name('m_038')), (53, 'm_038'))
+
+    def test_a_shotgun_throws_its_own_red_hull(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'case': 'shotgun'}, 33, 'srn_shotgun', self.old); self.assertIn('chunkName srn_shell_sg\n', text); self.assertNotIn(procgun.CASE, text)
+        self.assertIn('newmodel srn_shell_sg\n', procgun.case_model(*procgun.HULL, 'srn_shell_sg')); wall = np.asarray(procgun.case_picture(hull=True))[20:30].mean((0, 1)); self.assertGreater(wall[0], 2 * wall[1])
+
     def test_a_revolver_flashes_and_throws_no_case(self):
         rng = np.random.default_rng(2); parts = dict(np.load(self.root / 'parts.npz')); parts = {k: v for k, v in parts.items() if k[:-2] not in ('slide', 'barrel')} | {f'cylinder_{k}': rng.random((4, 3, w)) for k, w in (('p', 3), ('n', 3), ('u', 2))}
         folder = self.root / 'wheel'; folder.mkdir(); np.savez(folder / 'parts.npz', **parts); text = procgun.model(folder, {**Motion.WHEEL, 'fires': 'flash only'}, 21, 'srn_wheel', self.old)
@@ -179,6 +191,15 @@ class Package(unittest.TestCase):
             self.assertEqual(found.shared, ['wbwsl_m_011', 'wbwsl_t_011'])
             self.assertEqual(sorted(found.files), ['iwbwsl_b_053.tga', 'srbc108e40_053.tga', 'srbc108e40_3.uti', 'srn_shell_pst.mdl', 'srn_shell_pst.tga', 'wbwsl_b_053.mdl'])
 
+    def test_a_machine_pistol_keeps_its_middle_part_and_a_shotgun_its_hull(self):
+        from tools.itemkit import publish
+        with tempfile.TemporaryDirectory() as folder:
+            held, run = Path(folder) / 'r', Path(folder) / 'run'; held.mkdir()
+            for name, body in (('wbwsl_m_023.mdl', bytes(4) + b'sre9a211be_023 srn_shell_sg'), ('iwbwsl_m_023.tga', b'i'), ('sre9a211be_023.tga', b't'), ('srn_shell_sg.mdl', bytes(4)), ('srn_shell_sg.tga', b's')): (held / name).write_bytes(body)
+            made = procgun.package(held, run, 'm_023', 'ingram-smartgun-x', 'Ingram Smartgun X'); self.assertEqual(made['allocation']['slot'], 'm'); self.assertIn('srn_shell_sg.mdl', made['allocation']['resources'])
+            (run / 'fixture/userdir/modules').mkdir(parents=True); (run / 'fixture/userdir/modules/one.mod').write_bytes(b''); found = publish.survey('ingram-smartgun-x', run)
+            self.assertEqual((found.blueprint, sorted(found.shared)), ('sre9a211be_3', ['wbwsl_b_013', 'wbwsl_t_013']))
+
     def test_a_private_texture_an_uncompiled_model_or_a_stray_file_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             stray = self.files(Path(folder) / 'c'); (stray / 'more.tga').write_bytes(b'')
@@ -206,14 +227,15 @@ class Traced(unittest.TestCase):
             sheet = np.asarray(procgun.skin(folder / 'p.png', folder / 'm.png', folder, 500)); self.assertEqual(sheet.shape, (500, 500, 3))
             self.assertLess(np.abs(sheet[:250].astype(int) - (160, 32, 32)).max(), 6); self.assertGreater(len(np.unique(sheet[300:].reshape(-1, 3), axis=0)), 5)
 
-    def test_the_skin_makes_its_folder_and_refuses_a_picture_over_the_plain_squares(self):
+    def test_the_skin_makes_its_folder_and_draws_a_tall_picture_smaller(self):
         from PIL import Image
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
             for name, high in (('long', 100), ('tall', 180)): Image.new('RGB', (200, high), (200, 40, 40)).save(folder / f'{name}.png'); Image.new('L', (200, high), 255).save(folder / f'{name}-mask.png')
             procgun.skin(folder / 'long.png', folder / 'long-mask.png', folder / 'new/skin', 500); self.assertTrue((folder / 'new/skin/diffuse.png').is_file())
             procgun.icon(folder / 'long.png', folder / 'new/icon', 53); self.assertTrue((folder / 'new/icon/iwbwsl_b_053.tga').is_file())
-            with self.assertRaises(ValueError): procgun.skin(folder / 'tall.png', folder / 'tall-mask.png', folder, 500)
+            sheet = np.asarray(procgun.skin(folder / 'tall.png', folder / 'tall-mask.png', folder, 500)).astype(int); red = np.abs(sheet - (160, 32, 32)).max(-1) < 14
+            self.assertAlmostEqual(np.flatnonzero(red.any(1)).max(), 500 * procgun.TALL, delta=3, msg='the plain squares stay free'); self.assertAlmostEqual(np.flatnonzero(red[50]).max(), 500 * procgun.TALL / .9, delta=3)
 
 
 class Fixture(unittest.TestCase):

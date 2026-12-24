@@ -35,6 +35,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.itemkit.fixture import field
+from tools.itemkit.procgun import part_name
 from tools.itemkit.publish import Tools
 
 REPO = Path(__file__).resolve().parents[2]
@@ -129,12 +130,14 @@ def views_table(views, guns=None):
 
 
 def blueprint(tag, part):
+    """A pistol that shows this part (53, or 'm_023' for a middle part) and hides the other two."""
+    slot, count = ('b', part) if isinstance(part, int) else (part[0], int(part[2:])); shown = [count if one == slot else 11 for one in 'bmt']
     number = lambda kind, value: {'type': kind, 'value': value}
     text = lambda value: number('cexolocstring', {'0': value})
     return {'__data_type': 'UTI ', 'AddCost': number('dword', 0), 'BaseItem': number('int', 61), 'Charges': number('byte', 0),
             'Cost': number('dword', 0), 'DescIdentified': number('cexolocstring', {}), 'Description': text('Private moving gun fixture.'),
-            'Identified': number('byte', 1), 'LocalizedName': text('Moving gun ' + tag), 'ModelPart1': number('byte', part),
-            'ModelPart2': number('byte', 11), 'ModelPart3': number('byte', 11), 'Plot': number('byte', 0), 'PropertiesList': number('list', []),
+            'Identified': number('byte', 1), 'LocalizedName': text('Moving gun ' + tag), 'ModelPart1': number('byte', shown[0]),
+            'ModelPart2': number('byte', shown[1]), 'ModelPart3': number('byte', shown[2]), 'Plot': number('byte', 0), 'PropertiesList': number('list', []),
             'StackSize': number('word', 1), 'Stolen': number('byte', 0), 'Tag': number('cexostring', tag), 'TemplateResRef': number('resref', tag)}
 
 
@@ -226,7 +229,7 @@ def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('out', type=Path); parser.add_argument('--gun', type=Path, required=True); parser.add_argument('--parts', type=lambda text: [int(part) for part in text.split(',')], required=True)
+    parser.add_argument('out', type=Path); parser.add_argument('--gun', type=Path, required=True); parser.add_argument('--parts', type=lambda text: [part_name(part) for part in text.split(',')], required=True)
     parser.add_argument('--template', type=Path, required=True); parser.add_argument('--packs', type=Path, required=True)
     parser.add_argument('--views', type=Path, required=True); parser.add_argument('--nwn-root', type=Path, required=True)
     parser.add_argument('--size', type=lambda text: tuple(int(v) for v in text.split('x')), default=(1280, 720)); parser.add_argument('--captures', default='captures'); parser.add_argument('--wait', type=float, default=0)

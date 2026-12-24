@@ -10,7 +10,7 @@ from tools.itemkit import procgun
 from tools.itemkit import traced_pistols as T
 
 REPO = Path(__file__).resolve().parents[2]
-SLIDES = {gun: d for gun, d in T.PISTOLS.items() if 'slide' in d}; WHEELS = {gun: d for gun, d in T.PISTOLS.items() if 'cylinder' in d}
+SLIDES = {gun: d for gun, d in T.PISTOLS.items() if 'slide' in d}; WHEELS = {gun: d for gun, d in T.PISTOLS.items() if 'cylinder' in d}; STILL = {gun: d for gun, d in T.PISTOLS.items() if 'areas' in d}
 
 
 def inside(points, x, y):
@@ -42,10 +42,10 @@ class Guns(unittest.TestCase):
         self.assertEqual(len({d['part'] for d in T.PISTOLS.values()}), len(T.PISTOLS))
         for gun, d in T.PISTOLS.items():
             self.assertEqual(items[d['item']]['blueprints'], [procgun.names(d['item'], d['part'])['blueprint']], gun)
-            self.assertTrue((REPO / f'srn_weapon/wbwsl_b_{d["part"]:03d}.mdl').is_file(), gun)
+            self.assertTrue((REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), gun)
 
     def test_the_moving_parts_fit_in_each_other(self):
-        self.assertEqual({*SLIDES, *WHEELS}, {*T.PISTOLS}); self.assertFalse({*SLIDES} & {*WHEELS})
+        self.assertEqual(sorted([*SLIDES, *WHEELS, *STILL]), sorted(T.PISTOLS), 'one kind each')
         for gun, d in SLIDES.items():
             k = d['length'] / 1900; slide, housing, body, grip = d['half']; travel = d.get('stroke', T.STROKE) / k; xs = [x for x, _ in d['slide']]
             self.assertGreater(slide, body, gun); self.assertTrue(12 <= grip <= 18, gun); self.assertEqual(bool(housing), 'housing' in d, gun)
@@ -67,10 +67,29 @@ class Guns(unittest.TestCase):
 
     def test_every_gun_fires_what_the_published_one_did(self):
         self.assertEqual({gun: d['fires'] for gun, d in SLIDES.items() if 'fires' in d}, {'tiffani': 'gas'})      # weapon wave 13
-        self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertTrue(all(d.get('fires', 'flash') in procgun.FIRES for d in T.PISTOLS.values()))
+        self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertEqual({gun: d['fires'] for gun, d in STILL.items() if 'fires' in d}, {'pulsar': 'shock', 'shocker': 'shock', 'sting': 'flash only', 'palm': 'flash only', 'fubuki': 'flash only'}); self.assertEqual({gun for gun, d in STILL.items() if d.get('clips') == 'fire_smg'}, {'ingram', 'mp5'})
+        self.assertTrue(all(d.get('fires', 'flash') in procgun.FIRES for d in T.PISTOLS.values()))
 
-    def test_a_revolvers_seat_is_its_grips_hump(self):
-        for gun, d in WHEELS.items(): self.assertTrue(T.SEAT[0] <= T.seat(d, None) <= T.SEAT[1], gun)
+    def test_what_moves_uncovers_the_chrome_and_hides_it_at_rest(self):
+        for gun, d in STILL.items():
+            k = d['length'] / 1900; travel = d['stroke'] / k; self.assertTrue(.005 < abs(d['stroke']) <= .036 and .12 < d['length'] < .45, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun)
+            moving = [[x for x, _ in points] for _, part, _, points, *_ in d['areas'] if part == 'slide'] + [[x for x, _ in rings] for part, _, rings, *_ in d.get('tubes', []) if part == 'slide']; self.assertTrue(moving, gun)
+            for (a, b), *_ in d['chrome']:
+                over = [xs for xs in moving if min(xs) - 130 <= a and b <= max(xs) + 20]; self.assertTrue(over, f'{gun}: nothing that moves covers the chrome at {a} to {b}')
+                self.assertTrue(any(max(xs) - travel < b if travel > 0 else min(xs) - travel > a for xs in over), f'{gun}: the chrome at {a} to {b} stays covered')
+            keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d.get('hollows', {})}, {*keys, 'body'}, gun)
+
+    def test_a_drawn_still_gun_is_cut_into_all_its_parts(self):
+        from PIL import Image, ImageDraw
+        d = T.PISTOLS['ingram']; im = Image.new('1', (1900, 1118)); pen = ImageDraw.Draw(im)
+        for points in (*(points for _, _, _, points, *_ in d['areas']), d['guard'], d['grip'], [(240, 95), (950, 95), (950, 312), (240, 312)], [(930, 111), (1899, 111), (1899, 315), (930, 315)]): pen.polygon([tuple(p) for p in points], fill=1)
+        pen.rectangle([538, 337, 682, 436], fill=0); pen.polygon([tuple(p) for p in d['trigger']], fill=1); found, taken = T.trace('ingram', np.asarray(im))
+        self.assertEqual({key for key, *_ in d['areas']} | {'body', 'guard', 'trigger'}, set(found['plates'])); self.assertFalse(taken['body'][213, 1000:].any(), 'the silencer is a round piece'); self.assertTrue(taken['body'][110, 690], 'the strap lies over the body')
+        self.assertTrue(any(inside(hole, 690, 200) for hole in found['plates']['body']['holes']), 'a window behind the strap'); self.assertEqual(found['knobs'][0][-1], 'slide strap'); boxes = found['strips']; self.assertTrue(boxes)
+        for a, b, top, low in boxes: self.assertTrue(np.asarray(im)[top:low, a:b].mean() > .9)
+
+    def test_a_revolvers_and_a_still_guns_seat_is_the_pictures_tail(self):
+        for gun, d in (WHEELS | STILL).items(): self.assertTrue(T.SEAT[0] <= T.seat(d, None) <= T.SEAT[1], gun)
 
     def test_a_drawn_revolver_is_cut_into_all_its_parts(self):
         d = T.PISTOLS['asp']; area = np.zeros((1443, 1900), bool); area[40:560, 300:1870] = True; area[480:1440, 10:640] = True; area[560:900, 700:1330] = True; area[600:880, 780:1210] = False; area[600:860, 860:940] = True

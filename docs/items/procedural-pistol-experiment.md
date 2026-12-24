@@ -217,6 +217,23 @@ after each shot instead of adding up turns over a clip.
 - `root` is the part of the hammer that the frame hides, down to its pin; without it a cocked hammer floats.
 - Where the picture lights one land more than the next, a `face` with a 1 or -1 mirrors half of it, or a line shows between the sixths.
 
+### Guns whose housing stands still
+
+A gun with `areas` in `traced_pistols.py` has no slide with a barrel under it: machine pistols, a pump shotgun, tasers,
+bundled barrels. `traced_pistols.standing` cuts the picture into its `areas`, each a plate of its own thickness on the
+`frame` or on the part that moves (`slide`), and what is left is the `body`. `procgun_traced.housed` builds them.
+
+- What moves: the cocking strap (Ingram), the bolt in its window (MP-5, Scorpion), the pump and the bolt (Roomsweeper),
+  the rear slide (Palm Pistol), the barrel sleeves (Sting, Fubuki). A negative `stroke` moves forward: the tasers' noses.
+- `hollows` make room for a moving part, `windows` open the body behind one that lies `over` it, and `chrome` is what it
+  uncovers. A hollow under a `slope` needs its corners cut as far as the slope goes in, or it comes through the side.
+- A pair of half thicknesses makes two side plates, for a wire stock on both sides. `whole` keeps such a wire in one
+  piece where it passes the barrel.
+- What the grip's outline misses goes to the grip; as part of the body it stood beside the grip as thin fins.
+- `'fires': 'shock'` is the published tasers' lightning. `'case': 'shotgun'` throws `srn_shell_sg`, a red hull with a brass
+  head. `'clips': 'fire_smg'` gives the machine pistols' clips, and a part like `'m_023'` is a middle part.
+- A picture more than .79 times as high as long (Sting) is drawn smaller on its texture, to leave the plain squares free.
+
 ## Moving slides on existing pistols
 
 The motion half carries over as it is: `procgun.key_nodes` needs only the parts' nodes and pivots. The geometry half is

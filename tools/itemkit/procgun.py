@@ -33,9 +33,24 @@ MOVING = ('slide', 'barrel', 'hammer', 'trigger')
 DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull': 16., 'barrelDrop': 1.6, 'barrelBack': .004,
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
 CASE = 'srn_shell_pst'                                          # the thrown model; its picture has the same name
+CASES = {'pistol': CASE, 'shotgun': 'srn_shell_sg'}             # what a gun's design may throw: a brass case, or a shotgun's red hull with a brass head
+HULL = .0095, .054                                              # that hull's radius and length in metres; the pistol's take the first gun's
 CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
-FIRES = ('flash', 'flash only', 'gas')                          # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas
+FIRES = ('flash', 'flash only', 'gas', 'shock')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
+
+
+def resref(part):
+    """The model a pistol's part number stands for: 53 is the bottom part 053, 'm_023' the middle part 023 that machine pistols use."""
+    return f'wbwsl_b_{part:03d}' if isinstance(part, int) else f'wbwsl_{part}'
+
+
+def number(part): return part if isinstance(part, int) else int(part[2:])
+
+
+def part_name(text):
+    if not re.fullmatch(r'\d+|[bmt]_\d{3}', text): raise argparse.ArgumentTypeError(f'A part is a number or like m_023, not {text}')
+    return int(text) if text.isdigit() else text
 
 
 def native(points): return np.asarray(points, float) @ TURN.T + ORIGIN
@@ -55,7 +70,7 @@ def strokes(shots, length=1.):
         barrel += [(off, 0.), (off + .15 * (back - off), 1.), (home - .15 * (home - dwell), 1.), (home, 0.)]
         hammer += [(t - .0135, 'cocked'), (t - .0065, 'fallen'), (back, 'down'), (home, 'cocked')]
     trigger = [(0., 0.)]
-    if shots: trigger += [(max(.001, shots[0] - .12), 0.), (shots[0] - .02, 1.), (shots[-1] + .10, 1.), (min(length - .001, shots[-1] + .22), 0.)]
+    if shots: trigger += [(max(.001, shots[0] - .12), 0.), (shots[0] - .02, 1.), (min(length - .021, shots[-1] + .10), 1.), (min(length - .001, shots[-1] + .22), 0.)]
     return [keys + [(length, keys[-1][1])] for keys in (slide, barrel, hammer, trigger)]
 
 
@@ -170,20 +185,22 @@ def case_mesh(radius, length, sides=10):
     return p, np.where(side[..., None] & (length_ > 1e-9), outward * round_ / np.maximum(length_, 1e-9), n), np.array(u)
 
 
-def case_picture(size=128):
+def case_picture(size=128, hull=False):
+    """The case's picture; with `hull`, the wall over the brass head's rim is a shotgun cartridge's red plastic."""
     from PIL import Image
     y, x = np.mgrid[0:size, 0:size] / size; v = 1 - y; rng = np.random.default_rng(7)
     turn = .5 + .5 * np.cos(2 * np.pi * (x * 2 - .15)); metal = .78 + .30 * turn ** 3 + rng.normal(0, .015, x.shape)          # two soft streaks of light round the wall
     metal = np.where((v > .565) & (v < .645), metal * .55, metal); metal = np.where(v > .915, metal * .82, metal); metal = np.where(v > .97, .10, metal)
     away = np.hypot(x - .25, v - .25); face = .92 + .10 * (x - .25) / .25; face = np.where(away > .205, face * .75, face); face = np.where((away > .085) & (away < .098), .45, face); face = np.where(away < .03, .35, face)
     metal = np.where(v < .5, np.where(x < .5, face, .10), metal)
-    return Image.fromarray((np.clip(metal, 0, 1.1)[..., None] * (214, 164, 84)).clip(0, 255).astype(np.uint8))
+    colour = np.where((v > .72)[..., None], (176, 34, 28), (214, 164, 84)) if hull else np.array((214, 164, 84))
+    return Image.fromarray((np.clip(metal, 0, 1.1)[..., None] * colour).clip(0, 255).astype(np.uint8))
 
 
-def case_model(radius, length):
+def case_model(radius, length, name=CASE):
     p, n, u = case_mesh(radius, length)
-    return (f'newmodel {CASE}\nsetsupermodel {CASE} NULL\nclassification Item\nsetanimationscale 1\nbeginmodelgeom {CASE}\nnode dummy {CASE}\n  parent NULL\nendnode\n'
-            + mesh_node('shell', CASE, p, n, u, CASE) + f'endmodelgeom {CASE}\n\ndonemodel {CASE}\n')
+    return (f'newmodel {name}\nsetsupermodel {name} NULL\nclassification Item\nsetanimationscale 1\nbeginmodelgeom {name}\nnode dummy {name}\n  parent NULL\nendnode\n'
+            + mesh_node('shell', name, p, n, u, name) + f'endmodelgeom {name}\n\ndonemodel {name}\n')
 
 
 def aimed(towards):
@@ -200,7 +217,7 @@ CASE_FIELDS = {'chunkName': CASE, 'sizeStart': 1.0, 'sizeEnd': 1.0, 'velocity': 
 
 def case_emitter(block, d, **changes):
     """The old casing emitter throwing the case model instead of a sprite, out of the open port: right, up, a little back."""
-    fields = {**CASE_FIELDS, 'position': ' '.join(f'{v:.5f}' for v in native((.002, d.get('casePort', -.004), d['boreZ'] + .003))), 'orientation': aimed(direction((1., -.30, .75))), **changes}
+    case = CASES[d.get('case', 'pistol')]; fields = {**CASE_FIELDS, 'chunkName': case, 'texture': case, 'position': ' '.join(f'{v:.5f}' for v in native((.002, d.get('casePort', -.004), d['boreZ'] + .003))), 'orientation': aimed(direction((1., -.30, .75))), **changes}
     return dressed(block, fields)
 
 
@@ -226,6 +243,17 @@ def gas(flash, tip):
     return made
 
 
+def shock(made):
+    """The flash as the tasers' lightning, which jumps over the contacts: the numbers are those of the two published tasers (weapon
+    waves 1 and 13); the stock sheet holds 4 x 4 pictures."""
+    colours = '1 1 1', '0.55 0.8 1', '0.35 0.6 1'; out = {}
+    for i, name in enumerate(sorted(n for n in made if n != 'srn_casing')):
+        size = (.34, .30, .26, .22)[i % 4]; frame = (1, 13, 4, 8, 9, 5, 15, 3, 1)[i]
+        out[name] = dressed(made[name], {'texture': 'fxpa_elect', 'xgrid': 4, 'ygrid': 4, 'fps': 1, 'random': 0, 'frameStart': frame, 'frameEnd': frame, 'colorStart': colours[i % 3], 'colorEnd': colours[(i + 1) % 3], 'alphaStart': 1, 'alphaEnd': 0,
+                                         'lifeExp': .35, 'sizeStart': size, 'sizeEnd': round(.6 * size, 3), 'sizeStart_y': size, 'sizeEnd_y': round(.6 * size, 3)})
+    return out
+
+
 def effects(d, root, old, **case):
     from . import firearm_fx_pilot as fx
     read = lambda source: fx.emitter_blocks((Path(old) / source[0]).read_text(encoding='cp1252'), source[1])
@@ -235,6 +263,7 @@ def effects(d, root, old, **case):
     fires = d.get('fires', 'flash')
     if fires not in FIRES: raise ValueError(f'A gun fires one of {FIRES}, not {fires}')
     if fires == 'gas': made = gas(made['srn_flash01'], tip)
+    if fires == 'shock': made = shock(made)
     if fires != 'flash': made.pop('srn_casing', None)
     lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
     for name, block in made.items():      # the old flash is strung along -z; the bore sits nose-up
@@ -246,7 +275,7 @@ def effects(d, root, old, **case):
 def model(baked, d, part, bitmap, old, **case):
     """The whole gun as ASCII: static frame, moving nodes, bright chamber, shadow, emitters, and a clip for every name it may be asked."""
     from . import firearm_fx_pilot as fx
-    root = f'wbwsl_b_{part:03d}'; data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
+    root = resref(part); data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
     moving = [name for name in (*MOVING, 'cylinder') if f'{name}_p' in data]                         # a striker-fired design has no hammer
     for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
@@ -255,7 +284,7 @@ def model(baked, d, part, bitmap, old, **case):
     cast = native(boxes(d)); nodes += mesh_node('cast', root, cast, flat(cast), np.zeros((*cast.shape[:2], 2)), 'NULL', shadow=1, render=0)
     text = f'newmodel {root}\nsetsupermodel {root} NULL\nclassification Character\nsetanimationscale 1\nbeginmodelgeom {root}\nnode dummy {root}\n  parent NULL\nendnode\n{nodes}endmodelgeom {root}\n\ndonemodel {root}\n'
     fx_nodes = effects(d, root, old, **case); muzzle, fx.muzzle = fx.muzzle, lambda _text: native((0, d['muzzle'], d['boreZ']))
-    try: text = fx.tagged_gun(text, 'fire_pst', 'replaced', True, fx.BURST_TIME, fx_nodes)
+    try: text = fx.tagged_gun(text, d.get('clips', 'fire_pst'), 'replaced', True, fx.BURST_TIME, fx_nodes)
     finally: fx.muzzle = muzzle
     keyed = lambda m: m[0].replace('doneanim', key_nodes(d, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
     text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', keyed, text)
@@ -309,19 +338,27 @@ def sheets(out, scale=10000):
         Image.merge('RGB', (*layers, Image.new('L', size))).save(out / f'sheet-{side}.png')
 
 
+TALL = .79
+
+
+def sheet_width(tall):
+    """How many times the gun's length the texture is wide."""
+    return max(1., tall / TALL)
+
+
 def skin(picture, mask, out, size=2048):
     """The catalogue picture as a traced gun's texture: its foreground from edge to edge, the outside filled with the
-    nearest inside colour, and five plain squares for what the picture does not show (procgun_traced.SWATCH)."""
+    nearest inside colour, and five plain squares for what the picture does not show (procgun_traced.SWATCH). A gun
+    more than TALL times as high as it is long is drawn smaller, so that it leaves the squares free."""
     from PIL import Image
     from scipy import ndimage
     picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
     tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
-    if tall > .80: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .80 its picture would cover the plain squares')
     solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
-    filled = Image.fromarray(filled).resize((size, round(size * filled.shape[0] / filled.shape[1])), Image.LANCZOS)
+    filled = Image.fromarray(filled).resize((round(size / sheet_width(tall)), round(size * tall / sheet_width(tall))), Image.LANCZOS)
     rng = np.random.default_rng(3); sheet = np.zeros((size, size, 3)); fifth = size // 5; grain = ndimage.gaussian_filter1d(rng.normal(0, 1, (size, size)), 9, axis=1) * 3
     for i, colour in enumerate(((20, 20, 22), (44, 45, 48), (128, 98, 52), (128, 74, 48), (142, 144, 148))): sheet[:, i * fifth:(i + 1) * fifth] = colour
     sheet = Image.fromarray((sheet * (1 + .12 * grain[..., None])).clip(0, 255).astype(np.uint8)); sheet.paste(filled, (0, 0)); Path(out).mkdir(parents=True, exist_ok=True); sheet.save(Path(out) / 'diffuse.png'); return sheet
@@ -333,14 +370,15 @@ def icon(render, out, part, size=(32, 64), turn=24):
     image = Image.open(render).convert('RGBA').convert('RGBa').rotate(turn, expand=True, resample=Image.BICUBIC).convert('RGBA'); image = image.crop(image.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
     k = min((size[0] - 2) / image.width, (size[1] - 2) / image.height); image = image.convert('RGBa').resize((round(image.width * k), round(image.height * k)), Image.LANCZOS).convert('RGBA')
     alpha = image.getchannel('A'); image = ImageEnhance.Brightness(image.convert('RGB')).enhance(1.35); image.putalpha(alpha)
-    canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); Path(out).mkdir(parents=True, exist_ok=True); canvas.save(Path(out) / f'iwbwsl_b_{part:03d}.tga'); return canvas
+    canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); Path(out).mkdir(parents=True, exist_ok=True); canvas.save(Path(out) / f'i{resref(part)}.tga'); return canvas
 
 
 def names(item, part):
     """The published names of a catalogue item at this part number, as itemkit's other firearms have them."""
     found = re.fullmatch(r'sr4-[a-z0-9-]+-([0-9a-f]{10})', item)
-    if not found: raise ValueError(f'Not a catalogue item id: {item}')
-    prefix = 'sr' + found[1][:8]; return {'blueprint': f'{prefix}_{part % 10}', 'texture': f'{prefix}_{part:03d}', 'hak': f'{prefix}h'}
+    if not found and item != 'ingram-smartgun-x': raise ValueError(f'Not a catalogue item id: {item}')
+    prefix = 'sr' + (found[1][:8] if found else 'e9a211be'); part = number(part)      # the first published gun has an older kind of id
+    return {'blueprint': f'{prefix}_{part % 10}', 'texture': f'{prefix}_{part:03d}', 'hak': f'{prefix}h'}
 
 
 def package(resources, out, part, item, title):
@@ -348,39 +386,40 @@ def package(resources, out, part, item, title):
     import hashlib, shutil, tempfile
     from .moving_gun_fixture import blueprint
     from .publish import REPO, Tools
-    name = names(item, part); model = f'wbwsl_b_{part:03d}'; native_dir = Path(out).resolve() / 'native'
+    name = names(item, part); model = resref(part); native_dir = Path(out).resolve() / 'native'
     expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga'}; shown = Path(resources) / f'{model}.mdl'; body = shown.read_bytes() if shown.is_file() else b''
     if CHROME.encode() in body: expected.add(f'{CHROME}.tga')
-    if CASE.encode() in body: expected |= {f'{CASE}.mdl', f'{CASE}.tga'}      # not every gun throws cases
+    thrown = [case for case in CASES.values() if case.encode() in body]; expected |= {f'{case}.{kind}' for case in thrown for kind in ('mdl', 'tga')}      # not every gun throws cases
     found = {p.name for p in Path(resources).iterdir()}
     if found != expected: raise ValueError(f'The package holds exactly {sorted(expected)}, not {sorted(found)}')
     if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')
-    if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE) if f'{one}.mdl' in expected): raise ValueError('The models are not compiled')
+    if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, *thrown)): raise ValueError('The models are not compiled')
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
-    for shared in (f'{CASE}.mdl', f'{CASE}.tga'):       # every gun uses the published case; the compiler does not write the same bytes twice
+    for shared in (f'{case}.{kind}' for case in thrown for kind in ('mdl', 'tga')):       # every gun uses the published case; the compiler does not write the same bytes twice
         if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
     item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title} pistol.'}
     with tempfile.TemporaryDirectory() as work:
         shipped = REPO / 'srn_weapon' / f'{name["blueprint"]}.uti'       # a published gun is recreated under its own blueprint, byte for byte
         if shipped.is_file():
             shutil.copyfile(shipped, held / shipped.name); item_blueprint = tools.to_json(shipped, work)
-            if item_blueprint['ModelPart1']['value'] != part: raise ValueError(f'{shipped.name} shows part {item_blueprint["ModelPart1"]["value"]}, not {part}')
+            slot = {'b': 1, 'm': 2, 't': 3}[model[6]]; shows = item_blueprint[f'ModelPart{slot}']['value']
+            if shows != number(part): raise ValueError(f'{shipped.name} shows part {shows}, not {part}')
         else: tools.to_gff(item_blueprint, held / f'{name["blueprint"]}.uti', work)
         if tools.to_json(held / f'{name["blueprint"]}.uti', work) != item_blueprint: raise ValueError('The blueprint did not read back as written')
     hak = native_dir / f'{name["hak"]}.hak'; tools.run('erf', '-c', '-e', 'HAK', '-f', hak, held)
     record = {'schemaVersion': 1, 'route': 'procedural (tools/itemkit/procgun.py)', 'item': item, 'baseItem': 61, 'hak': {'path': str(hak), 'sha256': hashlib.sha256(hak.read_bytes()).hexdigest()},
-              'identity': {'blueprint': name['blueprint'], 'displayName': title}, 'allocation': {'itemClass': 'wbwsl', 'slot': 'b', 'placeholders': [], 'resources': sorted(p.name for p in held.iterdir())}}
+              'identity': {'blueprint': name['blueprint'], 'displayName': title}, 'allocation': {'itemClass': 'wbwsl', 'slot': model[6], 'placeholders': [], 'resources': sorted(p.name for p in held.iterdir())}}
     (native_dir / 'native.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8'); return record
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0]); acts = parser.add_subparsers(dest='action', required=True)
     acts.add_parser('sheets').add_argument('out', type=Path)
-    one = acts.add_parser('model'); one.add_argument('baked', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=int, required=True)
+    one = acts.add_parser('model'); one.add_argument('baked', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=part_name, required=True)
     one.add_argument('--name', required=True); one.add_argument('--old', type=Path, required=True); one.add_argument('--design', type=Path); one.add_argument('--case', type=json.loads, default={})
     one = acts.add_parser('skin'); one.add_argument('picture', type=Path); one.add_argument('mask', type=Path); one.add_argument('out', type=Path)
-    one = acts.add_parser('icon'); one.add_argument('render', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=int, required=True)
-    one = acts.add_parser('package'); one.add_argument('resources', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=int, required=True)
+    one = acts.add_parser('icon'); one.add_argument('render', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=part_name, required=True)
+    one = acts.add_parser('package'); one.add_argument('resources', type=Path); one.add_argument('out', type=Path); one.add_argument('--part', type=part_name, required=True)
     one.add_argument('--item', required=True); one.add_argument('--title', required=True)
     a = parser.parse_args(argv)
     if a.action == 'sheets': sheets(a.out)
@@ -390,8 +429,9 @@ def main(argv=None):
     else:
         from PIL import Image
         d = {**DESIGN, **(json.loads(a.design.read_text(encoding='utf-8')) if a.design else {})}; a.out.mkdir(parents=True, exist_ok=True)
-        text = model(a.baked, d, a.part, a.name, a.old, **a.case); (a.out / f'wbwsl_b_{a.part:03d}.mdl').write_bytes(text.encode('ascii'))
-        if CASE in text: (a.out / f'{CASE}.mdl').write_bytes(case_model(d['boreRadius'], .029).encode('ascii')); case_picture().save(a.out / f'{CASE}.tga')
+        text = model(a.baked, d, a.part, a.name, a.old, **a.case); (a.out / f'{resref(a.part)}.mdl').write_bytes(text.encode('ascii'))
+        for kind, case in CASES.items():
+            if case in text: (a.out / f'{case}.mdl').write_bytes(case_model(*(HULL if kind == 'shotgun' else (d['boreRadius'], .029)), case).encode('ascii')); case_picture(hull=kind == 'shotgun').save(a.out / f'{case}.tga')
         if d.get('chrome'): chrome_picture().save(a.out / f'{CHROME}.tga')
         Image.open(a.baked / 'diffuse.png').convert('RGB').save(a.out / f'{a.name}.tga')
         data = np.load(a.baked / 'parts.npz')
