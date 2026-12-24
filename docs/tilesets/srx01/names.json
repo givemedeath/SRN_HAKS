@@ -2271,7 +2271,7 @@
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 17
+    "blueprints": 20
    },
    {
     "name": "Rubble and Trash",
@@ -2291,11 +2291,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 80
+    "blueprints": 83
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 208
+    "blueprints": 209
    }
   ],
   "blueprints": [
@@ -5695,6 +5695,41 @@
     "resref": "ek_bk_dfstatue",
     "name": "Draco Foundation, Dragon Statuette",
     "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cacargoj",
+    "name": "Centennial Airport, Cargo Jet",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_cajet",
+    "name": "Centennial Airport, Executive Jet",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_catilt",
+    "name": "Centennial Airport, Cargo Tiltwing",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_appod",
+    "name": "Apex Plasmids, Containment Pod",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dfbamboo",
+    "name": "Draco Foundation, Bamboo Plant",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_gwplant",
+    "name": "Ghostwalker Compound, Planter with Conifer",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_ktagave",
+    "name": "Koshari Trading House, Planter with Agave",
+    "to": "Shadowrun City > Building Parts"
    }
   ]
  },

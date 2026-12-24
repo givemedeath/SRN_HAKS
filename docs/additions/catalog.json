@@ -10000,6 +10000,96 @@
    "added": "2026-12-24",
    "blueprint": "ek_bk_dfstatue",
    "category": 218
+  },
+  {
+   "row": 23437,
+   "model": "ek_bk_cacargoj",
+   "label": "[envkit]Centennial Airport, Cargo Jet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Aircraft, a containment pod and plants built in code",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_cacargoj",
+   "category": 212
+  },
+  {
+   "row": 23438,
+   "model": "ek_bk_cajet",
+   "label": "[envkit]Centennial Airport, Executive Jet",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Aircraft, a containment pod and plants built in code",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_cajet",
+   "category": 212
+  },
+  {
+   "row": 23439,
+   "model": "ek_bk_catilt",
+   "label": "[envkit]Centennial Airport, Cargo Tiltwing",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Aircraft, a containment pod and plants built in code",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_catilt",
+   "category": 212
+  },
+  {
+   "row": 23440,
+   "model": "ek_bk_appod",
+   "label": "[envkit]Apex Plasmids, Containment Pod",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_appod",
+    "out": "ek_bk_appod_o",
+    "glow": "ek_bk_appod_i"
+   },
+   "cast": "ek_bk_appod_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Aircraft, a containment pod and plants built in code",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_appod",
+   "category": 218
+  },
+  {
+   "row": 23441,
+   "model": "ek_bk_dfbamboo",
+   "label": "[envkit]Draco Foundation, Bamboo Plant",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Aircraft, a containment pod and plants built in code",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_dfbamboo",
+   "category": 217
+  },
+  {
+   "row": 23442,
+   "model": "ek_bk_gwplant",
+   "label": "[envkit]Ghostwalker Compound, Planter with Conifer",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Aircraft, a containment pod and plants built in code",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_gwplant",
+   "category": 217
+  },
+  {
+   "row": 23443,
+   "model": "ek_bk_ktagave",
+   "label": "[envkit]Koshari Trading House, Planter with Agave",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Aircraft, a containment pod and plants built in code",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_ktagave",
+   "category": 217
   }
  ],
  "tileGroups": [

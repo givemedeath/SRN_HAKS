@@ -14498,7 +14498,7 @@
   "ek_bk_appod": {
    "source": "built/apex-plasmids--containment-pod",
    "height": 2.74,
-   "colour": 1024,
+   "colour": 2048,
    "square": false,
    "glass": [
     {

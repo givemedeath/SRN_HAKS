@@ -540,6 +540,10 @@ a placeable (`…x`). What they taught:
     shaped by `widths`; a fir's branch or a flowering stem is a picture cut out of the front drawing. Lay each branch twice,
     the second rolled by `turn`, or it is a line when seen from its edge. The cut must lie on its picture to the pixel: the
     drawing has a margin round it that the cut has too.
+  - **People are a `figure`, never turned solids** (user, 2026-12-24, on the containment pod's sleeper: "doesn't look very
+    realistic"). A figure is a finished body in `tools/envkit/sets/figures` (`shapes.figure_file` writes one). The sleeper is the
+    pack's own Human body and a library head fused into one skin, bent at the joints and dressed in paint. A person the kit
+    holds already is used again: state another `at` and `tall`. Judge a figure by its face from near, not by the prop from afar.
   - `envkit lengthen` draws out plain boxes only.
   - The converter turns a model to its smallest footprint. An outline whose smallest box is not square to the prop (a
     triangle, five sides) states `"square": false` in the game set, and in `measuredAt` where it has one.

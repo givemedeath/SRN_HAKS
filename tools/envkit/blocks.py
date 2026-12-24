@@ -120,7 +120,7 @@ def faces(spec):
     length, depth, height = spec['size']; found = []
     for index, block in enumerate(spec['blocks']):
         if shapes.shaped(block):
-            fine = PAINTED if 'paint' in block and not {'pipe', 'leaves'} & set(block) else 1
+            fine = PAINTED if 'paint' in block and not shapes.OWN & set(block) else 1
             found += [(index, way, (extent[0] * fine, extent[1] * fine)) for way, extent in shapes.patches(spec, block).items()]
             continue
         left, top, right, bottom = block['front']; near, far = block['depth']
@@ -283,10 +283,10 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
         around = None
         if (index, 'round') in spots:
             _, _, wide, high = spots[(index, 'round')]
-            picture, opened, past = (shapes.leaf if 'leaves' in block else shapes.along if 'pipe' in block else shapes.wrap)(spec, block, drawings, wide, high)
+            picture, opened, past = (shapes.likeness if 'figure' in block else shapes.leaf if 'leaves' in block else shapes.along if 'pipe' in block else shapes.wrap)(spec, block, drawings, wide, high)
             require(past <= BACKGROUND, f"{name}: block {index} lies {past:.0%} on the front elevation's ground; move it onto the prop")
             lay(index, 'round', picture, opened); around = picture
-        if 'pipe' in block or 'leaves' in block:
+        if shapes.OWN & set(block):
             return
         left, top, right, bottom = block['front']; near, far = block['depth']; front_size = [max(2, int((right - left) * length * scale)), max(2, int((bottom - top) * height * scale))]
 
@@ -328,7 +328,7 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
         if block.get('plain') == 'rear' and 'rear' not in pictures and (index, 'rear') in spots:
             _, _, wide, high = spots[(index, 'rear')]; lay(index, 'rear', _back(front, drawn, wide, high), np.zeros((high, wide), bool))
     for index, block in enumerate(spec['blocks']):
-        if 'paint' in block and not {'pipe', 'leaves'} & set(block):
+        if 'paint' in block and not shapes.OWN & set(block):
             painted_plain(index, block)
             continue
         if shapes.shaped(block):
@@ -382,7 +382,7 @@ def mirrored(spec):
     """Whether a prop's back is its front mirrored: it stands free and states neither a rear elevation nor a block's
     own rear. Lettering then reads backwards from behind and a screen shows on the back (HORIZON behind its billboard,
     BAY 2 behind its dock door; review, 2026-12-16), so `built` names such a prop when it builds one."""
-    flat = [block for block in spec['blocks'] if not {'pipe', 'paint'} & set(block) and block.get('round', 'across') == 'across']  # what stands round reads alike from every side
+    flat = [block for block in spec['blocks'] if not {'paint', *shapes.OWN} & set(block) and block.get('round', 'across') == 'across']  # what stands round reads alike from every side
     return bool(flat) and 'rear' not in spec and not spec.get('hung') and not any(block.get('plain') or block.get('rear') for block in flat)
 
 
@@ -418,7 +418,7 @@ def loose(spec):
         block = spec['blocks'][j]; found = found[((found >= low[j]) & (found <= high[j])).all(1)]
         if not shapes.shaped(block) or not len(found):
             return bool(len(found))
-        if {'pipe', 'outline', 'rings', 'leaves'} & set(block):
+        if {'outline', 'rings', *shapes.OWN} & set(block):
             return False
         if j not in full:
             full[j] = ConvexHull(parts[j][2]).equations
@@ -473,7 +473,7 @@ def check(name, spec):
             f'{name}: apart lists one block of each part that hangs on purpose, joined to nothing, by its place in blocks')
     number = lambda one: type(one) in (int, float)
     for index, block in enumerate(blocks):
-        if isinstance(block, dict) and ('pipe' in block or 'leaves' in block):
+        if isinstance(block, dict) and shapes.OWN & set(block):
             shapes.check(name, index, spec, block)
             continue
         require(isinstance(block, dict) and {'front', 'depth'} <= set(block) <= {'front', 'depth', 'plain', 'rear', 'outline', 'taper', 'round', 'rings', 'sides', 'paint'} and block.get('rear', 'same') == 'same' and not ('rear' in block and 'plain' in block) and (type(block.get('plain', False)) is bool or block['plain'] == 'rear') and isinstance(block['front'], list) and len(block['front']) == 4 and all(map(number, block['front']))
@@ -504,6 +504,7 @@ def build(name, spec, references, output):
     # Within the prop's outline only: a cut-out picture's own ground under a box's edge is no gap, and is filled as `maps` fills any ground (review, 2026-12-17).
     alphas = {key: Image.fromarray(np.where(local.subject(pictures[key]), np.asarray(alpha), 255).astype(np.uint8), 'L') for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}
     holes = {key: alpha for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}; pale = []; adrift = loose(spec)
+    figures = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for named in sorted({block['figure'] for block in spec['blocks'] if 'figure' in block}) for path in (shapes.FIGURES / f'{named}.npz', shapes.FIGURES / f'{named}.png')}
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', *mesh(spec))
         for kind, picture in maps(spec, pictures, name, holes, pale).items():
@@ -511,6 +512,7 @@ def build(name, spec, references, output):
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{kind}.png')
         record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec, 'height': stands(spec)[0], **({'open': sorted(holes)} if holes else {}), **({'white': dict(pale)} if pale else {}), **({'loose': adrift} if adrift else {}),
                   'referenceSha256': {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in sources.items()},
+                  **({'figureSha256': figures} if figures else {}),
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
         (folder / 'built.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
     return record

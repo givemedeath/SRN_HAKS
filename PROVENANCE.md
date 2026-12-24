@@ -4201,13 +4201,16 @@ appended to `srn_2da/placeables.2da` and a blueprint offered through `srn_placea
 `ek_bk_*`; operator, 2026-12-24: "try to build the rest in code"). No existing row changes.
 
 Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
-`tools/envkit/sets/blocks-built.json`), and all their paint is drawn in code after the sheets: no picture model, no
-Meshy task and no outside source had a part in them. Maps are 2048 pixels on the aircraft and 1024 on the rest.
+`tools/envkit/sets/blocks-built.json`), and their paint is drawn in code after the sheets, without a picture model or a
+Meshy task. One part is not new: the pod's sleeper (`tools/envkit/sets/figures/sleeper`) is made in code out of models this
+repository publishes already, the Human male body (`srn_body/pmh0_*001`, the c8 bodies) and the head `srn_head/pmh0_head090`,
+whose origins are recorded with them; they are fused, posed, reduced and dressed anew. Maps are 2048 pixels on the aircraft
+and the pod and 1024 on the rest.
 
 - **Centennial Airport, Cargo Jet** (28 m long, 26.5 m across), **Executive Jet** (17 by 15.3 m) and **Cargo Tiltwing**
   (15.4 by 17.6 m): parked, their doors shut; they cannot be entered and do not move. They bear no airline's name. Each
   blocks at its body and at what of its wings and engines hangs under head height, so one walks under the rest.
-- **Apex Plasmids, Containment Pod** (2.74 m): a sleeper, modelled, hangs in a glass tube between two lit plates. Plates
-  and panels glow and it casts a green light.
+- **Apex Plasmids, Containment Pod** (2.74 m): a sleeper in a medical suit, with a breathing mask,
+  hangs in a glass tube between two lit plates. Plates and panels glow and it casts a green light.
 - **Draco Foundation, Bamboo Plant** (2.44 m), **Ghostwalker Compound, Planter with Conifer** (2.74 m) and **Koshari
   Trading House, Planter with Agave**: solid leaves and branches, not crossed pictures of a plant; they do not sway.

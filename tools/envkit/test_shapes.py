@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -224,6 +225,21 @@ class ShapesTests(unittest.TestCase):
         leaf = {'leaves': [[[0.5, 0.5, 0.1], [0.5, 0.5, 0.9]]], 'wide': 0.4, 'paint': [0, 0, 1, 1]}; hole = Image.new('L', (700, 700), 255); hole.paste(0, (350, 50, 650, 650))
         spec = prop(leaf); solid = blocks.maps(spec, {'front': stripes(RED)}, 'it', {'front': hole})['base_color']; x, y, wide, high = blocks.layout(spec)[0][(0, 'round')]
         self.assertEqual(solid.shape[2], 4); self.assertTrue((solid[y:y + high, x:x + wide // 2 - 2, 3] == 1).all()); self.assertTrue((solid[y:y + high, x + wide // 2 + 2:x + wide, 3] == 0).all())
+
+    def test_a_figure_keeps_its_own_shape_and_picture(self):
+        at = np.array([[1, 1, 0], [-1, 1, 0], [-1, -1, 0], [1, -1, 0], [0, 0, 4]], float) + [5, 7, 2]; sides = [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (0, 2, 1), (0, 3, 2)]
+        corners = at[np.array(sides)]; middle = at.mean(0)
+        square = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]); inward = (square * (corners.mean(1) - middle)).sum(1) < 0; corners[inward] = corners[inward][:, ::-1]
+        lit = np.repeat((corners.mean(1) - middle)[:, None], 3, 1); lit /= np.linalg.norm(lit, axis=2, keepdims=True); lit[3] *= -1  # one lit from behind is not to be turned inside out for it
+        uvs = np.tile([[0.0, 0.0], [0.5, 0.0], [0.5, 1.0]], (6, 1)); picture = Image.new('RGB', (64, 64), RED); picture.paste((0, 0, 255), (32, 0, 64, 64)); figure = {'figure': 'spike', 'at': [0.5, 0.9, 0.5], 'tall': 0.8, 'fine': 2}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(shapes, 'FIGURES', Path(folder)):
+            shapes.figure_file('spike', corners.reshape(-1, 3), lit.reshape(-1, 3), uvs, picture, folder); spec = prop(figure); blocks.check('it', spec); vertices, normals, where, faces = blocks.mesh(spec); a, b, c = (vertices[faces[:, corner]] for corner in range(3))
+            self.assertEqual((len(faces), blocks.stands(spec)), (6, (0.8, 0.1))); np.testing.assert_allclose([vertices.min(0), vertices.max(0)], [[-0.2, -0.2, 0.1], [0.2, 0.2, 0.9]], atol=1e-6)
+            way = np.cross(b - a, c - a); self.assertTrue(((way * (vertices[faces].mean(1) - vertices.mean(0))).sum(1) > 0).all()); self.assertTrue(((way * normals[faces].mean(1)).sum(1) > 0).all())
+            maps = blocks.maps(spec, {'front': stripes(GREEN)}, 'it')['base_color']; x, y = (where[faces].mean(1) * blocks.SIZE).astype(int).T; np.testing.assert_allclose(maps[y, x], np.tile(np.array(RED) / 255, (6, 1)), atol=0.02)  # its own picture, not the front elevation's
+            for block, told in (({**figure, 'figure': 'nobody'}, 'no figure'), ({**figure, 'figure': '../spike'}, 'no figure'), ({**figure, 'tall': 1.2}, 'reaches out'), ({**figure, 'fine': 9}, 'may state fine'), ({**figure, 'paint': [0, 0, 1, 1]}, 'a figure states')):
+                with self.subTest(told=told), self.assertRaisesRegex(ValueError, told):
+                    blocks.check('it', prop(block))
 
     def test_a_shape_that_cannot_be_built_is_refused(self):
         outline = lambda *points: {**WHOLE, 'outline': {'seen': 'front', 'points': [list(one) for one in points]}}; pipe = lambda *path, **keys: {'pipe': [list(one) for one in path], 'thick': 0.1, **keys}; level = ((0.1, 0.5, 0.5), (0.9, 0.5, 0.5))

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tools.envkit import blocks, convert
+from tools.envkit import blocks, convert, shapes
 
 
 def frame(path, size=(700, 1100), box=(50, 50, 650, 1050), posts=120, lintel=150):
@@ -315,7 +315,7 @@ class BlocksTests(unittest.TestCase):
                     along, back, down = zip(*block['pipe']); half = block['thick'] / 2
                     span = (min(along) * wide - half, max(along) * wide + half, min(down) - half, max(down) + half); foot = (1 - max(back)) * high
                 else:
-                    left, _, right, bottom = block['front']; span = (left * wide, right * wide, *block['depth']); foot = (1 - bottom) * high
+                    left, _, right, bottom, near, far = shapes.bounds(spec['size'], block); span = (left * wide, right * wide, near, far); foot = (1 - bottom) * high
                 every.append(span); low += [span] * (foot < convert.OVERHEAD)
             edges = lambda spans: np.array([-min(s[0] for s in spans), max(s[1] for s in spans), -min(s[2] for s in spans), max(s[3] for s in spans)])
             return float((edges(every) - edges(low)).max())
