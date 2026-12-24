@@ -4214,3 +4214,26 @@ and the pod and 1024 on the rest.
   hangs in a glass tube between two lit plates. Plates and panels glow and it casts a green light.
 - **Draco Foundation, Bamboo Plant** (2.44 m), **Ghostwalker Compound, Planter with Conifer** (2.74 m) and **Koshari
   Trading House, Planter with Agave**: solid leaves and branches, not crossed pictures of a plant; they do not sway.
+
+## Council Hall props built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+Thirty-five props of the Council of Denver's administration hall (`tools/envkit/sets/council-hall.json`, sheet 62), rows
+23444-23478, appended to `srn_2da/placeables.2da` and a blueprint each offered through `srn_placeable` (`ek_bk_ch*`; the user
+lifted the kit's hold on 2026-12-24: "Start Council Hall"). No existing row changes.
+
+Origin: the shapes are original work, built in code (`envkit built`, `tools/envkit/sets/blocks-built.json`), and all their
+paint is drawn in code after the sheet: no picture model, no Meshy task and no outside source had a part in them. The
+Council's emblem, a mountain in a laurel, is drawn in code too; the lettering is set in Bahnschrift, a font of Windows, and only
+its picture is shipped. The flags of the United States and of Colorado are drawn from their public patterns. The ready-made
+models once offered for this sheet were not used. Maps are 1024 pixels.
+
+- **Outdoors:** Entry Canopy (7.4 m, walked under, its ceiling and posts lit, casts a warm light), Facade Sign, Crest
+  Plaque, Round Seal, Facade Light and Civic Lamp Post (both cast a warm light), Lit Planter, Council, US and Colorado
+  Flagpoles (6.6 m; the flags do not move), Drop-Off Marker, Folding Barricade, Pavement Seal (laid underfoot), Direction
+  Sign, Site Map Board, Emergency Call Box, Banner Bracket.
+- **Banners:** CAS, UCAS, PCC and Sioux Nation, each as a Hanging Banner for a wall and as a Banner Stand.
+- **Indoors:** Reception Desk, Chamber Desk, Speaker Podium, Wall Screen, Lobby Directory, Overhead Sign, Side Table with
+  Lamp (casts a warm light), Records Shelving, Records Boxes, Translation Console.
+
+Twelve more props of the sheet repeat ones the packs hold and name those instead: a guard booth, a kiosk, an awning, a
+loading door, a speaker, a roof beacon, a wall floodlight, a second bracket and four desks.

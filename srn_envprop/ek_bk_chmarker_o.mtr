@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_chmarker
+texture1 ek_bk_chmarker_n
+texture2 ek_bk_chmarker_s
+texture3 ek_bk_chmarker_r
+texture4 null
+texture5 null
