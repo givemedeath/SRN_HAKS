@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tools.envkit import blocks
+from tools.envkit import blocks, convert
 
 
 def frame(path, size=(700, 1100), box=(50, 50, 650, 1050), posts=120, lintel=150):
@@ -253,6 +253,27 @@ class BlocksTests(unittest.TestCase):
             spans = [(min(y for _, y in shape), max(y for _, y in shape), max(x for x, _ in shape) - min(x for x, _ in shape)) for shape in models[key]['blocks']]
             front = max(low for low, _, _ in spans)  # the counter's inner edge
             self.assertTrue(any(front - high >= 0.9 for _, high, wide in spans if wide < 0.5), key)
+
+    def test_no_shipped_prop_blocks_the_ground_under_its_overhang(self):
+        # Review, 2026-12-23: a guard tower's balcony, four metres up, shut 0.7 m of open ground all round its shaft. What
+        # stands out over a walker's head by half a metre or more says `walkUnder`, or states its `blocks`.
+        sets = Path(blocks.__file__).with_name('sets'); props = json.loads((sets / 'blocks-built.json').read_text(encoding='utf-8'))['props']
+        def out(spec):
+            wide, deep, high = spec['size']; every, low = [], []
+            for block in spec['blocks']:
+                if 'pipe' in block:
+                    along, back, down = zip(*block['pipe']); half = block['thick'] / 2
+                    span = (min(along) * wide - half, max(along) * wide + half, min(down) - half, max(down) + half); foot = (1 - max(back)) * high
+                else:
+                    left, _, right, bottom = block['front']; span = (left * wide, right * wide, *block['depth']); foot = (1 - bottom) * high
+                every.append(span); low += [span] * (foot < convert.OVERHEAD)
+            edges = lambda spans: np.array([-min(s[0] for s in spans), max(s[1] for s in spans), -min(s[2] for s in spans), max(s[3] for s in spans)])
+            return float((edges(every) - edges(low)).max())
+        self.assertGreater(out({'size': [4.0, 4.0, 5.0], 'blocks': [{'front': [0.25, 0.2, 0.75, 1.0], 'depth': [1.0, 3.0]}, {'front': [0.0, 0.0, 1.0, 0.2], 'depth': [0.0, 4.0]}]}), 0.9)
+        for name, model in json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models'].items():
+            spec = props[model['source'].split('/', 1)[1]]
+            if spec['shape'] == 'blocks' and not any(key in model for key in ('walkUnder', 'blocks', 'lift', 'underfoot')):
+                self.assertLess(out(spec), 0.5, name)
 
     def test_a_prop_is_as_high_as_its_boxes_and_a_hung_one_has_an_underside(self):
         self.assertEqual(blocks.stands(SPEC), (2.0, 0.0))

@@ -28,7 +28,8 @@ over the darker neck and the step moved to the collar.
 
 Six private tours on 2026-12-23 showed 17 heads on the Human, Orc and Dwarf male and the Human, Elf and Troll female Fit
 bodies (the Human male tour stopped at its time limit after two heads). Face, neck and chest have one tone and the slit at
-the nape is gone. The Large bodies share the same neck textures and were not toured.
+the nape is gone. The Large bodies share the same neck textures; a second
+check on 2026-12-23 toured them for all five races and both sexes, and face, neck and chest match there too.
 
 ![Six heads before and after, three-quarter and rear](neck-tone/client.jpg)
 
