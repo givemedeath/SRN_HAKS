@@ -2255,7 +2255,7 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 108
+    "blueprints": 109
    },
    {
     "name": "Lights",
@@ -2263,11 +2263,11 @@
    },
    {
     "name": "Security",
-    "blueprints": 35
+    "blueprints": 36
    },
    {
     "name": "Barriers, Fences and Gates",
-    "blueprints": 34
+    "blueprints": 36
    },
    {
     "name": "Vehicles and Rail",
@@ -2283,19 +2283,19 @@
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 44
+    "blueprints": 48
    },
    {
     "name": "Storage and Cargo",
-    "blueprints": 36
+    "blueprints": 37
    },
    {
     "name": "Building Parts",
-    "blueprints": 78
+    "blueprints": 79
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 191
+    "blueprints": 194
    }
   ],
   "blueprints": [
@@ -5460,6 +5460,71 @@
     "resref": "ek_bk_tbcache",
     "name": "T-Bird Hangar, Hidden Crate Cache",
     "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_bk_tbtank",
+    "name": "T-Bird Hangar, Bulk Fuel Tank",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_mlcage",
+    "name": "Mitsuhama Lab, Safety Cage",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_uspost",
+    "name": "Union Station, Sentry Box",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_ocvendor",
+    "name": "Olympics Complex, Ares Vendor Tent",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ocinfo",
+    "name": "Olympics Complex, Information Kiosk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_ocbarr",
+    "name": "Olympics Complex, Banner Barrier",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_ocbanner",
+    "name": "Olympics Complex, Sponsor Banners",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_uhhatch",
+    "name": "Utility Hub, Open Ladder Hatch",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_nncables",
+    "name": "NeoNET Hub, Cable Run",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_stcables",
+    "name": "Smuggling Tunnel, Cable Rack",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_rtlift",
+    "name": "RTG Station, Elevator and Stairs",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_tbramp",
+    "name": "T-Bird Hangar, Loading Ramp",
+    "to": "Shadowrun City > Storage and Cargo"
+   },
+   {
+    "resref": "ek_bk_sdstool",
+    "name": "Street Doc, Doctor's Stool",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]
  },

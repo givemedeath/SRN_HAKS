@@ -244,7 +244,7 @@ class BlocksTests(unittest.TestCase):
         # end wall starts a metre behind the counter, in the boxes and in what blocks a walker.
         sets = Path(blocks.__file__).with_name('sets'); props = json.loads((sets / 'blocks-built.json').read_text(encoding='utf-8'))['props']
         models = {model['source'].split('/', 1)[1]: model for model in json.loads((sets / 'blocks-game.json').read_text(encoding='utf-8'))['models'].values()}
-        alcoves = [key for key, spec in props.items() if spec['shape'] == 'blocks' and any(block.get('plain') is True and block['front'][3] == 1 for block in spec['blocks'])]  # a plain back wall down to the floor; the traffic wall's plain strip hides behind its monitors
+        alcoves = [key for key, spec in props.items() if spec['shape'] == 'blocks' and any(block.get('plain') is True and block['front'][3] == 1 and block['front'][2] - block['front'][0] > 0.5 for block in spec['blocks'])]  # a plain back wall down to the floor; the traffic wall's plain strip hides behind its monitors, the cable run's foot plates are narrow
         self.assertGreaterEqual(len(alcoves), 11)
         for key in alcoves:
             counter = min(block['depth'][1] for block in props[key]['blocks'] if block['depth'][0] == 0 and block['front'][3] == 1)
