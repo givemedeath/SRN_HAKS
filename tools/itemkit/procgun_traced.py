@@ -340,7 +340,7 @@ def main():
         design = {'barrelPivot': (0., z), 'casePort': 0. if 'cylinder' in t.d else t.at(t.d.get('eject', 950), 0)[0] if 'areas' in t.d else t.at(min(x for x, _ in t.d['port']) - .2 * t.d['stroke'] if 'port' in t.d else t.d['gap'][0] - .4 * t.d['stroke'], 0)[0], 'boreRadius': t.d['caliber'], 'shadow': shadow(t)}
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
-        design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke') if key in t.d})
+        design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke', 'pumpClip') if key in t.d})
         if 'breech' in t.d: design['breech'] = t.at(t.d['breech'], 0)[0]
         (out / 'design.json').write_text(json.dumps({'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'boreZ': z, 'muzzle': y, 'chrome': chrome, **design}, indent=1), encoding='utf-8')
     else: (out / 'design.json').write_text(json.dumps({

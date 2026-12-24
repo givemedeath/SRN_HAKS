@@ -382,8 +382,9 @@ def _model(baked, d, part, bitmap, old, **case):
     fx_nodes = effects(d, root, old, **case); muzzle, fx.muzzle = fx.muzzle, lambda _text: native((0, d['muzzle'], d['boreZ']))
     try: text = fx.tagged_gun(text, d.get('clips', 'fire_pst'), 'replaced', True, fx.BURST_TIME, fx_nodes)
     finally: fx.muzzle = muzzle
-    keyed = lambda m: m[0].replace('doneanim', key_nodes(d, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
-    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text)) if 'pumpStroke' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else keyed, text)
+    pumps = lambda clip: 'pumpStroke' in d or 'pumpClip' in d and clip.startswith(f"newanim {d['pumpClip']}_")      # a pistol's pump gun is pumped in a clip of its own and only kicks in the pistol's
+    def keyed(m): one = d if 'pumpStroke' in d or not pumps(m[0]) else {**d, 'pumpStroke': d['stroke']}; return m[0].replace('doneanim', key_nodes(one, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
+    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text) if pumps(m[0]) else keyed(m)) if 'pumpStroke' in d or 'pumpClip' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else keyed, text)
     return text if text.rstrip().endswith(f'donemodel {root}') else text.rstrip('\n') + f'\ndonemodel {root}\n'
 
 

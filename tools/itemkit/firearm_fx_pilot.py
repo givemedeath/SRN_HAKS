@@ -68,7 +68,8 @@ AUTO_STEMS = {stem: tuple([*(pilot.AUTO if stem == 'fire_rfl' else ()),
 # the AK-98's parts 15/15/15, so the AK top part also carries the SMG single, burst and ten-round clips SR maps for
 # them (EA23 sitting r1, 2026-12-03). Checked by `firearm_clip_coverage.py`. Their own published parts, the Uzi IV's
 # 019 (wave 7) and the HK-227X's 027 (wave 9), carry the same clips.
-EXTRA_CLIPS = dict.fromkeys(('wbwxh_t_015', 'wbwxh_t_019', 'wbwxh_t_027'), ('fire_smgs', 'fire_smgb', 'fire_smgt'))
+# The Roomsweeper, a pump gun on a pistol part, also has the shotgun's clip on its own pump (`pump_clips.py`).
+EXTRA_CLIPS = {**dict.fromkeys(('wbwxh_t_015', 'wbwxh_t_019', 'wbwxh_t_027'), ('fire_smgs', 'fire_smgb', 'fire_smgt')), 'wbwsl_b_033': ('fire_psg',)}
 # Dual fire: (clip stem, right-hand kicks, left-hand kicks) per dual clip. Each gun is its own model, so each fires on
 # its own hand's kicks. Dual clips are shared by Fit and Large, so they have no `l` slots.
 DUAL = {'fire_pst': (('fire_dpst', (.5,), (.73,)), ('fire_dpstb', *pilot.BURSTS['fire_dpstb']['kicks'])),

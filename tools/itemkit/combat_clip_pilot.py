@@ -229,6 +229,9 @@ def support_point(marks, z):
     """Palm contact under the fore-end at one distance along the weapon, or the weapon's fixed contact."""
     if marks.get('fixed') is not None:
         return np.array(marks['fixed'])
+    if marks.get('line') is not None:
+        (front, y), (rear, other) = marks['line']
+        return np.array([0., y + (other - y) * (z - front) / (rear - front), z])
     fore = marks['verts'][np.abs(marks['verts'][:, 2] - z) < .03]
     return np.array([0., np.percentile(fore[:, 1], 3) - PALM_CLEARANCE, z])
 
@@ -283,11 +286,14 @@ def contact_weight(time):
     return amount * amount * (3 - 2 * amount)
 
 
-def solve_support(clip, root, marks, magazine=None):
+def solve_support(clip, root, marks, magazine=None, least=0.):
     """Key the arms for one body so the left palm stays on the fore-end, and follows the pump if there is one.
 
     The palm first slides back along its range. If that isn't enough the weapon is pulled toward the left shoulder.
     With a magazine point the palm goes there instead, leaving for the belt when the old clip's hand does.
+    `marks` may name the palm's `line` along the weapon instead of its mesh, and `strokes`, rows of
+    time and share that say where the pump is; the arms get a key at each. `elbow` is a
+    direction in the torso's frame for the left elbow to keep to. `least` is the smallest pull to try.
     """
     rig = root['nodes']
     parents = {name: row['parent'] for name, row in rig.items()}
@@ -296,18 +302,20 @@ def solve_support(clip, root, marks, magazine=None):
     level = level_rifle(clip, marks['correction'])
     posed = sampled_nodes(level, parents)
     times = sorted({float(t) for node in CHAIN for rows in level['nodes'].get(node, {}).values() for t in rows[:, 0]}
-                   | {0., clip['length']})
+                   | {0., clip['length']} | {float(t) for t, _ in marks.get('strokes', ())})
     poses = [(time, sample(rig, source, time), sample(rig, posed, time)) for time in times]
     reach = REACH * arm_length(rig, ARM)
     right_reach = REACH * arm_length(rig, RIGHT_ARM)
     gaps = np.array([(np.linalg.inv(before['rhand']) @ before['lhand'])[2, 3] for _, before, _ in poses])
     phases = (gaps - gaps.min()) / (gaps.max() - gaps.min()) if marks['pump'] is not None else np.zeros(len(poses))
+    if marks.get('strokes'):
+        phases = np.interp(times, *zip(*marks['strokes']))
     weights = np.ones(len(poses))
     if magazine is not None:
         marks = {**marks, 'fixed': magazine}
         weights = contact_weight(np.array(times))
     towards = [after['lbicep_g'][:3, 3] - after['rhand'][:3, 3] for _, _, after in poses]
-    trials = ((pull, z) for pull in np.arange(0., (MAX_PULL if magazine is None else RELOAD_PULL) + .001, .01)
+    trials = ((pull, z) for pull in np.arange(least, (MAX_PULL if magazine is None else RELOAD_PULL) + .001, .01)
               for z in np.arange(marks['front'], marks['rear'] + .001, .01))
     for pull, z in trials:
         start = support_point(marks, z)
@@ -327,7 +335,7 @@ def solve_support(clip, root, marks, magazine=None):
     else:
         raise ValueError(f'{root["name"]}: fore-end out of reach')
     # A two-handed pistol grip has no source elbow to follow: the old clip's left arm hangs free.
-    pole = GRIP_ELBOW if marks.get('fixed') is not None and magazine is None else None
+    pole = GRIP_ELBOW if marks.get('fixed') is not None and magazine is None else marks.get('elbow')
     keys = {node: [] for node in (*ARM, *RIGHT_ARM)}
     for (time, before, after), (wrist, hand), shift in zip(poses, wrists, shifts):
         for node, local in zip(ARM, limb_rotations(rig, ARM, before, after, wrist, hand, pole=pole)):
