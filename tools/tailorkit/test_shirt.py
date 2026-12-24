@@ -419,12 +419,8 @@ class BeltedTest(unittest.TestCase):
             at = np.arctan2(p[:, 0], p[:, 1]) + turned
             self.assertLess((np.hypot(p[:, 0], p[:, 1]) - 0.14 * (1 + 0.08 * np.cos(4 * at))).max(), 0.0)
 
-    def test_a_proud_buckle_keeps_its_back_and_stands_further_out(self):
-        from tools.armorkit.test_lanyard import cylinder
-        trousers = cylinder((0.0, 0.0), 0.14, 0.7, 1.05, around=96)
-        (_, was, size), (_, now, thicker) = (utility.made(self.BONES, trousers, (), dress=True, proud=proud)[3]['buckle'] for proud in (0.0, 0.003))
-        np.testing.assert_allclose(now, was)
-        np.testing.assert_allclose(thicker - size, [0.0, 0.0, 0.003])
+    def test_the_buckle_shows_on_the_fit_bodies_but_the_troll_males(self):
+        self.assertEqual([body for body in ('pmh0', 'pfh0', 'pfg0', 'pmg0', 'pmh2', 'pmg2') if tailor.buckle_shows(body)], ['pmh0', 'pfh0', 'pfg0'])
 
     def test_a_fit_shirt_curves_in_behind_its_belts_strap_and_leaves_the_buckle_clear(self):
         from tools.armorkit.test_lanyard import cylinder

@@ -237,7 +237,8 @@ commit, result, limits); tests and gates in the kit; README updated. Raw measure
   2026-12-24; user: "fix the belt buckle on the Fit bodies"). `belted` held the shirt out to the waist's envelope all the
   way down to the belt; before, a Fit body's shirt curved in over it. `rounded_in` curves it in again on the Fit bodies,
   and `waist.buckled` refuses a shirt before the buckle. The Fit
-  Troll male's own belly leans over his: his buckle is 3 mm thicker (`utility.PROUD`, used only where the check would refuse). The Large bodies are unchanged: there the belly may hang over.
+  Troll male is left out of both (`tailor.BELLIED`): with the curve and a buckle 3 mm thicker it came through
+  his shirt in the client, though the check read 80% clear, and the user chose his belly over the belt (2026-12-24). The Large bodies are unchanged: there the belly may hang over.
 
 ## Ready to use
 
