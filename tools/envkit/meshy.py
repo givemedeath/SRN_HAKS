@@ -1,6 +1,7 @@
 """Meshy generation under a credit cap, through the pinned meshy-cli (which owns the credentials).
 
-Two routes. A prop is generated in smart-topology mode, which builds low-poly parts to a triangle target. A building is
+Three routes. A prop is generated in smart-topology mode, which builds low-poly parts to a triangle target, from its
+reference or, where none can be drawn, from a description (`text`; user, 2026-12-24). A building is
 generated in full detail from up to four views and then remeshed inside Meshy to a target. Only a model whose triangle
 count was bounded that way becomes a working model (user rule, 2026-11-10: lean on Meshy's remesh, nothing over 100k
 into the pipeline unless it has to; raised to 200k for larger buildings, 2026-11-11). The full-detail result, which runs to millions of triangles, can be fetched only
@@ -24,12 +25,14 @@ from pathlib import Path
 from . import require
 
 CLI = ('npm', 'exec', '--yes', '--package=meshy-cli@0.4.0', '--', 'meshy')
-PRICES = {'prop': 20, 'building': 30, 'remesh': 5}  # a prop's as charged 2026-12-22 (15 until then); the others docs.meshy.ai/en/api/pricing, read 2026-11-10
-RESOURCE = {'prop': 'image-to-3d', 'building': 'multi-image-to-3d', 'remesh': 'remesh'}
-BOUNDED = {'prop', 'remesh'}  # the operations whose result has a triangle target
+PRICES = {'prop': 20, 'text': 20, 'building': 30, 'remesh': 5}  # a prop's as charged 2026-12-22 (15 until then); a text's docs.meshy.ai/en/api/pricing, read 2026-12-24 (TEXT_MODEL, textured), the others 2026-11-10
+RESOURCE = {'prop': 'image-to-3d', 'text': 'text-to-3d', 'building': 'multi-image-to-3d', 'remesh': 'remesh'}
+BOUNDED = {'prop', 'text', 'remesh'}  # the operations whose result has a triangle target
 MAX_TRIANGLES = 100000
 BUILDING_TRIANGLES = 200000  # a remeshed building (user, 2026-11-11: "raise our poly budget for larger buildings to 200k")
 PROP_TRIANGLES = (100, 15000)  # smart-topology's own range
+TEXT_MODEL = {'ai_model': 'meshy-t3-preview', 'topology': 'triangle', 'should_texture': True, 'texture_model': 'meshy-7', 'enable_pbr': True, 'texture_resolution': '2k', 'target_formats': ['glb']}  # smart topology from words in one call: the pinned CLI's own `text-to-3d create` knows only the older preview and refine, without a triangle target
+PROMPT = 800  # characters of a description
 REMESH_HEADROOM = 0.92  # a remesh lands a little over its target: the robe trial asked for 100,000 and got 103,196
 KEY = re.compile(r'[a-z0-9][a-z0-9-]{0,79}')
 # Answers that mean the task was not created: no credential, no credits, not allowed, queue full. The Ares Depot run
@@ -181,6 +184,18 @@ def prop_arguments(image, triangles, resolution='2k'):
             '--should-texture', 'true', '--enable-pbr', 'true', '--texture-resolution', resolution, '--target-formats', 'glb']
 
 
+def text_arguments(prompt, triangles):
+    """A prop made from words. The ledger keeps them as it keeps a reference's name; `submit` sends them as `text_body`."""
+    require(isinstance(prompt, str) and 1 <= len(prompt.strip()) <= PROMPT, f'A description is one to {PROMPT} characters')
+    require(type(triangles) is int and PROP_TRIANGLES[0] <= triangles <= PROP_TRIANGLES[1],
+            f'A prop target is {PROP_TRIANGLES[0]}-{PROP_TRIANGLES[1]} triangles')
+    return ['--prompt', ' '.join(prompt.split()), '--target-polycount', str(triangles)]
+
+
+def text_body(arguments):
+    return {'prompt': arguments[1], 'target_polycount': int(arguments[3]), **TEXT_MODEL}
+
+
 def building_arguments(images, resolution='4k'):
     require(1 <= len(images) <= 4, 'A building takes one to four views')
     return ['--image-urls', ','.join(_images(images)), '--should-texture', 'true', '--enable-pbr', 'true',
@@ -241,7 +256,7 @@ def task_fields(response):
     result = response.get('result', response)
     if not isinstance(result, dict):
         result = {'id': result} if isinstance(result, str) else {}
-    task = result.get('task') or result.get('submission') or result
+    task = result.get('task') or result.get('submission') or result.get('body') or result  # `meshy api` hands Meshy's own answer on as `body`
     return {'id': task.get('task_id') or task.get('id') or result.get('task_id'), 'status': task.get('status'),
             'credits': task.get('consumed_credits')}
 
@@ -253,8 +268,13 @@ def submit(ledger, key, asset, operation, arguments, folder, *, run=run_cli):
     folder = Path(folder)  # a missing folder is refused here, before anything is reserved
     ledger.reserve(key, asset, operation, arguments)
     try:
-        code, response = run([RESOURCE[operation], 'create', '--async', '--operation-id', key, '--include-raw', *arguments],
-                             folder / key / 'create')
+        if operation == 'text':  # the body goes by file: cmd.exe would rewrite its quotes
+            body = (folder / key / 'body.json').absolute(); body.parent.mkdir(parents=True, exist_ok=True)
+            body.write_text(json.dumps(text_body(arguments), indent=1), encoding='utf-8')
+            call = ['api', 'POST', '/text-to-3d', '--v2', '--data', '@' + str(body)]
+        else:
+            call = [RESOURCE[operation], 'create', '--async', '--operation-id', key, '--include-raw', *arguments]
+        code, response = run(call, folder / key / 'create')
     except NotSent:
         ledger.release(key); raise
     error = response.get('error') if isinstance(response.get('error'), dict) else {}

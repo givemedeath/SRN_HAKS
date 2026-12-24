@@ -53,7 +53,8 @@ The boxes need not fill the elevation: what stands on a desk may be left as pain
 high as its boxes (`stands`), not as its elevation, and that is the height its game set states: the converter scales
 a model to its stated height, so one given the elevation's came out larger than drawn (a sink 1.75 times, found in
 review, 2026-12-16). `hung` (true) is a prop that hangs on a wall, lifted in its game set: its boxes get an underside,
-which one that stands on the ground has no use for.
+which one that stands on the ground has no use for. A part that hangs on purpose, joined to nothing, has one of its blocks named
+in `apart` ([2]): a hologram over its podium, a wall panel beside the next (`loose`).
 
 A block that is one plain material and stands before or behind others states `"paint": [left, top, right, bottom]`, a
 stretch of that material drawn elsewhere on the front elevation (a chair before a desk, a lamp before a wall: each
@@ -388,14 +389,15 @@ def mirrored(spec):
 def loose(spec):
     """[(block indices, metres to the nearest other part)] of a prop's parts that neither stand on the ground nor touch
     what does: a handle beside its head, a lamp over its bar, a deck over its wheels (review, 2026-12-24). What touches is
-    told by points on the parts, a pipe by its middle line. A prop that is `hung` has one part that hangs, its largest."""
-    from scipy.spatial import cKDTree
+    told by points on the parts, a pipe by its middle line. A prop that is `hung` has one part that hangs, its largest.
+    A part that holds a block the prop names in `apart` hangs on purpose."""
+    from scipy.spatial import ConvexHull, cKDTree
 
     def points(block):
-        """(points, how far the part reaches round them)"""
+        """(points, how far the part reaches round them, its corners)"""
         if 'pipe' in block:
             line, _, _ = shapes.middle_line(spec['size'], block)
-            return np.concatenate([a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 0.01) + 1))[:, None] for a, b in zip(line, line[1:])]), float(block['thick']) / 2
+            return np.concatenate([a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 0.01) + 1))[:, None] for a, b in zip(line, line[1:])]), float(block['thick']) / 2, line
         if shapes.shaped(block):
             flat, wrapped = shapes.solid(spec, block); corners = [face[1] for face in flat] + [face[0] for face in wrapped]
         else:
@@ -404,17 +406,28 @@ def loose(spec):
         found = []
         for face in corners:
             for one, two in zip(face[1:], face[2:]):
-                steps = int(np.clip(max(np.linalg.norm(one - face[0]), np.linalg.norm(two - face[0])) / 0.02 + 1, 2, 60)); u, v = np.meshgrid(np.linspace(0, 1, steps), np.linspace(0, 1, steps)); inside = u + v <= 1 + 1e-9
+                u, v = np.meshgrid(*(np.linspace(0, 1, int(np.clip(np.linalg.norm(end - face[0]) / 0.02 + 1, 2, 60))) for end in (one, two))); inside = u + v <= 1 + 1e-9
                 found.append(face[0] + u[inside][:, None] * (one - face[0]) + v[inside][:, None] * (two - face[0]))
-        return np.concatenate(found), 0.0
-    parts = [points(block) for block in spec['blocks']]; count = len(parts); trees = [cKDTree(one) for one, _ in parts]; group = list(range(count))
-    low, high = np.array([one.min(0) - reach for one, reach in parts]), np.array([one.max(0) + reach for one, reach in parts])
+        return np.concatenate(found), 0.0, np.concatenate(corners)
+    parts = [points(block) for block in spec['blocks']]; count = len(parts); trees = [cKDTree(one) for one, _, _ in parts]; group = list(range(count))
+    low, high = np.array([one.min(0) - reach for one, reach, _ in parts]), np.array([one.max(0) + reach for one, reach, _ in parts])
+    full = {}  # the planes round a tapered box or a plain turned solid: a post let into its foot touches no face of it (a sign gantry was named, 2026-12-24)
+
+    def fills(j, found):
+        """whether any of the points lies inside part j, if that is full: a pipe, an outline and a solid of rings bend inward"""
+        block = spec['blocks'][j]; found = found[((found >= low[j]) & (found <= high[j])).all(1)]
+        if not shapes.shaped(block) or not len(found):
+            return bool(len(found))
+        if 'pipe' in block or 'outline' in block or 'rings' in block:
+            return False
+        if j not in full:
+            full[j] = ConvexHull(parts[j][2]).equations
+        return bool((found @ full[j][:, :3].T + full[j][:, 3] <= 1e-6).all(1).any())
     apart = lambda i, j: float(np.linalg.norm(np.maximum(np.maximum(low[i] - high[j], low[j] - high[i]), 0)))  # their boxes: no part is nearer
 
     def near(i, j):
         i, j = (i, j) if len(parts[i][0]) <= len(parts[j][0]) else (j, i)
-        within = lambda i, j: not shapes.shaped(spec['blocks'][j]) and bool(((parts[i][0] >= low[j]) & (parts[i][0] <= high[j])).all(1).any())  # a plain box is full, wherever a part ends in it
-        if within(i, j) or within(j, i):
+        if fills(j, parts[i][0]) or fills(i, parts[j][0]):
             return 0.0
         off = parts[i][0] - parts[i][0].clip(low[j] + parts[j][1], high[j] - parts[j][1]); off = np.linalg.norm(off, axis=1); order = np.argsort(off); best = np.inf; reach = parts[i][1] + parts[j][1]
         for start in range(0, len(order), 256):  # the points nearest the other part's box first: past the nearest found so far none is nearer
@@ -429,12 +442,12 @@ def loose(spec):
                 group = [group[i] if one == group[j] else one for one in group]
     held = {one: [index for index in range(count) if group[index] == one] for one in dict.fromkeys(group)}
     stands_ = [one for one in held.values() if low[one, 2].min() <= max(low[:, 2].min(), 0) + LOOSE] if not spec.get('hung') else [max(held.values(), key=len)]
-    return [(one, round(min(near(i, j) for i in one for j in range(count) if j not in one), 3)) for one in held.values() if one not in stands_]
+    return [(one, round(min(near(i, j) for i in one for j in range(count) if j not in one), 3)) for one in held.values() if one not in stands_ and not set(one) & set(spec.get('apart', []))]
 
 
 def check(name, spec):
     require(isinstance(spec, dict) and spec.get('shape') == 'blocks', f'{name}: a prop of boxes states "shape": "blocks"')
-    known = {'shape', 'of', 'size', 'blocks', 'hung', 'roughness', 'relief', *ELEVATIONS}
+    known = {'shape', 'of', 'size', 'blocks', 'hung', 'apart', 'roughness', 'relief', *ELEVATIONS}
     require(not set(spec) - known, f'{name}: unknown keys {sorted(set(spec) - known)}')
     size = spec.get('size')
     require(isinstance(size, list) and len(size) == 3 and all(type(one) in (int, float) and 0.01 <= one <= 40 for one in size), f'{name}: size is [length, depth, height] in metres')
@@ -455,6 +468,9 @@ def check(name, spec):
                         f'{name}: the {key} elevation is drawn square on, so its corners are an upright rectangle')
     blocks = spec.get('blocks')
     require(isinstance(blocks, list) and 1 <= len(blocks) <= MOST, f'{name}: blocks is a list of one to {MOST} boxes')
+    apart = spec.get('apart', [0])
+    require(isinstance(apart, list) and apart and all(type(one) is int and 0 <= one < len(blocks) for one in apart) and len(set(apart)) == len(apart),
+            f'{name}: apart lists one block of each part that hangs on purpose, joined to nothing, by its place in blocks')
     number = lambda one: type(one) in (int, float)
     for index, block in enumerate(blocks):
         if isinstance(block, dict) and 'pipe' in block:

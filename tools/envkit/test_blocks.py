@@ -286,9 +286,23 @@ class BlocksTests(unittest.TestCase):
             self.assertEqual(blocks.loose(held), [])  # joined, touching, two that stand, a turned one on its post
         self.assertEqual(blocks.loose(spec(foot, {**post, 'pipe': [[0.6, 0.7, 0.5], [0.6, 0.3, 0.5]]})), [([1], 0.375)])
         self.assertEqual(blocks.loose(spec(lamp, hung=True)), [])  # what hangs on a wall
+        # A post let into a tapered foot touches none of its faces, and is held by it; one beside it is not.
+        plinth = {**foot, 'front': [0.0, 0.5, 0.4, 1.0], 'taper': [0.5, 1]}; inside = {'front': [0.19, 0.2, 0.21, 0.6], 'depth': [0.49, 0.51], 'round': 'upright'}
+        self.assertEqual(blocks.loose(spec(plinth, inside)), [])
+        self.assertEqual([one for one, _ in blocks.loose(spec(plinth, {**inside, 'front': [0.35, 0.2, 0.37, 0.6]}))], [[1]])
+        self.assertEqual(blocks.loose(spec(foot, lamp, apart=[1])), [])  # what hangs on purpose
+        blocks.check('prop', spec(foot, lamp, apart=[1]))
+        for wrong in ([], [2], [1, 1], [True], 1, ['1']):
+            with self.assertRaisesRegex(ValueError, 'apart lists one block'):
+                blocks.check('prop', spec(foot, lamp, apart=wrong))
+
+    def test_no_shipped_prop_has_a_part_that_hangs_in_the_air(self):
+        # User, 2026-12-24: "Check them", of fourteen older props the check named: eight had parts joined to nothing
+        # (three barrier arms, a bench's seat, lamps, a sign, pipes). What hangs on purpose says so in `apart`.
         props = json.loads((Path(blocks.__file__).with_name('sets') / 'blocks-built.json').read_text(encoding='utf-8'))['props']
-        for name in ('horizon-studio--studio-camera', 'olympics-complex--broadcast-platform', 'centennial-airport--baggage-carts', 'warpdrive-campus--comms-mast'):
-            self.assertEqual(blocks.loose(props[name]), [], name)
+        self.assertEqual({name: found for name, spec in props.items() if spec['shape'] == 'blocks' and (found := blocks.loose(spec))}, {})
+        for name in ('hub-access--reader-panels', 'horizon-studio--holo-podium'):  # and `apart` is stated of what does hang
+            self.assertTrue(blocks.loose({key: value for key, value in props[name].items() if key != 'apart'}), name)
 
     def test_no_shipped_prop_blocks_the_ground_under_its_overhang(self):
         # Review, 2026-12-23: a guard tower's balcony, four metres up, shut 0.7 m of open ground all round its shaft. What
