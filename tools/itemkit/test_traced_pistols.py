@@ -75,12 +75,12 @@ class Guns(unittest.TestCase):
 
     def test_every_gun_fires_what_the_published_one_did(self):
         self.assertEqual({gun: d['fires'] for gun, d in SLIDES.items() if 'fires' in d}, {'tiffani': 'gas', 'gyrojet': 'flash only'})      # weapon wave 13; a gyrojet's rocket takes its case along
-        self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertEqual({gun: d['fires'] for gun, d in STILL.items() if 'fires' in d}, {'retiarius': 'gas', 'squirt': 'jet', 'pulsar': 'shock', 'shocker': 'shock', 'sting': 'flash only', 'palm': 'flash only', 'fubuki': 'flash only'}); self.assertEqual({gun for gun, d in STILL.items() if d.get('clips') == 'fire_smg'}, {'ingram', 'mp5'})
+        self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertEqual({gun: d['fires'] for gun, d in STILL.items() if 'fires' in d}, {'retiarius': 'gas', 'squirt': 'jet', 'pulsar': 'shock', 'shocker': 'shock', 'sting': 'flash only', 'palm': 'flash only', 'fubuki': 'flash only'}); self.assertEqual({gun for gun, d in STILL.items() if d.get('clips') == 'fire_smg'}, {'ingram', 'mp5', 'ppsk4'})
         self.assertTrue(all(d.get('fires', 'flash') in procgun.FIRES for d in T.PISTOLS.values()))
 
     def test_what_moves_uncovers_the_chrome_and_hides_it_at_rest(self):
         for gun, d in STILL.items():
-            k = d['length'] / 1900; travel = d['stroke'] / k; self.assertTrue(.005 < abs(d['stroke']) <= .036 and .12 < d['length'] < .45, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun)
+            k = d['length'] / 1900; travel = d['stroke'] / k; stock = any(key == 'butt' for key, *_ in d['areas']); self.assertTrue(.005 < abs(d['stroke']) <= .036 and .12 < d['length'] < (.56 if stock else .45), gun); self.assertTrue(12 <= d['half'][1] <= 18, gun)
             moving = [[x for x, _ in points] for _, part, _, points, *_ in d['areas'] if part in ('slide', 'barrel')] + [[x for x, _ in rings] for part, _, rings, *_ in d.get('tubes', []) if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
             for (a, b), *_ in d['chrome']:
                 over = [xs for xs in moving if min(xs) - 130 <= a and b <= max(xs) + 20]; self.assertTrue(over, f'{gun}: nothing that moves covers the chrome at {a} to {b}')
