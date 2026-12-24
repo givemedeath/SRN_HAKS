@@ -171,6 +171,11 @@ hand and the thicknesses are measured on the published gun, so the new one repla
     python -m tools.itemkit.traced_pistols GUN PICTURE MASK OUT [--left]     (diffuse.png and trace.json)
     blender -b --python-exit-code 1 --python tools/itemkit/procgun_traced.py -- OUT [POSE:VIEW ...]
 
+- `hand` is not simply the published gun's place. The first eleven kept it and several rode so low that the male thumb
+  covered the slide (user, 2026-12-23: "are they sitting too low in the male hands?"). One place serves both Human
+  bodies, and the male thumb web reaches 87 mm over the hand's origin, the female 64. `seat` measures the frame tail's
+  underside; it must lie 73 to 82 mm up (Beretta 101T, Savalette Guardian and Predator IV already did). To raise a gun,
+  move `hand` down along the grip's own axis, so the grip stays centred in the palm. The tracer refuses other seats.
 - A slide with an ejection port moves over a barrel hood that stays; one that ends at a fixed front opens a gap there.
   A gun whose picture shows no port (Light Fire 70) gets one along its own lines, closed at rest by the same picture.
 - Behind the port and under the slide's nose the barrel is bright. The worker prints `CHROME SEEN`: the share of the

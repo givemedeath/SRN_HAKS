@@ -56,6 +56,11 @@ class Guns(unittest.TestCase):
             low = d['gap'][2] if 'gap' in d else d.get('floorRow', max(y for _, y in d['slide']) - 4); opening = min(y for _, y in d['trigger'])
             self.assertLess(low, opening + 12, f'{gun}: the dark floor under the chamber would hang into the trigger guard')
 
+    def test_the_seat_is_the_frame_tails_height_over_the_hand(self):
+        gun = {'length': .19, 'slide': [(20, 100), (900, 200)], 'grip': [(120, 300), (400, 900)], 'hand': (250, 700)}; area = np.zeros((1000, 1900), bool)      # .1 mm a pixel
+        area[100:300, 20:1500] = True; area[300:900, 240:500] = True; self.assertAlmostEqual(T.seat(gun, area), (700 - 299) * 1e-4, delta=.0002)
+        self.assertAlmostEqual(T.seat({**gun, 'hand': (250, 800)}, area), (800 - 299) * 1e-4, delta=.0002, msg='a lower origin lifts the gun in the hand')
+
     def test_a_knob_on_a_sight_and_a_named_slide_piece_belong_to_the_slide(self):
         area = np.ones((1338, 1900), bool); area[530:690, 820:1000] = False      # the trigger's opening
         found, _ = T.trace('fn57', area); drum = next(k for k in found['knobs'] if k[:2] == (308, 74)); self.assertEqual(found['sights'][int(drum[-1][6:])][0], 'slide')

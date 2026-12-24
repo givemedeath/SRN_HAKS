@@ -19,7 +19,7 @@ from mathutils import Matrix
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import procgun_blender as pb
 
-HAMMERLI = {'scale': .315 / 1900, 'origin': (360, 775), 'bore': 155, 'stroke': 223, 'triggerPivot': (835, 392), 'triggerPull': 7.0, 'barrelBack': .004,
+HAMMERLI = {'scale': .315 / 1900, 'origin': (342, 836), 'bore': 155, 'stroke': 223, 'triggerPivot': (835, 392), 'triggerPull': 7.0, 'barrelBack': .004,
             'chrome': (((655, 742), (94, 262), .0104, .0022), ((742, 905), (164, 262), .0104, .0014), ((556, 655), (200, 262), .0104, .0014))}      # columns, rows, half width, cut: inside the closed slide's hollow
 INSET = .0024                                                   # how far inside the edge a surface facing up or forward reads the picture
 SWATCH = {'inside': 0, 'bore': 1, 'brass': 2, 'copper': 3, 'steel': 4}      # procgun.skin's squares under the picture
