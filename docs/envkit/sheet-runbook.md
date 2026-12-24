@@ -477,6 +477,8 @@ a placeable (`…x`). What they taught:
   model to its stated height, and a desk drawn with monitors on it came out half as large again (PR 270, 2026-12-16;
   `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`
   where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
+  So does a tower whose balcony stands out over its shaft (review, 2026-12-23: 0.7 m of open ground was shut round one;
+  `test_blocks` refuses an overhang of half a metre that says neither).
   A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
   through", "at least 0.9 x troll height", then "make them 1.1 x male troll height", then "drop them down to
   2.7"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it 2.7 m high: over 0.9 of the

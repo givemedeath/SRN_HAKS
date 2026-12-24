@@ -2520,7 +2520,8 @@ and every pipe, felt, roof, deck, wood and metal, is painted in code. Nothing wa
 - **Weekday Eclipse, Stage Light Rig**: its lamps, its strip and its cloth glow and it casts a magenta light.
 - **Chavez Casino, Slot Machines**: three with their stools; signs and screens glow and move.
 - **Chavez Casino, Roulette Table** and **Card Table** (with five chairs).
-- **CAS Checkpoint, Guard Tower** (8.5 m): its windows and red lamp glow; it cannot be entered.
+- **CAS Checkpoint, Guard Tower** (8.5 m): its windows and red lamp glow; it cannot be entered. It blocks at its shaft
+  alone, so one walks under its balcony.
 - **Olympics Complex, Watch Tower** (6.1 m): bears no Olympic mark; the ladder cannot be climbed, and it blocks between
   its legs, where its braces stand.
 - **GridGuide Center, Sensor Cluster**: the camera's red lens glows.
