@@ -2535,7 +2535,7 @@ night the thirteen lit ones (c10na to c10nd). Not checked: the comms mast's top 
 platform's lamps from the front, which stood above the picture; the screens seen moving; and use in an area.
 A review the same day found parts of four that hung in the air: the studio camera's handle, the broadcast platform's
 floodlights, the baggage carts' decks and the comms mast's beacon and antennas. They were joined to what holds them and
-looked at again in renders.
+looked at again in the client by day (fixture c11b); the mast's top stood above the picture and was seen in renders only.
 
 ## Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
 
