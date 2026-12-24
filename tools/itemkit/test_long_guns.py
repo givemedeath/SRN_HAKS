@@ -58,6 +58,44 @@ class Rifle(unittest.TestCase):
                 times = [float(row.split()[0]) for row in rows.splitlines()]; self.assertEqual(len(times), int(count)); self.assertTrue(all(b > a for a, b in zip(times, times[1:])), name)
 
 
+class Pump(unittest.TestCase):
+    """A pump gun's fore-end goes with the left hand of the shotgun clip, and the bolt and the spent hull with the fore-end."""
+    def setUp(self):
+        test_procgun.Model.setUp(self)
+        with np.load(self.root / 'parts.npz') as held: data = dict(held)
+        data.update({f'pump_{k}': data[f'slide_{k}'] for k in 'pnu'}); np.savez(self.root / 'parts.npz', **data)
+        self.text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_sg', 'case': 'shotgun', 'pumpStroke': .10}, 't_018', 'srn_pump', self.old)
+
+    def clip(self, name): return re.search(rf'(?ms)^newanim {name} .*?^doneanim', self.text)[0]
+
+    def track(self, name, part):
+        node = re.search(rf'(?ms)^  node dummy {part}\n.*?^  endnode', self.clip(name))[0]; rows = re.search(r'(?ms)positionkey \d+\n(.*?)endlist', node)[1]
+        return np.array([[float(v) for v in row.split()] for row in rows.splitlines() if row.strip()])
+
+    def test_the_pump_goes_with_the_left_hand(self):
+        from tools.itemkit import combat_clip_pilot as pilot
+        body = (REPO / 'srn_body/a_ba_custom.mdl').read_text(encoding='cp1252')
+        for model, slot in (('pmh0', 'hm'), ('pfh0', 'hf')):
+            rig = pilot.load_model(REPO / f'srn_body/{model}.mdl'); clip = pilot.read_clip(body, f'fire_sg_{slot}'); nodes = pilot.sampled_nodes(clip, {n: r['parent'] for n, r in rig['nodes'].items()}); hand = []
+            for t in np.linspace(0, 1, 41): pose = pilot.sample(rig['nodes'], nodes, t); hand.append((np.linalg.inv(pose['rhand']) @ pose['lhand'])[2, 3])
+            hand = np.array(hand); hand = (hand - hand.min()) / np.ptp(hand); times, back = np.array(procgun.PUMP).T; self.assertLess(np.abs(np.interp(np.linspace(0, 1, 41), times, back) - hand).max(), .11, slot)      # the recoil alone moves it by .10, 12 mm
+
+    def test_it_is_forward_at_the_shot_and_back_when_the_hull_flies(self):
+        keys = self.track('fire_sg_hm', 'pump'); rest = self.track('ready_sg_hm', 'pump')[0, 1:]; gone = np.linalg.norm(keys[:, 1:] - rest, axis=1); at = lambda t: float(np.interp(t, keys[:, 0], gone))
+        self.assertAlmostEqual(gone.max(), .10, 5); self.assertLess(at(.5), 1e-5); self.assertGreater(at(.937), .099); shots = [float(t) for t in re.findall(r'event (\S+) detonate', self.clip('fire_sg_hm'))]
+        self.assertEqual(len(shots), 2); self.assertEqual(shots[0], .5); self.assertGreater(at(shots[1]), .05); bolt = self.track('fire_sg_hm', 'slide'); np.testing.assert_allclose(bolt[:, 0], keys[:, 0]); self.assertTrue(np.ptp(self.track('ready_sg_hm', 'pump')[:, 1:], axis=0).max() < 1e-6)
+
+    def test_the_flash_burns_at_the_shot_only_and_the_hull_flies_at_the_rack_only(self):
+        clip = self.clip('fire_sg_hm'); shot, rack = (float(t) for t in re.findall(r'event (\S+) detonate', clip)); found = {}
+        for name, node in re.findall(r'(?ms)^  node emitter (\S+)\n(.*?)^  endnode', clip):
+            rows = re.search(r'(?ms)birthratekey \d+\n(.*?)endlist', node)[1]; t, v = np.array([[float(q) for q in row.split()] for row in rows.splitlines() if row.strip()]).T; found[name] = np.interp(shot, t, v) > 0, np.interp(rack, t, v) > 0
+        self.assertEqual(found.pop('srn_casing'), (False, True)); self.assertTrue(found); self.assertEqual({*found.values()}, {(True, False)})
+
+    def test_a_gun_without_a_pump_is_what_it_was(self):
+        with np.load(self.root / 'parts.npz') as held: data = {k: held[k] for k in held if not k.startswith('pump_')}
+        np.savez(self.root / 'parts.npz', **data); text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_sg', 'case': 'shotgun'}, 't_018', 'srn_pump', self.old); self.assertNotIn('birthratekey', text); self.assertNotIn('dummy pump', text)
+
+
 class Loop(unittest.TestCase):
     def test_full_auto_runs_on_over_the_loops_seam(self):
         shots = fx.KICK_TIMES['fire_rfla']; self.assertEqual(shots[0], 0); slide, barrel, hammer, trigger = procgun.strokes(shots)

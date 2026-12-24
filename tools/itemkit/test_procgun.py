@@ -16,6 +16,7 @@ EMITTER = '''node emitter {name}
   update Explosion
   position 0 {y} -.2
   orientation 0 0 0 0
+  birthrate 1
 ''' + ''.join(f'  {field} 0\n' for field in dict.fromkeys((*fx.FLASH_FIELDS, 'sizeStart', 'sizeEnd', 'texture', 'fps', 'framestart', 'frameend', 'velocity', 'randvel',
                                                            'spread', 'mass', 'bounce_co', 'particleRot', 'bounce', 'xgrid', 'ygrid'))) + 'endnode\n'
 

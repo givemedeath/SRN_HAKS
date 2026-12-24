@@ -34,6 +34,8 @@ def turning(rake): return np.array([[1, 0, 0], [0, math.sin(rake), math.cos(rake
 
 TURN = turning(RAKE)
 MOVING = ('slide', 'barrel', 'hammer', 'trigger')
+PUMP = ((0., .83), (.103, .56), (.17, .41), (.237, .27), (.303, .14), (.37, .02), (.45, 0.), (.87, 0.), (.937, 1.), (1., .83))      # how far back the left hand of `fire_sg` holds the fore-end: it goes home, the shot falls at .5, and it is pulled back again
+RACK = .905                                                      # the open breech throws the hull
 DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull': 16., 'barrelDrop': 1.6, 'barrelBack': .004,
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
 CASE = 'srn_shell_pst'                                          # the thrown model; its picture has the same name
@@ -123,11 +125,13 @@ def turned(degrees, axis=(1, 0, 0)): return ' '.join(f'{v:.6g}' for v in axis) +
 
 def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
-    slide, barrel, hammer, trigger = strokes(shots); cylinder, hammer = turns(shots) if 'cylinderPivot' in d else ([], hammer); rest = places(d); moving = MOVING if parts is None else parts
+    slide, barrel, hammer, trigger = strokes(shots); cylinder, hammer = turns(shots) if 'cylinderPivot' in d else ([], hammer); rest = places(d); moving = MOVING if parts is None else parts; pump = PUMP if shots else ((0., 0.), (1., 0.))
+    if 'pumpStroke' in d: slide = pump      # the fore-end works the bolt
     row = lambda kind, keys: f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
     at = lambda part, back: ' '.join(f'{v:.6f}' for v in rest[part] + direction((0, -back, 0)))
     turn = {'cocked': d['hammerCocked'], 'fallen': 0., 'down': d['hammerDown']}
     tracks = {'slide': row('position', [(t, at('slide', d['stroke'] * v)) for t, v in slide]),
+              'pump': row('position', [(t, at('pump', d['pumpStroke'] * v)) for t, v in pump]) if 'pumpStroke' in d else '',
               'barrel': row('position', [(t, at('barrel', d['barrelBack'] * v)) for t, v in barrel]) + row('orientation', [(t, turned(d['barrelDrop'] * v)) for t, v in barrel]),
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
               'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger]),
@@ -135,7 +139,7 @@ def key_nodes(d, shots, root, parts=None):
     return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in moving)
 
 
-def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder') if f'{part}Pivot' in d}}
+def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder') if f'{part}Pivot' in d}, **({'pump': (0, 0, d['boreZ'])} if 'pumpStroke' in d else {})}
 def places(d): return {part: native(at) for part, at in pivots(d).items()}
 
 
@@ -304,6 +308,17 @@ def effects(d, root, old, **case):
     return made
 
 
+def racked(clip, text):
+    """A pump gun's fire clip: the flash burns at the shot, and the hull flies when the fore-end comes back. An event sets off every
+    emitter of the clip, so the ones it does not mean have no particle to give at that time."""
+    if ' detonate\n' not in clip: return clip
+    shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; turn = (shots[-1] + RACK) / 2; last = clip.rindex(' detonate\n') + len(' detonate\n'); clip = f'{clip[:last]}  event {RACK} detonate\n{clip[last:]}'
+    def keyed(m):
+        block = re.search(rf'(?ms)^node emitter {re.escape(m[1])}\n.*?^endnode', text)[0]; rate = float(re.search(r'(?mi)^\s*birthrate (\S+)', block)[1]); a, b = (0., rate) if m[1] == 'srn_casing' else (rate, 0.)
+        return m[0].replace('  endnode', f'    birthratekey 4\n      0 {a:g}\n      {turn:.4f} {a:g}\n      {turn + .002:.4f} {b:g}\n      1 {b:g}\n    endlist\n  endnode')
+    return re.sub(r'(?ms)^  node emitter (\S+)\n.*?^  endnode', keyed, clip)
+
+
 def model(baked, d, part, bitmap, old, **case):
     """The whole gun as ASCII: static frame, moving nodes, bright chamber, shadow, emitters, and a clip for every name it may be asked."""
     with pitched(d.get('pitch', 0.)): return _model(baked, d, part, bitmap, old, **case)
@@ -312,7 +327,7 @@ def model(baked, d, part, bitmap, old, **case):
 def _model(baked, d, part, bitmap, old, **case):
     from . import firearm_fx_pilot as fx
     root = resref(part); data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
-    moving = [name for name in (*MOVING, 'cylinder') if f'{name}_p' in data]                         # a striker-fired design has no hammer
+    moving = [name for name in (*MOVING, 'cylinder', 'pump') if f'{name}_p' in data]                         # a striker-fired design has no hammer
     for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
         nodes += mesh_node('gun' if name == 'frame' else name, root, p, n, data[f'{name}_u'], bitmap, at[name], turned(d['hammerCocked']) if name == 'hammer' else '0 0 0 0')
@@ -323,7 +338,7 @@ def _model(baked, d, part, bitmap, old, **case):
     try: text = fx.tagged_gun(text, d.get('clips', 'fire_pst'), 'replaced', True, fx.BURST_TIME, fx_nodes)
     finally: fx.muzzle = muzzle
     keyed = lambda m: m[0].replace('doneanim', key_nodes(d, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
-    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', keyed, text)
+    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text)) if 'pumpStroke' in d else keyed, text)
     return text if text.rstrip().endswith(f'donemodel {root}') else text.rstrip('\n') + f'\ndonemodel {root}\n'
 
 
