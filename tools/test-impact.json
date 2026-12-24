@@ -2561,6 +2561,7 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/client.py",
       "tools/itemkit/fixture.py",
+      "tools/itemkit/procgun.py",
       "tools/itemkit/publish.py"
     ],
     "tools/itemkit/native.py": [
