@@ -314,7 +314,7 @@ def main():
     argv = [a for a in sys.argv[sys.argv.index('--') + 1:] if a != 'quick']; quick = 'quick' in sys.argv; out = Path(argv[0]); bpy.ops.wm.read_factory_settings(use_empty=True);
     if (out / 'trace.json').is_file():
         d = json.loads((out / 'trace.json').read_text(encoding='utf-8')); k = d['length'] / 1900; wheel, still = 'cylinder' in d, 'areas' in d; rows = [0, 0] if wheel or still else [d['top'] + (d['wall'] + .0012) / k, max(p[1] for p in d['plates']['slide']['outer'][0]) - 4]
-        d = {**d, 'scale': k, 'origin': d['hand'], 'stroke': d['stroke'] / k, 'triggerPivot': d['pivot'], 'triggerPull': d.get('pull', 12.), 'barrelBack': .003, 'hammerDown': d.get('hammerBack', 38.) if wheel else 50., 'caliber': .0056 if still else min(.0056, .62 * d['barrel'][0] * k), 'rows': d.get('gap', [0])[1:] or [d.get('chamber', rows[0]), d.get('floorRow', rows[1])]}
+        d = {**d, 'scale': k, 'origin': d['hand'], 'stroke': d['stroke'] / k, 'triggerPivot': d['pivot'], 'triggerPull': d.get('pull', 12.), 'barrelBack': d.get('barrelBack', .003), 'hammerDown': d.get('hammerBack', 38.) if wheel else 50., 'caliber': .0056 if still else min(.0056, .62 * d['barrel'][0] * k), 'rows': d.get('gap', [0])[1:] or [d.get('chamber', rows[0]), d.get('floorRow', rows[1])]}
         t = Traced(d); made = revolver(t) if wheel else housed(t) if still else recreated(t)
     else: t = Traced(HAMMERLI); made = hammerli(t)
     for one in made:
@@ -339,7 +339,7 @@ def main():
         design = {'barrelPivot': (0., z), 'casePort': 0. if 'cylinder' in t.d else t.at(t.d.get('eject', 950), 0)[0] if 'areas' in t.d else t.at(min(x for x, _ in t.d['port']) - .2 * t.d['stroke'] if 'port' in t.d else t.d['gap'][0] - .4 * t.d['stroke'], 0)[0], 'boreRadius': t.d['caliber'], 'shadow': shadow(t)}
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
-        design.update({key: t.d[key] for key in ('fires', 'clips', 'case') if key in t.d})
+        design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch') if key in t.d})
         (out / 'design.json').write_text(json.dumps({'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'boreZ': z, 'muzzle': y, 'chrome': chrome, **design}, indent=1), encoding='utf-8')
     else: (out / 'design.json').write_text(json.dumps({
         'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'barrelPivot': (0., z), 'boreZ': z, 'muzzle': y, 'boreRadius': .0056,

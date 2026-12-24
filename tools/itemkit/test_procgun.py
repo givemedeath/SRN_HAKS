@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+import struct
 import tempfile
 import unittest
 
@@ -157,6 +158,11 @@ class Model(unittest.TestCase):
         text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_smg'}, 'm_023', 'srn_smg', self.old); self.assertIn('newmodel wbwsl_m_023\n', text); names = set(re.findall(r'(?m)^newanim (\S+?)_[a-z]+ ', text)); self.assertLessEqual({'fire_smg', 'fire_smgs', 'fire_smgb', 'fire_smgt', 'fire_dsmg'}, names); self.assertNotIn('fire_pst', names)
         self.assertEqual(procgun.names('ingram-smartgun-x', 'm_023'), {'blueprint': 'sre9a211be_3', 'texture': 'sre9a211be_023', 'hak': 'sre9a211beh'}); self.assertEqual((procgun.part_name('53'), procgun.part_name('m_038')), (53, 'm_038'))
 
+    def test_a_pitch_turns_the_whole_gun_muzzle_down_about_the_hand(self):
+        spot = lambda text, name: np.array(re.search(rf'(?ms)^node \S+ {name}\n.*?^  position (.*?)$', text)[1].split(), float); flat, down = (procgun.model(self.root, {**procgun.DESIGN, 'pitch': angle}, 53, 'srn_gun', self.old) for angle in (0, 9))
+        a, b = (spot(text, 'slide') - procgun.ORIGIN for text in (flat, down)); self.assertAlmostEqual(np.linalg.norm(a), np.linalg.norm(b), 4); self.assertAlmostEqual(np.degrees(np.arccos(a @ b / (a @ a))), 9, delta=.1)
+        a, b = (spot(text, 'srn_flash01') - procgun.ORIGIN for text in (flat, down)); self.assertGreater(a[1], b[1] + .01, 'the native frame has its height along y'); self.assertAlmostEqual(procgun.RAKE, float(np.arctan2(procgun.TURN[1, 1], procgun.TURN[1, 2])), 9)
+
     def test_a_shotgun_throws_its_own_red_hull(self):
         text = procgun.model(self.root, {**procgun.DESIGN, 'case': 'shotgun'}, 33, 'srn_shotgun', self.old); self.assertIn('chunkName srn_shell_sg\n', text); self.assertNotIn(procgun.CASE, text)
         self.assertIn('newmodel srn_shell_sg\n', procgun.case_model(*procgun.HULL, 'srn_shell_sg')); wall = np.asarray(procgun.case_picture(hull=True))[20:30].mean((0, 1)); self.assertGreater(wall[0], 2 * wall[1])
@@ -252,6 +258,14 @@ class Fixture(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaises(ValueError): fixture.build(Path(folder) / 'out', folder, [53], folder, Path(folder) / 'none', folder)
             self.assertFalse((Path(folder) / 'out').exists())
+
+    def test_a_pack_with_a_tested_guns_old_dds_or_material_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); gun, packs = folder / 'gun', folder / 'packs'; gun.mkdir(); packs.mkdir(); (gun / 'sr1_053.tga').write_bytes(b't'); names = (b'sr1_053', 3), (b'sr1_053', 2033), (b'sr1_053_n', 2033), (b'other', 2072)
+            head = bytearray(160); struct.pack_into('<I', head, 16, len(names)); struct.pack_into('<I', head, 24, 160)
+            (packs / 'w.hak').write_bytes(bytes(head) + b''.join(struct.pack('<16sIHH', name, i, kind, 0) for i, (name, kind) in enumerate(names)))
+            with self.assertRaisesRegex(ValueError, r'w\.hak: sr1_053\.dds'): fixture.build(folder / 'out', gun, [53], folder, packs, folder)
+            self.assertFalse((folder / 'out').exists()); (gun / 'sr1_053.dds').write_bytes(b'd'); self.assertEqual(fixture.leftovers(gun, packs.glob('*.hak')), [])
 
     def test_a_client_that_cannot_be_checked_is_closed(self):
         class Client:

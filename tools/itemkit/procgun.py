@@ -15,6 +15,7 @@ quiet clips, so a shot that is broken off returns home. Nothing on the body chan
 `moving_gun_fixture` films.
 """
 import argparse
+from contextlib import contextmanager
 import json
 import math
 import re
@@ -28,7 +29,10 @@ import numpy as np
 
 RAKE = math.radians(17.0)                                       # the bore sits this far nose-up in the native hand frame
 ORIGIN = np.array([.000394182, -.0157349, .000168169])          # the Colt standard's native grip origin
-TURN = np.array([[1, 0, 0], [0, math.sin(RAKE), math.cos(RAKE)], [0, -math.cos(RAKE), math.sin(RAKE)]])
+def turning(rake): return np.array([[1, 0, 0], [0, math.sin(rake), math.cos(rake)], [0, -math.cos(rake), math.sin(rake)]])
+
+
+TURN = turning(RAKE)
 MOVING = ('slide', 'barrel', 'hammer', 'trigger')
 DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull': 16., 'barrelDrop': 1.6, 'barrelBack': .004,
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
@@ -51,6 +55,16 @@ def number(part): return part if isinstance(part, int) else int(part[2:])
 def part_name(text):
     if not re.fullmatch(r'\d+|[bmt]_\d{3}', text): raise argparse.ArgumentTypeError(f'A part is a number or like m_023, not {text}')
     return int(text) if text.isdigit() else text
+
+
+@contextmanager
+def pitched(degrees):
+    """The gun's frame turned muzzle-down in the hand: the machine pistols' clips hold the hand some 10 degrees higher than the
+    pistols' do, and their published guns were turned as much the other way."""
+    global RAKE, TURN
+    before = RAKE, TURN; RAKE = RAKE - math.radians(degrees); TURN = turning(RAKE)
+    try: yield
+    finally: RAKE, TURN = before
 
 
 def native(points): return np.asarray(points, float) @ TURN.T + ORIGIN
@@ -274,6 +288,10 @@ def effects(d, root, old, **case):
 
 def model(baked, d, part, bitmap, old, **case):
     """The whole gun as ASCII: static frame, moving nodes, bright chamber, shadow, emitters, and a clip for every name it may be asked."""
+    with pitched(d.get('pitch', 0.)): return _model(baked, d, part, bitmap, old, **case)
+
+
+def _model(baked, d, part, bitmap, old, **case):
     from . import firearm_fx_pilot as fx
     root = resref(part); data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
     moving = [name for name in (*MOVING, 'cylinder') if f'{name}_p' in data]                         # a striker-fired design has no hammer

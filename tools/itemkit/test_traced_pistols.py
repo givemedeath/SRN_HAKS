@@ -73,10 +73,11 @@ class Guns(unittest.TestCase):
     def test_what_moves_uncovers_the_chrome_and_hides_it_at_rest(self):
         for gun, d in STILL.items():
             k = d['length'] / 1900; travel = d['stroke'] / k; self.assertTrue(.005 < abs(d['stroke']) <= .036 and .12 < d['length'] < .45, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun)
-            moving = [[x for x, _ in points] for _, part, _, points, *_ in d['areas'] if part == 'slide'] + [[x for x, _ in rings] for part, _, rings, *_ in d.get('tubes', []) if part == 'slide']; self.assertTrue(moving, gun)
+            moving = [[x for x, _ in points] for _, part, _, points, *_ in d['areas'] if part in ('slide', 'barrel')] + [[x for x, _ in rings] for part, _, rings, *_ in d.get('tubes', []) if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
             for (a, b), *_ in d['chrome']:
                 over = [xs for xs in moving if min(xs) - 130 <= a and b <= max(xs) + 20]; self.assertTrue(over, f'{gun}: nothing that moves covers the chrome at {a} to {b}')
                 self.assertTrue(any(max(xs) - travel < b if travel > 0 else min(xs) - travel > a for xs in over), f'{gun}: the chrome at {a} to {b} stays covered')
+            self.assertEqual('barrelBack' in d, any(part == 'barrel' for part, *_ in d.get('tubes', [])), gun); self.assertEqual(d.get('clips') == 'fire_smg', 'pitch' in d, 'the hip-fire clips point the hand up')
             keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d.get('hollows', {})}, {*keys, 'body'}, gun)
 
     def test_a_drawn_still_gun_is_cut_into_all_its_parts(self):

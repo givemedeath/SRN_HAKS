@@ -229,6 +229,11 @@ bundled barrels. `traced_pistols.standing` cuts the picture into its `areas`, ea
   uncovers. A hollow under a `slope` needs its corners cut as far as the slope goes in, or it comes through the side.
 - A pair of half thicknesses makes two side plates, for a wire stock on both sides. `whole` keeps such a wire in one
   piece where it passes the barrel.
+- `pitch` turns the gun muzzle-down in the hand. The machine pistols are fired from the hip with the hand some 10 degrees
+  higher than a pistol's; without it they shoot upwards. It also rakes an upright grip to follow the hand.
+- The Fubuki has two groups: its barrels (`barrel`, `barrelBack`) snap back first, then block, shutter and handguard follow.
+- A test pack must not hold the published gun's DDS or MTR: the game shows those in place of a new TGA, whichever HAK comes
+  first. `moving_gun_fixture` refuses such a pack. The same files must leave `srn_weapon` when the gun is replaced.
 - What the grip's outline misses goes to the grip; as part of the body it stood beside the grip as thin fins.
 - `'fires': 'shock'` is the published tasers' lightning. `'case': 'shotgun'` throws `srn_shell_sg`, a red hull with a brass
   head. `'clips': 'fire_smg'` gives the machine pistols' clips, and a part like `'m_023'` is a middle part.

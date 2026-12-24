@@ -25,6 +25,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import sys
 import tempfile
 import time
@@ -141,10 +142,27 @@ def blueprint(tag, part):
             'StackSize': number('word', 1), 'Stolen': number('byte', 0), 'Tag': number('cexostring', tag), 'TemplateResRef': number('resref', tag)}
 
 
+def leftovers(gun, packs):
+    """Files in the packs that the game would show in place of a tested gun's own picture: a DDS or a material (MTR) of the
+    same name wins over the TGA, whichever HAK comes first."""
+    own = {p.stem.lower() for p in Path(gun).glob('*.tga')}; brought = {p.name.lower() for p in Path(gun).iterdir()}; out = []
+    for pack in packs:
+        with open(pack, 'rb') as f:
+            head = f.read(160)
+            if len(head) < 160: continue
+            count, keys = struct.unpack_from('<I', head, 16)[0], struct.unpack_from('<I', head, 24)[0]; f.seek(keys); body = f.read(24 * count)
+        for i in range(count):
+            name, kind = body[24 * i:24 * i + 16].rstrip(b'\0').decode('ascii').lower(), {2033: 'dds', 2072: 'mtr'}.get(struct.unpack_from('<H', body, 24 * i + 20)[0])
+            if kind and name in own and f'{name}.{kind}' not in brought: out.append(f'{Path(pack).name}: {name}.{kind}')
+    return out
+
+
 def build(out, gun, parts, template, packs, nwn_root, repo=REPO):
     """The fixture's module and HAKs in the new folder `out`. `gun` holds the models, textures and icons under test."""
     packs = sorted(Path(packs).glob('*.hak'))
     if not packs: raise ValueError('The packs folder holds no HAK: the bodies would have no clips to fire with')
+    old = leftovers(gun, packs)
+    if old: raise ValueError(f'The game would show these in place of the tested guns\' own pictures; film with a copy of the pack that lacks them: {old}')
     out = Path(out).resolve(); out.mkdir(parents=True); tools = Tools(repo, nwn_root); user = out / 'userdir'
     for name in ('hak', 'modules', 'override'): (user / name).mkdir(parents=True)
     staged = out / 'module-resources'; shutil.copytree(template, staged)
