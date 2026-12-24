@@ -2898,6 +2898,15 @@
       "tools/itemkit/jointed.py",
       "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
+    "tools/itemkit/test_long_guns.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/firearm_fx_pilot.py",
+      "tools/itemkit/moving_gun_fixture.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/publish.py",
+      "tools/itemkit/test_procgun.py",
+      "tools/itemkit/traced_pistols.py"
+    ],
     "tools/itemkit/test_material_palette.py": [
       "tools/itemkit/textures.py"
     ],
@@ -3102,8 +3111,10 @@
       "tools/headkit/common.py",
       "tools/headkit/textures.py"
     ],
+    "tools/itemkit/traced_long.py": [],
     "tools/itemkit/traced_pistols.py": [
-      "tools/itemkit/procgun.py"
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/traced_long.py"
     ],
     "tools/itemkit/transfer.py": [
       "tools/headkit/common.py",
@@ -8075,6 +8086,7 @@
     "tools/itemkit/test_greatsword.py",
     "tools/itemkit/test_itemkit.py",
     "tools/itemkit/test_jointed.py",
+    "tools/itemkit/test_long_guns.py",
     "tools/itemkit/test_material_palette.py",
     "tools/itemkit/test_metal_treatment.py",
     "tools/itemkit/test_miss_patch.py",

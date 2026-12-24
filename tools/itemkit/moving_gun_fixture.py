@@ -36,7 +36,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.itemkit.fixture import field
-from tools.itemkit.procgun import part_name
+from tools.itemkit.procgun import base_item, part_name
 from tools.itemkit.publish import Tools
 
 REPO = Path(__file__).resolve().parents[2]
@@ -58,6 +58,7 @@ void Arm(object a,string r){
   object g=GetItemPossessedBy(a,r); if(!GetIsObjectValid(g)) g=CreateItemOnObject(r,a);
   AssignCommand(a,ActionEquipItem(g,INVENTORY_SLOT_RIGHTHAND));
   if(!GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_BULLETS,a))) AssignCommand(a,ActionEquipItem(CreateItemOnObject("nw_wambu001",a,99),INVENTORY_SLOT_BULLETS));
+  if(!GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_BOLTS,a))) AssignCommand(a,ActionEquipItem(CreateItemOnObject("nw_wambo001",a,99),INVENTORY_SLOT_BOLTS));
 }
 void Stand(object a){      // a shooter backs away from a target that is near, and stops when one dies: ten metres off, unkillable, rooted
   object t=GetLocalObject(a,"TARGET"); vector v=GetPositionFromLocation(GetLocalLocation(a,"HOME")); v.y+=10.0;
@@ -65,6 +66,10 @@ void Stand(object a){      // a shooter backs away from a target that is near, a
   SetPlotFlag(t,TRUE); ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectCutsceneImmobilize(),t);
 }
 void Map(object a,string stock,string clip){ ReplaceObjectAnimation(a,stock,clip); }
+void Clear(object a){ Map(a,"throwr",""); Map(a,"xbowshot",""); Map(a,"xbowrdy",""); Map(a,"custom12lp",""); }
+string Ready(string clip){      // a two-handed gun is a crossbow to the game: its stance between shots is the clip's own
+  return GetStringLeft(clip,7)=="fire_sg" ? "ready_sg" : GetStringLeft(clip,8)=="fire_smg" ? "ready_smg" : "ready_rfl";
+}
 void Film(object pc,object a,int n){
   WriteTimestampedLogEntry("MGUN_VIEW n="+IntToString(n)+" label="+Cell("Label",n)+" held="+GetTag(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND,a))
     +" facing="+FloatToString(GetFacing(a),0,1)+" combat="+IntToString(GetIsInCombat(a)));
@@ -76,15 +81,16 @@ void View(object pc,int n){
   object a=Cell("Actor",n)=="female" ? female : male; object other=a==male ? female : male;
   string mode=Cell("Mode",n); string clip=Cell("Clip",n)+(a==female ? "_hf" : "_hm"); float hold=Num("Hold",n); float speed=Num("Speed",n);
   AssignCommand(other,ClearAllActions(TRUE)); AssignCommand(a,ClearAllActions(TRUE));
-  Map(a,"throwr",""); Map(a,"custom12lp",""); Map(other,"throwr",""); Map(other,"custom12lp","");
+  Clear(a); Clear(other);
   AssignCommand(a,JumpToLocation(Location(GetArea(a),GetPositionFromLocation(GetLocalLocation(a,"HOME")),90.0)));   // towards the target and away from the sun
   vector off=GetPositionFromLocation(GetLocalLocation(other,"HOME")); off.y-=12.0; AssignCommand(other,JumpToLocation(Location(GetArea(a),off,90.0)));
   Arm(a,"mgun_"+Cell("Gun",n));
   object target=GetLocalObject(a,"TARGET");
+  if(GetBaseItemType(GetItemPossessedBy(a,"mgun_"+Cell("Gun",n)))==BASE_ITEM_HEAVYCROSSBOW && mode!="stock") Map(a,"xbowrdy",Ready(clip)+(a==female ? "_hf" : "_hm"));
   if(mode=="loop" || mode=="cut" || mode=="break"){ Map(a,"custom12lp",clip); DelayCommand(1.0,AssignCommand(a,ActionPlayAnimation(ANIMATION_LOOPING_CUSTOM12,speed,hold+3.0))); }
   if(mode=="cut" || mode=="break") DelayCommand(1.0+0.53/speed,AssignCommand(a,ClearAllActions(TRUE)));
   if(mode=="break") DelayCommand(1.05+0.53/speed,AssignCommand(a,ActionPlayAnimation(ANIMATION_FIREFORGET_TAUNT)));
-  if(mode=="attack"){ Map(a,"throwr",clip); DelayCommand(1.0,AssignCommand(a,ActionAttack(target))); }
+  if(mode=="attack"){ Map(a,"throwr",clip); Map(a,"xbowshot",clip); DelayCommand(1.0,AssignCommand(a,ActionAttack(target))); }
   if(mode=="stock") DelayCommand(1.0,AssignCommand(a,ActionAttack(target)));
   vector v=GetPositionFromLocation(GetLocalLocation(a,"HOME"));
   if(mode=="walk"){ vector w=v; w.y+=3.0; DelayCommand(1.5,AssignCommand(a,ActionMoveToLocation(Location(GetArea(a),w,90.0),FALSE))); }
@@ -131,11 +137,11 @@ def views_table(views, guns=None):
 
 
 def blueprint(tag, part):
-    """A pistol that shows this part (53, or 'm_023' for a middle part) and hides the other two."""
-    slot, count = ('b', part) if isinstance(part, int) else (part[0], int(part[2:])); shown = [count if one == slot else 11 for one in 'bmt']
+    """A gun that shows this part (53, 'm_023' for a middle part, 't_017' for a two-handed gun) and hides the other two."""
+    slot, count = ('b', part) if isinstance(part, int) else (part[0], int(part[2:])); base = base_item(part); shown = [count if one == slot else {61: 11, 6: 15}[base] for one in 'bmt']
     number = lambda kind, value: {'type': kind, 'value': value}
     text = lambda value: number('cexolocstring', {'0': value})
-    return {'__data_type': 'UTI ', 'AddCost': number('dword', 0), 'BaseItem': number('int', 61), 'Charges': number('byte', 0),
+    return {'__data_type': 'UTI ', 'AddCost': number('dword', 0), 'BaseItem': number('int', base), 'Charges': number('byte', 0),
             'Cost': number('dword', 0), 'DescIdentified': number('cexolocstring', {}), 'Description': text('Private moving gun fixture.'),
             'Identified': number('byte', 1), 'LocalizedName': text('Moving gun ' + tag), 'ModelPart1': number('byte', shown[0]),
             'ModelPart2': number('byte', shown[1]), 'ModelPart3': number('byte', shown[2]), 'Plot': number('byte', 0), 'PropertiesList': number('list', []),

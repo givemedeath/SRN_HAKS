@@ -23,7 +23,12 @@ from pathlib import Path
 
 import numpy as np
 
+from . import procgun
+from .traced_long import LONG
+
 STROKE, WALL = .036, .0020                                                   # metres the slides travel, as the approved Hammerli's; the slides' wall
+LEVEL = 14.                                                    # degrees: the rake at which the rifle, shotgun and SMG clips hold a long gun level (combat_clip_pilot.weapon_marks of the AK-98: 13.97)
+SUPPORT, HOLD = (-.22, .084), .014                              # m: the underside the left palm was solved against (the same marks between front and rear, the clearance of 15 mm added), and how far a gun may miss it
 SEAT = .073, .082                                               # m: seat() of every gun, about halfway between the two Human hands' thumb webs (user, 2026-12-23: "are they sitting too low in the male hands?")
 PISTOLS = {
     'slivergun': {
@@ -329,6 +334,7 @@ PISTOLS = {
         'trigger': [(720, 380), (855, 368), (812, 450), (828, 548), (780, 548), (735, 480)], 'pivot': (780, 375), 'guard': [(690, 360), (850, 340), (1100, 335), (1062, 420), (980, 562), (920, 588), (690, 588)],
         'grip': [(335, 322), (700, 322), (690, 430), (700, 560), (570, 590), (575, 690), (560, 842), (420, 847), (150, 725), (170, 700), (390, 480), (400, 390)], 'knobs': [(607, 392, 42, .0012), (88, 828, 58, .0030), (842, 860, 36, .0010), (1477, 860, 36, .0010)]},
 }
+GUNS = {**PISTOLS, **LONG}
 
 
 def loops(area):
@@ -401,7 +407,7 @@ def standing(name, mask):
     """The cut of a gun whose housing stands still: every one of its `areas` a plate, its `tubes` left out, and the rest the
     `body`. A plate that lies `over` the body takes nothing from it; a `whole` one passes before a round piece uncut; `windows` open the body behind such a one."""
     from scipy import ndimage
-    d = PISTOLS[name]; free = mask.copy(); taken = {}; rows, columns = np.mgrid[:mask.shape[0], :mask.shape[1]]; region = lambda points: drawn(points, mask.shape) & mask
+    d = GUNS[name]; free = mask.copy(); taken = {}; rows, columns = np.mgrid[:mask.shape[0], :mask.shape[1]]; region = lambda points: drawn(points, mask.shape) & mask
     if 'guard' in d: first = np.flatnonzero((drawn(d['guard'], mask.shape) & ~mask).any(1))[0]; trigger = region(d['trigger']); blade = trigger & (rows >= first)
     else: trigger = blade = region(d['trigger'])
     free &= ~blade
@@ -434,7 +440,7 @@ def standing(name, mask):
 def trace(name, mask):
     """The picture's outline (a yes/no array 1900 across) cut along the gun's areas."""
     from scipy import ndimage
-    d = PISTOLS[name]; high, wide = mask.shape; d = d if 'floor' in d else {**d, 'floor': []}
+    d = GUNS[name]; high, wide = mask.shape; d = d if 'floor' in d else {**d, 'floor': []}
     if 'areas' in d: return standing(name, mask)
     region = lambda points: drawn(points, mask.shape)
     rows, columns = np.mgrid[:high, :wide]; radius, _, tip = d['barrel']; free = mask.copy(); taken = {}
@@ -476,6 +482,18 @@ def trace(name, mask):
     return out, taken
 
 
+def palm(d):
+    """Where the left hand of the rifle clips holds a long gun, in the picture's pixels: the fore-end's underside belongs there."""
+    k = d['length'] / 1900; rake = procgun.RAKE - np.radians(d['pitch']); z, y = SUPPORT; ahead, over = -(z - procgun.ORIGIN[2]), y - procgun.ORIGIN[1]
+    return d['hand'][0] + (np.cos(rake) * ahead + np.sin(rake) * over) / k, d['hand'][1] - (np.cos(rake) * over - np.sin(rake) * ahead) / k
+
+
+def hold(d, mask):
+    """How far (m) the underside of a long gun lies below that point: above 0 the palm is inside it, below 0 it holds air."""
+    column, row = palm(d); reach = round(.012 / (d['length'] / 1900)); under = [np.flatnonzero(mask[:, c]) for c in range(int(column) - reach, int(column) + reach)]
+    return float(np.median([rows[-1] + 1 for rows in under if len(rows)]) - row) * d['length'] / 1900
+
+
 def seat(d, mask):
     """How high (m) the frame's tail lies over the hand's origin: its underside 12 mm behind the notch at the top of the
     grip's back. The thumb web of the Human male's hand reaches .087 there, the female's .064, and both hold a gun at the
@@ -490,14 +508,15 @@ def seat(d, mask):
 
 def main(argv=None):
     from PIL import Image, ImageOps
-    from . import procgun
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('gun', choices=sorted(PISTOLS)); p.add_argument('picture', type=Path); p.add_argument('mask', type=Path)
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('gun', choices=sorted(GUNS)); p.add_argument('picture', type=Path); p.add_argument('mask', type=Path)
     p.add_argument('out', type=Path); p.add_argument('--left', action='store_true'); a = p.parse_args(argv); a.out.mkdir(parents=True, exist_ok=True)
     picture, mask = Image.open(a.picture).convert('RGB'), Image.open(a.mask).convert('L').point(lambda v: 255 * (v > 127))
     if a.left: picture, mask = ImageOps.mirror(picture), ImageOps.mirror(mask)
     picture.save(a.out / 'picture.png'); mask.save(a.out / 'picture-mask.png'); procgun.skin(a.out / 'picture.png', a.out / 'picture-mask.png', a.out)
     box = mask.getbbox(); flat = mask.crop(box); flat = flat.resize((1900, round(1900 * flat.height / flat.width)), Image.LANCZOS)
-    tail = seat(PISTOLS[a.gun], np.asarray(flat) > 127)
+    if a.gun in LONG: gap = hold(GUNS[a.gun], np.asarray(flat) > 127); print(f'{a.gun}: the fore-end lies {1000 * gap:.0f} mm below the support palm'); tail = SEAT[0]
+    else: tail = seat(GUNS[a.gun], np.asarray(flat) > 127)
+    if a.gun in LONG and abs(gap) > HOLD and 'held' not in GUNS[a.gun]: raise SystemExit(f'{a.gun}: the fore-end misses the support palm by {1000 * gap:.0f} mm, more than {1000 * HOLD:.0f}: move `hand`, or say in `held` what the hand holds instead')
     if not SEAT[0] <= tail <= SEAT[1]: raise SystemExit(f'{a.gun}: the frame\'s tail lies {1000 * tail:.0f} mm over the hand\'s origin, not {1000 * SEAT[0]:.0f} to {1000 * SEAT[1]:.0f}: move `hand` along the grip, or the thumbs cover the slide')
     found, _ = trace(a.gun, np.asarray(flat) > 127); found['sheet'] = 1900 * procgun.sheet_width(flat.height / 1900)
     (a.out / 'trace.json').write_text(json.dumps(found), encoding='utf-8'); print(a.gun, {k: [len(o) for o in v['outer']] for k, v in found['plates'].items()})

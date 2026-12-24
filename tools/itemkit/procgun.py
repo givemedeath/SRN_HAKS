@@ -37,16 +37,22 @@ MOVING = ('slide', 'barrel', 'hammer', 'trigger')
 DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull': 16., 'barrelDrop': 1.6, 'barrelBack': .004,
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
 CASE = 'srn_shell_pst'                                          # the thrown model; its picture has the same name
-CASES = {'pistol': CASE, 'shotgun': 'srn_shell_sg'}             # what a gun's design may throw: a brass case, or a shotgun's red hull with a brass head
+CASES = {'pistol': CASE, 'shotgun': 'srn_shell_sg', 'rifle': 'srn_shell_rfl'}      # what a gun's design may throw: a brass case, a shotgun's red hull with a brass head, a rifle's bottleneck
 HULL = .0095, .054                                              # that hull's radius and length in metres; the pistol's take the first gun's
+SHELLS = {'shotgun': HULL, 'rifle': (.0060, .043)}              # the published guns are about .85 of life size, their cases as large as life or a little more, to be seen
+NECK = .60, .72, .74                                            # a rifle case: where the shoulder begins and ends along it, and the neck's share of the radius
 CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
 FIRES = ('flash', 'flash only', 'gas', 'shock')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
 def resref(part):
-    """The model a pistol's part number stands for: 53 is the bottom part 053, 'm_023' the middle part 023 that machine pistols use."""
-    return f'wbwsl_b_{part:03d}' if isinstance(part, int) else f'wbwsl_{part}'
+    """The model a gun's part number stands for: 53 is the bottom part 053, 'm_023' the middle part 023 that machine pistols
+    use, 't_017' the top part 017 of the crossbow class, which every two-handed gun is."""
+    return f'wbwsl_b_{part:03d}' if isinstance(part, int) else f'{"wbwxh" if part[0] == "t" else "wbwsl"}_{part}'
+
+
+def base_item(part): return 6 if resref(part).startswith('wbwxh') else 61
 
 
 def number(part): return part if isinstance(part, int) else int(part[2:])
@@ -76,6 +82,7 @@ def strokes(shots, length=1.):
     seconds. The slide leaves just before the flash, so the port is open while the case passes; a lone shot closes
     slowly enough to be seen: its slide stays open for a tenth of a second, so the bright chamber shows from the game's
     own camera distance (user, 2026-12-23). Shots closer than .21 s apart close before the next."""
+    if shots and shots[0] < .014: return looped(shots, length)
     slide, barrel, hammer = [(0., 0.)], [(0., 0.)], [(0., 'cocked')]
     for index, t in enumerate(shots):
         quick = (shots[index + 1] if index + 1 < len(shots) else length) - t < .21 or (index and t - shots[index - 1] < .21)
@@ -84,8 +91,18 @@ def strokes(shots, length=1.):
         barrel += [(off, 0.), (off + .15 * (back - off), 1.), (home - .15 * (home - dwell), 1.), (home, 0.)]
         hammer += [(t - .0135, 'cocked'), (t - .0065, 'fallen'), (back, 'down'), (home, 'cocked')]
     trigger = [(0., 0.)]
-    if shots: trigger += [(max(.001, shots[0] - .12), 0.), (shots[0] - .02, 1.), (min(length - .021, shots[-1] + .10), 1.), (min(length - .001, shots[-1] + .22), 0.)]
+    if shots: trigger += [(max(.001, shots[0] - .12), 0.), (max(.004, shots[0] - .02), 1.), (min(length - .021, shots[-1] + .10), 1.), (min(length - .001, shots[-1] + .22), 0.)]
     return [keys + [(length, keys[-1][1])] for keys in (slide, barrel, hammer, trigger)]
+
+
+def looped(shots, length):
+    """A clip that starts on a shot and plays round and round (`fire_rfla`): its tracks begin and end in the middle of that
+    shot's movement, and the trigger stays pulled."""
+    lead = .2; tracks = strokes([lead + t for t in shots] + [lead + length], lead + length + .3)[:3]; out = []
+    for keys in tracks:
+        inner = [(round(t - lead, 6), v) for t, v in keys if lead < t < lead + length]; before, after = ([k for k in keys if k[0] <= lead][-1], [k for k in keys if k[0] > lead][0])
+        edge = before[1] if isinstance(before[1], str) else before[1] + (after[1] - before[1]) * (lead - before[0]) / (after[0] - before[0]); out.append([(0., edge), *inner, (length, edge)])
+    return [*out, [(0., 1.), (length, 1.)]]
 
 
 def turns(shots, length=1.):
@@ -179,13 +196,14 @@ def chrome_picture(size=128):
     return Image.fromarray(np.stack([sky * (.98 + .02 * np.cos(x)), sky * (.99 + .01 * np.cos(x)), sky * 1.02 + 0 * x], -1).clip(0, 255).astype(np.uint8))
 
 
-def case_mesh(radius, length, sides=10):
+def case_mesh(radius, length, sides=10, neck=None):
     """A spent case standing on its head along +z, centred: head, rim, groove, wall, open mouth with a dark inside.
     The picture's lower half is the head, seen flat; its upper half is the wall, head to mouth."""
-    r, h = radius, length; ring = [(.98 * r, 0), (.98 * r, .045 * h), (.80 * r, .065 * h), (.80 * r, .115 * h), (r, .155 * h), (.96 * r, h), (.82 * r, h), (.80 * r, .35 * h)]
+    r, h = radius, length; ring = [(.98 * r, 0), (.98 * r, .045 * h), (.80 * r, .065 * h), (.80 * r, .115 * h), (r, .155 * h), (.96 * r, h), (.82 * r, h), (.80 * r, .35 * h)]; v_at = [.52, .56, .58, .63, .67, .94, .96, 1.]
+    if neck: low, high, small = neck; ring[5:] = [(.97 * r, low * h), (small * r, high * h), (small * r, h), (.86 * small * r, h), (.84 * small * r, .45 * h)]; v_at[5:] = [.80, .85, .94, .96, 1.]
     angle = [2 * math.pi * k / sides for k in range(sides + 1)]
     at = lambda i, k: (ring[i][0] * math.cos(angle[k]), ring[i][0] * math.sin(angle[k]), ring[i][1] - h / 2)
-    v_at = [.52, .56, .58, .63, .67, .94, .96, 1.]; uv = lambda i, k: (k / sides, v_at[i])
+    uv = lambda i, k: (k / sides, v_at[i])
     p, u = [], []
     for i in range(len(ring) - 1):
         for k in range(sides):
@@ -193,7 +211,7 @@ def case_mesh(radius, length, sides=10):
     head = lambda k: (.25 + .235 * math.cos(angle[k]), .25 + .235 * math.sin(angle[k]))
     for k in range(sides):
         p.append([at(0, k + 1), at(0, k), (0, 0, -h / 2)]); u.append([head(k + 1), head(k), (.25, .25)])
-        if k % sides < sides: p.append([at(7, k), at(7, k + 1), (0, 0, ring[7][1] - h / 2)]); u.append([(.75, .25)] * 3)
+        if k % sides < sides: p.append([at(-1, k), at(-1, k + 1), (0, 0, ring[-1][1] - h / 2)]); u.append([(.75, .25)] * 3)
     p = np.array(p); n = flat(p); side = np.abs(n[..., 2]) < .5                       # round walls, flat ends
     round_ = p * (1, 1, 0); length_ = np.linalg.norm(round_, axis=2, keepdims=True); outward = np.sign((n * round_).sum(2, keepdims=True))
     return p, np.where(side[..., None] & (length_ > 1e-9), outward * round_ / np.maximum(length_, 1e-9), n), np.array(u)
@@ -212,7 +230,7 @@ def case_picture(size=128, hull=False):
 
 
 def case_model(radius, length, name=CASE):
-    p, n, u = case_mesh(radius, length)
+    p, n, u = case_mesh(radius, length, neck=NECK if name == CASES['rifle'] else None)
     return (f'newmodel {name}\nsetsupermodel {name} NULL\nclassification Item\nsetanimationscale 1\nbeginmodelgeom {name}\nnode dummy {name}\n  parent NULL\nendnode\n'
             + mesh_node('shell', name, p, n, u, name) + f'endmodelgeom {name}\n\ndonemodel {name}\n')
 
@@ -382,10 +400,10 @@ def skin(picture, mask, out, size=2048):
     sheet = Image.fromarray((sheet * (1 + .12 * grain[..., None])).clip(0, 255).astype(np.uint8)); sheet.paste(filled, (0, 0)); Path(out).mkdir(parents=True, exist_ok=True); sheet.save(Path(out) / 'diffuse.png'); return sheet
 
 
-def icon(render, out, part, size=(32, 64), turn=24):
+def icon(render, out, part, turn=24):
     """The inventory picture: the baked gun's right side, muzzle up and right as the other pistols lie."""
     from PIL import Image, ImageEnhance
-    image = Image.open(render).convert('RGBA').convert('RGBa').rotate(turn, expand=True, resample=Image.BICUBIC).convert('RGBA'); image = image.crop(image.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
+    size = (64, 128) if base_item(part) == 6 else (32, 64); image = Image.open(render).convert('RGBA').convert('RGBa').rotate(turn, expand=True, resample=Image.BICUBIC).convert('RGBA'); image = image.crop(image.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
     k = min((size[0] - 2) / image.width, (size[1] - 2) / image.height); image = image.convert('RGBa').resize((round(image.width * k), round(image.height * k)), Image.LANCZOS).convert('RGBA')
     alpha = image.getchannel('A'); image = ImageEnhance.Brightness(image.convert('RGB')).enhance(1.35); image.putalpha(alpha)
     canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); Path(out).mkdir(parents=True, exist_ok=True); canvas.save(Path(out) / f'i{resref(part)}.tga'); return canvas
@@ -415,7 +433,7 @@ def package(resources, out, part, item, title):
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
     for shared in (f'{case}.{kind}' for case in thrown for kind in ('mdl', 'tga')):       # every gun uses the published case; the compiler does not write the same bytes twice
         if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
-    item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title} pistol.'}
+    item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title} pistol.' if base_item(part) == 61 else f'{title}.'}
     with tempfile.TemporaryDirectory() as work:
         shipped = REPO / 'srn_weapon' / f'{name["blueprint"]}.uti'       # a published gun is recreated under its own blueprint, byte for byte
         if shipped.is_file():
@@ -425,8 +443,8 @@ def package(resources, out, part, item, title):
         else: tools.to_gff(item_blueprint, held / f'{name["blueprint"]}.uti', work)
         if tools.to_json(held / f'{name["blueprint"]}.uti', work) != item_blueprint: raise ValueError('The blueprint did not read back as written')
     hak = native_dir / f'{name["hak"]}.hak'; tools.run('erf', '-c', '-e', 'HAK', '-f', hak, held)
-    record = {'schemaVersion': 1, 'route': 'procedural (tools/itemkit/procgun.py)', 'item': item, 'baseItem': 61, 'hak': {'path': str(hak), 'sha256': hashlib.sha256(hak.read_bytes()).hexdigest()},
-              'identity': {'blueprint': name['blueprint'], 'displayName': title}, 'allocation': {'itemClass': 'wbwsl', 'slot': model[6], 'placeholders': [], 'resources': sorted(p.name for p in held.iterdir())}}
+    record = {'schemaVersion': 1, 'route': 'procedural (tools/itemkit/procgun.py)', 'item': item, 'baseItem': base_item(part), 'hak': {'path': str(hak), 'sha256': hashlib.sha256(hak.read_bytes()).hexdigest()},
+              'identity': {'blueprint': name['blueprint'], 'displayName': title}, 'allocation': {'itemClass': model[:5], 'slot': model[6], 'placeholders': [], 'resources': sorted(p.name for p in held.iterdir())}}
     (native_dir / 'native.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8'); return record
 
 
@@ -449,7 +467,7 @@ def main(argv=None):
         d = {**DESIGN, **(json.loads(a.design.read_text(encoding='utf-8')) if a.design else {})}; a.out.mkdir(parents=True, exist_ok=True)
         text = model(a.baked, d, a.part, a.name, a.old, **a.case); (a.out / f'{resref(a.part)}.mdl').write_bytes(text.encode('ascii'))
         for kind, case in CASES.items():
-            if case in text: (a.out / f'{case}.mdl').write_bytes(case_model(*(HULL if kind == 'shotgun' else (d['boreRadius'], .029)), case).encode('ascii')); case_picture(hull=kind == 'shotgun').save(a.out / f'{case}.tga')
+            if case in text: (a.out / f'{case}.mdl').write_bytes(case_model(*SHELLS.get(kind, (d['boreRadius'], .029)), case).encode('ascii')); case_picture(hull=kind == 'shotgun').save(a.out / f'{case}.tga')
         if d.get('chrome'): chrome_picture().save(a.out / f'{CHROME}.tga')
         Image.open(a.baked / 'diffuse.png').convert('RGB').save(a.out / f'{a.name}.tga')
         data = np.load(a.baked / 'parts.npz')

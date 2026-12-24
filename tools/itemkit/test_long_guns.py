@@ -1,0 +1,102 @@
+"""Rifles and other two-handed guns built in code: their base item, clips, spent case, hold, package and test fixture."""
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from tools.itemkit import firearm_fx_pilot as fx
+from tools.itemkit import moving_gun_fixture as fixture
+from tools.itemkit import procgun
+from tools.itemkit import traced_pistols as T
+from tools.itemkit import test_procgun
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+class Names(unittest.TestCase):
+    def test_a_top_part_is_a_long_guns(self):
+        self.assertEqual([procgun.resref(p) for p in (53, 'm_023', 't_017')], ['wbwsl_b_053', 'wbwsl_m_023', 'wbwxh_t_017'])
+        self.assertEqual([procgun.base_item(p) for p in (53, 'm_023', 't_017')], [61, 61, 6])
+
+    def test_its_blueprint_is_a_crossbow_with_the_other_two_parts_hidden(self):
+        found = fixture.blueprint('one', 't_046'); self.assertEqual([found[k]['value'] for k in ('BaseItem', 'ModelPart1', 'ModelPart2', 'ModelPart3')], [6, 15, 15, 46])
+        found = fixture.blueprint('one', 53); self.assertEqual([found[k]['value'] for k in ('BaseItem', 'ModelPart1', 'ModelPart2', 'ModelPart3')], [61, 53, 11, 11])
+
+
+class Case(unittest.TestCase):
+    def test_a_rifle_case_is_a_closed_bottleneck(self):
+        radius, length = procgun.SHELLS['rifle']; p, n, u = procgun.case_mesh(radius, length, neck=procgun.NECK); self.assertAlmostEqual(np.ptp(p[..., 2]), length, 6); self.assertAlmostEqual(np.abs(p[..., 0]).max(), radius, 6)
+        out = np.linalg.norm(p[..., :2], axis=-1); mouth, wall = out[p[..., 2] > .48 * length].max(), out[np.abs(p[..., 2]) < .2 * length].max(); self.assertTrue(.6 < mouth / wall < .85, (mouth, wall)); self.assertTrue(np.isfinite(n).all() and 0 <= u.min() and u.max() <= 1)
+        edges = {}
+        for tri in p.round(7).tolist():
+            for a, b in zip(tri, tri[1:] + tri[:1]): edges[tuple(a), tuple(b)] = edges.get((tuple(a), tuple(b)), 0) + 1
+        self.assertTrue(all(edges.get((b, a)) == count for (a, b), count in edges.items()), 'closed')
+
+    def test_a_straight_case_is_what_it_was(self):
+        np.testing.assert_array_equal(procgun.case_mesh(.0062, .029)[0], procgun.case_mesh(.0062, .029, neck=None)[0]); self.assertEqual(procgun.SHELLS['shotgun'], procgun.HULL)
+
+    def test_every_case_has_a_name_and_a_size(self): self.assertEqual({'pistol', *procgun.SHELLS}, {*procgun.CASES}); self.assertTrue(all(len(name) <= 16 for name in procgun.CASES.values()))
+
+
+class Rifle(unittest.TestCase):
+    def setUp(self): test_procgun.Model.setUp(self)
+
+    def rifle(self, **design): return procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_rfl', 'case': 'rifle', **design}, 't_017', 'srn_rifle', self.old)
+
+    def test_a_rifle_has_the_rifles_clips_and_case(self):
+        text = self.rifle(); self.assertIn('newmodel wbwxh_t_017\n', text); names = set(re.findall(r'(?m)^newanim (\S+?)_[a-z]+ ', text))
+        self.assertLessEqual({'fire_rfl', 'fire_rfla', 'fire_rflb', 'fire_rflt', 'ready_rfl'}, names); self.assertNotIn('fire_pst', names)
+        self.assertIn(f'chunkName {procgun.CASES["rifle"]}\n', text); self.assertNotIn(procgun.CASE, text)
+        clip = re.search(r'(?ms)^newanim fire_rflt_hm .*?^doneanim', text)[0]; self.assertEqual([float(t) for t in re.findall(r'event (\S+) detonate', clip)], list(fx.KICK_TIMES['fire_rflt']))
+
+    def test_every_key_track_of_every_rifle_clip_runs_forward(self):
+        for name, clip in re.findall(r'(?ms)^newanim (\S+) (.*?)^doneanim', self.rifle()):
+            for count, rows in re.findall(r'(?ms)^\s*(?:position|orientation)key (\d+)\n(.*?)^\s*endlist', clip):
+                times = [float(row.split()[0]) for row in rows.splitlines()]; self.assertEqual(len(times), int(count)); self.assertTrue(all(b > a for a, b in zip(times, times[1:])), name)
+
+
+class Loop(unittest.TestCase):
+    def test_full_auto_runs_on_over_the_loops_seam(self):
+        shots = fx.KICK_TIMES['fire_rfla']; self.assertEqual(shots[0], 0); slide, barrel, hammer, trigger = procgun.strokes(shots)
+        for keys in (slide, barrel, hammer, trigger): self.assertEqual((keys[0][0], keys[-1][0]), (0., 1.)); self.assertEqual(keys[0][1], keys[-1][1]); self.assertTrue(all(b[0] > a[0] for a, b in zip(keys, keys[1:])))
+        self.assertTrue(0 < slide[0][1] < 1, 'caught on its way back'); times, places = zip(*slide)
+        for t in shots: self.assertAlmostEqual(np.interp(t + .018, times, places), 1, msg=f'open just after the shot at {t}'); self.assertAlmostEqual(np.interp(t + .07, times, places), 0, msg=f'closed again after {t}')
+
+
+class Package(unittest.TestCase):
+    def test_the_publisher_reads_a_rifles_package(self):
+        from tools.itemkit import publish
+        with tempfile.TemporaryDirectory() as folder:
+            held, run = Path(folder) / 'r', Path(folder) / 'run'; held.mkdir(); case = procgun.CASES['rifle']
+            for name, body in (('wbwxh_t_017.mdl', bytes(4) + b'sr32dc7d7e_017 ' + case.encode()), ('iwbwxh_t_017.tga', b'i'), ('sr32dc7d7e_017.tga', b't'), (f'{case}.mdl', bytes(4)), (f'{case}.tga', b's')): (held / name).write_bytes(body)
+            made = procgun.package(held, run, 't_017', 'sr4-ak-97-32dc7d7ec4', 'AK-97'); self.assertEqual((made['baseItem'], made['allocation']['itemClass'], made['allocation']['slot']), (6, 'wbwxh', 't'))
+            (run / 'fixture/userdir/modules').mkdir(parents=True); (run / 'fixture/userdir/modules/one.mod').write_bytes(b''); found = publish.survey('sr4-ak-97-32dc7d7ec4', run)
+            self.assertEqual((found.blueprint, found.base_item, found.appearance), ('sr32dc7d7e_7', 6, 17)); self.assertTrue(all(name.startswith(('wbwxh_b_', 'wbwxh_m_')) for name in found.shared))
+
+    def test_its_inventory_picture_is_twice_the_size(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            Image.new('RGBA', (300, 90), (90, 90, 90, 255)).save(Path(folder) / 'a.png'); self.assertEqual([procgun.icon(Path(folder) / 'a.png', folder, part).size for part in (53, 't_017')], [(32, 64), (64, 128)])
+
+
+class Hold(unittest.TestCase):
+    def test_every_long_gun_is_level_and_lies_in_the_support_hand(self):
+        self.assertTrue(T.LONG); self.assertFalse({*T.LONG} & {*T.PISTOLS}); parts = [d['part'] for d in T.LONG.values()]; self.assertEqual(len(parts), len(set(parts)))
+        for gun, d in T.LONG.items():
+            self.assertAlmostEqual(np.degrees(procgun.RAKE) - d['pitch'], T.LEVEL, delta=1., msg=f'{gun}: the clips hold the gun level at this rake'); self.assertTrue(d['part'].startswith('t_'), gun)
+            self.assertIn(d['clips'], ('fire_rfl', 'fire_sg', 'fire_smg'), gun); self.assertTrue(.4 < d['length'] < 1.5, gun)
+
+    def test_the_support_palm_is_measured_from_the_pictures_underside(self):
+        gun = {'length': .95, 'hand': (500, 400), 'pitch': 3.}; area = np.zeros((700, 1900), bool); column, row = T.palm(gun)      # .5 mm a pixel
+        self.assertTrue(850 < column < 1100 and 250 < row < 400, (column, row)); area[100:round(row), :] = True; self.assertAlmostEqual(T.hold(gun, area), 0, delta=.0006)
+        area[100:round(row) + 20, :] = True; self.assertAlmostEqual(T.hold(gun, area), .010, delta=.0006, msg='the palm lies in the fore-end')
+
+
+class Fixture(unittest.TestCase):
+    def test_the_shooter_has_bolts_and_plays_the_clip_on_the_crossbows_shot(self):
+        self.assertIn('nw_wambo001', fixture.ENTER); self.assertIn('INVENTORY_SLOT_BOLTS', fixture.ENTER); self.assertIn('Map(a,"xbowshot",clip)', fixture.ENTER); self.assertIn('Map(a,"xbowrdy",', fixture.ENTER)
+
+
+if __name__ == '__main__': unittest.main()
