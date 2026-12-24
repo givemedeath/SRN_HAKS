@@ -538,8 +538,8 @@ def wrap(spec, block, drawings, wide, high):
     share = (v - gone[which]) / np.maximum(gone[which + 1] - gone[which], 1e-12); ends = np.array([[*run[0], *run[1]] for run in runs])[which]
     along, radius = ends[:, 0] + share * (ends[:, 4] - ends[:, 0]), ends[:, 1] + share * (ends[:, 5] - ends[:, 1])
     degrees = (np.arange(wide) + 0.5) / wide * 360; angle = np.radians(degrees)
-    off = lambda at: (ends[:, at] + share * (ends[:, at + 4] - ends[:, at]))[:, None, None]
-    points = start + along[:, None, None] * axis + (radius[:, None, None] * np.cos(angle)[None, :, None] + off(2)) * one + (radius[:, None, None] * np.sin(angle)[None, :, None] + off(3)) * two
+    off = [(ends[:, at] + share * (ends[:, at + 4] - ends[:, at]))[:, None] for at in (2, 3)]  # how far each row's ring lies off the axis
+    points = start + along[:, None, None] * axis + (radius[:, None, None] * np.cos(angle)[None, :, None] + off[0][..., None]) * one + (radius[:, None, None] * np.sin(angle)[None, :, None] + off[1][..., None]) * two
     left, top, right, bottom = block['front']; near, far = block['depth']; depth = size[1]
     parts, opened, weights, ground = {}, np.zeros((high, wide)), np.zeros((1, wide)), []; behind = 0.0
     for quarter, way in enumerate(_quarters(block)):
@@ -554,10 +554,12 @@ def wrap(spec, block, drawings, wide, high):
                 across, down = left + across * (right - left), 1 - far / depth + down * (far - near) / depth
             else:
                 across, down = (left + across * (right - left)) if name == 'front' else (1 - right + across * (right - left)), top + down * (bottom - top)
+        elif way == 'under' and block['round'] == 'deep' and 'top' in drawings and any(np.abs(one).max() > 1e-6 for one in off):  # a wing's underside is its upper side again: the front shows the body before it, and a jet's stripe came out across its wings (review, 2026-12-24)
+            drawing = drawings['top']; across, down = np.moveaxis(seen('top', points[:, used], limits), -1, 0); across, down = left + across * (right - left), 1 - far / depth + down * (far - near) / depth
         else:
             drawing = drawings['front']
             if block['round'] == 'deep':  # a disc's rim is the colour its face has at the edge
-                across, down = 0.5 - np.sin(angle[used])[None, :] * 0.46 * radius[:, None], 0.5 - np.cos(angle[used])[None, :] * 0.46 * radius[:, None]
+                across, down = 0.5 - np.sin(angle[used])[None, :] * 0.46 * radius[:, None] - off[1] / 2, 0.5 - np.cos(angle[used])[None, :] * 0.46 * radius[:, None] - off[0] / 2
             elif block['round'] == 'across':  # the front goes on over the top and down behind, as on a pipe, so that a collar or a band meets itself
                 across, down = np.moveaxis(seen('front', points[:, used], limits), -1, 0); down = 0.5 + (down - 0.5) * 0.94
                 across = 1 - across if way == 'rear' and block.get('rear') == 'same' else across

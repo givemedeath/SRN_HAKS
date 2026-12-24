@@ -536,6 +536,8 @@ a placeable (`…x`). What they taught:
     rest in code"): an aircraft's fuselage, a swept wing with its dihedral, a fin, an arm or a leg from shoulder to hand.
     Its cuts all have one shape, so state the box in the proportions of a cut. A windscreen or a stripe is painted by
     where it lies on the skin, on the front and the top drawing alike, or it breaks where the one goes over into the other.
+    A wing's underside takes the top drawing's paint, since the front shows the body there: look at an aircraft from below too
+    (review, 2026-12-24: the cargo jet's stripe lay across its wings).
   - **Plants are `leaves`**: flat blades along middle lines, seen from both sides. Long plain leaves (bamboo, agave) are
     shaped by `widths`; a fir's branch or a flowering stem is a picture cut out of the front drawing. Lay each branch twice,
     the second rolled by `turn`, or it is a line when seen from its edge. The cut must lie on its picture to the pixel: the

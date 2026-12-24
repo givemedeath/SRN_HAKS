@@ -212,6 +212,12 @@ class ShapesTests(unittest.TestCase):
         for corners, normals, _ in shapes.turned([1, 1, 1], {**block, 'sides': 48}, prop(block, hung=True))[1]:
             across = np.cross(corners[2] - corners[0], corners[3] - corners[1]); middle = normals.mean(0); self.assertGreater(abs(across @ middle) / np.linalg.norm(across) / np.linalg.norm(middle), np.cos(np.radians(5)))
 
+    def test_a_bent_solid_that_runs_deep_takes_no_paint_from_beside_it(self):
+        # Review, 2026-12-24: a jet's wings had the stripe of the body before them on their undersides.
+        disc = {**WHOLE, 'round': 'deep', 'rings': [[0, 0.4, [0.6, 0]], [1, 0.4, [0.6, 0]]]}  # it fills the right half
+        made = Painted(prop(disc, hung=True), front=stripes(RED, GREEN)); self.assertEqual([made.look((x, 0, z), (-0.3, 0, 0.5)) for x, z in ((0, 0.5), (-5, 0.5), (-0.3, 5), (-0.3, -5))], ['green'] * 4)
+        made = Painted(prop(disc, hung=True, top={'reference': 'top.png'}), front=stripes(RED, RED), top=stripes(RED, GREEN)); self.assertEqual([made.look((-0.3, 0, z), (-0.3, 0, 0.5)) for z in (5, -5)], ['green'] * 2)
+
     def test_leaves_are_seen_from_both_sides_and_painted_from_foot_to_tip(self):
         leaf = {'leaves': [[[0.5, 0.5, 0.1], [0.5, 0.5, 0.5], [0.5, 0.5, 0.9]]], 'wide': 0.4, 'widths': [1, 1, 0.5], 'paint': [0, 0, 1, 0.5]}; spec = prop(leaf, WHOLE | {'front': [0, 0.99, 1, 1]})
         made = Painted(spec, front=stripes(RED, BLUE))
