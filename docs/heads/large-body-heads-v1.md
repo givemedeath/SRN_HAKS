@@ -18,9 +18,12 @@ The other 95 heads have free numbers and always showed.
 mesh), and it draws the published PLT, so geometry, colours and later texture repairs are shared.
 
 Troll 001 needed one thing more. The game takes a texture under the Large name before the one the model names, and `srn_body`
-ships `pmg2_head001.plt` and `pfg2_head001.plt`. The pack build therefore adds the published PLTs under those names
-([large-body-copies.json](large-body-copies.json); no second file in the repository). These four resources override `srn_body` and
-are listed under `ExpectedOverrides` in `hakbuilder.json`: load `srn_head` above `srn_body`, as before.
+ships `pmg2_head001.plt` and `pfg2_head001.plt`. `srn_head` therefore holds the published PLTs under those names
+too. They are files, not entries of a copies list, because SR_NWN's pack build applies no such list.
+
+These four resources override `srn_body`, as the Fit Troll 001 files do, and are listed under `ExpectedOverrides` in
+`hakbuilder.json`. `srn_head` must load above `srn_body`. A release mounts the packs in `hakbuilder.json` order, first pack on
+top, and `srn_body` came first there, so `srn_head` now stands before it.
 
 ## Client check
 

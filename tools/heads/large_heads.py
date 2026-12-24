@@ -6,7 +6,8 @@ Large body: the game draws its own shape, often with the published texture on it
 of each such head: the published model under the Large name. It draws the published PLT.
 
 A texture under the Large name wins over the one the model names, so where `srn_body` ships one the pack needs the published
-PLT under that name too. The build adds it from docs/heads/large-body-copies.json, without a second file in the repository.
+PLT under that name too. It is a file of its own, because SR_NWN's build of a pack applies no copies list. `srn_head` must also
+be listed before `srn_body` in hakbuilder.json: that is the mount order of a release, and the first pack wins.
 
     python tools/heads/large_heads.py check            every copy that is needed exists, matches its head, and no other does
     python tools/heads/large_heads.py write            writes the copies after a head or the record changed
@@ -28,7 +29,6 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/heads')]
 from head_normalize import HEAD, mesh_node, require  # noqa: E402
 
 RECORD = ROOT / 'docs/heads/large-body-heads-v1.json'
-COPIES = 'docs/heads/large-body-copies.json'  # read by the pack build (Copies in hakbuilder.json)
 FIT = re.compile(r'p[mf][hdeog]0_head\d{3}')
 LARGE = re.compile(r'p[mf][hdeog]2_head\d{3}')
 TEXTURES = (0xe8, 0xe8 + 4*64)  # the mesh node's four texture and material names
@@ -94,11 +94,6 @@ def texture_copies(root, rows):
             if (Path(root) / 'srn_body' / f'{large_name(fit)}.plt').is_file()}
 
 
-def listed_copies(root):
-    path = Path(root) / COPIES
-    return json.loads(path.read_text(encoding='utf-8'))['copies'] if path.is_file() else {}
-
-
 def problems(root, record):
     heads, found = Path(root) / 'srn_head', []
     rows = needed(root, record)
@@ -111,8 +106,14 @@ def problems(root, record):
     wanted = {large_name(fit) for fit in rows}
     found += [f'{p.name}: no published head needs this copy' for p in sorted(heads.glob('*.mdl'))
               if LARGE.fullmatch(p.stem) and p.stem not in wanted]
-    if listed_copies(root) != texture_copies(root, rows):
-        found.append(f'{COPIES}: does not list exactly the Large textures of srn_body that hide a published one')
+    copies = texture_copies(root, rows)
+    for copy, held in copies.items():
+        if not (heads / copy).is_file():
+            found.append(f'{copy}: the texture of srn_body hides {held}; the Large copy is missing')
+        elif (heads / copy).read_bytes() != (heads / held).read_bytes():
+            found.append(f'{copy}: differs from {held}')
+    found += [f'{p.name}: no published head needs this copy' for p in sorted(heads.glob('*.plt'))
+              if LARGE.fullmatch(p.stem) and p.name not in copies]
     return found
 
 
@@ -132,9 +133,8 @@ def main(argv=None):
         heads = ROOT / 'srn_head'
         for fit in needed(ROOT, record):
             (heads / f'{large_name(fit)}.mdl').write_bytes(large_copy((heads / f'{fit}.mdl').read_bytes(), fit))
-        (ROOT / COPIES).write_text(json.dumps({'schemaVersion': 1, 'kind': 'srn-hak-copies', 'pack': 'srn_head',
-                                               'copies': texture_copies(ROOT, needed(ROOT, record))}, indent=1) + '\n',
-                                   encoding='utf-8', newline='\n')
+        for copy, held in texture_copies(ROOT, needed(ROOT, record)).items():
+            (heads / copy).write_bytes((heads / held).read_bytes())
     found = problems(ROOT, record)
     print('\n'.join(found) or f'{len(needed(ROOT, record))} Large copies match their heads')
     return 1 if found else 0

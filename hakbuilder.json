@@ -154,6 +154,11 @@
       "CompileModels": false
     },
     {
+      "Name": "srn_head",
+      "Path": "./srn_head/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_body",
       "Path": "./srn_body/",
       "CompileModels": false
@@ -188,12 +193,6 @@
       "Name": "srn_office",
       "Path": "./srn_office/",
       "CompileModels": false
-    },
-    {
-      "Name": "srn_head",
-      "Path": "./srn_head/",
-      "CompileModels": false,
-      "Copies": "./docs/heads/large-body-copies.json"
     },
     {
       "Name": "srn_weapon",

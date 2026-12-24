@@ -54,20 +54,25 @@ class LargeHeadTests(unittest.TestCase):
             root = self.pack(folder, body=['pfh2_head028'])
             self.assertEqual(lh.needed(root, {'baseGameLargeHeads': []}), {FIT: 'srn_body'})
 
-    def test_a_large_texture_of_the_body_pack_needs_a_listed_copy(self):
+    def test_a_large_texture_of_the_body_pack_needs_a_copy(self):
         with tempfile.TemporaryDirectory() as folder:
             root = self.pack(folder, body=['pfh2_head028']); record = {'baseGameLargeHeads': []}
             (root / 'srn_head/pfh2_head028.mdl').write_bytes(lh.large_copy(self.source, FIT))
             self.assertEqual(lh.problems(root, record), [])
+            held, copy = root / f'srn_head/{FIT}.plt', root / 'srn_head/pfh2_head028.plt'
+            held.write_bytes(b'published'); copy.write_bytes(b'published')
+            self.assertIn('no published head needs', lh.problems(root, record)[0])
             (root / 'srn_body/pfh2_head028.plt').write_bytes(b'body')
-            self.assertIn(lh.COPIES, lh.problems(root, record)[0])
-            (root / lh.COPIES).parent.mkdir(parents=True)
-            (root / lh.COPIES).write_text(json.dumps({'copies': {'pfh2_head028.plt': f'{FIT}.plt'}}))
             self.assertEqual(lh.problems(root, record), [])
+            copy.write_bytes(b'older')
+            self.assertIn('differs from', lh.problems(root, record)[0])
+            copy.unlink()
+            self.assertIn('is missing', lh.problems(root, record)[0])
 
-    def test_the_pack_build_reads_the_copies_list(self):
-        packs = json.loads((lh.ROOT / 'hakbuilder.json').read_text(encoding='utf-8-sig'))['HakList']
-        self.assertEqual([p.get('Copies') for p in packs if p['Name'] == 'srn_head'], ['./' + lh.COPIES])
+    def test_the_head_pack_is_mounted_above_the_body_pack(self):
+        """A release mounts the packs in this order and the first one wins (docs/RELEASING.md)."""
+        packs = [p['Name'] for p in json.loads((lh.ROOT / 'hakbuilder.json').read_text(encoding='utf-8-sig'))['HakList']]
+        self.assertLess(packs.index('srn_head'), packs.index('srn_body'))
 
     def test_stock_names_come_from_the_key_files(self):
         rows = [(b'pmg2_head003', lh.MDL), (b'PFH2_HEAD028', lh.MDL), (b'pmg0_head003', lh.MDL), (b'pmg2_head004', 6)]

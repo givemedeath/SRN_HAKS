@@ -2093,7 +2093,6 @@
       "tools/heads/head_workflow.py"
     ],
     "tools/heads/large_heads.py": [
-      "docs/heads/large-body-copies.json",
       "docs/heads/large-body-heads-v1.json",
       "tools/heads/head_normalize.py"
     ],
