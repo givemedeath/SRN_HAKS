@@ -74,7 +74,7 @@ class Guns(unittest.TestCase):
             self.assertLess(min(columns), d['housing'][0][0], gun); face = d['face']; self.assertTrue(min(rows) < face[0] - radius / 2 and face[0] + radius / 2 < max(rows) and a - 1 <= face[1] < face[2] <= b, f'{gun}: a sixth reads the picture beside the cylinder')
 
     def test_every_gun_fires_what_the_published_one_did(self):
-        self.assertEqual({gun: d['fires'] for gun, d in SLIDES.items() if 'fires' in d}, {'tiffani': 'gas'})      # weapon wave 13
+        self.assertEqual({gun: d['fires'] for gun, d in SLIDES.items() if 'fires' in d}, {'tiffani': 'gas', 'gyrojet': 'flash only'})      # weapon wave 13; a gyrojet's rocket takes its case along
         self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertEqual({gun: d['fires'] for gun, d in STILL.items() if 'fires' in d}, {'retiarius': 'gas', 'squirt': 'jet', 'pulsar': 'shock', 'shocker': 'shock', 'sting': 'flash only', 'palm': 'flash only', 'fubuki': 'flash only'}); self.assertEqual({gun for gun, d in STILL.items() if d.get('clips') == 'fire_smg'}, {'ingram', 'mp5'})
         self.assertTrue(all(d.get('fires', 'flash') in procgun.FIRES for d in T.PISTOLS.values()))
 
