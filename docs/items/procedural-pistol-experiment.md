@@ -148,6 +148,11 @@ Replaced on 2026-12-23 ("approve the look, replace all eleven in srn_weapon"): A
 Beretta 101T, Colt Government 2066, Colt Manhunter, Fichetti Executive Action, HK Urban Fighter, Savalette Guardian,
 Steyr TMP, Streetline Special, and the Hammerli 620S with the redrawn chrome.
 
+Replaced later on 2026-12-23 ("approve the look, replace all twenty in srn_weapon"): Ares Predator IV, Fichetti
+Security 600, Browning Ultra-Power, Ruger Thunderbolt, FN 5-7C, Seco LD-120, Fichetti Tiffani Needler, Morrissey Elan
+and Ares Crusader; and nine of the first eleven again, seated higher in the hand (the Beretta 101T and the Savalette
+Guardian already sat right and stay). Left: 17 one-hand guns and 16 long guns, which `procgun.model` cannot make yet.
+
 ### The bright chamber
 
 User, 2026-12-23: "Add chrome accents inside the chamber that become exposed during firing or something along those lines
