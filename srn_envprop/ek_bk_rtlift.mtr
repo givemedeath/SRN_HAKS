@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_rtlift
+texture1 ek_bk_rtlift_n
+texture2 ek_bk_rtlift_s
+texture3 ek_bk_rtlift_r
+texture4 null
+texture5 ek_bk_rtlift_i
