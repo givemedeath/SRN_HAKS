@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_dwstretc
+texture1 ek_bk_dwstretc_n
+texture2 ek_bk_dwstretc_s
+texture3 ek_bk_dwstretc_r
+texture4 null
+texture5 null
