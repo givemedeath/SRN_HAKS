@@ -44,7 +44,7 @@ HULL = .0095, .054                                              # that hull's ra
 SHELLS = {'shotgun': HULL, 'rifle': (.0060, .043)}              # the published guns are about .85 of life size, their cases as large as life or a little more, to be seen
 NECK = .60, .72, .74                                            # a rifle case: where the shoulder begins and ends along it, and the neck's share of the radius
 CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
-FIRES = ('flash', 'flash only', 'gas', 'shock')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning
+FIRES = ('flash', 'flash only', 'gas', 'shock', 'jet')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning, a jet of droplets
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
@@ -266,6 +266,11 @@ def dressed(block, fields):
     return block
 
 
+GREEN, PALE = ('0.55 1 0.38', '0.38 0.85 0.26'), ('0.92 1 0.86', '0.75 1 0.6')
+JET = (*((800, speed, 1.5, .003, .024, .04, 1., .1, GREEN) for speed in (4.5, 4.65, 4.8, 4.95)), (450, 4., 2.5, .02, .022, .015, 1., .15, GREEN),
+       *((350, speed, 1.5, .003, .018, .012, .9, .1, PALE) for speed in (5.4, 5.6)))      # droplets a second, speed, its spread, angle, size at the start and the end, life, weight, colours
+
+
 def gas(flash, tip):
     """A puff of compressed gas from the mouth in place of the flash: pale smoke that swells and fades. The numbers are
     those of the needler published in weapon wave 13; the stock smoke sheet holds 4 x 4 pictures."""
@@ -290,6 +295,31 @@ def shock(made):
     return out
 
 
+def jet(flash, tip):
+    """The flash as the jet of the Super Squirt: two splashes at the mouth and seven streams of droplets, whose birth rate `sprayed`
+    keys in the clips. The numbers are those of the published gun; one picture a droplet."""
+    out = {}; place = ' '.join(f'{v:.5f}' for v in tip); along = aimed(direction((0, 1., 0)))
+    for i in range(2 + len(JET)):
+        name = f'srn_flash{i + 1:02}'; block = flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n')
+        if i < 2:
+            out[name] = dressed(block, {'position': ' '.join(f'{v:.5f}' for v in tip + (0, 0, -.012 * i)), 'texture': 'fxpa_explode1', 'xgrid': 4, 'ygrid': 4, 'fps': 40, 'frameStart': 0, 'frameEnd': 15, 'colorStart': '0.5 0.95 0.32', 'colorEnd': '0.3 0.75 0.2',
+                                            'alphaStart': 1, 'alphaEnd': 0, 'lifeExp': .12, 'sizeStart': .03, 'sizeEnd': .05, 'sizeStart_y': .03, 'sizeEnd_y': .05}); continue
+        speed, wander, spread, small, big, life, mass, (start, end) = JET[i - 2][1:]
+        out[name] = dressed(block, {'position': place, 'orientation': along, 'update_sel': 1, 'update': 'Fountain', 'render_sel': 7, 'render': 'Motion_Blur', 'texture': 'fxpa_dot01', 'xgrid': 1, 'ygrid': 1, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'colorStart': start, 'colorEnd': end,
+                                        'alphaStart': .9, 'alphaEnd': .3, 'sizeStart': small, 'sizeEnd': big, 'sizeStart_y': small, 'sizeEnd_y': big, 'birthrate': 0, 'lifeExp': life, 'mass': mass, 'spread': spread, 'velocity': speed, 'randvel': wander, 'particleRot': .4, 'blurlength': 8})
+    return out
+
+
+def sprayed(clip):
+    """The jet runs from just before the first shot of a clip to just after its last."""
+    shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; rates = {f'srn_flash{i + 3:02}': one[0] for i, one in enumerate(JET)}
+    if not shots: return clip
+    def keyed(m):
+        if m[1] not in rates: return m[0]
+        rows = ((0, 0), (shots[0] - .04, 0), (shots[0] - .03, rates[m[1]]), (shots[-1] + .025, rates[m[1]]), (shots[-1] + .035, 0), (1, 0)); return m[0].replace('  endnode', f'    birthratekey {len(rows)}\n' + ''.join(f'      {t:.4f} {v:g}\n' for t, v in rows) + '    endlist\n  endnode')
+    return re.sub(r'(?ms)^  node emitter (\S+)\n.*?^  endnode', keyed, clip)
+
+
 def effects(d, root, old, **case):
     from . import firearm_fx_pilot as fx
     read = lambda source: fx.emitter_blocks((Path(old) / source[0]).read_text(encoding='cp1252'), source[1])
@@ -300,6 +330,7 @@ def effects(d, root, old, **case):
     if fires not in FIRES: raise ValueError(f'A gun fires one of {FIRES}, not {fires}')
     if fires == 'gas': made = gas(made['srn_flash01'], tip)
     if fires == 'shock': made = shock(made)
+    if fires == 'jet': made = jet(made['srn_flash01'], tip)
     if fires != 'flash': made.pop('srn_casing', None)
     lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
     for name, block in made.items():      # the old flash is strung along -z; the bore sits nose-up
@@ -338,7 +369,7 @@ def _model(baked, d, part, bitmap, old, **case):
     try: text = fx.tagged_gun(text, d.get('clips', 'fire_pst'), 'replaced', True, fx.BURST_TIME, fx_nodes)
     finally: fx.muzzle = muzzle
     keyed = lambda m: m[0].replace('doneanim', key_nodes(d, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
-    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text)) if 'pumpStroke' in d else keyed, text)
+    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text)) if 'pumpStroke' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else keyed, text)
     return text if text.rstrip().endswith(f'donemodel {root}') else text.rstrip('\n') + f'\ndonemodel {root}\n'
 
 

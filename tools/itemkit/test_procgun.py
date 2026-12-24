@@ -142,6 +142,17 @@ class Model(unittest.TestCase):
         self.assertEqual(re.findall(r'(?m)^\s*chunkName (\S+)', block), [procgun.CASE]); self.assertIn('update Explosion', block)
         self.assertIn(f'newmodel {procgun.CASE}\n', procgun.case_model(.0062, .029)); self.assertLessEqual(len(procgun.CASE), 16)
 
+    def test_a_squirt_gun_sprays_droplets_while_it_fires_and_throws_no_case(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'jet'}, 28, 'srn_squirt', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn('srn_casing', made)
+        drops = {name for name, block in made.items() if re.search(r'(?mi)^\s*texture fxpa_dot01$', block)}; self.assertEqual(len(drops), 7); self.assertEqual(len(made), 9); tip = np.array(procgun.native((0, procgun.DESIGN['muzzle'], procgun.DESIGN['boreZ'])))
+        for name in drops:
+            self.assertIn('update Fountain\n', made[name]); self.assertRegex(made[name], r'(?mi)^\s*birthrate 0$'); self.assertLess(np.linalg.norm([float(v) for v in re.search(r'(?m)position (.*)$', made[name])[1].split()] - tip), .001)
+        for clip, first, last in (('fire_pst_hm', .5, .5), ('fire_pstb_hm', .44, .56)):
+            body = re.search(rf'(?ms)^newanim {clip} .*?^doneanim', text)[0]
+            for name in drops:
+                rows = re.search(rf'(?ms)^  node emitter {name}\n.*?birthratekey (\d+)\n(.*?)endlist', body); t, v = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]).T
+                self.assertEqual(len(t), int(rows[1])); self.assertTrue((np.diff(t) > 0).all()); at = lambda x: np.interp(x, t, v); self.assertTrue(at(first) > 0 and at(last) > 0 and at(0) == at(.3) == at(.7) == at(1) == 0, (clip, name))
+
     def test_a_needler_puffs_gas_and_throws_no_case(self):
         text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'gas'}, 29, 'srn_needler', self.old); puffs = re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)
         self.assertEqual([name for name, _ in puffs], [f'srn_flash{i:02}' for i in range(1, 6)]); self.assertNotIn(procgun.CASE, text); self.assertNotIn('srn_casing', text)
