@@ -5661,7 +5661,8 @@
       "path": "srn_weapon/iwbwsl_b_019.tga",
       "sha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
       "bytes": 8236,
-      "resourceType": 3
+      "resourceType": 3,
+      "sourceArchiveSha256": "1108f9c1e565f2cfb2e1f93215c281ec770924012b0de80a944a8e439fe4f093"
     },
     {
       "item": "sr4-colt-manhunter-c3eaecaa8e",
@@ -5681,7 +5682,8 @@
       "path": "srn_weapon/iwbwsl_m_019.tga",
       "sha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
       "bytes": 8236,
-      "resourceType": 3
+      "resourceType": 3,
+      "sourceArchiveSha256": "1108f9c1e565f2cfb2e1f93215c281ec770924012b0de80a944a8e439fe4f093"
     },
     {
       "item": "sr4-colt-manhunter-c3eaecaa8e",
@@ -5691,7 +5693,8 @@
       "path": "srn_weapon/iwbwsl_t_019.tga",
       "sha256": "737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783",
       "bytes": 8236,
-      "resourceType": 3
+      "resourceType": 3,
+      "sourceArchiveSha256": "1108f9c1e565f2cfb2e1f93215c281ec770924012b0de80a944a8e439fe4f093"
     },
     {
       "item": "sr4-colt-manhunter-c3eaecaa8e",
@@ -5711,7 +5714,8 @@
       "path": "srn_weapon/wbwsl_b_019.mdl",
       "sha256": "2f9df60f5914f3c5cb41906395a54781d9963a5be94708fdcc4dcbd421edec99",
       "bytes": 1588,
-      "resourceType": 2002
+      "resourceType": 2002,
+      "sourceArchiveSha256": "1108f9c1e565f2cfb2e1f93215c281ec770924012b0de80a944a8e439fe4f093"
     },
     {
       "item": "sr4-colt-manhunter-c3eaecaa8e",
@@ -5731,7 +5735,8 @@
       "path": "srn_weapon/wbwsl_m_019.mdl",
       "sha256": "1cab681312b41734f8de4dbe8619d4a253b714db219b725803910565d5e1a07d",
       "bytes": 1588,
-      "resourceType": 2002
+      "resourceType": 2002,
+      "sourceArchiveSha256": "1108f9c1e565f2cfb2e1f93215c281ec770924012b0de80a944a8e439fe4f093"
     },
     {
       "item": "sr4-colt-manhunter-c3eaecaa8e",
@@ -5741,7 +5746,8 @@
       "path": "srn_weapon/wbwsl_t_019.mdl",
       "sha256": "ca1316ac4b3c6146e6e188159f5dd834c2810a3f5e39e87ce94d1a0d304d885e",
       "bytes": 1588,
-      "resourceType": 2002
+      "resourceType": 2002,
+      "sourceArchiveSha256": "1108f9c1e565f2cfb2e1f93215c281ec770924012b0de80a944a8e439fe4f093"
     },
     {
       "item": "sr4-colt-manhunter-c3eaecaa8e",
@@ -8637,7 +8643,8 @@
       "path": "srn_weapon/srn_shell_pst.mdl",
       "sha256": "51800b756f5543c40a025eed8926caade38b27cae8c9bc8ea1fb6f251c5bb78f",
       "bytes": 13916,
-      "resourceType": 2002
+      "resourceType": 2002,
+      "sourceArchiveSha256": "87190d91773bc3776a0d69f91b9fa0395bad8be67eb6b4d99eb61d1f9d9f2fa5"
     },
     {
       "item": "firearm-effects",
@@ -8647,7 +8654,8 @@
       "path": "srn_weapon/srn_shell_pst.tga",
       "sha256": "456810640d862bbdc987cd2ae6fe0febedaec165d25aec66066453e27349690b",
       "bytes": 49196,
-      "resourceType": 3
+      "resourceType": 3,
+      "sourceArchiveSha256": "87190d91773bc3776a0d69f91b9fa0395bad8be67eb6b4d99eb61d1f9d9f2fa5"
     },
     {
       "item": "sr4-hammerli-620s-bc108e405c",

@@ -146,6 +146,7 @@ class ReplacementTests(unittest.TestCase):
         gun = self.gun(); self.plan(gun, replace=True); record = P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-23')
         rows = {r['sourceResource']: r for r in record['resources']}; self.assertEqual(sorted(rows), sorted({*self.OLD, 'srn_chrome.tga'} - {'srgun_076.dds'})); self.assertEqual(len(rows), len(record['resources']))
         self.assertEqual((rows['wbwsl_b_076.mdl']['sha256'], rows['wbwsl_m_016.mdl']['sha256'], rows['srn_chrome.tga']['item']), (P.sha(b'new model'), P.sha(b'hidden'), 'firearm-effects'))
+        self.assertEqual({n for n, r in rows.items() if r.get('sourceArchiveSha256') == 'old archive'}, {'wbwsl_m_016.mdl', 'iwbwsl_m_016.tga'}, 'the hidden parts are not in the new archive')
         self.assertNotIn('firearmEffects', rows['wbwsl_b_076.mdl']); item, = record['items']; old, = item['replacements']
         self.assertEqual(old['replaced'], {n: P.sha(self.OLD[n]) for n in ('iwbwsl_b_076.tga', 'srgun_076.dds', 'srgun_076.tga', 'wbwsl_b_076.mdl')})
         self.assertEqual((old['sourceArchiveSha256'], record['sources']['srgunh.hak']), ('old archive', 'new archive'))
@@ -169,6 +170,15 @@ class ReplacementTests(unittest.TestCase):
         pack.joinpath('wbwsl_b_044.mdl').write_bytes(b'another gun srn_chrome')
         with self.assertRaisesRegex(P.PublishError, "outside this run use it: .'wbwsl_b_044.mdl'"): self.plan(self.gun(), replace=True)
         with self.assertRaisesRegex(P.PublishError, 'differs from the file that ships'): self.plan(self.gun())
+
+    def test_guns_replaced_together_carry_the_same_shared_picture(self):
+        self.repo.joinpath(P.WEAPONS, 'srn_chrome.tga').write_bytes(b'white')
+        def other(chrome): gun = self.gun(**{'srn_chrome.tga': chrome}); gun.item = 'other'; gun.files['wbwsl_b_044.mdl'] = gun.files.pop('wbwsl_b_076.mdl'); return gun
+        for order in (1, -1):
+            with self.assertRaisesRegex(P.PublishError, 'different versions of a shared file'): P.share_cases(self.repo, [self.gun(), other(b'white')][::order], True)
+        self.assertEqual(P.share_cases(self.repo, [self.gun(), other(b'chrome')], True), {'srn_chrome.tga'})
+        self.repo.joinpath(P.WEAPONS, 'wbwsl_b_044.mdl').write_bytes(b'another gun srn_chrome')
+        with self.assertRaisesRegex(P.PublishError, 'guns outside this run use it'): P.share_cases(self.repo, [self.gun(), other(None)], True)       # in the run, but approved without the new picture
 
     def test_a_failed_replacement_puts_the_old_gun_back(self):
         def fail(*_): raise RuntimeError('compile failed')

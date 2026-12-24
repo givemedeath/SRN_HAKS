@@ -649,15 +649,21 @@ def update_records(repo, packages, needs, statements, tags, total, today, replac
 
 def share_cases(repo, packages, replace=False):
     """Drop a firearm's shared files (SHARED_CASE) that already ship, or that an earlier package of this run adds, unchanged.
-    A replacement may change one, when every published model that names it is replaced in the same run. Returns the changed ones."""
-    held, changed = {}, set(); carried = {n for p in packages for n in p.files}
+    A replacement may change one, when every published model that names it is replaced in the same run by a package that
+    carries the same new file: a gun's look was approved with the file in its own package. Returns the changed ones."""
+    held, changed, carried, versions = {}, set(), {}, {}
+    for p in packages:
+        for name in p.files:
+            if p.firearm and SHARED_CASE.match(name): carried.setdefault(name, set()).update(p.files); versions.setdefault(name, {}).setdefault(p.files[name][0], []).append(p.item)
+    mixed = {name: list(found.values()) for name, found in versions.items() if len(found) > 1}
+    require(not (replace and mixed), f'The packages of one replacement carry different versions of a shared file: {mixed}')
     for p in packages:
         for name in [n for n in p.files if p.firearm and SHARED_CASE.match(n)]:
             path = Path(repo)/WEAPONS/name; body = p.files[name][0]
             first = held.setdefault(name, path.read_bytes() if path.is_file() else None)
             if first is None: held[name] = body; continue
             if replace and first != body and name not in changed:
-                stem = name[:-4].encode(); others = sorted(f.name for f in path.parent.glob('*.mdl') if f.name not in carried and stem in f.read_bytes().lower())
+                stem = name[:-4].encode(); others = sorted(f.name for f in path.parent.glob('*.mdl') if f.name not in carried[name] and stem in f.read_bytes().lower())
                 require(not others, f'{p.item}: {name} differs from the one that ships, and guns outside this run use it: {others}')
                 held[name] = body; changed.add(name); continue
             require(first == body, f'{p.item}: {name} differs from the file that ships under that name; package the shipped files')
@@ -697,6 +703,9 @@ def replace_publication(repo, packages, statements, review, today):
                    'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(body), 'bytes': len(body), 'resourceType': TYPE[name.rsplit('.', 1)[1]]}
             if name in same: old = rows[name]; old.clear(); old.update(row)       # no note about the old model's effects outlives it
             else: pub['resources'].append(row)
+        for r in pub['resources']:       # a row that stays came from the old archive, whose name the new one takes over
+            before = pub['sources'].get(r['sourceArchive'])
+            if before and before != p.archives.get(r['sourceArchive'], before) and Path(r['path']).name not in p.files: r.setdefault('sourceArchiveSha256', before)
         pub['sources'].update(p.archives)
     pub['approvalEvidence']['userStatements'] += [s for s in statements if s not in pub['approvalEvidence']['userStatements']]
     pub['clientReview'] += ' ' + review
