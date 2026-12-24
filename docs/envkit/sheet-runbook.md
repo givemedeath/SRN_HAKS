@@ -479,6 +479,12 @@ a placeable (`…x`). What they taught:
   where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
   So does a tower whose balcony stands out over its shaft (review, 2026-12-23: 0.7 m of open ground was shut round one;
   `test_blocks` refuses an overhang of half a metre that says neither).
+  An elevation shows one thing at a place, so a chair before a desk or a lamp before a wall states its `paint`, a stretch
+  of its material drawn elsewhere on the front elevation (batch of 2026-12-24). The converter centres a model on what it
+  holds, not on its stated `size`: `lit` boxes and the light's place are stated on the centred model, or a cable that
+  hangs out behind moves the lamps out of their boxes. `built` names the parts that touch nothing which stands on the
+  ground (review, 2026-12-24: a camera's handle stood 4 cm off its head and carts rode 6 cm over their wheels, both seen
+  in the client and passed): carry each to what holds it, or know why it hovers.
   A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
   through", "at least 0.9 x troll height", then "make them 1.1 x male troll height", then "drop them down to
   2.7"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it 2.7 m high: over 0.9 of the
