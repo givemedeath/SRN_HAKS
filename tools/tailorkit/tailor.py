@@ -4586,7 +4586,13 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                                             utility.towel_on_apron(bones) if garments['apron']['material'] == 'leather' else None)
         channels = bib.LEATHER_CHANNELS if garments['apron']['material'] == 'leather' else bib.BELT_CHANNELS
     elif garments['belt'] is not None:
-        belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')]), (), dress=True)
+        from . import waist
+        legs_worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')])
+        for proud in utility.PROUD if body.endswith('0') else (0.0,):  # a Fit body's: a Large one's belly may hang over the belt
+            belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, legs_worn, (), dress=True, proud=proud)
+            if not body.endswith('0') or not waist.covered(waist.buckled((parts['chest']['v'], parts['chest']['f']), belt_marks['buckle'], seams.plane(bones, 'waist')[0])):
+                break
+        notes['buckle proud'] = proud
     geared = None
     if not aproned and garments['belt'] is not None and garments['belt']['kind'] == 'gear belt':  # a ganger's gear, worn with the belt (`gear`)
         from . import gear
