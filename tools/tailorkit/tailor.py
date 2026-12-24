@@ -3976,9 +3976,15 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     return round(float(lift.max()), 4)
 
 
+BELLIED = ('pmg0',)  # Fit bodies whose belly hangs over the belt as every Large body's may (user, 2026-12-24)
 ROUNDED = (0.015, 2.0, 0.001)  # a Fit body's tucked shirt over its dress belt (`rounded_in`): metres over the waist's joint from
 # where it curves in, how late in that run it does (the power), and how far inside the strap's back it reaches
 # the belt; the first grows with a wider waist as `TAIL` does (`TUCKED_ROUND`)
+
+
+def buckle_shows(body):
+    """Whether a `body`'s tucked shirt leaves its belt's buckle clear; the others' bellies hang over the belt (`BELLIED`)."""
+    return body.endswith('0') and body not in BELLIED
 
 
 def rounded_in(chest, trousers, bones, belt_top, rounded=ROUNDED):
@@ -4487,7 +4493,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                  np.asarray(seams.envelope(contract, 'waist', body, TIER)))
         if notes['belted']:
             notes['let in'] = let_in(parts['pelvis'], bones, float(np.asarray(bones['belt_g'], float)[2, 3]) - DRESS_DROP + STRAP[0] / 2)
-        if body.endswith('0'):  # a Fit body's: a Large one's belly may hang over the belt
+        if buckle_shows(body):
             notes['rounded in'] = rounded_in(parts['chest'], legs_worn, bones, float(np.asarray(bones['belt_g'], float)[2, 3]) - DRESS_DROP + STRAP[0] / 2)
         notes['held after the belt'] = held_to_contract(parts, bones, body, contract, joints=('waist',))
     marks = {**landmarks(bones), **({'glow': designed['glow']} if designed.get('glow') else {}), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
@@ -4525,13 +4531,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                                             utility.towel_on_apron(bones) if garments['apron']['material'] == 'leather' else None)
         channels = bib.LEATHER_CHANNELS if garments['apron']['material'] == 'leather' else bib.BELT_CHANNELS
     elif garments['belt'] is not None:
-        from . import waist
-        legs_worn = joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')])
-        for proud in utility.PROUD if body.endswith('0') else (0.0,):  # a Fit body's: a Large one's belly may hang over the belt
-            belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, legs_worn, (), dress=True, proud=proud)
-            if not body.endswith('0') or not waist.covered(waist.buckled((parts['chest']['v'], parts['chest']['f']), belt_marks['buckle'], seams.plane(bones, 'waist')[0])):
-                break
-        notes['buckle proud'] = proud
+        belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')]), (), dress=True)
     geared = None
     if not aproned and garments['belt'] is not None and garments['belt']['kind'] == 'gear belt':  # a ganger's gear, worn with the belt (`gear`)
         from . import gear
@@ -4625,7 +4625,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         notes['poked'] = waist.poked(cloth, np.asarray(parts['chest']['role']) == ROLES.index('dome'), *hips)
         notes['waist edge'] = waist.edge(cloth, np.asarray(parts['chest']['role']) == ROLES.index('shell'), bones, *hips[3:])
         failures += [f'{names["chest"]}: {reason}' for reason in waist.failures(notes['bared'], notes['poked'], notes['waist edge'])]
-        if body.endswith('0') and 'buckle' in belt_marks:
+        if buckle_shows(body) and 'buckle' in belt_marks:
             notes['buckle covered'] = waist.buckled(cloth, belt_marks['buckle'], hips[-1])
             failures += [f'{names["chest"]}: {reason}' for reason in waist.covered(notes['buckle covered'])]
     skins = ((names['belt'],) if 'belt' in names else ()) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
