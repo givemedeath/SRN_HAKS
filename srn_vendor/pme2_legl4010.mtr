@@ -1,6 +1,6 @@
 renderhint NormalTangents
-texture1 pme2_legl4010n
+texture1 legl4010n_38d4
 parameter float Roughness 0
 parameter float Specularity 0.04
 parameter float Metallicness 0.001
-texture3 chest4010r_ce68
+texture3 belt5010r_ce68

@@ -3,4 +3,4 @@ texture1 pmh0_bicepl5010n
 parameter float Roughness 0
 parameter float Specularity 0.04
 parameter float Metallicness 0.001
-texture3 pmh0_bicepl5010r
+texture3 bicepl4010r_8491
