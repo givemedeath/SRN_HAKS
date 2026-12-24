@@ -51,6 +51,25 @@ class Guns(unittest.TestCase):
             self.assertGreater(behind - travel, min(xs), f'{gun}: the bright chamber would stick out of the closed slide')
             self.assertTrue(.20 < d['length'] < .40 and .03 <= travel * k <= .04, gun)
 
+    def test_the_chamber_floor_stays_above_the_trigger(self):
+        for gun, d in T.PISTOLS.items():
+            low = d['gap'][2] if 'gap' in d else d.get('floorRow', max(y for _, y in d['slide']) - 4); opening = min(y for _, y in d['trigger'])
+            self.assertLess(low, opening + 12, f'{gun}: the dark floor under the chamber would hang into the trigger guard')
+
+    def test_only_the_needler_fires_gas(self):
+        self.assertEqual({gun: d['fires'] for gun, d in T.PISTOLS.items() if 'fires' in d}, {'tiffani': 'gas'})      # as published in weapon wave 13
+
+    def test_the_seat_is_the_frame_tails_height_over_the_hand(self):
+        gun = {'length': .19, 'slide': [(20, 100), (900, 200)], 'grip': [(120, 300), (400, 900)], 'hand': (250, 700)}; area = np.zeros((1000, 1900), bool)      # .1 mm a pixel
+        area[100:300, 20:1500] = True; area[300:900, 240:500] = True; self.assertAlmostEqual(T.seat(gun, area), (700 - 299) * 1e-4, delta=.0002)
+        self.assertAlmostEqual(T.seat({**gun, 'hand': (250, 800)}, area), (800 - 299) * 1e-4, delta=.0002, msg='a lower origin lifts the gun in the hand')
+
+    def test_a_knob_on_a_sight_and_a_named_slide_piece_belong_to_the_slide(self):
+        area = np.ones((1338, 1900), bool); area[530:690, 820:1000] = False      # the trigger's opening
+        found, _ = T.trace('fn57', area); drum = next(k for k in found['knobs'] if k[:2] == (308, 74)); self.assertEqual(found['sights'][int(drum[-1][6:])][0], 'slide')
+        area = np.ones((1207, 1900), bool); area[500:660, 890:1070] = False
+        found, _ = T.trace('security', area); self.assertIn('slide rod', found['plates'])
+
     def test_a_drawn_gun_is_cut_into_all_its_parts(self):
         from PIL import Image, ImageDraw
         d = T.PISTOLS['government']; im = Image.new('1', (1900, 1161)); pen = ImageDraw.Draw(im)
