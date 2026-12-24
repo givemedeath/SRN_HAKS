@@ -230,7 +230,7 @@ def ribs(d):
 def grip_rows(d, body, thick, least=90):
     """The grip starts a little under the frame's plate, inside it, and reaches its own thickness and
     roundness 150 rows further down. `least` is how wide (px) the last row of a slanted butt may be."""
-    first = next(row for row in d['grip'] if row[2] - row[1] > 90); rows = [(row, back, front) for row, back, front in d['grip'] if row >= first[0] and front - back > least]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
+    wide = min(90, .8 * max(row[2] - row[1] for row in d['grip'])); first = next(row for row in d['grip'] if row[2] - row[1] > wide); rows = [(row, back, front) for row, back, front in d['grip'] if row >= first[0] and front - back > least]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
     return [(row, back, front, 1000 * (start + (thick - start) * far(row)), .30 + (2 / 3 - .30) * far(row)) for row, back, front in rows]
 
 

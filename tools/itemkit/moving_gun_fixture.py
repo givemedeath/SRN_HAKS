@@ -66,7 +66,10 @@ void Stand(object a){      // a shooter backs away from a target that is near, a
   SetPlotFlag(t,TRUE); ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectCutsceneImmobilize(),t);
 }
 void Map(object a,string stock,string clip){ ReplaceObjectAnimation(a,stock,clip); }
-void Clear(object a){ Map(a,"throwr",""); Map(a,"xbowshot",""); Map(a,"xbowrdy",""); Map(a,"custom12lp",""); }
+void Ready61(object a,string clip){      // the pistol class stands on the longbow's stances (firearm-clips-handoff.md)
+  Map(a,"bowrdy",clip); Map(a,"bow",clip); Map(a,"1hreadyr",clip); Map(a,"1hreadyl",clip); Map(a,"nwreadyr",clip); Map(a,"nwreadyl",clip);
+}
+void Clear(object a){ Ready61(a,""); Map(a,"throwr",""); Map(a,"xbowshot",""); Map(a,"xbowrdy",""); Map(a,"custom12lp",""); }
 string Ready(string clip){      // a two-handed gun is a crossbow to the game: its stance between shots is the clip's own
   return GetStringLeft(clip,7)=="fire_sg" ? "ready_sg" : GetStringLeft(clip,8)=="fire_smg" ? "ready_smg" : "ready_rfl";
 }
@@ -87,6 +90,7 @@ void View(object pc,int n){
   Arm(a,"mgun_"+Cell("Gun",n));
   object target=GetLocalObject(a,"TARGET");
   if(GetBaseItemType(GetItemPossessedBy(a,"mgun_"+Cell("Gun",n)))==BASE_ITEM_HEAVYCROSSBOW && mode!="stock") Map(a,"xbowrdy",Ready(clip)+(a==female ? "_hf" : "_hm"));
+  if(GetStringLeft(clip,8)=="fire_psg") Ready61(a,"ready_psg"+(a==female ? "_hf" : "_hm"));      // the Roomsweeper's hand waits on its pump
   if(mode=="loop" || mode=="cut" || mode=="break"){ Map(a,"custom12lp",clip); DelayCommand(1.0,AssignCommand(a,ActionPlayAnimation(ANIMATION_LOOPING_CUSTOM12,speed,hold+3.0))); }
   if(mode=="cut" || mode=="break") DelayCommand(1.0+0.53/speed,AssignCommand(a,ClearAllActions(TRUE)));
   if(mode=="break") DelayCommand(1.05+0.53/speed,AssignCommand(a,ActionPlayAnimation(ANIMATION_FIREFORGET_TAUNT)));

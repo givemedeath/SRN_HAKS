@@ -91,6 +91,25 @@ class Pump(unittest.TestCase):
             rows = re.search(r'(?ms)birthratekey \d+\n(.*?)endlist', node)[1]; t, v = np.array([[float(q) for q in row.split()] for row in rows.splitlines() if row.strip()]).T; found[name] = np.interp(shot, t, v) > 0, np.interp(rack, t, v) > 0
         self.assertEqual(found.pop('srn_casing'), (False, True)); self.assertTrue(found); self.assertEqual({*found.values()}, {(True, False)})
 
+
+class SmallPump(unittest.TestCase):
+    """The Roomsweeper: a pump gun on a pistol part. Its pump goes with the left hand of its own clip, and kicks in the pistol's as before."""
+    clip, track = Pump.clip, Pump.track
+
+    def setUp(self):
+        test_procgun.Model.setUp(self); d = {**procgun.DESIGN, 'case': 'shotgun'}
+        self.text = procgun.model(self.root, {**d, 'pumpClip': 'fire_psg'}, 33, 'srn_small', self.old); self.plain = procgun.model(self.root, d, 33, 'srn_small', self.old)
+
+    def test_the_pump_is_pulled_in_its_own_clip(self):
+        from tools.itemkit import pump_clips
+        for slot, _ in pump_clips.slots():
+            keys = self.track(f'fire_psg_{slot}', 'slide'); gone = np.linalg.norm(keys[:, 1:] - keys[keys[:, 0] == .45][0, 1:], axis=1); times, back = np.array(procgun.PUMP).T
+            np.testing.assert_allclose(np.interp(times, keys[:, 0], gone), back * procgun.DESIGN['stroke'], atol=2e-5)
+        shots = [float(t) for t in re.findall(r'event (\S+) detonate', self.clip('fire_psg_hm'))]; self.assertEqual(shots, [.5, procgun.RACK])
+
+    def test_the_pistols_clips_stay_as_they_are(self):
+        own = lambda text: {m[1]: m[0] for m in re.finditer(r'(?ms)^newanim (\S+) .*?^doneanim', text) if not m[1].startswith('fire_psg')}; self.assertEqual(own(self.text), own(self.plain)); self.assertIn('fire_pst_hm', own(self.text))
+
     def test_a_gun_without_a_pump_is_what_it_was(self):
         with np.load(self.root / 'parts.npz') as held: data = {k: held[k] for k in held if not k.startswith('pump_')}
         np.savez(self.root / 'parts.npz', **data); text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_sg', 'case': 'shotgun'}, 't_018', 'srn_pump', self.old); self.assertNotIn('birthratekey', text); self.assertNotIn('dummy pump', text)
