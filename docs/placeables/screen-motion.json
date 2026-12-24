@@ -79,7 +79,8 @@
   "ek_bk_thservic",
    "ek_bk_casxray",
    "ek_bk_navideo",
-   "ek_bk_ggwall"
+   "ek_bk_ggwall",
+   "ek_bk_ocvendor"
  ],
  "blue": [
   "ek_bk_wxarch"
