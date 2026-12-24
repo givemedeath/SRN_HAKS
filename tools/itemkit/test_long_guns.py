@@ -1,9 +1,11 @@
 """Rifles and other two-handed guns built in code: their base item, clips, spent case, hold, package and test fixture."""
 import json
 import re
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -56,6 +58,22 @@ class Rifle(unittest.TestCase):
         for name, clip in re.findall(r'(?ms)^newanim (\S+) (.*?)^doneanim', self.rifle()):
             for count, rows in re.findall(r'(?ms)^\s*(?:position|orientation)key (\d+)\n(.*?)^\s*endlist', clip):
                 times = [float(row.split()[0]) for row in rows.splitlines()]; self.assertEqual(len(times), int(count)); self.assertTrue(all(b > a for a, b in zip(times, times[1:])), name)
+
+
+class RightSide(unittest.TestCase):
+    """The case flies to the right, so a bolt opens there alone (user, 2026-12-24)."""
+    def setUp(self):
+        fakes = {name: mock.MagicMock() for name in ('bpy', 'mathutils', 'procgun_blender')}
+        with mock.patch.dict(sys.modules, fakes), mock.patch.object(sys, 'path', [*sys.path]):
+            sys.modules.pop('tools.itemkit.procgun_traced', None); from tools.itemkit import procgun_traced; self.sides = procgun_traced.solids
+
+    def test_the_left_half_of_a_bolt_stands_with_the_frame(self): self.assertEqual(self.sides('slide bolt', 'slide', {}, -.02, .02, False), [(0., .02, 'slide'), (-.02, 0., 'frame')])
+
+    def test_a_raised_handle_is_on_the_right_alone(self):
+        self.assertEqual(self.sides('slide handle', 'slide', {}, .017, .024, True), [(.017, .024, 'slide')]); self.assertEqual(len(self.sides('lever', 'frame', {}, .017, .024, True)), 2)
+
+    def test_pumps_barrels_and_marked_handles_move_on_both(self):
+        for key, one in (('pump', {}), ('slide barrel', {}), ('slide piston', {}), ('slide handle', {'both': True})): self.assertEqual(self.sides(key, 'slide', one, -.02, .02, False), [(-.02, .02, 'slide')], key)
 
 
 class Pump(unittest.TestCase):

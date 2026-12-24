@@ -192,6 +192,18 @@ def revolver(t):
     return made
 
 
+RIGHT = ('slide bolt', 'slide rod', 'slide handle')
+
+
+def solids(key, part, one, inner, outer, raised):
+    """The solids (low, high, part) of an area. A bolt opens on the right only, where the case comes out (user, 2026-12-24:
+    "moving parts may be on the wrong side"): its left half stands with the frame and keeps that side shut, and a raised
+    handle is on the right alone. `both` moves an area on both sides, as a handle on the left or over the top does."""
+    right = key in RIGHT and part == 'slide' and not one.get('both')
+    if raised: return [(inner, outer, part), *(() if right else ((-outer, -inner, part),))]
+    return [(0., outer, part), (-outer, 0., 'frame')] if right else [(inner, outer, part)]
+
+
 def housed(t):
     """A gun of traced_pistols whose housing stands still: plates over its areas, hollowed where something moves in them, and
     round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
@@ -202,7 +214,7 @@ def housed(t):
     for key, (part, half, one) in specs.items():
         inner, outer = (half[1] / 1000, half[0] / 1000) if isinstance(half, list) else (-half / 1000, half / 1000); wide = outer
         for points in plates.get(key, {'outer': []})['outer']:
-            for low, high in ([(inner, outer), (-outer, -inner)] if isinstance(half, list) else [(inner, outer)]):
+            for low, high, part in solids(key, part, one, inner, outer, isinstance(half, list)):
                 solid = t.plate(key, points, high, part, low=low); holes = [*plates[key]['holes'], *one.get('holes', [])]
                 for hole in holes: pb.cut(solid, t.plate('c', hole, .05, '', 'inside'))
                 if one.get('slope'): t.sloped(solid, wide, wide * one['slope'][2], (one['slope'][0] - 2, one['slope'][1]))

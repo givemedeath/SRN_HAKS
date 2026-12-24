@@ -293,3 +293,24 @@ in `shot-6`. The approved Hammerli is `ham-2`, filmed in `ham-shot-2`; its publi
 - Two sessions can start a client in the same second, each having seen none. The fixture now looks again after its
   start and closes its own.
 - Without the checkout's `baseitems.2da` a part number past the stock range shows the loot bag in the hand.
+
+### Only the right side opens (2026-12-24)
+
+User, on the first long-gun films: "moving parts may be on the wrong side of the recording and shell ejection". The parts
+were cut through the whole gun, so the port, the bolt and a raised handle showed on the left too, while the case flies to
+the right. In `procgun_traced.housed` the left half of a `slide bolt`, `slide rod` or `slide handle` now stands with the
+frame and keeps that side shut, and a raised handle is on the right alone. `{'both': True}` keeps an area moving on both
+sides (the MP5's cocking handle). Pumps, sliding barrels and pistol slides move whole, as before. The one-hand guns
+replaced on 2026-12-24 were built before this rule.
+
+### Pump clips
+
+`pump_clips.py` writes a copy of the body pack's animation file with the hand on a real fore-end: `fire_sg` and `ready_sg`
+refitted for the Remington 990 and the T-250 (same names, so SR_NWN needs no change), and `fire_psg` and `ready_psg` for
+the Roomsweeper, which SR_NWN must map. The Roomsweeper's model pumps only in `fire_psg` (`pumpClip`). `srn_body` itself is
+unchanged until the user approves the clips.
+
+### Compiling
+
+User: "models can be bulk compiled/decompiled with blender 5.2 and neverblender". Fourteen gun models took 22 seconds that
+way, without the game client, and came out at the client compiler's file sizes.

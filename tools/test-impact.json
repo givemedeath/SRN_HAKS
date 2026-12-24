@@ -2639,6 +2639,11 @@
       "tools/replace_archive.py",
       "tools/shared_tools.py"
     ],
+    "tools/itemkit/pump_clips.py": [
+      "tools/itemkit/combat_clip_pilot.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/traced_pistols.py"
+    ],
     "tools/itemkit/recovery.py": [
       "tools/headkit/common.py",
       "tools/itemkit/contracts.py",
@@ -2905,7 +2910,9 @@
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
       "tools/itemkit/procgun.py",
+      "tools/itemkit/procgun_traced.py",
       "tools/itemkit/publish.py",
+      "tools/itemkit/pump_clips.py",
       "tools/itemkit/test_procgun.py",
       "tools/itemkit/traced_pistols.py"
     ],
@@ -2959,6 +2966,13 @@
       "tools/itemkit/__init__.py",
       "tools/itemkit/publish.py",
       "tools/itemkit/test_publish.py"
+    ],
+    "tools/itemkit/test_pump_clips.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/combat_clip_pilot.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/pump_clips.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/test_recovery.py": [
       "tools/headkit/common.py",
@@ -7470,6 +7484,9 @@
       "srn_2da",
       "srn_weapon"
     ],
+    "tools/itemkit/pump_clips.py": [
+      "srn_body"
+    ],
     "tools/itemkit/test_combat_clip_pilot.py": [
       "srn_body",
       "srn_weapon"
@@ -7499,6 +7516,9 @@
     ],
     "tools/itemkit/test_publish_firearms.py": [
       "srn_weapon"
+    ],
+    "tools/itemkit/test_pump_clips.py": [
+      "srn_body"
     ],
     "tools/itemkit/test_stock_slots.py": [
       "srn_weapon"
@@ -8105,6 +8125,7 @@
     "tools/itemkit/test_profile_mesh.py",
     "tools/itemkit/test_publish.py",
     "tools/itemkit/test_publish_firearms.py",
+    "tools/itemkit/test_pump_clips.py",
     "tools/itemkit/test_recovery.py",
     "tools/itemkit/test_reduction.py",
     "tools/itemkit/test_reference_conditioning.py",
