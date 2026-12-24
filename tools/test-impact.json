@@ -2901,6 +2901,7 @@
     "tools/itemkit/test_long_guns.py": [
       "docs/items/approved-weapons-v1.json",
       "tools/itemkit/__init__.py",
+      "tools/itemkit/combat_clip_pilot.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
       "tools/itemkit/procgun.py",
@@ -7486,6 +7487,7 @@
       "srn_weapon"
     ],
     "tools/itemkit/test_long_guns.py": [
+      "srn_body",
       "srn_weapon"
     ],
     "tools/itemkit/test_native_stack.py": [
