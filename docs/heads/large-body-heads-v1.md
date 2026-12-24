@@ -22,6 +22,12 @@ ships `pmg2_head001.plt` and `pfg2_head001.plt`. The pack build therefore adds t
 ([large-body-copies.json](large-body-copies.json); no second file in the repository). These four resources override `srn_body` and
 are listed under `ExpectedOverrides` in `hakbuilder.json`: load `srn_head` above `srn_body`, as before.
 
+## Client check
+
+On 2026-12-23 private tours on the Large bodies showed all 23 heads with their own shape, texture and colours, seated on the neck.
+Most were seen from five sides; Troll male 008 and 010 from two and 009 from one. The first tour showed the wrong textures on
+Troll 001, which led to the two texture copies; a later tour confirmed both.
+
 ## Keeping them right
 
 - `python tools/heads/large_heads.py write` after a published head model changes or a new head is published.
