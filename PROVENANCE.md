@@ -2535,7 +2535,8 @@ and every pipe, felt, roof, deck, wood and metal, is painted in code. Nothing wa
 Seen in the client on 2026-12-23 from the front, behind and one side by day, all sixteen (fixtures c9a to c9d), and by
 night the nine lit ones (c9na, c9nb, c9nc); the Olympics Complex banners of the batch before were seen hanging in the
 last. The pump and the cryo case, whose lights first took in a highlight and a corner beside them, were changed
-and seen again by night (c9ne). Not checked: the screens seen moving, the watch tower and the
+and seen again by night (c9ne); so were the treadmill, whose back had glowed, and the light rig, whose lamps had lit
+the cloth's top (c9nf). Not checked: walking up to the guard tower, the screens seen moving, the watch tower and the
 sensor cluster's tops from close by, and use in an area.
 
 ## Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
