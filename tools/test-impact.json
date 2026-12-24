@@ -750,6 +750,7 @@
       "tools/envkit/__main__.py",
       "tools/envkit/blocks.py",
       "tools/envkit/convert.py",
+      "tools/envkit/reference.py",
       "tools/envkit/sets/blocks-built.json",
       "tools/envkit/sets/blocks-game.json",
       "tools/envkit/shapes.py"

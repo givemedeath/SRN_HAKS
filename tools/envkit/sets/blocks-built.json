@@ -5177,7 +5177,7 @@
   },
   "koshari-trading-house--planter-with-agave": {
    "shape": "blocks",
-   "of": "koshari-trading-house/planter-with-agave",
+   "of": "koshari-trading-house/planter",
    "size": [1.7, 1.7, 1.97],
    "front": {"reference": "koshari-trading-house--planter-with-agave.png"},
    "rear": {"reference": "koshari-trading-house--planter-with-agave-rear.png"},
