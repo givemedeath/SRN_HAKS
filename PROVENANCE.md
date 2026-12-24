@@ -4069,3 +4069,11 @@ old and new hashes are in [docs/heads/library-review-v1](docs/heads/library-revi
 Contributor: SRN project operator with Claude (`tools/heads/neck_tone.py`).
 The twenty `neck001.plt` files were rewritten from their own previous bytes at the chest's shade. No outside source was used, so
 they keep the provenance recorded for the bodies. See [docs/phenomorpher/neck-tone.md](docs/phenomorpher/neck-tone.md).
+
+## Garment neck textures (`srn_armor`, 2026-12-23)
+
+Contributor: SRN project operator with Claude (`tools/heads/neck_tone.py garments`).
+`pmh0_neck003.plt`, `pmh0_neck005.plt` and `pmh0_neck006.plt` are derivatives of the Neverwinter Nights:
+Enhanced Edition textures of those names: the skin texels are brought to the body neck's shade, every other texel is the base
+game's. They keep installed-game authorship, replace the stock look in any module that loads the pack, and need a licensed
+NWN:EE installation. Source and output hashes are in `docs/phenomorpher/clothing/srn-armor-assets.json` under `textures`.

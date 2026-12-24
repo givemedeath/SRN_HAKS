@@ -323,7 +323,8 @@ def main(argv=None):
     if a.command == 'verify-armor':
         from .engine.stock_armor import verify_pack
         declared(a.manifest)
-        for row in read(a.manifest)['resources']: declared(a.root / row['path'])
+        data = read(a.manifest)
+        for row in data['resources'] + data.get('textures', []): declared(a.root / row['path'])
         print(json.dumps(verify_pack(a.root, a.manifest, snapshot()))); return
     if a.command in ('mdl-compile', 'mdl-decompile'):
         from .engine import neverblender_mdl as nvb
