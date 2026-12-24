@@ -108,28 +108,6 @@ def hipped(waist=0.15, hips=0.185, bloused=0.158, belt=1.2 - gear.utility.DRESS_
     return np.array(vertices), np.array(faces)
 
 
-def _over(vertices, faces, step=0.0015):
-    """Points all over a surface, `step` apart at the most."""
-    a, b, c = (np.asarray(vertices, float)[np.asarray(faces, int)[:, k]] for k in range(3))
-    long = np.maximum(np.linalg.norm(b - a, axis=1), np.maximum(np.linalg.norm(c - a, axis=1), np.linalg.norm(c - b, axis=1)))
-    counts = np.clip(np.ceil(long / step), 1, 60).astype(int)
-    found = []
-    for n in np.unique(counts):
-        k = counts == n
-        found += [a[k] + (b[k] - a[k]) * (i / n) + (c[k] - a[k]) * (j / n) for i in range(n + 1) for j in range(n + 1 - i)]
-    return np.concatenate(found)
-
-
-def shells(faces):
-    """A surface's faces by the shell each is of: faces that share a point are of one."""
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import connected_components
-    faces = np.asarray(faces, int)
-    size = int(faces.max()) + 1
-    _, label = connected_components(coo_matrix((np.ones(3 * len(faces)), (faces.ravel(), np.roll(faces, 1, axis=1).ravel())), shape=(size, size)), directed=False)
-    return [faces[label[faces[:, 0]] == k] for k in np.unique(label[faces[:, 0]])]
-
-
 class OnTheBeltTest(unittest.TestCase):
     """User, 2026-12-24, of a game picture of the custodian: "looks like some belt parts are disconnected from the belts". Every
     belt pouch of the twelve drafts that wear them stood 19 to 22 mm off its strap, the tool pouch 28 to 29 mm, the radio
@@ -138,35 +116,56 @@ class OnTheBeltTest(unittest.TestCase):
     over it, and not hung on the belt."""
     BONES = WorkGearTest.BONES
     LEGS = WorkGearTest.LEGS
-    HUNG = {'belt pouches': ('hippouch',), 'tools': ('toolpouch',), 'radio': ('radio',), 'rag': ('rag',), 'vials': ('vial',), 'tusks': ('tusk',),
-            'hip cloth': ('cloth', 'sash'), 'sling': ('sling',)}  # the roles of each piece that hangs on the belt itself
-
     def _worn(self):
-        from scipy.spatial import cKDTree
         worn = hipped()
         v, f, roles, _ = gear.utility.made(self.BONES, worn, (), dress=True)
-        strap = (v, f[roles == gear.utility.ROLES.index('strap')])
-        return worn, strap, cKDTree(_over(*strap))
+        return worn, (v, f[roles == gear.utility.ROLES.index('strap')])
 
-    def _made(self, worn, pieces):
+    def _made(self, worn, pieces, **given):
         with mock.patch.object(gear, 'landmarks', return_value={'tall': gear.TALL}):
-            return gear.made(self.BONES, worn, _tube(0.1, 0.08, 0.5, 1.05), self.LEGS, pieces, left=_tube(-0.1, 0.08, 0.5, 1.05))
+            return gear.made(self.BONES, worn, _tube(0.1, 0.08, 0.5, 1.05), self.LEGS, pieces, left=_tube(-0.1, 0.08, 0.5, 1.05), **given)
 
     def test_every_piece_that_hangs_on_the_belt_touches_its_strap(self):
-        from scipy.spatial import cKDTree
-        worn, strap, tree = self._worn()
-        apart = {}
+        worn, strap = self._worn()
         for pieces in (WORK, ('vials',), ('tusks',), ('hip cloth',), ('sling',)):
-            v, f, roles, _ = self._made(worn, pieces)
-            for piece in pieces:
-                mine = f[np.isin(roles, [gear.ROLES.index(name) for name in self.HUNG[piece]])]
-                self.assertTrue(len(mine), piece)
-                over = [_over(v, shell) for shell in shells(mine)]
-                gaps = [float(tree.query(points)[0].min()) for points in over]
-                for k, points in enumerate(over):  # a shell that stands on another of its piece (a radio's aerial) is as far off as that one
-                    stood = [gaps[j] for j, other in enumerate(over) if j != k and cKDTree(other).query(points)[0].min() < 0.0015]
-                    apart[f'{piece} {k}'] = round(1000 * min([gaps[k]] + stood), 1)
-        self.assertEqual({name: gap for name, gap in apart.items() if gap > 1.5}, {})  # mm from its strap, each shell
+            for given in ({}, {'strap': strap}):  # where the belt is laid, and on the belt it is given
+                made = self._made(worn, pieces, **given)
+                self.assertEqual({gear.ROLES[k] for k in np.unique(made[2])} >= {name for piece in pieces for name in gear.HUNG[piece]}, True, pieces)
+                self.assertEqual(gear.afloat(*made[:3], strap), {}, (pieces, sorted(given)))  # mm off its strap, of each piece that is
+
+    def test_a_piece_stood_off_the_belt_is_found(self):
+        worn, strap = self._worn()
+        v, f, roles, _ = self._made(worn, WORK)
+        out = v * np.array([1.0, 1.0, 0.0])
+        holder = np.zeros(len(v), bool)
+        holder[np.unique(f[np.isin(roles, [gear.ROLES.index(name) for name in ('toolpouch', 'tool')])])] = True
+        moved = v + 0.012 * holder[:, None] * out / np.maximum(np.linalg.norm(out, axis=1), 1e-9)[:, None]
+        found = gear.afloat(moved, f, roles, strap)
+        self.assertEqual(list(found), ['tools'])
+        self.assertAlmostEqual(found['tools'], 12.0 + 1000 * gear.ON_BELT, delta=2.5)
+        self.assertEqual(gear.afloat(moved, f, roles, strap, pieces=('radio', 'rag')), {})  # only the pieces asked after
+        aerial = np.unique(f[np.isin(roles, gear.ROLES.index('radio'))])
+        self.assertGreater(v[aerial, 2].max(), strap[0][:, 2].max() + 0.03)  # the aerial stands on its handset, well over the belt: on it with the handset
+
+    def test_a_hanging_piece_lies_on_the_hip_and_the_tools_stand_plumb(self):
+        worn, strap = self._worn()
+        v, f, roles, marks = self._made(worn, WORK, strap=strap)
+        belt = 1.2 - gear.utility.DRESS_DROP
+        hips = lambda z: np.interp(belt - z, [0.016, 0.105], [0.15, 0.185])
+        of = lambda *names: v[np.unique(f[np.isin(roles, [gear.ROLES.index(name) for name in names])])]
+        for name, deep in (('hippouch', gear.BELT_POUCH[0][2]), ('toolpouch', gear.TOOLS[1][2])):
+            mine = of(name)
+            foot = mine[mine[:, 2] < mine[:, 2].min() + 0.012]
+            reach = np.hypot(foot[:, 0], foot[:, 1])
+            self.assertGreater(reach.max(), hips(foot[:, 2].mean()) + 0.7 * deep, name)  # not sunk in the hip it hangs before
+            self.assertLess(reach.max(), hips(foot[:, 2].mean()) + deep + 0.012, name)  # nor held off it: it lies on it
+        frame = marks['tools'][0]
+        self.assertGreater(float(frame['out'][2]), 0.15)  # the holder leans out with the hip
+        np.testing.assert_allclose(marks['tools plumb'], [0.0, 0.0, 1.0], atol=1e-9)
+        tools = of('tool')
+        over = tools[tools[:, 2] > belt + 0.03]
+        self.assertGreater(np.hypot(over[:, 0], over[:, 1]).min(), 0.158 + 0.002)  # and its tools stand clear of the shirt over the belt
+        self.assertLess(np.ptp(tools @ gear.bag.frame_at(gear.TOOLS[0])['out']), 0.008 + 0.002)  # plumb: from foot to head no thicker than a tool is
 
 
 class WordTest(unittest.TestCase):

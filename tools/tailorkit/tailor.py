@@ -4598,8 +4598,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         from . import gear
         geared = gear.made(bones, worn, (parts['legr']['v'], parts['legr']['f']), leg_at, tuple(garments['belt']['pieces']),
                            left=(parts['legl']['v'], parts['legl']['f']),
-                           sleeve=(parts['bicepl']['v'], parts['bicepl']['f']) if 'bicepl' in parts else None)
-        notes['gear'] = {'pieces': list(garments['belt']['pieces']), 'triangles': int(len(geared[1]))}
+                           sleeve=(parts['bicepl']['v'], parts['bicepl']['f']) if 'bicepl' in parts else None, strap=(belt_v, belt_f))
+        notes['gear'] = {'pieces': list(garments['belt']['pieces']), 'triangles': int(len(geared[1])),
+                         'off the belt': gear.afloat(*geared[:3], (belt_v, belt_f), garments['belt']['pieces'])}  # millimetres, of each piece that hangs on it
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
     scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)] + ([geared[:2]] if geared is not None else [])
                    + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
@@ -4674,6 +4675,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         if count > ACCESSORY_BUDGET:
             failures.append(f'{name}: {count} triangles, over the budget of {ACCESSORY_BUDGET}')
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
+    failures += [f'{names["belt"]}: its {piece} hang {gap} mm off the belt they hang on' for piece, gap in (notes['gear']['off the belt'] if geared is not None else {}).items()]
     failures += [f'{names[token]}: torn open {apart * 1000:.1f} mm along a texture seam' for token, apart in torn(parts, places).items()]
     failures += [f'{names[token]}: stands open, {across * 1000:.0f} mm across' for token, across in gaping(parts).items()]
     if not aproned and garments['belt'] is not None:  # a shirt tucked in at its belt, drawn up to it (`belted`) or not: what

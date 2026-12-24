@@ -335,7 +335,7 @@ class GearTest(unittest.TestCase):
         low = sling[sling[:, 2] < 1.26]
         self.assertGreater(low[:, 0].min(), 0.0)  # both ends on the right hip, one before and one behind
         self.assertTrue(low[:, 1].max() > 0.05 and low[:, 1].min() < -0.05)
-        self.assertGreater(sling[:, 2].min(), 1.2)  # over the belt
+        self.assertAlmostEqual(sling[:, 2].min(), 1.2 - gear.utility.DRESS_DROP, delta=gear.SLING[0] / 2)  # on the belt, which they are fixed to (they lay 42 mm over it and met nothing)
 
     def test_each_piece_rides_its_own_bones(self):
         made = self._made()
