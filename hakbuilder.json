@@ -154,6 +154,11 @@
       "CompileModels": false
     },
     {
+      "Name": "srn_head",
+      "Path": "./srn_head/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_body",
       "Path": "./srn_body/",
       "CompileModels": false
@@ -187,11 +192,6 @@
     {
       "Name": "srn_office",
       "Path": "./srn_office/",
-      "CompileModels": false
-    },
-    {
-      "Name": "srn_head",
-      "Path": "./srn_head/",
       "CompileModels": false
     },
     {
@@ -650,6 +650,34 @@
     },
     {
       "Resource": "pmg0_head001.plt",
+      "Packs": [
+        "srn_body",
+        "srn_head"
+      ]
+    },
+    {
+      "Resource": "pfg2_head001.mdl",
+      "Packs": [
+        "srn_body",
+        "srn_head"
+      ]
+    },
+    {
+      "Resource": "pfg2_head001.plt",
+      "Packs": [
+        "srn_body",
+        "srn_head"
+      ]
+    },
+    {
+      "Resource": "pmg2_head001.mdl",
+      "Packs": [
+        "srn_body",
+        "srn_head"
+      ]
+    },
+    {
+      "Resource": "pmg2_head001.plt",
       "Packs": [
         "srn_body",
         "srn_head"

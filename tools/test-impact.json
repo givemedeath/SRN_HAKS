@@ -749,6 +749,7 @@
       "tools/envkit/__init__.py",
       "tools/envkit/__main__.py",
       "tools/envkit/blocks.py",
+      "tools/envkit/convert.py",
       "tools/envkit/sets/blocks-built.json",
       "tools/envkit/sets/blocks-game.json"
     ],
@@ -2091,6 +2092,10 @@
       "tools/heads/head_export.py",
       "tools/heads/head_workflow.py"
     ],
+    "tools/heads/large_heads.py": [
+      "docs/heads/large-body-heads-v1.json",
+      "tools/heads/head_normalize.py"
+    ],
     "tools/heads/make_review_sheet.py": [
       "tools/heads/head_workflow.py"
     ],
@@ -2253,6 +2258,10 @@
       "tools/heads/head_workflow.py",
       "tools/heads/verify_head_hak.py",
       "tools/heads/verify_head_trial.py"
+    ],
+    "tools/heads/test_large_heads.py": [
+      "hakbuilder.json",
+      "tools/heads/large_heads.py"
     ],
     "tools/heads/test_meshy_dispatch.py": [
       "tools/heads/head_workflow.py",
@@ -7445,6 +7454,10 @@
     "tools/heads/head_workflow.py": [
       "srn_head"
     ],
+    "tools/heads/large_heads.py": [
+      "srn_body",
+      "srn_head"
+    ],
     "tools/heads/neck_tone.py": [
       "srn_armor",
       "srn_body"
@@ -7459,6 +7472,10 @@
       "srn_head"
     ],
     "tools/heads/test_head_trial.py": [
+      "srn_head"
+    ],
+    "tools/heads/test_large_heads.py": [
+      "srn_body",
       "srn_head"
     ],
     "tools/heads/test_neck_tone.py": [
@@ -8113,6 +8130,7 @@
     "tools/heads/test_head_normalize.py",
     "tools/heads/test_head_pipeline.py",
     "tools/heads/test_head_trial.py",
+    "tools/heads/test_large_heads.py",
     "tools/heads/test_meshy_dispatch.py",
     "tools/heads/test_microface_materials.py",
     "tools/heads/test_neck_tone.py",

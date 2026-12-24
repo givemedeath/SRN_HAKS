@@ -9474,6 +9474,245 @@
    "added": "2026-12-23",
    "blueprint": "ek_bk_sdstool",
    "category": 218
+  },
+  {
+   "row": 23403,
+   "model": "ek_bk_welights",
+   "label": "[envkit]Weekday Eclipse, Stage Light Rig",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_welights",
+    "out": "ek_bk_welights_o",
+    "glow": "ek_bk_welights_i"
+   },
+   "cast": "ek_bk_welights_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_welights",
+   "category": 209
+  },
+  {
+   "row": 23404,
+   "model": "ek_bk_smtread",
+   "label": "[envkit]Sports Medical, Treadmill",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_smtread",
+    "out": "ek_bk_smtread_o",
+    "glow": "ek_bk_smtread_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_smtread",
+   "category": 218
+  },
+  {
+   "row": 23405,
+   "model": "ek_bk_dfarmill",
+   "label": "[envkit]Draco Foundation, Armillary Sphere",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_dfarmill",
+   "category": 218
+  },
+  {
+   "row": 23406,
+   "model": "ek_bk_plsculpt",
+   "label": "[envkit]Penrose Library, Orbit Sculpture",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_plsculpt",
+   "category": 218
+  },
+  {
+   "row": 23407,
+   "model": "ek_bk_dwstretc",
+   "label": "[envkit]DocWagon Station, Stretcher Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_dwstretc",
+   "category": 218
+  },
+  {
+   "row": 23408,
+   "model": "ek_bk_uscart",
+   "label": "[envkit]Union Station, Luggage Cart",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_uscart",
+   "category": 216
+  },
+  {
+   "row": 23409,
+   "model": "ek_bk_cvslots",
+   "label": "[envkit]Chavez Casino, Slot Machines",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cvslots",
+    "out": "ek_bk_cvslots_o",
+    "glow": "ek_bk_cvslots_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cvslots",
+   "category": 214
+  },
+  {
+   "row": 23410,
+   "model": "ek_bk_cvroul",
+   "label": "[envkit]Chavez Casino, Roulette Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cvroul",
+   "category": 218
+  },
+  {
+   "row": 23411,
+   "model": "ek_bk_cvcards",
+   "label": "[envkit]Chavez Casino, Card Table",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cvcards",
+   "category": 218
+  },
+  {
+   "row": 23412,
+   "model": "ek_bk_cptower",
+   "label": "[envkit]CAS Checkpoint, Guard Tower",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_cptower",
+    "out": "ek_bk_cptower_o",
+    "glow": "ek_bk_cptower_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_cptower",
+   "category": 210
+  },
+  {
+   "row": 23413,
+   "model": "ek_bk_octower",
+   "label": "[envkit]Olympics Complex, Watch Tower",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_octower",
+   "category": 210
+  },
+  {
+   "row": 23414,
+   "model": "ek_bk_ggsensor",
+   "label": "[envkit]GridGuide Center, Sensor Cluster",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ggsensor",
+    "out": "ek_bk_ggsensor_o",
+    "glow": "ek_bk_ggsensor_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ggsensor",
+   "category": 215
+  },
+  {
+   "row": 23415,
+   "model": "ek_bk_caloader",
+   "label": "[envkit]Centennial Airport, Cargo Loader",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_caloader",
+    "out": "ek_bk_caloader_o",
+    "glow": "ek_bk_caloader_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_caloader",
+   "category": 212
+  },
+  {
+   "row": 23416,
+   "model": "ek_bk_uhpump",
+   "label": "[envkit]Utility Hub, Pump Unit",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_uhpump",
+    "out": "ek_bk_uhpump_o",
+    "glow": "ek_bk_uhpump_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_uhpump",
+   "category": 215
+  },
+  {
+   "row": 23417,
+   "model": "ek_bk_evcryo",
+   "label": "[envkit]Evo Clinic, Cryo Case",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_evcryo",
+    "out": "ek_bk_evcryo_o",
+    "glow": "ek_bk_evcryo_i"
+   },
+   "cast": "ek_bk_evcryo_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_evcryo",
+   "category": 218
+  },
+  {
+   "row": 23418,
+   "model": "ek_bk_sdvitals",
+   "label": "[envkit]Street Doc, Vitals Machine",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_sdvitals",
+    "out": "ek_bk_sdvitals_o",
+    "glow": "ek_bk_sdvitals_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_sdvitals",
+   "category": 218
   }
  ],
  "tileGroups": [

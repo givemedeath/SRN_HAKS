@@ -477,6 +477,8 @@ a placeable (`…x`). What they taught:
   model to its stated height, and a desk drawn with monitors on it came out half as large again (PR 270, 2026-12-16;
   `test_blocks` holds the set to it). A frame, gantry or portal states `"walkUnder": true`, or its posts as `blocks`
   where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
+  So does a tower whose balcony stands out over its shaft (review, 2026-12-23: 0.7 m of open ground was shut round one;
+  `test_blocks` refuses an overhang of half a metre that says neither).
   A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
   through", "at least 0.9 x troll height", then "make them 1.1 x male troll height", then "drop them down to
   2.7"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it 2.7 m high: over 0.9 of the
@@ -1257,6 +1259,11 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **White letters alone light on a coloured sign, grey in a dark ring** (client by night, 2026-12-23: INFORMATION, white on
   blue, `value` 0.8). The field fell under the threshold. Give the part a `value` under the field's own (0.35 there), so
   the whole sign is lit.
+- **A lit part lights the wrong thing** (client by night, 2026-12-23: a patch on a case's back, a highlight beside a
+  gauge). A `lit` box that runs the whole depth of the prop takes the back too, and `value` alone takes pale casing:
+  keep the box to the lit face's own depth and state a `saturation` for a coloured display.
+- **What stands on a deck is painted on the deck** (render, 2026-12-23: a dome's seams on the floor under it). Every
+  level of a prop shares one top view. Cover the place with a flat pipe (a disc) that states its own `paint`.
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in

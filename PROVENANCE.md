@@ -2503,6 +2503,42 @@ height. The cargo scanner's green strips stand still and its blue screen alone m
 the desk were seen again by night (c7rva); walking through them was not tried. A second look lit the arch's two corner
 tubes and its control panel's screen and lamp, which had stayed dark, and it was seen so by night (c7rvc).
 
+## Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
+
+Sixteen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-23: "do your recommendations for the next batch"). No existing row changes. They are those of the
+seventy props kept for Meshy that code builds as well; each was compared with the props the packs hold first.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). The paint of eleven comes in part out of flat square-on pictures drawn on
+2026-12-23 on this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept
+sheet, at the 1024 pixels they were drawn at: the slot machines, both casino tables, both towers, the sensor cluster, the
+cargo loader, the luggage cart's cases, the pump and its control box, the cryo case and the vitals machine. The rest,
+and every pipe, felt, roof, deck, wood and metal, is painted in code. Nothing was sent to Meshy. Maps are 1024 pixels.
+
+- **Weekday Eclipse, Stage Light Rig**: its lamps, its strip and its cloth glow and it casts a magenta light.
+- **Chavez Casino, Slot Machines**: three with their stools; signs and screens glow and move.
+- **Chavez Casino, Roulette Table** and **Card Table** (with five chairs).
+- **CAS Checkpoint, Guard Tower** (8.5 m): its windows and red lamp glow; it cannot be entered. It blocks at its shaft
+  alone, so one walks under its balcony.
+- **Olympics Complex, Watch Tower** (6.1 m): bears no Olympic mark; the ladder cannot be climbed, and it blocks between
+  its legs, where its braces stand.
+- **GridGuide Center, Sensor Cluster**: the camera's red lens glows.
+- **Centennial Airport, Cargo Loader**, raised; its beacon glows. It does not move.
+- **Utility Hub, Pump Unit**: its gauge glows.
+- **Evo Clinic, Cryo Case**: unbranded; five vials stand as objects in its lit chamber behind glass, and it casts a light.
+- **Street Doc, Vitals Machine**: its screens glow and move.
+- **DocWagon Station, Stretcher Rack**, **Union Station, Luggage Cart**, **Sports Medical, Treadmill** (its screen glows
+  and moves), **Draco Foundation, Armillary Sphere** and **Penrose Library, Orbit Sculpture**.
+
+Seen in the client on 2026-12-23 from the front, behind and one side by day, all sixteen (fixtures c9a to c9d), and by
+night the nine lit ones (c9na, c9nb, c9nc); the Olympics Complex banners of the batch before were seen hanging in the
+last. The pump and the cryo case, whose lights first took in a highlight and a corner beside them, were changed
+and seen again by night (c9ne); so were the treadmill, whose back had glowed, and the light rig, whose lamps had lit
+the cloth's top (c9nf). Not checked: walking up to the guard tower, the screens seen moving, the watch tower and the
+sensor cluster's tops from close by, and use in an area.
+
 ## Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
 
 Thirteen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
@@ -4077,3 +4113,12 @@ Contributor: SRN project operator with Claude (`tools/heads/neck_tone.py garment
 Enhanced Edition textures of those names: the skin texels are brought to the body neck's shade, every other texel is the base
 game's. They keep installed-game authorship, replace the stock look in any module that loads the pack, and need a licensed
 NWN:EE installation. Source and output hashes are in `docs/phenomorpher/clothing/srn-armor-assets.json` under `textures`.
+
+## Large copies of 23 published heads (`srn_head`, 2026-12-23)
+
+Contributor: SRN project operator with Claude (`tools/heads/large_heads.py`).
+`pmg2_head001` to `013`, `pfg2_head001` to `009` and `pfh2_head028` are the published `p??0` heads of the same numbers with only
+their model and node names changed; two published Troll textures are also kept under the names `pmg2_head001` and
+`pfg2_head001`. They draw the published textures and keep the provenance of those heads. In a module that
+loads the pack they replace the base game's Large heads of those names, and none of the base game's data is used. See
+[docs/heads/large-body-heads-v1.md](docs/heads/large-body-heads-v1.md).
