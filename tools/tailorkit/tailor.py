@@ -1152,7 +1152,7 @@ JERSEY = 0.3  # a T-shirt's jersey and a hoodie's fleece against a work shirt's 
 DARK_EVEN = 0.75  # how much of its shading a `dark` shirt keeps: at `EVEN` its fading and grime were evened away with its weave and it read as new
 # (user, 2026-12-22: "looks too clean and crisp too")
 BACK_WORD = (0.050, 0.230, 0.30, 204.0, 0.016, 0.078)  # a word stencilled across the back (`back`): its letters' height at the most; the width it must fit in; its first line's
-# middle as a share of the neck to the waist; its shade; and a word over the breast (`breast`): its letters' height at the most and the width it must fit in
+# middle as a share of the neck to the waist (under a hood, `PATCH_BACK`'s); its shade; and a word over the breast (`breast`): its letters' height at the most and the width it must fit in
 SOIL = {'shirt': 30.0, 'trousers': 44.0}  # how dark a `soiled` garment's grease and dirt are drawn at the most, at a wear of 1
 LETTERING = (0.030, 0.140, 0.80)  # a word painted on a chest: its letters' height at the most; the width it must fit in (between a cut-off's fronts);
 # and how far under a print's middle it starts, as a share of the print's reach
@@ -1740,8 +1740,9 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             lines = str(cut['back']).split('/')
             letter = min(BACK_WORD[0], BACK_WORD[1] / (motif.LETTERED[0] / 6.0 * max(map(len, lines)))) * build_w
             behind = (normals[:, 1] < -0.25) & (points[:, 1] < marks['neck'][1]) & ~hooded
+            first = PATCH_BACK[0] if cut.get('hood') else BACK_WORD[2]  # under a hood's bag, where a cut-off's patch lies: across the shoulder blades it was half hidden
             for row, word in enumerate(lines):
-                worded |= behind & motif.lettered(word, x, BACK_WORD[2] * tall + row * 1.5 * letter - below, letter, neat=True)
+                worded |= behind & motif.lettered(word, x, first * tall + row * 1.5 * letter - below, letter, neat=True)
         if cut.get('breast') and worn_over is None:
             word = str(cut['breast'])
             letter = min(BACK_WORD[4], BACK_WORD[5] / (motif.LETTERED[0] / 6.0 * len(word))) * build_w
@@ -2530,7 +2531,8 @@ def paint_sleeve(token, points, roles, normals, line, marks, wear=0.5, opened=No
     up from it; or `elastic`, ribbed. `band`: a reflective band round the middle of the forearm, in the second cloth."""
     cut = marks.get('shirt', SHIRT)
     sleeves = marks.get('forearms') or design.DEFAULTS['forearms']['shirt sleeves']
-    weave = POPLIN if cut.get('kind') == 'dress shirt' else 1.0
+    weave = POPLIN if cut.get('kind') == 'dress shirt' else JERSEY if cut.get('kind') in ('tee', 'hoodie') else 1.0  # as `paint` has the chest and the upper
+    # sleeve: drawn as twill, a hoodie's forearm was another cloth below the elbow (review of PR 288, 2026-12-24)
     start, end = line
     along = seams.unit(end - start)
     length = float(np.linalg.norm(end - start))

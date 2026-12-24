@@ -225,6 +225,25 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(cache.Store(self.folder).memo('made', _made, {'points': points})['v'].tolist(), [0.0, 2.0, 4.0])
         self.assertEqual(_made.calls, 2)
 
+    def test_a_prune_and_a_read_beside_another_builds_do_not_fail(self):
+        from unittest import mock
+        store = cache.Store(self.folder)
+        points = np.arange(3.0)
+        store.memo('made', _made, {'points': points})
+        partial = next(self.folder.rglob('*.pickle')).with_suffix('.pickle.1.part')
+        partial.write_bytes(b'half')
+        calls = _made.calls
+        with mock.patch.object(cache.os, 'utime', side_effect=FileNotFoundError):  # its manifest pruned by another build as it was read
+            self.assertEqual(store.memo('made', _made, {'points': points})['v'].tolist(), [0.0, 2.0, 4.0])
+        self.assertEqual(_made.calls, calls)
+        with mock.patch.object(cache.Path, 'unlink', side_effect=PermissionError):  # a result another build holds open is left
+            self.assertEqual(cache.prune(self.folder, keep=0)[0], 0)
+        real = cache.Path.stat
+        gone = lambda path, **given: (_ for _ in ()).throw(FileNotFoundError()) if path.suffix in ('.part', '.pickle') else real(path, **given)
+        with mock.patch.object(cache.Path, 'stat', gone):  # a file renamed or pruned since it was listed
+            self.assertEqual(cache.prune(self.folder, keep=0), (0, 0))
+        self.assertEqual(cache.prune(self.folder, keep=0)[0], 1)
+
     def test_a_store_is_pruned_to_what_was_read_last(self):
         import os
         store = cache.Store(self.folder)

@@ -364,8 +364,11 @@ class PublishTests(Workspace):
         with tempfile.TemporaryDirectory() as folder:  # a tint texture is read for the layers its texels are on
             tint = Path(folder) / 'tint.plt'
             blob = export.tint(np.full((2, 2), 170), np.array([[export.LAYERS['cloth1'], export.LAYERS['skin']], [export.LAYERS['cloth1']] * 2]))
-            tint.write_bytes(blob[:-1] + bytes([9]))  # the last texel on a layer that is no channel of an outfit
-            self.assertEqual(publish.tint_channels(tint), {'cloth1', 'skin', 'layer 9'})
+            tint.write_bytes(blob[:-1] + bytes([1]))  # the last texel on a layer that is no channel of an outfit (hair)
+            self.assertEqual(publish.tint_channels(tint), {'cloth1', 'skin', 'layer 1'})
+            for layer in export.BODY_LAYERS.values():  # the wearer's own tattoo colours on bare skin: no channel of the part's
+                tint.write_bytes(blob[:-1] + bytes([layer]))
+                self.assertEqual(publish.tint_channels(tint), {'cloth1', 'skin'})
             tint.write_bytes(blob[:-2])
             with self.assertRaisesRegex(ValueError, 'cut short'):
                 publish.tint_channels(tint)

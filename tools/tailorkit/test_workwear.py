@@ -114,6 +114,11 @@ class WordTest(unittest.TestCase):
         self.assertGreater(np.ptp(rows), 1.5 * np.ptp(points[word, 2]))  # the second line under the first
         for kind in ('tee', 'hoodie'):
             self.assertTrue((_chest({**_shirt(kind, **self.PLAIN), 'back': 'STAFF'}, front=False, step=0.002)[1] == L['cloth2']).any(), kind)
+        at = lambda cut: float(NECK - _chest({**cut, 'back': 'METRO'}, front=False, step=0.002)[0][_chest({**cut, 'back': 'METRO'}, front=False, step=0.002)[1] == L['cloth2'], 2].mean())
+        hooded, bare = at(_shirt('hoodie', **self.PLAIN)), at(_shirt('hoodie', **self.PLAIN, hood=False))
+        self.assertAlmostEqual(bare, tailor.BACK_WORD[2] * MARKS['tall'], delta=0.012)
+        self.assertAlmostEqual(hooded, tailor.PATCH_BACK[0] * MARKS['tall'], delta=0.012)  # under the hood's bag, not half hidden by it
+        self.assertGreater(hooded - 0.03, tailor.HOOD_ROLL[1][1] + 2 * tailor.HOOD_BAG[1])  # its letters' tops clear of the roll and the bag under it
 
     def test_a_word_on_a_vests_back_is_in_its_bands_channel(self):
         cut = _shirt('uniform shirt', vest='hi-vis', **self.PLAIN)
