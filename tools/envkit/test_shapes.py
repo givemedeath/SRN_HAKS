@@ -56,6 +56,7 @@ class ShapesTests(unittest.TestCase):
                               ({**WHOLE, 'outline': {'seen': 'front', 'points': ARCH}}, 1 - 0.6 * 0.6 - 0.15 * 0.45), ({**WHOLE, 'outline': {'seen': 'front', 'points': ARCH[::-1]}}, 1 - 0.6 * 0.6 - 0.15 * 0.45),
                               ({**WHOLE, 'taper': [0, 1]}, 1 / 3), ({**WHOLE, 'taper': [[1, 0], 1]}, 1 / 2), ({**WHOLE, 'round': 'upright'}, np.pi / 4 * twenty_four), ({**WHOLE, 'round': 'across'}, np.pi / 4 * twenty_four),
                               ({**WHOLE, 'round': 'deep'}, np.pi / 4 * twenty_four), ({**WHOLE, 'round': 'upright', 'rings': [[0, 0], [0.5, 1], [0.5, 0.5], [1, 0.5]]}, np.pi / 4 * twenty_four * (0.5 / 3 + 0.125)),
+                              *(({**WHOLE, 'round': way, 'rings': [[0, 0.5, [-0.5, 0.5]], [1, 0.5, [0.5, -0.2]]]}, np.pi / 16 * twenty_four) for way in ('upright', 'across', 'deep')),
                               (pipe((0.1, 0.5, 0.5), (0.9, 0.5, 0.5)), None), (pipe((0.1, 0.9, 0.5), (0.1, 0.2, 0.5), (0.9, 0.2, 0.5), (0.9, 0.2, 0.9)), None), (pipe((0.1, 0.9, 0.5), (0.1, 0.2, 0.5), (0.9, 0.2, 0.5), bend=0), None),
                               (pipe(*ring, closed=True), None), (pipe(*ring, closed=True, bend=0), None), (pipe((0.1, 0.1, 0.2), (0.9, 0.1, 0.2), (0.9, 0.9, 0.5), (0.1, 0.9, 0.8), closed=True), None)):
             with self.subTest(block=str(block)[:120]):
@@ -195,9 +196,41 @@ class ShapesTests(unittest.TestCase):
         self.assertFalse(blocks.mirrored(prop({**WHOLE, 'round': 'upright'}))); self.assertTrue(blocks.mirrored(prop({**WHOLE, 'taper': [0.5, 1]})))
         self.assertTrue(blocks.mirrored(prop({**WHOLE, 'round': 'upright'}, WHOLE))); self.assertTrue(blocks.mirrored(prop({**WHOLE, 'round': 'across'}))); self.assertFalse(blocks.mirrored(prop({**WHOLE, 'round': 'across', 'rear': 'same'})))
 
+    def test_a_ring_lies_off_the_axis_the_way_it_states(self):
+        for way, off, end in (('upright', [0.5, 0.25], (-0.25, -0.125, 0)), ('across', [0.5, 0.25], (-0.5, -0.25, 0.375)), ('deep', [0.5, 0.25], (-0.25, -0.5, 0.375))):  # as one faces it its right is -x, its back -y
+            block = {**WHOLE, 'round': way, 'rings': [[0, 1], [1, 0.5, off]]}; blocks.check('it', prop(block)); flat, _ = shapes.turned([1, 1, 1], block, prop(block, hung=True)); last = {'upright': 'under', 'across': 'right', 'deep': 'rear'}[way]
+            with self.subTest(way=way):
+                self.assertTrue(np.allclose(next(corners for one, corners, _ in flat if one == last).mean(0), end, atol=1e-6))
+
+    def test_a_bent_solid_is_painted_where_it_lies_and_shaded_square_to_its_faces(self):
+        block = {**WHOLE, 'round': 'across', 'rings': [[0, 0.3, [0, -0.7]], [1, 0.3, [0, 0.7]]]}; ground = Image.new('RGB', (1100, 1100), 'white'); draw = ImageDraw.Draw(ground)
+        draw.polygon([(50, 50), (1049, 750), (1049, 1049), (50, 349)], fill=RED); draw.line([(50, 200), (1049, 900)], fill=GREEN, width=60)  # a band along its middle
+        made = Painted(prop(block, hung=True), front=ground)
+        for x in (0.3, 0, -0.3):
+            self.assertEqual(made.look((x, 5, 0.5 + 0.7 * x), (x, 0, 0.5 + 0.7 * x)), 'green'); self.assertEqual(made.look((x, 5, 0.62 + 0.7 * x), (x, 0, 0.62 + 0.7 * x)), 'red')
+        for corners, normals, _ in shapes.turned([1, 1, 1], {**block, 'sides': 48}, prop(block, hung=True))[1]:
+            across = np.cross(corners[2] - corners[0], corners[3] - corners[1]); middle = normals.mean(0); self.assertGreater(abs(across @ middle) / np.linalg.norm(across) / np.linalg.norm(middle), np.cos(np.radians(5)))
+
+    def test_leaves_are_seen_from_both_sides_and_painted_from_foot_to_tip(self):
+        leaf = {'leaves': [[[0.5, 0.5, 0.1], [0.5, 0.5, 0.5], [0.5, 0.5, 0.9]]], 'wide': 0.4, 'widths': [1, 1, 0.5], 'paint': [0, 0, 1, 0.5]}; spec = prop(leaf, WHOLE | {'front': [0, 0.99, 1, 1]})
+        made = Painted(spec, front=stripes(RED, BLUE))
+        self.assertEqual([made.look((0.02, y, z), (0.02, y, 0.5)) for z in (3, 0.2) for y in (0.3, -0.3)], ['red', 'blue'] * 2)  # its foot at the front, where its paint starts
+        self.assertEqual([made.look((x, y, 3), (x, y, 0.5)) for x, y in ((0.17, 0.3), (0.17, -0.35))], ['red', None])  # narrow at its tip: past it one sees the plain floor
+        vertices, normals, _, faces = blocks.mesh(prop(leaf)); a, b, c = (vertices[faces[:, corner]] for corner in range(3)); way = np.cross(b - a, c - a); self.assertTrue((np.einsum('ij,ij->i', way, normals[faces].mean(1)) > 0).all())
+        self.assertAlmostEqual(way[way[:, 2] > 0, 2].sum(), -way[way[:, 2] < 0, 2].sum()); self.assertAlmostEqual(way[way[:, 2] > 0, 2].sum() / 2, 0.4 * 0.8 * 0.875, places=3)  # as much of it from below as from above
+        self.assertEqual(blocks.stands(prop(leaf))[0], round(float(np.ptp(blocks.mesh(prop(leaf))[0][:, 2])), 4))
+
+    def test_a_leaf_is_cut_where_its_drawing_is_open(self):
+        leaf = {'leaves': [[[0.5, 0.5, 0.1], [0.5, 0.5, 0.9]]], 'wide': 0.4, 'paint': [0, 0, 1, 1]}; hole = Image.new('L', (700, 700), 255); hole.paste(0, (350, 50, 650, 650))
+        spec = prop(leaf); solid = blocks.maps(spec, {'front': stripes(RED)}, 'it', {'front': hole})['base_color']; x, y, wide, high = blocks.layout(spec)[0][(0, 'round')]
+        self.assertEqual(solid.shape[2], 4); self.assertTrue((solid[y:y + high, x:x + wide // 2 - 2, 3] == 1).all()); self.assertTrue((solid[y:y + high, x + wide // 2 + 2:x + wide, 3] == 0).all())
+
     def test_a_shape_that_cannot_be_built_is_refused(self):
         outline = lambda *points: {**WHOLE, 'outline': {'seen': 'front', 'points': [list(one) for one in points]}}; pipe = lambda *path, **keys: {'pipe': [list(one) for one in path], 'thick': 0.1, **keys}; level = ((0.1, 0.5, 0.5), (0.9, 0.5, 0.5))
-        for block, told in (({**WHOLE, 'round': 'upright', 'taper': [1, 1]}, 'one of them'), ({**WHOLE, 'sides': 8}, 'sides, 3 to 64'), ({**WHOLE, 'round': 'sideways'}, 'the way its axis runs'), ({**WHOLE, 'round': 'upright', 'rear': 'same'}, 'neither plain nor rear'),
+        leaves = lambda *lines, **keys: {'leaves': [[list(one) for one in line] for line in lines], 'wide': 0.1, 'paint': [0, 0, 1, 1], **keys}
+        for block, told in (({**WHOLE, 'round': 'upright', 'taper': [1, 1]}, 'one of them'), (leaves(level, front=[0, 0, 1, 1]), 'leaves state leaves'), (leaves(level, paint=None), 'state their paint'), (leaves(level, widths=[0.5, 0.5]), 'the widest 1'), (leaves(level[:1]), 'two to eight places'),
+                            (leaves(level + level[:1]), 'double back'), (leaves(((0, 0.5, 0.0), (1, 0.5, 0.0))), 'reaches out'), (leaves(((0.1, 0.5, float('nan')), level[1])), 'two to eight places'), (leaves(*[level] * 121), 'one to 120'),
+                            ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [1, 0.5, [0.6, 0]]]}, 'off the axis'), ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [1, 0.5, 0.2]]}, 'may state a third'), ({**WHOLE, 'sides': 8}, 'sides, 3 to 64'), ({**WHOLE, 'round': 'sideways'}, 'the way its axis runs'), ({**WHOLE, 'round': 'upright', 'rear': 'same'}, 'neither plain nor rear'),
                             ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [0.8, 1]]}, 'from one end'), ({**WHOLE, 'round': 'upright', 'rings': [[0, 0.5], [1, 0.5]]}, 'from one end'), ({**WHOLE, 'round': 'upright', 'rings': [[0, 1], [0.6, 1], [0.4, 1], [1, 1]]}, 'from one end'),
                             ({**WHOLE, 'round': 'upright', 'rings': [[0, 0], [0.2, 0], [0.2, 1], [1, 1]]}, 'begins and ends'), ({**WHOLE, 'round': 'across', 'rings': [[0, 1], [0.8, 1], [0.8, 0], [1, 0]]}, 'begins and ends'),
                             ({**WHOLE, 'rings': [[0, 1], [1, 1]]}, 'rings are of a turned solid'), (outline((0, 0), (1, 1), (1, 0), (0, 1)), 'cross or touch'), (outline((0, 0), (0.8, 0), (0.8, 1), (0, 1)), 'every edge'), (outline((0, 0), (1, 1.2), (0, 1)), 'shares of the block'),

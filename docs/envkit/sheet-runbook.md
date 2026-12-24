@@ -532,6 +532,14 @@ a placeable (`…x`). What they taught:
     `"rear": "same"`, and lettering on a pipe goes on a box in front of it.
   - A pipe the drawing hides or leaves out takes its paint from another stretch with `paint`, or its own middle
     colour with `"plain": true`.
+  - **A body that bends or droops is one turned solid** whose rings lie off its axis (user, 2026-12-24: "try to build the
+    rest in code"): an aircraft's fuselage, a swept wing with its dihedral, a fin, an arm or a leg from shoulder to hand.
+    Its cuts all have one shape, so state the box in the proportions of a cut. A windscreen or a stripe is painted by
+    where it lies on the skin, on the front and the top drawing alike, or it breaks where the one goes over into the other.
+  - **Plants are `leaves`**: flat blades along middle lines, seen from both sides. Long plain leaves (bamboo, agave) are
+    shaped by `widths`; a fir's branch or a flowering stem is a picture cut out of the front drawing. Lay each branch twice,
+    the second rolled by `turn`, or it is a line when seen from its edge. The cut must lie on its picture to the pixel: the
+    drawing has a margin round it that the cut has too.
   - `envkit lengthen` draws out plain boxes only.
   - The converter turns a model to its smallest footprint. An outline whose smallest box is not square to the prop (a
     triangle, five sides) states `"square": false` in the game set, and in `measuredAt` where it has one.
