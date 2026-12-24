@@ -1,4 +1,5 @@
 """Rifles and other two-handed guns built in code: their base item, clips, spent case, hold, package and test fixture."""
+import json
 import re
 import tempfile
 import unittest
@@ -79,6 +80,25 @@ class Package(unittest.TestCase):
         from PIL import Image
         with tempfile.TemporaryDirectory() as folder:
             Image.new('RGBA', (300, 90), (90, 90, 90, 255)).save(Path(folder) / 'a.png'); self.assertEqual([procgun.icon(Path(folder) / 'a.png', folder, part).size for part in (53, 't_017')], [(32, 64), (64, 128)])
+
+
+class Published(unittest.TestCase):
+    def test_every_long_gun_takes_a_published_ones_place(self):
+        items = {i['id']: i for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}
+        for gun, d in T.LONG.items():
+            found = procgun.names(d['item'], d['part']); self.assertIn(found['blueprint'], items[d['item']]['blueprints'], gun)
+            self.assertIn(found['texture'].encode(), (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').read_bytes().lower(), gun)
+
+    def test_the_picture_is_cut_in_whole_areas(self):
+        for gun, d in T.LONG.items():
+            keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d['hollows']}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = d['stroke'] / k
+            moving = [[x for x, _ in points] for _, part, _, points, *_ in d['areas'] if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
+            for (a, b), *_ in d['chrome']: self.assertTrue(any(min(xs) - 5 <= a and b <= max(xs) + 5 and max(xs) - travel < b for xs in moving), f'{gun}: the chrome at {a} to {b} shows at rest or never')
+
+    def test_a_bored_tube_is_open_at_its_end(self):
+        for gun, d in T.LONG.items():
+            for _, row, rings, bore, *more in d['tubes']:
+                if bore: self.assertLess(more[0] if more else 1700, rings[-1][0] - 20, f'{gun}: the bore at row {row} would begin past the tube'); self.assertLess(bore, 1000 * d['length'] / 1900 * rings[-1][1], gun)
 
 
 class Hold(unittest.TestCase):

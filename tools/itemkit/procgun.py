@@ -409,11 +409,14 @@ def icon(render, out, part, turn=24):
     canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); Path(out).mkdir(parents=True, exist_ok=True); canvas.save(Path(out) / f'i{resref(part)}.tga'); return canvas
 
 
+OLD_IDS = {'ingram-smartgun-x': 'sre9a211be', 'sr4-ak-98-84e46602ea': 'sra84e4660'}      # the first two published guns are named otherwise than their ids say
+
+
 def names(item, part):
     """The published names of a catalogue item at this part number, as itemkit's other firearms have them."""
     found = re.fullmatch(r'sr4-[a-z0-9-]+-([0-9a-f]{10})', item)
-    if not found and item != 'ingram-smartgun-x': raise ValueError(f'Not a catalogue item id: {item}')
-    prefix = 'sr' + (found[1][:8] if found else 'e9a211be'); part = number(part)      # the first published gun has an older kind of id
+    if not found and item not in OLD_IDS: raise ValueError(f'Not a catalogue item id: {item}')
+    prefix = OLD_IDS.get(item) or 'sr' + found[1][:8]; part = number(part)
     return {'blueprint': f'{prefix}_{part % 10}', 'texture': f'{prefix}_{part:03d}', 'hak': f'{prefix}h'}
 
 
