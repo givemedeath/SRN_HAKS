@@ -1,5 +1,8 @@
+import hashlib
 import re
 import unittest
+from types import SimpleNamespace
+from unittest import mock
 
 import numpy as np
 
@@ -230,6 +233,17 @@ class Retarget(unittest.TestCase):
     def test_bezier_keys_are_refused(self):
         with self.assertRaises(ValueError):
             pilot.read_clip(SOURCE.replace('positionkey', 'positionbezierkey'), 'custom11lp')
+
+
+class GunSource(unittest.TestCase):
+    def test_the_smg_clips_keep_the_ingram_they_were_measured_on(self):
+        part, = pilot.WEAPONS['smg']['parts']; old = b'the old Ingram'
+        with mock.patch.object(pilot.subprocess, 'run', return_value=SimpleNamespace(stdout=old)) as run:
+            with self.assertRaisesRegex(ValueError, 'differs from the record'):
+                pilot.gun_source(part)
+            with mock.patch.dict(pilot.BEFORE_CODE, {part: hashlib.sha256(old).hexdigest()}):
+                self.assertEqual(pilot.gun_source(part), old)
+        self.assertIn(f'{pilot.PRE_EFFECTS_COMMIT}:srn_weapon/{part}', run.call_args[0][0])
 
 
 class Support(unittest.TestCase):

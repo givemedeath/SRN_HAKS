@@ -947,16 +947,23 @@ def carry_overlays(hak, non_combat, chain=CARRY_CHAIN, stock=CARRY_STOCK):
 PRE_EFFECTS_COMMIT = '2805a5ecb7d2c2fcbd7ee71bc79ae605e0ed5eab'
 
 
+# The Ingram the SMG clips were measured on, by its hash at that commit. `procgun.py` rebuilt the published one, whose
+# model has clips of its own and hangs lower at the muzzle; the hands stay where these clips put them.
+BEFORE_CODE = {'wbwsl_m_023.mdl': '0fc8a6e1ba8a03d329907c9ad25904419c4df54a9a560ddd310552f91926d251'}
+
+
 def gun_source(part):
     """A srn_weapon part's bytes without firearm effects."""
     data = (REPO / 'srn_weapon' / part).read_bytes()
-    if b'srn_casing' not in data:
+    if part not in BEFORE_CODE and b'srn_casing' not in data:
         return data
     data = subprocess.run(['git', 'show', f'{PRE_EFFECTS_COMMIT}:srn_weapon/{part}'], cwd=REPO, check=True,
                           capture_output=True, timeout=120).stdout
-    record = json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))
-    row = next(r for r in record['resources'] if r['path'] == 'srn_weapon/' + part)
-    if hashlib.sha256(data).hexdigest() != row['preEffectsSha256']:
+    expected = BEFORE_CODE.get(part)
+    if expected is None:
+        record = json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))
+        expected = next(r for r in record['resources'] if r['path'] == 'srn_weapon/' + part)['preEffectsSha256']
+    if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError('Pre-effects source differs from the record: ' + part)
     return data
 

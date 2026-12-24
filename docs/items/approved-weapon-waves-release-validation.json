@@ -6,10 +6,10 @@
   "updated": "2026-12-24",
   "weaponDesigns": 101,
   "blueprints": 103,
-  "weaponResources": 947,
-  "publicationPins": 718,
-  "modelsDecoded": 234,
-  "imagesChecked": 337,
+  "weaponResources": 934,
+  "publicationPins": 720,
+  "modelsDecoded": 235,
+  "imagesChecked": 338,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 947,
-      "sha256": "abb570973360d0bf1e12fde20a0673adfdc46bd999d9f323800a5d467a0a46cd",
+      "resources": 934,
+      "sha256": "5cfb01b9e8d5c2aeb3cb677edbc2bcdd41f603288f2998461942910f8ad13808",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "a4e4d89c70c1da689f519cfaa6310c3c27fda8bb76c2b1d7ecaf6853568c6a77",
+      "sha256": "4ebb53a7a4e4c305952b2c79968d49ada9d3012d119ffc7cbce0d818d84b1304",
       "exactPayload": true
     },
     {
@@ -818,6 +818,26 @@
         "sr4-colt-asp-7ec96e514a",
         "sr4-taurus-multi-6-63d3060422",
         "sr4-nitama-nemax-8e6bcf1fc8"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "ingram-smartgun-x",
+        "sr4-hk-mp-5-tx-ade01f2396",
+        "sr4-ceska-black-scorpion-9249190447",
+        "sr4-remington-roomsweeper-36dd607045",
+        "sr4-yamaha-pulsar-4ec98e3ab9",
+        "sr4-defiance-ex-shocker-8ba6673d51",
+        "sr4-raecor-sting-b11b14524b",
+        "sr4-walther-palm-pistol-f4b100c8c1",
+        "sr4-yamaha-sakura-fubuki-712dfc7818"
       ],
       "payloadsByteIdenticalToNativePackages": true,
       "rebuiltArchivesPayloadExact": true,

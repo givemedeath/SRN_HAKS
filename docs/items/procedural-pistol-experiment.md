@@ -155,7 +155,13 @@ Guardian already sat right and stay). On 2026-12-24 the Needler got its gas puff
 Needler and push to PR 310").
 
 Replaced on 2026-12-24 ("Approve and replace"): the revolvers Ruger Super Warhawk, Cavalier Deputy, Colt Asp, Taurus
-Multi-6 and Nitama NeMax. Left: 12 one-hand guns and 16 long guns, which `procgun.model` cannot make yet.
+Multi-6 and Nitama NeMax.
+
+Replaced later on 2026-12-24 ("Approve, test overnight"): Ingram Smartgun X, HK MP-5 TX, Ceska Black Scorpion, Remington
+Roomsweeper, Yamaha Pulsar, Defiance EX Shocker, Raecor Sting, Walther Palm Pistol and Yamaha Sakura Fubuki. The Ingram
+left the effects table of `firearm_fx_pilot.py`; `combat_clip_pilot.BEFORE_CODE` keeps the old one, which the SMG clips
+were measured on. Left: three one-hand guns (Colt L36, SA Retiarius, Ares Super Squirt) and 16 long guns, which
+`procgun.model` cannot make yet.
 
 ### The bright chamber
 
