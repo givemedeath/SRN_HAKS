@@ -54,6 +54,21 @@ class LargeHeadTests(unittest.TestCase):
             root = self.pack(folder, body=['pfh2_head028'])
             self.assertEqual(lh.needed(root, {'baseGameLargeHeads': []}), {FIT: 'srn_body'})
 
+    def test_a_large_texture_of_the_body_pack_needs_a_listed_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.pack(folder, body=['pfh2_head028']); record = {'baseGameLargeHeads': []}
+            (root / 'srn_head/pfh2_head028.mdl').write_bytes(lh.large_copy(self.source, FIT))
+            self.assertEqual(lh.problems(root, record), [])
+            (root / 'srn_body/pfh2_head028.plt').write_bytes(b'body')
+            self.assertIn(lh.COPIES, lh.problems(root, record)[0])
+            (root / lh.COPIES).parent.mkdir(parents=True)
+            (root / lh.COPIES).write_text(json.dumps({'copies': {'pfh2_head028.plt': f'{FIT}.plt'}}))
+            self.assertEqual(lh.problems(root, record), [])
+
+    def test_the_pack_build_reads_the_copies_list(self):
+        packs = json.loads((lh.ROOT / 'hakbuilder.json').read_text(encoding='utf-8-sig'))['HakList']
+        self.assertEqual([p.get('Copies') for p in packs if p['Name'] == 'srn_head'], ['./' + lh.COPIES])
+
     def test_stock_names_come_from_the_key_files(self):
         rows = [(b'pmg2_head003', lh.MDL), (b'PFH2_HEAD028', lh.MDL), (b'pmg0_head003', lh.MDL), (b'pmg2_head004', 6)]
         with tempfile.TemporaryDirectory() as folder:

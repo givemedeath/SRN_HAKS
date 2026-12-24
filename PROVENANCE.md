@@ -4082,6 +4082,7 @@ NWN:EE installation. Source and output hashes are in `docs/phenomorpher/clothing
 
 Contributor: SRN project operator with Claude (`tools/heads/large_heads.py`).
 `pmg2_head001` to `013`, `pfg2_head001` to `009` and `pfh2_head028` are the published `p??0` heads of the same numbers with only
-their model and node names changed. They draw the published textures and keep the provenance of those heads. In a module that
+their model and node names changed; the pack build adds two published Troll textures under the names `pmg2_head001` and
+`pfg2_head001`. They draw the published textures and keep the provenance of those heads. In a module that
 loads the pack they replace the base game's Large heads of those names, and none of the base game's data is used. See
 [docs/heads/large-body-heads-v1.md](docs/heads/large-body-heads-v1.md).

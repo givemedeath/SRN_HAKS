@@ -1,0 +1,9 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-hak-copies",
+ "pack": "srn_head",
+ "copies": {
+  "pfg2_head001.plt": "pfg0_head001.plt",
+  "pmg2_head001.plt": "pmg0_head001.plt"
+ }
+}

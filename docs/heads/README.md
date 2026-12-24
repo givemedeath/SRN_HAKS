@@ -2,7 +2,7 @@
 
 ## Active head production toolchains and status
 
-`srn_head` is registered in `hakbuilder.json` with 259 published resources: 118 heads across Human, Elf, Dwarf, Orc and Troll, both sexes, and 23 [copies for the Large bodies](large-body-heads-v1.md). Male and female body contracts are published (Human c7/c8 contract `1.6.0` and all five races at contract `1.7.0`).
+`srn_head` is registered in `hakbuilder.json` with 261 published resources: 118 heads across Human, Elf, Dwarf, Orc and Troll, both sexes, and 25 [copies for the Large bodies](large-body-heads-v1.md). Male and female body contracts are published (Human c7/c8 contract `1.6.0` and all five races at contract `1.7.0`).
 
 Active head production uses:
 
