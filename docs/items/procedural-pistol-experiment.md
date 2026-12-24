@@ -174,6 +174,13 @@ hand and the thicknesses are measured on the published gun, so the new one repla
   A gun whose picture shows no port (Light Fire 70) gets one along its own lines, closed at rest by the same picture.
 - Behind the port and under the slide's nose the barrel is bright. The worker prints `CHROME SEEN`: the share of the
   bright surface nothing covers, seen from all round, with the slide closed and open. Closed it must be near nothing.
+- A picture up to .80 times as high as it is long fits on the texture sheet over the plain squares. A gun drawn off the
+  level is turned first (Browning Ultra-Power, 2.6 degrees), picture and mask alike.
+- `extras` stay with the frame; one named `slide ...` moves with the slide (the Security 600's rod). A knob drawn on a
+  sight moves with that sight.
+- Where the slide reaches lower than its chamber, give `floorRow`, or the dark floor hangs into the trigger guard. Where
+  it uncovers a gap between two slanted edges, a chrome rail fills it (`under`, Morrissey Elan). `reach` lets the frame's
+  plates run further under a grip whose slanted top leaves pinholes.
 - Trace the outer hammer as a part only where the picture shows one; the closing slide pushes it down and back.
 
 ## Moving slides on existing pistols

@@ -277,7 +277,7 @@ def skin(picture, mask, out, size=2048):
     picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
     tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
-    if tall > .77: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .77 its picture would cover the plain squares')
+    if tall > .80: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .80 its picture would cover the plain squares')
     solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
