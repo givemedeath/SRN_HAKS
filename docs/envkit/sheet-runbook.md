@@ -1251,6 +1251,12 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
 - **Lettering washes out on a lit board of its own colour** (client, 2026-12-23: HOT FOOD, yellow on pale yellow).
   Render `view --lit` does not show it. Paint the letters dark, let the board alone glow (`value` above the letters'
   own) and lower its `gain`; a lit room behind a window takes a `gain` near 0.45.
+- **A thing without posts or feet stands on the ground** (review, 2026-12-23: three sponsor banners, upright cloths with
+  nothing under them that blocked a strip 3.3 m wide). State `hung` in the built set and `lift` in the game set; from 2.2 m
+  up it is walked under.
+- **White letters alone light on a coloured sign, grey in a dark ring** (client by night, 2026-12-23: INFORMATION, white on
+  blue, `value` 0.8). The field fell under the threshold. Give the part a `value` under the field's own (0.35 there), so
+  the whole sign is lit.
 - **A square-on view does not show it** (inside a hole, under an overhang, through a fence).
   `envkit view --models ... --root <root> --model <name> --eye <label>=ex,ey,ez,tx,ty,tz[,fov[,reach]] --output <scratch>`
   draws the model as it will ship, fence sheets and all, from an eye at `ex,ey,ez` looking at `tx,ty,tz`, in

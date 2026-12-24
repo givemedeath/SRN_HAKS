@@ -369,7 +369,7 @@ CI runs one entry workflow, `.github/workflows/ci.yml`:
    Helper jobs use blobless cone-mode sparse checkouts. Test shards check out
    `testCheckout` from `tools/ci-scope.json` plus root files; the `packs` group
    collects every test whose transitive catalog closure names an `srn_*` pack, and
-   only that leg checks those packs out, with each one's `sources/<pack>` folder of
+   only its shards (`packs-1` and `packs-2`, since 2026-12-23) check those packs out, with each one's `sources/<pack>` folder of
    ASCII model sources where it has one. Item import checks out `.github` and
    `tools`; the wheel job checks out `tools/phenomorpher`. Scope uses the
    `testCheckout` folders and `sources` with full blobless history; verification keeps the

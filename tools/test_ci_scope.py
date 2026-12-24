@@ -14,6 +14,9 @@ DATA={'dependencies':{'tools/phenotypes/a.py':[],'tools/phenotypes/test_a.py':['
     'unresolved':[],'packReferences':{},
     'tests':['tools/kit/test_k.py','tools/phenotypes/test_a.py','tools/phenotypes/test_b.py','tools/phenotypes/test_c.py','tools/test_root.py']}
 
+# A live packs shard: packs-1, packs-2.
+PACKS_LEG=re.compile(r'packs-\d+')
+
 def legs(plan):return {(r['os'],r['group']):r['tests'] for r in plan['helperMatrix']}
 
 class FallbackTests(unittest.TestCase):
@@ -129,8 +132,8 @@ class PackCheckoutTests(unittest.TestCase):
         for plan in plans:
             self.assert_covered(plan,data,config,sources)
             for row in plan['helperMatrix']:
-                if row['group']!='packs':self.assertEqual(row['packs'],[],row['group'])
-        ran={t for row in plans[0]['helperMatrix'] if row['group']=='packs' for t in row['tests']}
+                if not PACKS_LEG.fullmatch(row['group']):self.assertEqual(row['packs'],[],row['group'])
+        ran={t for row in plans[0]['helperMatrix'] if PACKS_LEG.fullmatch(row['group']) for t in row['tests']}
         self.assertEqual(ran,needing)
 
 class LiveConfigurationTests(unittest.TestCase):
@@ -154,7 +157,7 @@ class LiveConfigurationTests(unittest.TestCase):
                 matches=[row for row in plan['helperMatrix'] if row['os']==os_name and target in row['tests']]
                 self.assertEqual(len(matches),1)
                 row=matches[0]
-                self.assertEqual(row['group'],'packs' if required else 'headkit')
+                self.assertRegex(row['group'],r'^packs-\d+$' if required else '^headkit$')
                 self.assertLessEqual(required,set(row['packs']))
                 self.assertLessEqual(required,set(row['checkout'].split('\n')))
 
@@ -202,8 +205,10 @@ class WorkflowWiringTests(unittest.TestCase):
         # Windows measured 841 seconds of successful tests before its 15-minute
         # job limit expired during finalization. The packs leg grew past 25 minutes on Windows
         # once srn_plc_pbr landed (2026-11-30), and checkouts of 11-13 minutes cut it off at 35 (2026-12-09):
-        # it has 45, headkit keeps 25, other groups stay at 15.
-        self.assertIn("timeout-minutes: ${{ matrix.group == 'packs' && 60 || ((matrix.group == 'headkit' || matrix.group == 'core') && 25 || 15) }}",tests)
+        # it has 45, headkit keeps 25, other groups stay at 15. One leg then reached 45 too (2026-12-23), so the
+        # packs group is sharded: the limit matches by prefix, or packs-1 and packs-2 would fall back to 15.
+        self.assertEqual({g['name']:g['shards'] for g in load_config()['groups'] if g['name'].startswith('packs')},{'packs':2})
+        self.assertIn("timeout-minutes: ${{ startsWith(matrix.group, 'packs') && 45 || ((matrix.group == 'headkit' || matrix.group == 'core') && 25 || 15) }}",tests)
 
     def test_single_item_import_owner_and_single_cache_key_format(self):
         self.assertEqual(sum(t.count('./tools/Test-ItemImportTools.ps1') for t in self.all),1)

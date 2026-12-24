@@ -9290,6 +9290,190 @@
    "added": "2026-12-23",
    "blueprint": "ek_bk_tbcache",
    "category": 216
+  },
+  {
+   "row": 23390,
+   "model": "ek_bk_tbtank",
+   "label": "[envkit]T-Bird Hangar, Bulk Fuel Tank",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_tbtank",
+   "category": 215
+  },
+  {
+   "row": 23391,
+   "model": "ek_bk_mlcage",
+   "label": "[envkit]Mitsuhama Lab, Safety Cage",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_mlcage",
+   "category": 211
+  },
+  {
+   "row": 23392,
+   "model": "ek_bk_uspost",
+   "label": "[envkit]Union Station, Sentry Box",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_uspost",
+   "category": 210
+  },
+  {
+   "row": 23393,
+   "model": "ek_bk_ocvendor",
+   "label": "[envkit]Olympics Complex, Ares Vendor Tent",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ocvendor",
+    "out": "ek_bk_ocvendor_o",
+    "glow": "ek_bk_ocvendor_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ocvendor",
+   "category": 218
+  },
+  {
+   "row": 23394,
+   "model": "ek_bk_ocinfo",
+   "label": "[envkit]Olympics Complex, Information Kiosk",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_ocinfo",
+    "out": "ek_bk_ocinfo_o",
+    "glow": "ek_bk_ocinfo_i"
+   },
+   "cast": "ek_bk_ocinfo_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ocinfo",
+   "category": 218
+  },
+  {
+   "row": 23395,
+   "model": "ek_bk_ocbarr",
+   "label": "[envkit]Olympics Complex, Banner Barrier",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ocbarr",
+   "category": 211
+  },
+  {
+   "row": 23396,
+   "model": "ek_bk_ocbanner",
+   "label": "[envkit]Olympics Complex, Sponsor Banners",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_ocbanner",
+   "category": 208
+  },
+  {
+   "row": 23397,
+   "model": "ek_bk_nncables",
+   "label": "[envkit]NeoNET Hub, Cable Run",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_nncables",
+    "out": "ek_bk_nncables_o",
+    "glow": "ek_bk_nncables_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_nncables",
+   "category": 215
+  },
+  {
+   "row": 23398,
+   "model": "ek_bk_stcables",
+   "label": "[envkit]Smuggling Tunnel, Cable Rack",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_stcables",
+   "category": 215
+  },
+  {
+   "row": 23399,
+   "model": "ek_bk_rtlift",
+   "label": "[envkit]RTG Station, Elevator and Stairs",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_rtlift",
+    "out": "ek_bk_rtlift_o",
+    "glow": "ek_bk_rtlift_i"
+   },
+   "cast": "ek_bk_rtlift_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_rtlift",
+   "category": 217
+  },
+  {
+   "row": 23400,
+   "model": "ek_bk_tbramp",
+   "label": "[envkit]T-Bird Hangar, Loading Ramp",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_tbramp",
+   "category": 216
+  },
+  {
+   "row": 23401,
+   "model": "ek_bk_uhhatch",
+   "label": "[envkit]Utility Hub, Open Ladder Hatch",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_bk_uhhatch",
+    "out": "ek_bk_uhhatch_o",
+    "glow": "ek_bk_uhhatch_i"
+   },
+   "cast": "ek_bk_uhhatch_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_uhhatch",
+   "category": 215
+  },
+  {
+   "row": 23402,
+   "model": "ek_bk_sdstool",
+   "label": "[envkit]Street Doc, Doctor's Stool",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/blocks-game.json",
+   "provenance": "Tents, cages, stairs and cable runs built in code (`srn_envprop`, `srn_2da`; 2026-12-23)",
+   "added": "2026-12-23",
+   "blueprint": "ek_bk_sdstool",
+   "category": 218
   }
  ],
  "tileGroups": [
