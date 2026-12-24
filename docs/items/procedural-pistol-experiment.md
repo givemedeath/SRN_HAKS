@@ -126,8 +126,8 @@ What does not exist yet:
 
 - **Long guns.** `procgun.model` writes only the pistol part and the pistol's clips. The base-6 guns use other part
   names, a two-handed hold, other clips and another grip place.
-- **Parts other than a slide.** Revolvers need a turning cylinder and a hammer; submachine guns and rifles a bolt; pump
-  shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
+- **Parts other than a slide.** Revolvers have their turning cylinder and hammer since 2026-12-24 (see Revolvers);
+  submachine guns and rifles need a bolt; pump shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
 - **Cases for the other calibres.** `srn_shell_pst` is recorded as a shared effect, so other pistols can throw it, if
   they package the shipped files. Rifle and shotgun cases have to be made.
 - **Several guns of one kind.** Each design is still its own outline table and shape code. Straight slide pistols are
@@ -152,7 +152,10 @@ Replaced later on 2026-12-23 ("approve the look, replace all twenty in srn_weapo
 Security 600, Browning Ultra-Power, Ruger Thunderbolt, FN 5-7C, Seco LD-120, Fichetti Tiffani Needler, Morrissey Elan
 and Ares Crusader; and nine of the first eleven again, seated higher in the hand (the Beretta 101T and the Savalette
 Guardian already sat right and stay). On 2026-12-24 the Needler got its gas puff back ("approve the look, replace the
-Needler and push to PR 310"). Left: 17 one-hand guns and 16 long guns, which `procgun.model` cannot make yet.
+Needler and push to PR 310").
+
+Replaced on 2026-12-24 ("Approve and replace"): the revolvers Ruger Super Warhawk, Cavalier Deputy, Colt Asp, Taurus
+Multi-6 and Nitama NeMax. Left: 12 one-hand guns and 16 long guns, which `procgun.model` cannot make yet.
 
 ### The bright chamber
 
