@@ -409,7 +409,7 @@ def icon(render, out, part, turn=24):
     canvas = Image.new('RGBA', size); canvas.paste(image, ((size[0] - image.width) // 2, (size[1] - image.height) // 2)); Path(out).mkdir(parents=True, exist_ok=True); canvas.save(Path(out) / f'i{resref(part)}.tga'); return canvas
 
 
-OLD_IDS = {'ingram-smartgun-x': 'sre9a211be', 'sr4-ak-98-84e46602ea': 'sra84e4660'}      # the first two published guns are named otherwise than their ids say
+OLD_IDS = {'ingram-smartgun-x': 'sre9a211be', 'sr4-ak-98-84e46602ea': 'sra84e4660', 'colt-l36-pistol': 'sr_cl36'}      # the first three published guns are named otherwise than their ids say
 
 
 def names(item, part):

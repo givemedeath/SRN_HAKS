@@ -41,8 +41,8 @@ class Guns(unittest.TestCase):
         items = {i['id']: i for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}
         self.assertEqual(len({d['part'] for d in T.PISTOLS.values()}), len(T.PISTOLS))
         for gun, d in T.PISTOLS.items():
-            self.assertEqual(items[d['item']]['blueprints'], [procgun.names(d['item'], d['part'])['blueprint']], gun)
-            self.assertTrue((REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), gun)
+            parts = (d['part'], *d.get('also', ())); self.assertEqual(items[d['item']]['blueprints'], [procgun.names(d['item'], part)['blueprint'] for part in parts], gun)
+            for part in parts: self.assertTrue((REPO / f'srn_weapon/{procgun.resref(part)}.mdl').is_file(), gun)
 
     def test_a_catalogue_gun_is_unpublished_under_a_free_part_number(self):
         items = {i['id'] for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}; self.assertFalse({*T.CATALOG} & {*T.PISTOLS, *T.LONG})
