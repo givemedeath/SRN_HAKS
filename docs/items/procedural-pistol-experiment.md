@@ -192,6 +192,9 @@ hand and the thicknesses are measured on the published gun, so the new one repla
 - Where the slide reaches lower than its chamber, give `floorRow`, or the dark floor hangs into the trigger guard. Where
   it uncovers a gap between two slanted edges, a chrome rail fills it (`under`, Morrissey Elan). `reach` lets the frame's
   plates run further under a grip whose slanted top leaves pinholes.
+- Look at what the published gun fires before replacing it. `'fires': 'gas'` gives the pale puff of the Fichetti Tiffani
+  Needler, with no flash and no cases; without it a gun gets the flash and throws `srn_shell_pst`. The published
+  Morrissey Elan threw none because its picture shows no port; the recreated one has a port, and throws them.
 - Trace the outer hammer as a part only where the picture shows one; the closing slide pushes it down and back.
 
 ## Moving slides on existing pistols

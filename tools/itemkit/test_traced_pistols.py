@@ -56,6 +56,9 @@ class Guns(unittest.TestCase):
             low = d['gap'][2] if 'gap' in d else d.get('floorRow', max(y for _, y in d['slide']) - 4); opening = min(y for _, y in d['trigger'])
             self.assertLess(low, opening + 12, f'{gun}: the dark floor under the chamber would hang into the trigger guard')
 
+    def test_only_the_needler_fires_gas(self):
+        self.assertEqual({gun: d['fires'] for gun, d in T.PISTOLS.items() if 'fires' in d}, {'tiffani': 'gas'})      # as published in weapon wave 13
+
     def test_the_seat_is_the_frame_tails_height_over_the_hand(self):
         gun = {'length': .19, 'slide': [(20, 100), (900, 200)], 'grip': [(120, 300), (400, 900)], 'hand': (250, 700)}; area = np.zeros((1000, 1900), bool)      # .1 mm a pixel
         area[100:300, 20:1500] = True; area[300:900, 240:500] = True; self.assertAlmostEqual(T.seat(gun, area), (700 - 299) * 1e-4, delta=.0002)

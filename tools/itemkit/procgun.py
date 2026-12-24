@@ -184,6 +184,11 @@ CASE_FIELDS = {'chunkName': CASE, 'sizeStart': 1.0, 'sizeEnd': 1.0, 'velocity': 
 def case_emitter(block, d, **changes):
     """The old casing emitter throwing the case model instead of a sprite, out of the open port: right, up, a little back."""
     fields = {**CASE_FIELDS, 'position': ' '.join(f'{v:.5f}' for v in native((.002, d.get('casePort', -.004), d['boreZ'] + .003))), 'orientation': aimed(direction((1., -.30, .75))), **changes}
+    return dressed(block, fields)
+
+
+def dressed(block, fields):
+    """An emitter with these fields set, in any case of letters; one it does not have is added."""
     for name, value in fields.items():
         block, count = re.subn(r'(?mi)^(\s*' + name + r')\s.*$', lambda m: f'{m[1]} {value}', block)
         if not count: block = block.replace('endnode\n', f'  {name} {value}\nendnode\n')
@@ -191,15 +196,31 @@ def case_emitter(block, d, **changes):
     return block
 
 
+def gas(flash, tip):
+    """A puff of compressed gas from the mouth in place of the flash: pale smoke that swells and fades. The numbers are
+    those of the needler published in weapon wave 13; the stock smoke sheet holds 4 x 4 pictures."""
+    made = {}
+    for i in range(5):
+        size = .07 + .025 * i; name = f'srn_flash{i + 1:02}'
+        fields = {'position': ' '.join(f'{v:.5f}' for v in tip + (0, .004 * (i % 2), -.025 * i)), 'texture': 'fxpa_smoke01', 'xgrid': 4, 'ygrid': 4, 'fps': 0, 'random': 1, 'frameStart': 0, 'frameEnd': 15,
+                  'colorStart': '0.92 0.93 0.95', 'colorEnd': '0.8 0.82 0.85', 'alphaStart': .6, 'alphaEnd': 0, 'lifeExp': round(.5 + .06 * i, 2),
+                  **{key: round(size * grow, 4) for key, grow in (('sizeStart', .5), ('sizeEnd', 2.2), ('sizeStart_y', .5), ('sizeEnd_y', 2.2))}}
+        made[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), fields)
+    return made
+
+
 def effects(d, root, old, **case):
     from . import firearm_fx_pilot as fx
     read = lambda source: fx.emitter_blocks((Path(old) / source[0]).read_text(encoding='cp1252'), source[1])
     tip = native((0, d['muzzle'], d['boreZ'])); spot = lambda b: np.array([float(v) for v in re.search(r'(?m)^\s*position (.*)$', b)[1].split()])
     probe = '  verts 1\n    ' + ' '.join(str(v) for v in tip) + '\n'
-    made = fx.old_effects(root, probe, read(fx.OLD_FLASH), read(fx.OLD_CASING), (0, 0, 0)); lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
+    made = fx.old_effects(root, probe, read(fx.OLD_FLASH), read(fx.OLD_CASING), (0, 0, 0))
+    if d.get('fires', 'flash') not in ('flash', 'gas'): raise ValueError(f'A gun fires with a flash or with gas, not {d["fires"]}')
+    if d.get('fires') == 'gas': made = gas(made['srn_flash01'], tip)      # and throws no case
+    lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
     for name, block in made.items():      # the old flash is strung along -z; the bore sits nose-up
         if name != 'srn_casing': made[name] = fx.set_field(block, 'position', ' '.join(f'{v:.5f}' for v in lift @ (spot(block) - tip) + tip))
-    made['srn_casing'] = case_emitter(made['srn_casing'], d, **case)
+    if 'srn_casing' in made: made['srn_casing'] = case_emitter(made['srn_casing'], d, **case)
     return made
 
 
@@ -309,12 +330,13 @@ def package(resources, out, part, item, title):
     from .moving_gun_fixture import blueprint
     from .publish import REPO, Tools
     name = names(item, part); model = f'wbwsl_b_{part:03d}'; native_dir = Path(out).resolve() / 'native'
-    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga', f'{CASE}.mdl', f'{CASE}.tga'}; shown = Path(resources) / f'{model}.mdl'
-    if shown.is_file() and CHROME.encode() in shown.read_bytes(): expected.add(f'{CHROME}.tga')
+    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga'}; shown = Path(resources) / f'{model}.mdl'; body = shown.read_bytes() if shown.is_file() else b''
+    if CHROME.encode() in body: expected.add(f'{CHROME}.tga')
+    if CASE.encode() in body: expected |= {f'{CASE}.mdl', f'{CASE}.tga'}      # a gun that fires gas throws none
     found = {p.name for p in Path(resources).iterdir()}
     if found != expected: raise ValueError(f'The package holds exactly {sorted(expected)}, not {sorted(found)}')
     if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')
-    if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE)): raise ValueError('The models are not compiled')
+    if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE) if f'{one}.mdl' in expected): raise ValueError('The models are not compiled')
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
     for shared in (f'{CASE}.mdl', f'{CASE}.tga'):       # every gun uses the published case; the compiler does not write the same bytes twice
         if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
@@ -350,7 +372,7 @@ def main(argv=None):
         from PIL import Image
         d = {**DESIGN, **(json.loads(a.design.read_text(encoding='utf-8')) if a.design else {})}; a.out.mkdir(parents=True, exist_ok=True)
         text = model(a.baked, d, a.part, a.name, a.old, **a.case); (a.out / f'wbwsl_b_{a.part:03d}.mdl').write_bytes(text.encode('ascii'))
-        (a.out / f'{CASE}.mdl').write_bytes(case_model(d['boreRadius'], .029).encode('ascii')); case_picture().save(a.out / f'{CASE}.tga')
+        if d.get('fires') != 'gas': (a.out / f'{CASE}.mdl').write_bytes(case_model(d['boreRadius'], .029).encode('ascii')); case_picture().save(a.out / f'{CASE}.tga')
         if d.get('chrome'): chrome_picture().save(a.out / f'{CHROME}.tga')
         Image.open(a.baked / 'diffuse.png').convert('RGB').save(a.out / f'{a.name}.tga')
         data = np.load(a.baked / 'parts.npz')

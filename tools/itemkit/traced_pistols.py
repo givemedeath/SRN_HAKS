@@ -11,7 +11,7 @@ Blender worker (`procgun_traced.py -- OUTPUT_DIR`).
 `length` and `hand` lay the gun over the published one: metres over the 1900 pixels, and the pixel at the grip's origin.
 A slide has a window (`port`) over a barrel hood that stays, or ends at a standing `housing`; behind either lies the
 bright chamber the open slide shows. `sleeve` is where the bright part of the barrel under the slide's nose ends. `half` holds half widths in millimetres,
-measured on the published gun: slide, housing, frame, grip.
+measured on the published gun: slide, housing, frame, grip. `fires` is gas for a needler: a pale puff, no flash, no cases.
 """
 import argparse
 import json
@@ -175,7 +175,7 @@ PISTOLS = {
         'grip': [(60, 415), (640, 420), (725, 560), (700, 720), (668, 780), (665, 865), (592, 950), (557, 1090), (575, 1162), (465, 1166), (440, 1208), (130, 1152), (60, 1188), (-5, 1180), (-5, 1000), (190, 560)], 'floor': [(55, 1185), (130, 1145), (440, 1200), (470, 1155), (575, 1155), (575, 1245), (55, 1245)],
         'knobs': [(703, 415, 28, .0010), (654, 621, 18, .0008)], 'buttons': [((480, 582), (562, 682), .0014)]},
     'tiffani': {
-        'item': 'sr4-fichetti-tiffani-needler-9558738af0', 'part': 29, 'half': (17.0, 0, 15.8, 16.2), 'length': .2923, 'hand': (298, 824), 'bore': 164, 'barrel': (58, 1050, 1897), 'top': 42,
+        'item': 'sr4-fichetti-tiffani-needler-9558738af0', 'part': 29, 'fires': 'gas', 'half': (17.0, 0, 15.8, 16.2), 'length': .2923, 'hand': (298, 824), 'bore': 164, 'barrel': (58, 1050, 1897), 'top': 42,
         'slide': [(20, 291), (55, 60), (140, 30), (1905, 30), (1905, 96), (1858, 96), (1858, 232), (1905, 232), (1905, 390), (1290, 390), (1262, 344), (800, 344), (780, 330), (395, 294)], 'port': [(812, 196), (1040, 196), (1040, 282), (830, 282), (806, 262), (806, 212)], 'sleeve': 1812, 'floorRow': 340,
         'sights': [('slide', .0085, [(138, -5), (275, -5), (275, 46), (138, 46)])],
         'trigger': [(800, 375), (997, 375), (997, 392), (962, 420), (950, 480), (957, 540), (992, 600), (992, 624), (965, 632), (835, 630), (800, 592), (798, 450)], 'pivot': (870, 385),
