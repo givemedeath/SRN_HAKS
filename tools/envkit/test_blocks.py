@@ -254,6 +254,23 @@ class BlocksTests(unittest.TestCase):
             front = max(low for low, _, _ in spans)  # the counter's inner edge
             self.assertTrue(any(front - high >= 0.9 for _, high, wide in spans if wide < 0.5), key)
 
+    def test_a_block_that_states_its_paint_shows_that_material_on_every_face_and_not_what_is_drawn_where_it_stands(self):
+        # A chair before a desk (2026-12-24): the front elevation shows one thing at a place, so the chair wore the desk's drawers.
+        picture = Image.new('RGB', (440, 240), 'white'); draw = ImageDraw.Draw(picture); draw.rectangle((20, 20, 419, 219), fill=(40, 60, 200)); draw.rectangle((320, 20, 419, 59), fill=(200, 40, 40))
+        paint = [0.76, 0.02, 0.98, 0.18]; box = {'front': [0.1, 0.3, 0.6, 1.0], 'depth': [0.2, 0.7], 'paint': paint}
+        spec = lambda *blocks_: {'shape': 'blocks', 'size': [2.0, 1.0, 1.0], 'front': {'reference': 'a.png'}, 'blocks': list(blocks_)}
+        plain = {'front': [0.0, 0.5, 1.0, 1.0], 'depth': [0.7, 1.0]}
+        for block in (box, {**box, 'round': 'upright'}, {**box, 'outline': {'seen': 'side', 'points': [[0, 0], [1, 0.5], [1, 1], [0, 1]]}}):
+            one = spec(block, plain); blocks.check('chair', one); colour = blocks.maps(one, {'front': picture})['base_color']; spots, _ = blocks.layout(one)
+            for (index, way), (x, y, wide, high) in spots.items():
+                face = colour[y:y + high, x:x + wide].reshape(-1, 3)
+                if index == 0:
+                    self.assertLess(abs(face - np.array((200, 40, 40)) / 255).max(), 0.02, way)
+            x, y, wide, high = spots[(1, 'front')]; self.assertGreater(colour[y:y + high, x:x + wide, 2].mean(), 0.7)
+        for wrong in ({'plain': True}, {'rear': 'same'}, {'paint': [0.5, 0, 0.4, 1]}, {'paint': [0, 0, 1]}):
+            with self.assertRaises(ValueError):
+                blocks.check('chair', spec({**box, **wrong}))
+
     def test_no_shipped_prop_blocks_the_ground_under_its_overhang(self):
         # Review, 2026-12-23: a guard tower's balcony, four metres up, shut 0.7 m of open ground all round its shaft. What
         # stands out over a walker's head by half a metre or more says `walkUnder`, or states its `blocks`.

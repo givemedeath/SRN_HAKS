@@ -2503,6 +2503,37 @@ height. The cargo scanner's green strips stand still and its blue screen alone m
 the desk were seen again by night (c7rva); walking through them was not tried. A second look lit the arch's two corner
 tubes and its control panel's screen and lamp, which had stayed dark, and it was seen so by night (c7rvc).
 
+## Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+Seventeen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-23: "Start next batch"). No existing row changes. They are the last of the seventy props kept for Meshy
+that code builds as well; each was compared with the props the packs hold first.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). The paint of eight comes in part out of flat square-on pictures drawn on
+2026-12-23 on this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept
+sheet, at the 1024 pixels they were drawn at: the money counter's casing, the welder cart, the welding bench's cabinet and
+case, the rooftop unit's housing, the ground power unit, the baggage carts' loads, the baggage scanner's housing and the
+studio camera's body. The rest, and every screen, banknote, cloth, wood and metal, is painted in code. The banknotes are
+invented ones: the drawing's showed a real note and is not used. Nothing was sent to Meshy. Maps are 1024 pixels.
+
+- **Focused Consulting, Negotiation Table**: eight chairs, a wall screen that glows and moves, a lit ring in the table.
+- **Focused Consulting, Workstations**: four desks back to back; screens glow and move, strip lamps cast a light.
+- **Penrose Library, Reading Table**: eight chairs and three lamps, which cast a light.
+- **Horizon Studio, Lamp Rig** and **Studio Camera**; **T-Bird Hangar, Landing Light Mast** (6.4 m); the lamps cast light.
+- **Olympics Complex, Broadcast Platform**: bears no Olympic mark, but a plain peak and a transmitter's arcs. Its
+  floodlights cast a light; its ladder cannot be climbed.
+- **Spiritech, Rooftop Unit with Orb**: the caged orb and the chimneys' rims glow, and it casts a violet light.
+- **Warpdrive Campus, Comms Mast** (8.1 m): its beacon glows.
+- **Union Station, Baggage Scanner**: a belt through a real tunnel hung with strips; its desk's screens glow and move.
+- **Centennial Airport, Ground Power Unit** and **Baggage Carts**; **Chop Shop, Welder Cart**; **MesaMetric Facility,
+  Welding Bench**; **Chavez Casino, Money Counter**, which stands on a table; **Street Doc, Hospital Bed** and **IV Stand**.
+
+Seen in the client on 2026-12-24 from the front, behind and one side by day, all seventeen (fixtures c10a2 to c10e), and by
+night the thirteen lit ones (c10na to c10nd). Not checked: the comms mast's top with its beacon and the broadcast
+platform's lamps from the front, which stood above the picture; the screens seen moving; and use in an area.
+
 ## Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
 
 Sixteen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to

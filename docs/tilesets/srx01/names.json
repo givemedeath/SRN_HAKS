@@ -2259,11 +2259,11 @@
    },
    {
     "name": "Lights",
-    "blueprints": 13
+    "blueprints": 15
    },
    {
     "name": "Security",
-    "blueprints": 38
+    "blueprints": 39
    },
    {
     "name": "Barriers, Fences and Gates",
@@ -2271,7 +2271,7 @@
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 15
+    "blueprints": 17
    },
    {
     "name": "Rubble and Trash",
@@ -2279,11 +2279,11 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 28
+    "blueprints": 30
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 50
+    "blueprints": 54
    },
    {
     "name": "Storage and Cargo",
@@ -2291,11 +2291,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 79
+    "blueprints": 80
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 202
+    "blueprints": 207
    }
   ],
   "blueprints": [
@@ -5605,6 +5605,91 @@
     "resref": "ek_bk_sdvitals",
     "name": "Street Doc, Vitals Machine",
     "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_fcnegot",
+    "name": "Focused Consulting, Negotiation Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_fcworks",
+    "name": "Focused Consulting, Workstations",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_plreadt",
+    "name": "Penrose Library, Reading Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdbed",
+    "name": "Street Doc, Hospital Bed",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdivst",
+    "name": "Street Doc, IV Stand",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_hscamera",
+    "name": "Horizon Studio, Studio Camera",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_hslights",
+    "name": "Horizon Studio, Lamp Rig",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_tblight",
+    "name": "T-Bird Hangar, Landing Light Mast",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_wcmast",
+    "name": "Warpdrive Campus, Comms Mast",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_cvmoney",
+    "name": "Chavez Casino, Money Counter",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_cwweld",
+    "name": "Chop Shop, Welder Cart",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_mfweld",
+    "name": "MesaMetric Facility, Welding Bench",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_sproof",
+    "name": "Spiritech, Rooftop Unit with Orb",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_ocplatf",
+    "name": "Olympics Complex, Broadcast Platform",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_cagpu",
+    "name": "Centennial Airport, Ground Power Unit",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_cacarts",
+    "name": "Centennial Airport, Baggage Carts",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_usscan",
+    "name": "Union Station, Baggage Scanner",
+    "to": "Shadowrun City > Security"
    }
   ]
  },
