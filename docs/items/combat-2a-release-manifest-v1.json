@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "af96e5b802e441599255359dcc4ebe2756fd3d492a2159cef2e7a6f9793756da",
-    "docs/items/approved-weapon-waves-release-validation.json": "fbc8f1add66366460154961707bd2606e36e2fcbe742c82b519fb0d89bd851ac",
+    "docs/items/approved-weapons-v1.json": "d20efad5c75f8166c06c32a24767b7694dfe2f78afdcdb50b2697adff003198f",
+    "docs/items/approved-weapon-waves-release-validation.json": "99edcb9b81fbc867bac10c53b8029d3d9aafac26f3bc887ccec6b1ad1e54451e",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -7668,8 +7668,6 @@
         "sr9558738a_029.tga",
         "sr9558738a_9.uti",
         "srn_chrome.tga",
-        "srn_shell_pst.mdl",
-        "srn_shell_pst.tga",
         "wbwsl_b_029.mdl",
         "wbwsl_m_011.mdl",
         "wbwsl_t_011.mdl"
@@ -18249,16 +18247,15 @@
       "resRef": "wbwsl_b_029",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 886688,
-      "sha256": "ec2945a302d1a20eb433b5724483f0a99cd52b0fcacbaa173a42e7334082413c",
+      "bytes": 773648,
+      "sha256": "91314e0ca5414ca25ffae55a53d6dbb65a22de64ed6acc91a3b5744d5199167b",
       "pack": "srn_weapon",
       "item": "sr4-fichetti-tiffani-needler-9558738af0",
       "publicationSha256Match": true,
       "sourceArchive": "sr9558738ah.hak",
       "textureRefs": [
         "sr9558738a_029",
-        "srn_chrome",
-        "srn_shell_pst"
+        "srn_chrome"
       ],
       "invisiblePart": false
     },
@@ -22264,7 +22261,8 @@
         "Hammerli 620S, 2026-12-23, after the film of the pistol firing in the game, asked \"Do you approve the Hammerli's look, or does it need changes?\": \"approve the look, publish it to srn_weapon\"",
         "Hammerli 620S with a chrome chamber, 2026-12-23. Asked for with \"Add chrome accents inside the chamber that become exposed during firing or something along those lines to make it more apparent at game distance too\"; after the film of a trial beside the published gun, asked \"Should I give the published Hammerli the chrome chamber too, or use it only on the recreated guns?\": \"yes, give the Hammerli the chrome chamber too\"",
         "Ten published pistols recreated in code (Ares Viper Slivergun, Ares Light Fire 70, Beretta 101T, Colt Government 2066, Colt Manhunter, Fichetti Executive Action, HK Urban Fighter, Savalette Guardian, Steyr TMP, Streetline Special) and the Hammerli 620S with the redrawn chrome, 2026-12-23, after the film of all eleven: \"approve the look, replace all eleven in srn_weapon\"",
-        "Nine more published pistols recreated in code (Ares Predator IV, Fichetti Security 600, Browning Ultra-Power, Ruger Thunderbolt, FN 5-7C, Seco LD-120, Fichetti Tiffani Needler, Morrissey Elan, Ares Crusader) and the first eleven, of which nine now sit higher in the hand (all but the Beretta 101T and the Savalette Guardian, which already sat right and stay as published), 2026-12-23: \"approve the look, replace all twenty in srn_weapon\""
+        "Nine more published pistols recreated in code (Ares Predator IV, Fichetti Security 600, Browning Ultra-Power, Ruger Thunderbolt, FN 5-7C, Seco LD-120, Fichetti Tiffani Needler, Morrissey Elan, Ares Crusader) and the first eleven, of which nine now sit higher in the hand (all but the Beretta 101T and the Savalette Guardian, which already sat right and stay as published), 2026-12-23: \"approve the look, replace all twenty in srn_weapon\"",
+        "Fichetti Tiffani Needler recreated in code, with the gas puff of the published one back and no cases, 2026-12-24, after the film of it firing: \"approve the look, replace the Needler and push to PR 310\""
       ]
     },
     "productionDeploymentPerformed": false,

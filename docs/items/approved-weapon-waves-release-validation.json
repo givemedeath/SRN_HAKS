@@ -3,7 +3,7 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "weaponDesigns": 101,
   "blueprints": 103,
   "weaponResources": 947,
@@ -19,13 +19,13 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 947,
-      "sha256": "d52996aee0ab7d6c72f9b250a050919d11b86dc3bd2cac4d7834a35dea1122a6",
+      "sha256": "dee7853d56224a0cad474836bdae34606e4f39ba7ff56907ed00f81ad146ad7d",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "ce36749b148ef3f38ef6dc690a56ec98498d2b732b84eaedbdeb1d347e545c37",
+      "sha256": "a4e4d89c70c1da689f519cfaa6310c3c27fda8bb76c2b1d7ecaf6853568c6a77",
       "exactPayload": true
     },
     {
@@ -790,6 +790,18 @@
         "sr4-morrissey-elan-924f0b7c19",
         "sr4-ares-crusader-1b337dec14",
         "sr4-hammerli-620s-bc108e405c"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-fichetti-tiffani-needler-9558738af0"
       ],
       "payloadsByteIdenticalToNativePackages": true,
       "rebuiltArchivesPayloadExact": true,

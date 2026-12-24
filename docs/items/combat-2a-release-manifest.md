@@ -858,7 +858,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_026.mdl` | sr4-ceska-black-scorpion-9249190447 | 1501772 | `eb7a2cf4ba36ca61b297437ffd063b38e630eaea312466d75f7c2d506db3342e` | sr92491904_026, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_027.mdl` | sr4-sa-retiarius-net-gun-normal-c819d9bd25 | 1296540 | `1b228c8d725b9efed3ecf5ba16215c3a4744fc32cf1644eebc9125f49a7d7871` | src819d9bd_027 | yes |
 | `srn_weapon/wbwsl_b_028.mdl` | sr4-ares-s-iii-super-squirt-47faa946f6 | 1527320 | `f1312e9ba5a39394f730bba1c6569447adc497e19a5fc3df81e97170a79b4b42` | sr47faa946_028 | yes |
-| `srn_weapon/wbwsl_b_029.mdl` | sr4-fichetti-tiffani-needler-9558738af0 | 886688 | `ec2945a302d1a20eb433b5724483f0a99cd52b0fcacbaa173a42e7334082413c` | sr9558738a_029, srn_chrome, srn_shell_pst | yes |
+| `srn_weapon/wbwsl_b_029.mdl` | sr4-fichetti-tiffani-needler-9558738af0 | 773648 | `91314e0ca5414ca25ffae55a53d6dbb65a22de64ed6acc91a3b5744d5199167b` | sr9558738a_029, srn_chrome | yes |
 | `srn_weapon/wbwsl_b_031.mdl` | sr4-ares-crusader-1b337dec14 | 1191900 | `f41c573979e381ade333b86fc7ec049702206c4592ba0f3eb3ab99ab84654756` | sr1b337dec_031, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_032.mdl` | sr4-colt-government-2066-6ced0ebb54 | 1013424 | `8b52e44c50e17447096bf5f8a2e4702265bdcac4b0ca0c81dcad54cea0f4b34b` | sr6ced0ebb_032, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_033.mdl` | sr4-remington-roomsweeper-36dd607045 | 1339852 | `a63fb4c1f14f2dbd4ddb6ce5ac10fd84ff92c45fc5a3a96ad979914fb5eea2ee` | sr36dd6070_033, srnfx_casing | yes |
