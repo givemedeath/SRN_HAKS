@@ -14034,6 +14034,623 @@
     "category": 210,
     "light": null
    }
+  },
+  "ek_bk_cacargoj": {
+   "source": "built/centennial-airport--cargo-jet",
+   "height": 9.3001,
+   "colour": 2048,
+   "square": false,
+   "measuredAt": {
+    "height": 9.3001,
+    "square": false
+   },
+   "placeable": {
+    "label": "Centennial Airport, Cargo Jet",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   },
+   "blocks": [
+    [
+     [
+      -8.501,
+      -1.94
+     ],
+     [
+      13.664,
+      -1.94
+     ],
+     [
+      13.664,
+      1.94
+     ],
+     [
+      -8.501,
+      1.94
+     ]
+    ],
+    [
+     [
+      -1.514,
+      1.677
+     ],
+     [
+      3.011,
+      1.673
+     ],
+     [
+      3.587,
+      3.666
+     ],
+     [
+      3.783,
+      4.551
+     ],
+     [
+      3.783,
+      4.652
+     ],
+     [
+      3.586,
+      5.536
+     ],
+     [
+      3.561,
+      5.596
+     ],
+     [
+      3.501,
+      5.622
+     ],
+     [
+      3.15,
+      5.652
+     ],
+     [
+      2.572,
+      5.671
+     ],
+     [
+      1.991,
+      5.678
+     ],
+     [
+      1.381,
+      5.615
+     ],
+     [
+      0.772,
+      5.476
+     ],
+     [
+      0.368,
+      5.352
+     ],
+     [
+      -0.035,
+      5.189
+     ],
+     [
+      -0.938,
+      4.732
+     ],
+     [
+      -1.338,
+      3.996
+     ],
+     [
+      -1.537,
+      2.83
+     ],
+     [
+      -1.534,
+      1.747
+     ]
+    ],
+    [
+     [
+      3.011,
+      -1.673
+     ],
+     [
+      -1.514,
+      -1.677
+     ],
+     [
+      -1.534,
+      -1.747
+     ],
+     [
+      -1.537,
+      -2.83
+     ],
+     [
+      -1.338,
+      -3.996
+     ],
+     [
+      -0.938,
+      -4.732
+     ],
+     [
+      -0.035,
+      -5.189
+     ],
+     [
+      0.368,
+      -5.352
+     ],
+     [
+      0.772,
+      -5.476
+     ],
+     [
+      1.381,
+      -5.615
+     ],
+     [
+      1.991,
+      -5.678
+     ],
+     [
+      2.572,
+      -5.671
+     ],
+     [
+      3.15,
+      -5.652
+     ],
+     [
+      3.501,
+      -5.622
+     ],
+     [
+      3.561,
+      -5.596
+     ],
+     [
+      3.586,
+      -5.536
+     ],
+     [
+      3.783,
+      -4.652
+     ],
+     [
+      3.783,
+      -4.551
+     ],
+     [
+      3.587,
+      -3.666
+     ]
+    ]
+   ]
+  },
+  "ek_bk_cajet": {
+   "source": "built/centennial-airport--executive-jet",
+   "height": 5.5995,
+   "colour": 2048,
+   "square": false,
+   "measuredAt": {
+    "height": 5.5995,
+    "square": false
+   },
+   "placeable": {
+    "label": "Centennial Airport, Executive Jet",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   },
+   "blocks": [
+    [
+     [
+      -6.9,
+      -1.14
+     ],
+     [
+      8.5,
+      -1.14
+     ],
+     [
+      8.5,
+      1.14
+     ],
+     [
+      -6.9,
+      1.14
+     ]
+    ],
+    [
+     [
+      -3.004,
+      7.616
+     ],
+     [
+      -4.618,
+      1.713
+     ],
+     [
+      -3.916,
+      0.913
+     ],
+     [
+      -1.51,
+      0.892
+     ],
+     [
+      0.908,
+      0.891
+     ],
+     [
+      5.417,
+      0.906
+     ],
+     [
+      6.319,
+      0.944
+     ],
+     [
+      6.319,
+      0.963
+     ],
+     [
+      -2.009,
+      7.618
+     ],
+     [
+      -2.144,
+      7.648
+     ],
+     [
+      -2.927,
+      7.647
+     ]
+    ],
+    [
+     [
+      -4.618,
+      -1.713
+     ],
+     [
+      -3.004,
+      -7.616
+     ],
+     [
+      -2.927,
+      -7.647
+     ],
+     [
+      -2.144,
+      -7.648
+     ],
+     [
+      -2.009,
+      -7.618
+     ],
+     [
+      6.319,
+      -0.963
+     ],
+     [
+      6.319,
+      -0.944
+     ],
+     [
+      5.417,
+      -0.906
+     ],
+     [
+      0.908,
+      -0.891
+     ],
+     [
+      -1.51,
+      -0.892
+     ],
+     [
+      -3.916,
+      -0.913
+     ]
+    ]
+   ]
+  },
+  "ek_bk_catilt": {
+   "source": "built/centennial-airport--cargo-tiltwing",
+   "height": 6.2504,
+   "colour": 2048,
+   "square": false,
+   "measuredAt": {
+    "height": 6.2504,
+    "square": false
+   },
+   "placeable": {
+    "label": "Centennial Airport, Cargo Tiltwing",
+    "sound": 28,
+    "category": 212,
+    "light": null
+   },
+   "blocks": [
+    [
+     [
+      -5.295,
+      -1.425
+     ],
+     [
+      7.705,
+      -1.425
+     ],
+     [
+      7.705,
+      1.395
+     ],
+     [
+      -5.295,
+      1.395
+     ]
+    ],
+    [
+     [
+      -3.014,
+      1.517
+     ],
+     [
+      -3.614,
+      1.361
+     ],
+     [
+      -3.614,
+      1.248
+     ],
+     [
+      -3.014,
+      1.202
+     ],
+     [
+      -1.713,
+      1.145
+     ],
+     [
+      -1.54,
+      1.148
+     ],
+     [
+      -0.8,
+      1.174
+     ],
+     [
+      -0.8,
+      1.26
+     ],
+     [
+      -0.975,
+      1.384
+     ],
+     [
+      -1.275,
+      1.505
+     ],
+     [
+      -1.577,
+      1.562
+     ],
+     [
+      -2.311,
+      1.555
+     ]
+    ],
+    [
+     [
+      7.125,
+      -1.155
+     ],
+     [
+      -3.515,
+      -1.157
+     ],
+     [
+      -4.415,
+      -1.18
+     ],
+     [
+      -4.415,
+      -1.294
+     ],
+     [
+      -4.214,
+      -1.938
+     ],
+     [
+      -3.614,
+      -2.236
+     ],
+     [
+      -3.014,
+      -2.391
+     ],
+     [
+      -2.314,
+      -2.421
+     ],
+     [
+      -1.613,
+      -2.434
+     ],
+     [
+      5.025,
+      -1.757
+     ],
+     [
+      5.625,
+      -1.664
+     ],
+     [
+      6.225,
+      -1.516
+     ],
+     [
+      6.675,
+      -1.368
+     ]
+    ]
+   ]
+  },
+  "ek_bk_appod": {
+   "source": "built/apex-plasmids--containment-pod",
+   "height": 2.74,
+   "colour": 2048,
+   "square": false,
+   "glass": [
+    {
+     "part": "tube",
+     "tube": [
+      0.0,
+      0.0,
+      0.44,
+      2.44,
+      0.5
+     ],
+     "colour": [
+      120,
+      235,
+      170
+     ],
+     "strength": 0.16
+    }
+   ],
+   "lit": [
+    {
+     "part": "floor light",
+     "box": [
+      [
+       -0.45,
+       -0.97,
+       0.43
+      ],
+      [
+       0.45,
+       0.97,
+       0.49
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "ceiling light",
+     "box": [
+      [
+       -0.45,
+       -0.97,
+       2.39
+      ],
+      [
+       0.45,
+       0.97,
+       2.45
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "base panel",
+     "box": [
+      [
+       -0.28,
+       -0.97,
+       0.236
+      ],
+      [
+       0.28,
+       0.97,
+       0.336
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.4
+    },
+    {
+     "part": "cap panel",
+     "box": [
+      [
+       -0.24,
+       -0.97,
+       2.484
+      ],
+      [
+       0.24,
+       0.97,
+       2.574
+      ]
+     ],
+     "value": 0.45,
+     "saturation": 0.4
+    }
+   ],
+   "measuredAt": {
+    "height": 2.74,
+    "square": false
+   },
+   "placeable": {
+    "label": "Apex Plasmids, Containment Pod",
+    "sound": 28,
+    "category": 218,
+    "light": {
+     "colour": 9,
+     "at": [
+      0.0,
+      0.0,
+      1.45
+     ]
+    }
+   }
+  },
+  "ek_bk_dfbamboo": {
+   "source": "built/draco-foundation--bamboo-plant",
+   "height": 2.4411,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.4411,
+    "square": false
+   },
+   "placeable": {
+    "label": "Draco Foundation, Bamboo Plant",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_gwplant": {
+   "source": "built/ghostwalker-compound--courtyard-planter",
+   "height": 2.7399,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.7399,
+    "square": false
+   },
+   "placeable": {
+    "label": "Ghostwalker Compound, Planter with Conifer",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_ktagave": {
+   "source": "built/koshari-trading-house--planter-with-agave",
+   "height": 1.7229,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 1.7229,
+    "square": false
+   },
+   "placeable": {
+    "label": "Koshari Trading House, Planter with Agave",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
   }
  }
 }

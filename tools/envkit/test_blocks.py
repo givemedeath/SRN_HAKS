@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tools.envkit import blocks, convert
+from tools.envkit import blocks, convert, reference, shapes
 
 
 def frame(path, size=(700, 1100), box=(50, 50, 650, 1050), posts=120, lintel=150):
@@ -315,7 +315,7 @@ class BlocksTests(unittest.TestCase):
                     along, back, down = zip(*block['pipe']); half = block['thick'] / 2
                     span = (min(along) * wide - half, max(along) * wide + half, min(down) - half, max(down) + half); foot = (1 - max(back)) * high
                 else:
-                    left, _, right, bottom = block['front']; span = (left * wide, right * wide, *block['depth']); foot = (1 - bottom) * high
+                    left, _, right, bottom, near, far = shapes.bounds(spec['size'], block); span = (left * wide, right * wide, near, far); foot = (1 - bottom) * high
                 every.append(span); low += [span] * (foot < convert.OVERHEAD)
             edges = lambda spans: np.array([-min(s[0] for s in spans), max(s[1] for s in spans), -min(s[2] for s in spans), max(s[3] for s in spans)])
             return float((edges(every) - edges(low)).max())
@@ -324,6 +324,10 @@ class BlocksTests(unittest.TestCase):
             spec = props[model['source'].split('/', 1)[1]]
             if spec['shape'] == 'blocks' and not any(key in model for key in ('walkUnder', 'blocks', 'lift', 'underfoot')):
                 self.assertLess(out(spec), 0.5, name)
+
+    def test_every_built_prop_names_a_made_prop_of_a_sheet(self):
+        # 2026-12-24: a planter named by its label and not by its sheet's prop stopped `envkit props` for every sheet.
+        self.assertGreater(reference.register(Path(blocks.__file__).with_name('sets'))['built'], 0)
 
     def test_a_prop_is_as_high_as_its_boxes_and_a_hung_one_has_an_underside(self):
         self.assertEqual(blocks.stands(SPEC), (2.0, 0.0))
