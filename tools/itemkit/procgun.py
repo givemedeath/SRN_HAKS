@@ -33,7 +33,7 @@ MOVING = ('slide', 'barrel', 'hammer', 'trigger')
 DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull': 16., 'barrelDrop': 1.6, 'barrelBack': .004,
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
 CASE = 'srn_shell_pst'                                          # the thrown model; its picture has the same name
-CHROME, SHINE = 'srn_chrome', .55                               # the picture of a chamber's bright metal, and how far it lights itself
+CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
@@ -110,14 +110,14 @@ def boxes(d):
 
 def chrome_mesh(bars):
     """The bright chamber: bars along the bore, ((y from, to), (z from, to), half width, cut of the upper edges), that the
-    closed slide covers and the open one shows; with no cut, a round one: ((y from, to), (z, z), radius, None). A side reads the picture by its height, the top reads its lightest band."""
+    closed slide covers and the open one shows; with no cut, a round one: ((y from, to), (z, z), radius, None). A side reads the picture by its height, the top reads its upper half from edge to edge."""
     out = []
     for (y0, y1), (low, top), h, c in bars:
         ring = [(h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c), (-h, low)] if c is not None else [(h * math.cos(a), low + h * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 29)[:-1]]
         if c is None: low, top = low - h, low + h
         high = lambda z: (z - low) / (top - low); faces = []
         for (xa, za), (xb, zb) in zip(ring, ring[1:] + ring[:1]):
-            va, vb = (.86, .98) if za == zb else (high(za), high(zb)); corner = [((xa, y0, za), (0, va)), ((xb, y0, zb), (0, vb)), ((xb, y1, zb), (1, vb)), ((xa, y1, za), (1, va))]
+            va, vb = (.60, 1.) if za == zb and za == top else (high(za), high(zb)); corner = [((xa, y0, za), (0, va)), ((xb, y0, zb), (0, vb)), ((xb, y1, zb), (1, vb)), ((xa, y1, za), (1, va))]
             faces += [[corner[k] for k in tri] for tri in ((0, 1, 2), (0, 2, 3))]
         for y in (y0, y1): faces += [[((x, y, z), (.5, high(z))) for x, z in (ring[0], ring[i], ring[i + 1])] for i in range(1, len(ring) - 1)]
         p, u = (np.array([[corner[k] for corner in face] for face in faces], float) for k in (0, 1)); inward = ((p.mean(1) - (0, (y0 + y1) / 2, (low + top) / 2)) * flat(p)[:, 0]).sum(1) < 0
@@ -126,10 +126,11 @@ def chrome_mesh(bars):
 
 
 def chrome_picture(size=128):
-    """Sky, a dark horizon and light ground: what polished metal shows from any side."""
+    """What polished metal shows from any side: steel grey, a dark horizon and one thin bright streak. Daylight already shows a
+    picture at its full value, so a mostly light one comes out as white paint (user, 2026-12-23: "the chrome parts look white")."""
     from PIL import Image
-    v, x = np.linspace(1, 0, size)[:, None], np.linspace(0, 2 * np.pi, size)[None]; sky = np.interp(v, (0, .18, .40, .47, .52, .75, 1), (150, 235, 215, 45, 70, 205, 255))
-    return Image.fromarray(np.stack([sky * (.97 + .03 * np.cos(x)), sky * (.985 + .015 * np.cos(x)), sky * 1.03 + 4 + 0 * x], -1).clip(0, 255).astype(np.uint8))
+    v, x = np.linspace(1, 0, size)[:, None], np.linspace(0, 2 * np.pi, size)[None]; sky = np.interp(v, (0, .14, .30, .40, .46, .52, .62, .72, .77, .81, .87, 1), (38, 84, 150, 116, 26, 34, 92, 132, 250, 250, 138, 66))
+    return Image.fromarray(np.stack([sky * (.98 + .02 * np.cos(x)), sky * (.99 + .01 * np.cos(x)), sky * 1.02 + 0 * x], -1).clip(0, 255).astype(np.uint8))
 
 
 def case_mesh(radius, length, sides=10):

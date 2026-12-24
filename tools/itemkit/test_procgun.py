@@ -83,6 +83,7 @@ class Shapes(unittest.TestCase):
         p, n, u = procgun.chrome_mesh(self.BARS); size = sum((y1 - y0) * ((top - low) * 2 * h - c * c) for (y0, y1), (low, top), h, c in self.BARS)
         self.assertAlmostEqual((p[:, 0] * np.cross(p[:, 1], p[:, 2])).sum() / 6, size, 9); self.assertTrue((u >= 0).all() and (u <= 1).all())
         light = np.asarray(procgun.chrome_picture()).mean((1, 2)); self.assertGreater(light.max(), 240); self.assertLess(light.min(), 60)
+        self.assertLess((light * (1 + procgun.SHINE) > 235).mean(), .2, 'mostly light: daylight and its own glow turn it white')
 
     def test_the_shadow_boxes_are_closed(self): self.assertGreater(self.closed(procgun.boxes(procgun.DESIGN)), 0)
 

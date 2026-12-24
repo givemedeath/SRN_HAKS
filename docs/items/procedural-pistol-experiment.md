@@ -151,6 +151,11 @@ that lights itself (`SHINE`). After a lone shot the slide stays open until .11 s
 .125 s; bursts and full auto keep their timing. Compared in the client from 5 m: painted chrome alone showed, lighting
 itself made it clearer, the longer opening helped most. Check for every gun that nothing bright shows at rest.
 
+The first picture was mostly light and glowed at .55, so in daylight it came out as white paint (user, 2026-12-23: "the
+chrome parts look white"). Metal reads by contrast: the picture is now steel grey with a dark horizon and one thin bright
+streak, the glow is .35, and top faces show the picture's upper half instead of its lightest band. Filmed beside it: a
+glow of .15 looked much the same, and a reflection map (`envmaptexture`) put green patches on the metal.
+
 ### Recreating a published pistol
 
 `tools/itemkit/traced_pistols.py` holds the guns: for each, rough areas over its catalogue picture that only separate
