@@ -11,12 +11,13 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4070 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/security.json",
- "wear": 0.3,
+ "wear": 0.4,
  "notes": [
   "Shirt: a black uniform shirt, tucked in, long sleeves closed in buttoned cuffs, a collar, a buttoned front, a flapped pocket on each side of the chest, a name tape over the wearer's right one and a metal shield pinned over the left; a patch on each shoulder. The sheet's zipped jacket, its hood, radio and COMMUNITY SECURITY mark are left out.",
   "Trousers: black uniform trousers with cargo pockets. Boots: black work boots.",
   "Belt: a black leather belt, a piece of its own on the belt slot; the sheet's duty belt, baton and pouches are left out (only a plain belt is built without an apron).",
-  "Cap: the work cap, black. Hands bare; the sheet's gloves are left out."
+  "Cap: the work cap, black. Hands bare; the sheet's gloves are left out.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): SECURITY across the back in white (the name tape white with it; the shoulder patches stay blue); pouches and a handset on the belt; fingerless gloves; more worn."
  ],
  "garments": {
   "shirt": {
@@ -35,7 +36,8 @@
    "patch": "both",
    "name": true,
    "badge": true,
-   "vest": "none"
+   "vest": "none",
+   "back": "SECURITY"
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -43,7 +45,7 @@
    "band": false
   },
   "hands": {
-   "kind": "bare"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "uniform trousers",
@@ -57,8 +59,11 @@
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "radio"
+   ]
   },
   "neck": {
    "kind": "work cap"

@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "street-hoodie",
- "reference": "FRFZ streetwear outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a citizen in a hoodie) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the hoodie a slate grey (row 21), its hood's lining a near black (the second leather, row 23), its zip steel; the trousers a denim blue (row 46, as the mechanic's coverall); the sneakers black canvas on a white sole; the belt brown.",
+ "reference": "FRFZ streetwear outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a citizen in a hoodie) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the hoodie a slate grey (row 21), its hood's lining a near black (the second leather, row 23), its zip steel; the trousers a denim blue (row 46, as the mechanic's coverall); the sneakers black canvas on a white sole; the belt brown. Detail pass, 2026-12-24: an eagle printed on the chest in the hoodie's second colour; the trousers patched and soiled, a wallet chain at the hip; more worn.",
  "colours": {
   "cloth1": 21,
   "cloth2": 46,
@@ -33,10 +33,14 @@
   },
   "thigh": {
    "cloth2": 46,
-   "metal1": 4
+   "metal1": 4,
+   "cloth1": 22,
+   "leather1": 131
   },
   "shin": {
-   "cloth2": 46
+   "cloth2": 46,
+   "cloth1": 22,
+   "leather1": 131
   },
   "foot": {
    "leather1": 23,

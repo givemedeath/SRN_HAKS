@@ -6,10 +6,17 @@ woven sash down its front edge to the knee, fringed, both on the hips and below 
 `holster` on the right thigh, a pistol in it, held by two straps round the thigh and one down from the belt, on the
 thigh's bone. Belt-slot pieces may clip what moves past them (user, 2026-11-27).
 
+A worker's pieces (user, 2026-12-24: "Detail pass"), on the hips' bone: `belt pouches`, a flapped pouch on the belt at
+either hip; `tools`, an open holder on the right hip, a spanner, a driver and a hammer's handle standing in it; a
+`radio` clipped before the left hip, its aerial over it; and a `rag` pulled through the belt on the left hip, hung
+as the hip cloth is and passed to the left thigh.
+
 Channels on the belt part: leather (the belt, the pouches and their strap) in the first leather; the hip cloth, the woven
 bands' ground, the holster and its webbing straps in the first cloth; the bands' colours in the second cloth and the
 second leather (a spare channel: it is thread), each at two shades, and the belt's leather (`THREAD`); buckles and
-snaps in the first metal; the pistol in the second."""
+snaps in the first metal; the pistol in the second. A worker's: the pouches and the holder in the first leather, the
+radio's case in the first cloth and its window in the second leather, the rag and the driver's grip in the second
+cloth, the tools' steel in the second metal."""
 
 import numpy as np
 
@@ -19,8 +26,9 @@ from . import bag, bib, motif, utility
 from .tailor import (AO_DARK, ROUGH, SEAM_LINE, STITCHED, STRAP, STRAP_OFF, WEATHER, Builder, _band, _box_edge, _box_local, _round, _smooth, _stitches, _unit,
                      landmarks, outline, rounded_box, weathered)
 
-ROLES = ('strap', 'pouch', 'flap', 'cloth', 'sash', 'holster', 'pistol', 'band', 'webbing', 'bullets', 'vial', 'tusk', 'legpouch', 'legflap', 'legband', 'sling')  # appended only
-PIECES = ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling')
+ROLES = ('strap', 'pouch', 'flap', 'cloth', 'sash', 'holster', 'pistol', 'band', 'webbing', 'bullets', 'vial', 'tusk', 'legpouch', 'legflap', 'legband', 'sling',
+         'hippouch', 'hipflap', 'toolpouch', 'tool', 'radio', 'rag')  # appended only
+PIECES = ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling', 'belt pouches', 'tools', 'radio', 'rag')
 BONES = bib.BONES
 BELT_CHANNELS = {'metal2': 'metal1', 'cloth2': 'leather1'}  # the belt's own layers on this part: its buckle with the snaps, the trousers' loops over it drawn as leather keepers
 TALL = 0.469  # metres from the Human male's waist to his neck's plane (`tailor.BUILD`): on a shorter torso the pouches are smaller by as much
@@ -55,6 +63,18 @@ LEG_POUCH = (np.radians(-66), (0.088, 0.105, 0.036), 0.105, 0.003, (0.072, 0.040
 SLING = (0.036, 0.003, 0.004, (np.radians(38), np.radians(142)), 0.72, 0.042)  # a strap slung across the body from the left shoulder to the right hip: its width,
 # thickness and how far it lies off what it crosses; where its two ends meet the belt, before and behind the right hip; the share of the way from the neck to the
 # left shoulder's joint it crosses the shoulder's top at; metres over the belt its ends lie
+
+# A worker's gear (user, 2026-12-24: "Detail pass", of the uniforms and street clothes drawn with their belts hung with it):
+BELT_POUCH = ((0.070, 0.088, 0.032), (np.radians(-58), np.radians(56)), 0.006, 0.008, (0.074, 0.036, 0.036))  # `belt pouches`, flapped, on the belt itself: one,
+# wide, tall and deep; where each hangs round the waist; metres its top stands over the belt's upper edge; off what is worn (the belt lies between); its flap
+TOOLS = (np.radians(98), (0.074, 0.082, 0.030), 0.008, ((0.012, 0.062, 0.010, 0.024), (0.036, 0.040, 0.008, 0.014), (0.056, 0.074, 0.011, 0.011)))  # `tools`, an open
+# holder on the right hip: where; wide, tall and deep; off what is worn; each tool standing in it: across from its left edge, metres it stands over its mouth,
+# its shaft's width, and its head's (a spanner's jaw, a driver's grip, a hammer's handle)
+RADIO = (np.radians(-30), (0.044, 0.092, 0.026), 0.034, 0.008, (0.007, 0.052))  # `radio`, clipped to the belt before the left hip: where; wide, tall and deep; metres its
+# top stands over the belt's upper edge; off what is worn; its aerial's width and height
+RAG = (np.radians(-118), 0.105, 0.235, 0.003, 0.008, 14, 9, 0.5)  # `rag`, a cloth pulled through the belt on the left hip: where; its width and its length under
+# the belt; its thickness; what it keeps off what is worn; rows and columns; its width under the belt as a share of its width at its foot
+RAG_SHADE = 176  # a rag's even shade, in the second cloth
 
 
 def _wound(build, faces, role):
@@ -344,6 +364,61 @@ def made(bones, worn, thigh, legs, pieces=PIECES, left=None, slack=0.0, sleeve=N
             root = centre * np.array([1.0, 1.0, 0.0]) + radius * frame['out'] + frame['up'] * top
             _horn(build, root, frame, long, half, np.sign(at), 'tusk')
             marks['tusks'].append((root, long))
+    over_belt = float(belt[2]) + STRAP[0] / 2  # the belt's upper edge
+    flat = centre * np.array([1.0, 1.0, 0.0])
+    if 'belt pouches' in pieces:
+        (wide, high, deep), where, above, off, flap = BELT_POUCH
+        wide, high, deep = wide * size, high * size, deep * size
+        for at in where:
+            frame = bag.frame_at(at)
+            top = over_belt + above
+            radius = bag.stood_off(worn, centre, frame, top, (wide, high, deep), off)
+            corner = flat + radius * frame['out'] - frame['right'] * wide / 2 + frame['up'] * top
+            _box(build, corner, frame, (wide, high, deep), 0.007 * size, 'hippouch')
+            lid_size = (flap[0] * size, flap[1] * size, flap[2] * size)
+            lid = corner + frame['up'] * 0.004 - frame['right'] * (lid_size[0] - wide) / 2 - frame['out'] * 0.001
+            _box(build, lid, frame, lid_size, 0.006 * size, 'hipflap')
+            marks['pouches'].append((frame, (corner, np.array([wide, high, deep])), (lid, np.asarray(lid_size, float))))
+    if 'tools' in pieces:  # an open holder, a spanner, a driver and a hammer's handle standing out of its mouth
+        at, (wide, high, deep), off, tools = TOOLS
+        wide, high, deep = wide * size, high * size, deep * size
+        frame = bag.frame_at(at)
+        top = over_belt - 0.004
+        radius = bag.stood_off(worn, centre, frame, top, (wide, high, deep), off)
+        corner = flat + radius * frame['out'] - frame['right'] * wide / 2 + frame['up'] * top
+        _box(build, corner, frame, (wide, high, deep), 0.006 * size, 'toolpouch')
+        marks['tools'] = (frame, (corner, np.array([wide, high, deep])), [])
+        for across, stands, shaft, head in tools:
+            across, stands = across * size, stands * size
+            foot = corner + frame['right'] * (across - shaft / 2) + frame['up'] * stands + frame['out'] * (deep - 0.008) / 2
+            _box(build, foot, frame, (shaft, stands + 0.03, 0.008), 0.002, 'tool')
+            if head > shaft:  # its head, across the shaft's top
+                _box(build, foot + frame['up'] * 0.002 - frame['right'] * (head - shaft) / 2, frame, (head, 0.016, 0.008), 0.003, 'tool')
+            marks['tools'][2].append((float((foot - corner) @ frame['right']), float(stands), float(shaft), float(head)))
+    if 'radio' in pieces:  # a handset in its clip, its aerial standing over it
+        at, (wide, high, deep), above, off, (aerial, stands) = RADIO
+        frame = bag.frame_at(at)
+        top = over_belt + above
+        radius = bag.stood_off(worn, centre, frame, top, (wide, high, deep), off)
+        corner = flat + radius * frame['out'] - frame['right'] * wide / 2 + frame['up'] * top
+        _box(build, corner, frame, (wide, high, deep), 0.005, 'radio')
+        _box(build, corner + frame['up'] * stands + frame['right'] * 0.006 + frame['out'] * (deep - aerial) / 2, frame, (aerial, stands + 0.004, aerial), 0.002, 'radio')
+        marks['radio'] = (frame, (corner, np.array([wide, high, deep])))
+    if 'rag' in pieces:  # a cloth pulled through the belt: gathered under it, hanging wider down the hip
+        at, wide, long, thick, clear, rows, columns, gathered = RAG
+        frame = bag.frame_at(at)
+        top = float(belt[2]) - STRAP[0] / 2 - 0.001  # under the belt's lower edge
+        low = top - long * size
+        heights = np.linspace(top, low, rows)
+        share = ((top - heights) / (top - low))[:, None]
+        across = np.linspace(-wide / 2, wide / 2, columns)[None] * (gathered + (1.0 - gathered) * share ** 0.6)
+        origin = flat + 0.12 * frame['out']
+        grid = origin[None, None] + across[..., None] * frame['right'] + heights[:, None, None] * np.array([0.0, 0.0, 1.0])
+        grid = _hung(grid, centre, (np.concatenate([worn[0], np.concatenate(build.v)]), np.concatenate([worn[1], np.concatenate(build.f) + len(worn[0])])) if build.v else worn,
+                     thick, clear + slack)
+        grid = grid + (0.003 * share * np.sin(np.linspace(0.3, 0.3 + 2.2 * np.pi, columns))[None])[..., None] * frame['out']  # it hangs in a fold or two
+        _sheet(build, grid, np.broadcast_to(frame['out'], grid.shape), thick, 'rag')
+        marks['rag'] = (frame, origin, top, low, wide)
     require(build.v, 'A gear belt has at least one of its pieces: ' + ', '.join(PIECES))
     v, f, roles = build.mesh()
     marks['weights'] = weights(v, f, roles, marks, bones)
@@ -358,7 +433,7 @@ def weights(v, f, roles, marks, bones):
     out = np.zeros((len(v), len(BONES)))
     of = lambda *names: np.isin(np.arange(len(v)), np.unique(f[np.isin(roles, [ROLES.index(name) for name in names])]))
     out[of('strap', 'pouch', 'flap', 'sling'), BONES.index('torso_g')] = 1.0
-    hung = of('cloth', 'sash')
+    hung = of('cloth', 'sash', 'rag')
     if hung.any():  # on the hips down to the left hip's joint, then passed to the left thigh (`HANG`)
         hip, knee = float(np.asarray(bones['lthigh_g'])[2, 3]), float(np.asarray(bones['lshin_g'])[2, 3])
         share = _smooth(hip + HANG[0] * (hip - knee), hip - HANG[1] * (hip - knee), v[hung, 2])
@@ -366,7 +441,7 @@ def weights(v, f, roles, marks, bones):
         out[hung, BONES.index('lthigh_g')] = share
     out[of('holster', 'pistol', 'band'), BONES.index('rthigh_g')] = 1.0
     out[of('legpouch', 'legflap', 'legband'), BONES.index('lthigh_g')] = 1.0
-    out[of('bullets', 'vial', 'tusk'), BONES.index('pelvis_g')] = 1.0  # hung from the belt: they ride the hips
+    out[of('bullets', 'vial', 'tusk', 'hippouch', 'hipflap', 'toolpouch', 'tool', 'radio'), BONES.index('pelvis_g')] = 1.0  # hung from the belt: they ride the hips
     drop = of('webbing')
     if drop.any():
         high, low = marks['drop']
@@ -425,7 +500,7 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
     for frame, body, flap in marks['pouches']:
         local, on_body = _box_local(points, body, frame)
         flap_local, on_flap = _box_local(points, flap, frame)
-        mine, lid = role('pouch', 'legpouch') & on_body, role('flap', 'legflap') & on_flap
+        mine, lid = role('pouch', 'legpouch', 'hippouch') & on_body, role('flap', 'legflap', 'hipflap') & on_flap
         facing = mine & (local[:, 2] > body[1][2] - 0.002)
         shade -= STITCHED * facing * _stitches(_box_edge(local, body[1]) - 0.005, local[:, 0] + local[:, 1])
         below = local[:, 1] - (flap[1][1] - 0.004)
@@ -542,6 +617,56 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         shade = np.where(thong, LEATHER - 24.0, shade)
         layer = np.where(thong, export.LAYERS['leather1'], layer)
         height += 0.0008 * thong
+    steel = np.zeros(count, bool)
+    if 'tools' in marks:  # the holder: a stitched hide, open at its top, a rivet at each upper corner; the tools steel, a driver's grip dark
+        frame, body, tools = marks['tools']
+        local, on_body = _box_local(points, body, frame)
+        mine = role('toolpouch') & on_body
+        facing = mine & (local[:, 2] > body[1][2] - 0.002)
+        shade -= 14 * mine
+        shade -= STITCHED * facing * _stitches(_box_edge(local, body[1]) - 0.005, local[:, 0] + local[:, 1])
+        shade -= 30 * mine * (local[:, 1] < 0.004)  # its mouth, in shade
+        snap |= facing & (np.hypot(np.abs(local[:, 0] - body[1][0] / 2) - (body[1][0] / 2 - 0.009), local[:, 1] - 0.011) < 0.0032)
+        shade += 12 * mine * (np.max(np.abs(normals @ np.stack([frame['right'], frame['up'], frame['out']]).T), axis=1) < 0.93)
+        steel = role('tool')
+        lit = np.clip(normals @ _unit(np.array([0.4, 0.5, 0.75])), 0.0, 1.0)
+        shade = np.where(steel, 112 + 80 * lit ** 3 + 10 * (texture.grain(points, 0.003, seed=751) - 0.5), shade)
+        grip = steel & (np.abs(local[:, 0] - tools[1][0] - tools[1][2] / 2) < tools[1][3] / 2 + 0.002) & (local[:, 1] > -tools[1][1] - 0.004) & (local[:, 1] < -0.004)  # the driver's
+        shade = np.where(grip, 62.0 + 10 * (np.mod(local[:, 1], 0.004) < 0.002), shade)
+        layer = np.where(steel, export.LAYERS['metal2'], layer)
+        layer = np.where(grip, export.LAYERS['cloth2'], layer)
+        height = np.where(steel, 0.0, height)
+        rough = np.where(steel & ~grip, 0.36, rough)
+    radio = role('radio')
+    if 'radio' in marks:  # a moulded black case: a speaker's slots, a dial and a small lit window over them
+        frame, body = marks['radio']
+        local, on_body = _box_local(points, body, frame)
+        facing = radio & on_body & (local[:, 2] > body[1][2] - 0.002)
+        shade = np.where(radio, 50 + 6 * (texture.grain(points, 0.004, seed=753) - 0.5), shade)
+        layer = np.where(radio, export.LAYERS['cloth1'], layer)
+        height = np.where(radio, 0.0, height)
+        rough = np.where(radio, 0.5, rough)
+        slots = facing & (local[:, 1] > 0.046) & (local[:, 1] < 0.082) & (np.abs(local[:, 0] - body[1][0] / 2) < body[1][0] / 2 - 0.008) & (np.mod(local[:, 1], 0.006) < 0.0026)
+        shade -= 22 * slots
+        height -= 0.0005 * slots
+        window = facing & (local[:, 1] > 0.014) & (local[:, 1] < 0.034) & (np.abs(local[:, 0] - body[1][0] / 2) < body[1][0] / 2 - 0.009)
+        shade = np.where(window, 168.0 - 40 * (np.mod(local[:, 1], 0.005) < 0.0015), shade)
+        layer = np.where(window, export.LAYERS['leather2'], layer)
+        rough = np.where(window, 0.25, rough)
+        snap |= radio & on_body & (np.hypot(local[:, 0] - (body[1][0] - 0.010), local[:, 1] - 0.006) < 0.0045)
+        shade += 16 * radio * ~window * (np.max(np.abs(normals @ np.stack([frame['right'], frame['up'], frame['out']]).T), axis=1) < 0.93)
+    rag = role('rag')
+    if 'rag' in marks:  # a shop rag: a loose plain weave, two stripes woven across its foot, hemmed; its grime is the wear's below
+        frame, origin, top, low, wide = marks['rag']
+        up = points[:, 2] - low
+        across = (points - origin) @ frame['right']
+        weave = np.sin(2 * np.pi * points[:, 2] / 0.0026) * np.sin(2 * np.pi * across / 0.0026)
+        shade = np.where(rag, RAG_SHADE + 5 * weave + 6 * (texture.grain(points, 0.008, seed=755) - 0.5), shade)
+        height = np.where(rag, 0.00012 * weave, height)
+        layer = np.where(rag, export.LAYERS['cloth2'], layer)
+        bars = rag & ((np.abs(up - 0.030) < 0.005) | (np.abs(up - 0.046) < 0.0025))
+        shade = np.where(bars, RAG_SHADE - 62.0, shade)
+        shade -= STITCHED * rag * _stitches(up - 0.006, across)
     webbing = role('band', 'webbing', 'legband')
     ribs = 0.5 + 0.5 * np.sin(2 * np.pi * points[:, 2] / 0.0028)
     shade = np.where(webbing, WEBBING + 8 * (ribs - 0.5) + 4 * (texture.grain(points, 0.004, seed=709) - 0.5), shade)  # black webbing
@@ -557,19 +682,20 @@ def paint(points, roles, normals, marks, wear=0.5, opened=None):
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     # worn (user, 2026-12-22: "looks too clean and crisp too. Outfits need to look at least a little worn and more natural"): the black cloth fades and
     # gathers dust as any other does, its wear no longer evened away; the leather is scratched and rubbed pale on what stands proud
-    soft = ~snap & ~brass & ~role('pistol', 'vial', 'tusk')
+    soft = ~snap & ~brass & ~steel & ~role('pistol', 'vial', 'tusk')
     dark = layer == export.LAYERS['cloth1']
     shade += soft * wear * (16 * (texture.grain(points, 0.03, seed=711) - 0.5) + 6 * (texture.grain(points, 0.004, seed=713) - 0.5))
     shade += soft * wear * WEATHER * np.where(dark, 0.5, 0.7) * weathered(points, normals, 715, fade=6.0, spots=4.0)  # few small stains: evenly scattered they read as dots
     crumple = texture.grain(points, 0.021, seed=725) - 0.5  # cloth that has been sat on and slept in
-    shade += (cloth | sash) * wear * 12 * crumple
-    height += (cloth | sash) * wear * 0.0016 * crumple
+    shade += (cloth | sash | rag) * wear * 12 * crumple
+    height += (cloth | sash | rag) * wear * 0.0016 * crumple
+    shade -= rag * wear * 70 * _smooth(0.42, 0.74, texture.grain(points, 0.034, seed=757))  # a rag is what the grease is wiped on
     hem = (cloth | sash) * (1 - _smooth(0.0, 0.14, points[:, 2] - (marks['cloth'][1] if 'cloth' in marks else 0.0)))  # the street's dust at the hem, pale on black
     shade += wear * 22 * hem * texture.grain(points, 0.012, seed=717)
-    hide = role('strap', 'pouch', 'flap', 'legpouch', 'legflap', 'sling') & ~snap
+    hide = role('strap', 'pouch', 'flap', 'legpouch', 'legflap', 'sling', 'hippouch', 'hipflap', 'toolpouch') & ~snap
     scratch = _smooth(0.80, 0.86, texture.grain(points * np.array([1.0, 1.0, 7.0]), 0.006, seed=727)) + _smooth(0.82, 0.88, texture.grain(points * np.array([6.0, 6.0, 1.0]), 0.006, seed=729))
     shade += hide * wear * 26 * np.clip(scratch, 0.0, 1.0)
     shade -= hide * wear * 20 * _smooth(0.55, 0.85, texture.grain(points, 0.018, seed=731))  # handled dark in patches
-    scuff = (holster | webbing) * _smooth(0.70, 0.90, texture.grain(points, 0.011, seed=733))
+    scuff = (holster | webbing | radio) * _smooth(0.70, 0.90, texture.grain(points, 0.011, seed=733))
     shade += wear * 24 * scuff
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough

@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "mechanic",
- "reference": "FRFZ workwear outfits concept sheet, panel 03 Mechanic (Auto / Industrial) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the coverall a denim blue (cloth row 46) top and legs alike, its trim the same; the name tape and shoulder patch a pale grey (the second cloth, row 12); the zip and snaps steel; the gloves black; the belt and boots a worn brown (leather row 131).",
+ "reference": "FRFZ workwear outfits concept sheet, panel 03 Mechanic (Auto / Industrial) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the coverall a denim blue (cloth row 46) top and legs alike, its trim the same; the name tape and shoulder patch a pale grey (the second cloth, row 12); the zip and snaps steel; the gloves black; the belt and boots a worn brown (leather row 131). Detail pass, 2026-12-24: the shop's name across the back (the sheet's patch); pouches, a tool holder and a red shop rag on the belt; the coverall soiled with grease.",
  "colours": {
   "cloth1": 46,
   "cloth2": 46,
@@ -47,8 +47,11 @@
   },
   "belt": {
    "leather1": 131,
-   "cloth2": 46,
-   "metal1": 4
+   "cloth2": 89,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
   }
  },
  "blueprints": [

@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4150 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/scrubs.json",
- "wear": 0.2,
+ "wear": 0.35,
  "notes": [
   "Top: a green scrub top cut as a T-shirt, a jersey with a banded neck and short hemmed sleeves, tucked in (a scrub top's V neck and its hem worn out are not built).",
   "Trousers: green scrub trousers cut as work trousers without cargo pockets. Shoes: white sneakers.",
-  "Forearms and hands bare. Belt: a plain belt, a piece of its own on the belt slot, in the scrubs' green as a drawstring waist."
+  "Forearms and hands bare. Belt: a plain belt, a piece of its own on the belt slot, in the scrubs' green as a drawstring waist.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): a badge on a lanyard and a pager on the belt; more worn."
  ],
  "garments": {
   "shirt": {
@@ -51,10 +52,14 @@
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "radio"
+   ]
   },
-  "neck": null,
+  "neck": {
+   "kind": "badge lanyard"
+  },
   "robe": []
  },
  "variants": []

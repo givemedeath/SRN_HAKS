@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4080 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/clerk.json",
- "wear": 0.5,
+ "wear": 0.7,
  "notes": [
   "Shirt: a yellow store shirt worn as the sheet's polo, tucked in, short sleeves with turned cuffs, its collar, button strip and cuffs purple, a name tape on the wearer's right chest. The sheet's shoulder yoke in purple and the store's mark are left out (a mark is a chest print of armorkit's).",
   "Trousers: dark grey work trousers without cargo pockets, worn. Shoes: grey sneakers on a pale rubber sole, purple side stripes and laces.",
-  "Belt: a black leather belt, a piece of its own on the belt slot. The sheet's waist apron with its pens and scanner is left out of this first build: TailorKit's apron is a bib apron."
+  "Belt: a black leather belt, a piece of its own on the belt slot. The sheet's waist apron with its pens and scanner is left out of this first build: TailorKit's apron is a bib apron.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): the store's name across the back (Stuffer Shack, the setting's convenience chain), dark on the yellow; pouches on the belt at either hip and a handset before the left, for the sheet's waist apron of pens and a scanner; the trousers soiled; more worn."
  ],
  "garments": {
   "shirt": {
@@ -34,7 +35,9 @@
    "patch": null,
    "name": true,
    "badge": false,
-   "vest": "none"
+   "vest": "none",
+   "back": "STUFFER/SHACK",
+   "ink": "dark"
   },
   "forearms": {
    "kind": "bare"
@@ -47,15 +50,19 @@
    "cargo": false,
    "bands": false,
    "knee_pads": false,
-   "check": false
+   "check": false,
+   "soiled": true
   },
   "feet": {
    "kind": "sneakers"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "radio"
+   ]
   },
   "neck": null,
   "robe": []

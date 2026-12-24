@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "clerk",
- "reference": "FRFZ service outfits concept sheet, panel 01 Convenience Clerk (Night Shift / Retail) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt a yellow (cloth row 32), its collar, button strip and cuffs a purple (the first leather, a spare channel, row 40), its name tape white (row 20); the trousers a dark grey (row 22; row 21 read light in the client); the sneakers a warm grey canvas (leather row 12) on a white sole and toe cap (the second leather, row 20), their stripes and laces purple (row 40); the belt black.",
+ "reference": "FRFZ service outfits concept sheet, panel 01 Convenience Clerk (Night Shift / Retail) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt a yellow (cloth row 32), its collar, button strip and cuffs a purple (the first leather, a spare channel, row 40), its name tape white (row 20); the trousers a dark grey (row 22; row 21 read light in the client); the sneakers a warm grey canvas (leather row 12) on a white sole and toe cap (the second leather, row 20), their stripes and laces purple (row 40); the belt black. Detail pass, 2026-12-24: the store's name across the back (Stuffer Shack, the setting's convenience chain), dark on the yellow; pouches on the belt at either hip and a handset before the left, for the sheet's waist apron of pens and a scanner; the trousers soiled; more worn.",
  "colours": {
   "cloth1": 32,
   "cloth2": 21,
@@ -45,7 +45,10 @@
   "belt": {
    "leather1": 23,
    "cloth2": 21,
-   "metal1": 4
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
   }
  },
  "blueprints": [

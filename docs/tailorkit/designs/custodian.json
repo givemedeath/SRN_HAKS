@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4050 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/custodian.json",
- "wear": 0.7,
+ "wear": 0.85,
  "notes": [
   "Coverall top: a grey coverall's top, long sleeves closed in elastic cuffs, a collar, a zip down the front, a flapped pocket on the wearer's left chest and a name tape on the right; a reflective band round each forearm. Cut as a shirt tucked into trousers of its own cloth. The sheet's badge on a retractable reel, pens and spray bottle are left out.",
   "Trousers: the coverall's legs, with cargo pockets and two reflective bands round each shin, spattered. Boots: black work boots.",
-  "Gloves: yellow rubber gloves. Belt: a black leather belt, a piece of its own on the belt slot; the sheet's key ring, spray bottle and yellow cloth are left out."
+  "Gloves: yellow rubber gloves. Belt: a black leather belt, a piece of its own on the belt slot; the sheet's key ring, spray bottle and yellow cloth are left out.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): the employer's name across the back; the coverall soiled; pouches, a tool holder and a yellow cloth on the belt (the sheet's spray bottle and cloth); more worn."
  ],
  "garments": {
   "shirt": {
@@ -34,7 +35,9 @@
    "patch": null,
    "name": true,
    "badge": false,
-   "vest": "none"
+   "vest": "none",
+   "back": "CITY/SERVICES",
+   "soiled": true
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -49,15 +52,20 @@
    "cargo": true,
    "bands": true,
    "knee_pads": false,
-   "check": false
+   "check": false,
+   "soiled": true
   },
   "feet": {
    "kind": "work boots"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "tools",
+    "rag"
+   ]
   },
   "neck": null,
   "robe": []

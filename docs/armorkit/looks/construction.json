@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "construction",
- "reference": "FRFZ workwear outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a construction labourer) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt a slate grey (row 21); the vest a safety lime (the chest's second leather, row 30; the orange-red row 89 washed out to salmon at the vest's brightness in the client), its reflective bands a silver grey (the second cloth, row 20), as the shins' (their first leather); the trousers tan (row 130), the knee pads black; the gloves a gold yellow (row 33); the belt and boots brown (row 131).",
+ "reference": "FRFZ workwear outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a construction labourer) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt a slate grey (row 21); the vest a safety lime (the chest's second leather, row 30; the orange-red row 89 washed out to salmon at the vest's brightness in the client), its reflective bands a silver grey (the second cloth, row 20), as the shins' (their first leather); the trousers tan (row 130), the knee pads black; the gloves a gold yellow (row 33); the belt and boots brown (row 131). Detail pass, 2026-12-24: SAFETY FIRST across the vest's back, in its bands' colour; pouches, a tool holder and a rag on the belt; shirt and trousers soiled; more worn.",
  "colours": {
   "cloth1": 21,
   "cloth2": 20,
@@ -50,8 +50,11 @@
   },
   "belt": {
    "leather1": 131,
-   "cloth2": 130,
-   "metal1": 4
+   "cloth2": 89,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
   }
  },
  "blueprints": [

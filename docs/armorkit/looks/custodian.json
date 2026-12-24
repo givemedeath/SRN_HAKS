@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "custodian",
- "reference": "FRFZ service outfits concept sheet, panel 08 Custodian (Maintenance / Cleaning) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the coverall a slate grey (cloth row 21) top and legs alike; its reflective bands and name tape a silver grey (the second cloth, row 20; on the shins the first leather, row 20); the gloves a rubber yellow (leather row 32); the belt and boots black.",
+ "reference": "FRFZ service outfits concept sheet, panel 08 Custodian (Maintenance / Cleaning) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the coverall a slate grey (cloth row 21) top and legs alike; its reflective bands and name tape a silver grey (the second cloth, row 20; on the shins the first leather, row 20); the gloves a rubber yellow (leather row 32); the belt and boots black. Detail pass, 2026-12-24: the employer's name across the back; the coverall soiled; pouches, a tool holder and a yellow cloth on the belt (the sheet's spray bottle and cloth); more worn.",
  "colours": {
   "cloth1": 21,
   "cloth2": 20,
@@ -54,8 +54,11 @@
   },
   "belt": {
    "leather1": 23,
-   "cloth2": 21,
-   "metal1": 4
+   "cloth2": 32,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
   }
  },
  "blueprints": [

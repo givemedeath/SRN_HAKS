@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 3040 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/street-hoodie.json",
- "wear": 0.5,
+ "wear": 0.6,
  "notes": [
   "Top: a grey zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; plain, for a chest print of armorkit's.",
   "Trousers: blue denim work trousers with cargo pockets, worn. Shoes: black sneakers on a white sole.",
-  "Hands bare. Belt: a brown leather belt, a piece of its own on the belt slot."
+  "Hands bare. Belt: a brown leather belt, a piece of its own on the belt slot.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): an eagle printed on the chest in the hoodie's second colour; the trousers patched and soiled, a wallet chain at the hip; more worn."
  ],
  "garments": {
   "shirt": {
@@ -33,7 +34,9 @@
    "stripe": null,
    "patch": null,
    "pouch": true,
-   "vest": "none"
+   "vest": "none",
+   "print": "eagle",
+   "soiled": true
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -49,7 +52,9 @@
    "knee_pads": false,
    "stripe": false,
    "bandana": false,
-   "chain": false
+   "chain": true,
+   "patches": true,
+   "soiled": true
   },
   "feet": {
    "kind": "sneakers"

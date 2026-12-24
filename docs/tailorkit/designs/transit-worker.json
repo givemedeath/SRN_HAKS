@@ -11,12 +11,13 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4040 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/transit-worker.json",
- "wear": 0.35,
+ "wear": 0.45,
  "notes": [
   "Shirt: a navy uniform shirt, tucked in, long sleeves closed in buttoned cuffs, a collar, a buttoned front, a flapped pocket on each side of the chest and a name tape over the wearer's right one; a reflective band round the chest and the top of each sleeve, another round each forearm (no shoulder patch: in the bands' own channel, it ran into the sleeve's band). The sheet's zipped jacket front, its METRO mark and the badge on a lanyard are left out (a mark is a chest print of armorkit's).",
   "Trousers: navy uniform trousers with cargo pockets and two reflective bands round each shin. Boots: black work boots.",
   "Belt: a black leather belt, a piece of its own on the belt slot. The sheet's duty belt with its pouches and radio is left out: only a plain belt is built without an apron.",
-  "Cap: the work cap, navy (on no sheet: the panel shows no head). Hands bare; the sheet's fingerless gloves are left out."
+  "Cap: the work cap, navy (on no sheet: the panel shows no head). Hands bare; the sheet's fingerless gloves are left out.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): METRO across the back and over the left breast; pouches and a handset on the belt; more worn."
  ],
  "garments": {
   "shirt": {
@@ -39,7 +40,9 @@
    "patch": null,
    "name": true,
    "badge": false,
-   "vest": "none"
+   "vest": "none",
+   "back": "METRO",
+   "breast": "METRO"
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -61,8 +64,11 @@
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "radio"
+   ]
   },
   "neck": {
    "kind": "work cap"

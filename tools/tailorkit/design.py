@@ -57,6 +57,10 @@ DEFAULTS = {
             'collar': True, 'placket': True, 'zip': False, 'pocket': 'both', 'hood': False, 'neck': 'buttoned',
             'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'both',
             'name': False, 'badge': False, 'vest': 'none',
+            # (2026-12-24) `back`: a word, or two as `ONE/TWO`, stencilled across the shoulder blades, in the stripe's channel, or on a high-visibility vest
+            # in its bands'; `breast`: a word over the wearer's left breast; `soiled`: grease and dirt wiped on its front and sleeves, as its wear has it
+            'back': None, 'breast': None, 'soiled': False,
+            'ink': 'light',  # the words': `dark` is drawn low, for a pale shirt
         },
         # a T-shirt (the gangers'): a jersey, its neck a ribbed band, short sleeves hemmed. `vest`: a `cut-off` worn over
         # it, a sleeveless denim or leather jacket open down the front (the second cloth), studs on its shoulders and
@@ -75,6 +79,7 @@ DEFAULTS = {
             'vest_rags': None,  # a cut-off's hem in `tatters` or a `fringe`: strips hung from it (`tailor.RAG_STRIPS['vest']`)
             'torn': False,  # ragged holes in it, frayed (`tailor.SHIRT_TORN`)
             'dark': False,  # a black shirt: drawn low, for the neutral grey row (cloth 60), which alone reads black in the game
+            'back': None, 'soiled': False,  # as a uniform shirt's
         },
         # a hooded sweatshirt: a fleece zipped down the front, its hood bunched round the neck and down the back (the
         # second leather), long sleeves (the forearms `shirt sleeves`, their cuffs `elastic`), a pouch pocket (`pouch`),
@@ -84,6 +89,7 @@ DEFAULTS = {
             'stripe': {'below_neck': 0.215, 'width': 0.05, 'sleeve_from': 0.035}, 'patch': 'right', 'pouch': True, 'vest': 'none',
             'print': None, 'ink': 'light', 'dark_vest': False, 'dark': False, 'vest_detail': False, 'lettering': None, 'torn': False, 'lit_print': False, 'vest_rags': None,  # as a tee's
             'forearm_gear': None,  # `guards` strapped over its long sleeves' forearms or `wraps` wound round them (`tailor.forearm_gear`)
+            'back': None, 'soiled': False,  # as a uniform shirt's
         },
     },
     'forearms': {
@@ -108,7 +114,8 @@ DEFAULTS = {
         # work trousers as a uniform's or a coverall's: `cargo` pockets on the thighs or none; `bands`: two reflective
         # bands round each shin (the first leather: `tailor.TRIM_LEG`); `knee_pads`: strapped pads over the knees (the second leather);
         # `check`: woven in a small check, a cook's
-        'uniform trousers': {'cargo': True, 'bands': False, 'knee_pads': False, 'check': False},
+        # `soiled` (2026-12-24): grease and dirt wiped on the thighs and ground into the knees and shins, as their wear has it
+        'uniform trousers': {'cargo': True, 'bands': False, 'knee_pads': False, 'check': False, 'soiled': False},
         # a ganger's: work trousers with `knee_pads` or none, a `stripe` down the outside of each leg (a leg's first leather and the pelvis's second: `tailor.TRIM_LEG`, the
         # gang's colour) and a `bandana` tied round the right thigh (the first cloth, with the pocket bags), a wallet `chain` from the belt to the back
         # pocket on the left (the first metal). `knee_shells`: each knee pad a hard shell of its own standing on the shin's
@@ -121,7 +128,7 @@ DEFAULTS = {
                             'shin_guards': False, 'boot_tops': False, 'marks': False, 'lettering': None,
                             # `baggy`: the legs cut with ease and grown before they fall (`tailor.BAGGY`), bloused over `boot_tops`; `rags`: torn
                             # legs in rags (`tailor.TORN_HEAVY`); `shirt_tails`: a ragged shirt's tails hung out over the trousers (the pocket bags' channel)
-                            'baggy': False, 'rags': False, 'shirt_tails': False},  # printed flames up each leg (the stripe's channel), sewn patches, rips and a tattered hem
+                            'baggy': False, 'rags': False, 'shirt_tails': False, 'soiled': False},  # printed flames up each leg (the stripe's channel), sewn patches, rips and a tattered hem
     },
     'feet': {
         'work boots': {},
@@ -138,7 +145,8 @@ DEFAULTS = {
         'leather belt': {'pieces': ['towel']},  # a plain belt and buckle over the apron; pieces of 'towel', 'opener'
         # a ganger's (`gear`, worn without an apron): a leather belt and buckle in the trousers' loops and, of its pieces,
         # `pouches` on a strap round the belly, a `hip cloth` hung from the belt over the left thigh with a woven sash
-        # down its front edge, and a `holster` strapped to the right thigh
+        # down its front edge, and a `holster` strapped to the right thigh; or a worker's (2026-12-24): `belt pouches` on the belt at either hip, `tools`
+        # in an open holder on the right hip, a `radio` clipped before the left, a `rag` pulled through the belt on the left hip
         'gear belt': {'pieces': ['pouches', 'hip cloth', 'holster']},
     },
     'neck': {
@@ -167,10 +175,11 @@ CHOICES = {
     ('shoulders', 'style'): ('piped', 'spiked', 'fringed'),
     ('robe', 'trim'): ('woven', 'piping', None), ('robe', 'sign'): ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw', None),
     ('apron', 'material'): ('canvas', 'leather'), ('apron', 'straps'): ('neck', 'crossback'), ('apron', 'pockets'): ('chest', 'hip'),
-    ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener', 'pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling'),
+    ('belt', 'pieces'): ('reader', 'holder', 'bottles', 'towel', 'opener', 'pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling',
+                         'belt pouches', 'tools', 'radio', 'rag'),
 }
 PIECES = {'utility belt': ('reader', 'holder', 'bottles', 'towel', 'opener'), 'leather belt': ('towel', 'opener'),
-          'gear belt': ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling')}  # the pieces each kind of belt takes
+          'gear belt': ('pouches', 'hip cloth', 'holster', 'bullets', 'vials', 'tusks', 'leg pouch', 'sling', 'belt pouches', 'tools', 'radio', 'rag')}  # the pieces each kind of belt takes
 # The least and the most a number may be: a share of a limb, metres, or how soiled.
 RANGES = {
     ('shirt', 'sleeve.to'): (0.3, 1.0), ('shirt', 'stripe.below_neck'): (0.0, 1.0), ('shirt', 'stripe.width'): (0.001, 0.3),
@@ -182,7 +191,7 @@ GLOW_PARTS = ('chest', 'bicep', 'fore', 'hand', 'pelvis', 'leg', 'shin', 'foot')
 OPTIONAL = ('apron', 'belt', 'neck')  # may be null: the outfit has none
 ABSENT = ('shoulders',)  # may be left out, and is then no garment of the design: the designs written before it existed read, and hash (`digest`), as they did
 KINDS = {garment: tuple(kinds) for garment, kinds in DEFAULTS.items()}
-NULLABLE = ('stripe', 'patch', 'pocket', 'tie', 'print')  # settings that may be null: there is none
+NULLABLE = ('stripe', 'patch', 'pocket', 'tie', 'print', 'back', 'breast')  # settings that may be null: there is none
 VARIANT_KEYS = {'name', 'number', 'dirt', 'coated', 'belt', 'bag'}  # a belt-slot variant: the apron soiled, coated, or worn without the
 # belt; or, of an outfit without an apron, its belt with a shoulder bag (`bag`: the strap over the right shoulder, the bag on the right hip)
 
