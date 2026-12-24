@@ -117553,5 +117553,31 @@
   }
  ],
  "clientValidated": false,
- "assetApprovalCreated": false
+ "assetApprovalCreated": false,
+ "textures": [
+  {
+   "path": "srn_armor/pmh0_neck003.plt",
+   "sha256": "29f8e1b6a3fa432f22d449f9166d5ac4515bf7a35a6de7b5fb28b123c15d0948",
+   "bytes": 8216,
+   "source": "pmh0_neck003.plt",
+   "sourceSHA256": "49e283c7bc3cf432b928b6550921190bf532822f35aad98f2224394be09157d5",
+   "builder": "tools/heads/neck_tone.py"
+  },
+  {
+   "path": "srn_armor/pmh0_neck005.plt",
+   "sha256": "fc49ff5491deae4a61567d16c0082fffeb23c8f6ba09d009fbcb68c294ee6133",
+   "bytes": 8216,
+   "source": "pmh0_neck005.plt",
+   "sourceSHA256": "5f0e6ddc914a52ea8bfb5744ead496162bd1f79a3b3338bc0dd6a2cdab119d0a",
+   "builder": "tools/heads/neck_tone.py"
+  },
+  {
+   "path": "srn_armor/pmh0_neck006.plt",
+   "sha256": "f74f7996055a0a7d092dae638a3b97799d586f2233798f949355c72877524eb0",
+   "bytes": 8216,
+   "source": "pmh0_neck006.plt",
+   "sourceSHA256": "d25b8260fd2d7143f0032020e4f0c8653bd8378c07822ddf933b1f1fa285aee9",
+   "builder": "tools/heads/neck_tone.py"
+  }
+ ]
 }

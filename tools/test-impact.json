@@ -2101,6 +2101,7 @@
       "tools/headkit/native_reader.py"
     ],
     "tools/heads/neck_tone.py": [
+      "docs/phenomorpher/clothing/srn-armor-assets.json",
       "tools/heads/plt_repair.py"
     ],
     "tools/heads/plt_repair.py": [
@@ -7436,6 +7437,7 @@
       "srn_head"
     ],
     "tools/heads/neck_tone.py": [
+      "srn_armor",
       "srn_body"
     ],
     "tools/heads/publish_head_pack.py": [
@@ -7451,6 +7453,7 @@
       "srn_head"
     ],
     "tools/heads/test_neck_tone.py": [
+      "srn_armor",
       "srn_body"
     ],
     "tools/heads/test_plt_repair.py": [
