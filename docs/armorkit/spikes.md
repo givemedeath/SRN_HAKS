@@ -394,7 +394,8 @@ searched.
 * **Heads on Large bodies.** Published heads exist for the Fit build only. A Large body asks for the head model
   of its own build first: Large Trolls showed the `p?g2_head001` that `srn_body` ships instead of published
   head 1, and the Large Human female showed a stock head 28. Large bodies whose head number has no Large model
-  fell back to the published Fit head (Human male 86).
+  fell back to the published Fit head (Human male 86). Fixed on 2026-12-23 for all 23 such heads
+  ([large-body-heads-v1.md](../heads/large-body-heads-v1.md)).
 * **Necks.** The neck bone is the same share of head-bone height in every race (about 4.4% male, 6.7% female),
   and Elf heads reach lower than Human heads, so Elf necks are not longer by measurement. The neck part is a
   low-polygon tube wider than a narrow jaw, which shows as a ring under the head on Human and Elf alike
