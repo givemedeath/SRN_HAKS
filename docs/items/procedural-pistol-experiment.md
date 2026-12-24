@@ -168,7 +168,7 @@ entry says in `held` what the hand holds instead (the AS-7's drum, the Uzi IV's 
 
 - **Pump guns** (`pumpStroke`: Remington 990, Defiance T-250). The fore-end, part `pump`, goes with the left hand of
   `fire_sg`: forward at the shot, back at .90 of the clip, when the hull flies. **Open:** that clip was solved on the AK-98, so
-  the hand is too far forward and pulls 12 cm. Measured 2026-12-24: every body can hold the real fore-ends
+  the hand starts about 4.5 cm behind the middle of these fore-ends and pulls 12 cm instead of 4.8, under the receiver. Measured 2026-12-24: every body can hold the real fore-ends
   (`PUMP_HOLD`), but the published clips in `srn_body` have to be made anew for it. The Roomsweeper is a pump gun too
   (user, 2026-12-24); under its pistol clip both hands stay on the grip and its pump moves by itself.
 - **What a gun fires** (`fires`): flash and case, `flash only`, `gas`, `shock`, `jet` (Super Squirt: splashes and streams of
