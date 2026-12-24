@@ -236,7 +236,8 @@ commit, result, limits); tests and gates in the kit; README updated. Raw measure
 * The Fit office worker's buckle stood half behind his shirt, its corner torn through (Human and Dwarf males, client,
   2026-12-24; user: "fix the belt buckle on the Fit bodies"). `belted` held the shirt out to the waist's envelope all the
   way down to the belt; before, a Fit body's shirt curved in over it. `rounded_in` curves it in again on the Fit bodies,
-  and `waist.buckled` refuses a shirt before the buckle. The Large bodies are unchanged: there the belly may hang over.
+  and `waist.buckled` refuses a shirt before the buckle. The Fit
+  Troll male's own belly leans over his: his buckle is 3 mm thicker (`utility.PROUD`, used only where the check would refuse). The Large bodies are unchanged: there the belly may hang over.
 
 ## Ready to use
 

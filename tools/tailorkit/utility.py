@@ -20,6 +20,7 @@ from tools.armorkit.registry import require
 
 ROLES = ('strap', 'reader', 'holder', 'pack', 'red', 'yellow', 'towel', 'opener', 'buckle')  # appended only
 BUCKLE = (0.046, 0.038, 0.006, 0.0045)  # metres: a dress belt's frame buckle, wide, tall and thick, and its frame's width
+PROUD = (0.0, 0.003, 0.005)  # metres a dress belt's buckle is thicker, the least that leaves it clear of the wearer's shirt (a Fit Troll's own belly leans over it)
 LOOPS = (np.radians(28), np.radians(82), np.radians(150), np.radians(180))  # round the waist from the front, either side: where
 # the trousers' belt loops cross a dress belt (the last, behind, once); `LOOP` their half width
 LOOP = 0.006
@@ -85,14 +86,14 @@ def _bottle(build, base, role, turns=20):
     _wound(build, faces, role)
 
 
-def made(bones, worn, pieces=PIECES, towel=None, dress=False):
+def made(bones, worn, pieces=PIECES, towel=None, dress=False, proud=0.0):
     """(vertices, faces, roles, marks) of the utility belt in body space over `worn` ((vertices, faces) of what is worn
     at the waist, the apron with it); `marks` where each pouch lies, for painting. `pieces` is what hangs on the strap
     (the design's belt, `design`): the reader's pouch with the pack, the holder, its bottles, the towel, a bottle opener;
     none of them, a plain belt and its buckle. `towel` is (where round the waist, width, length) when not `TOWEL`'s.
     `dress`: a dress belt worn in the trousers' loops with no apron under it (the office worker, 2026-12-16): its strap
     `DRESS_DROP` below the waist's joint, on the waistband, a frame buckle of its own standing on its front
-    (`BUCKLE`) and the trousers' loops drawn over it (`LOOPS`)."""
+    (`BUCKLE`, `proud` thicker) and the trousers' loops drawn over it (`LOOPS`)."""
     centre = np.asarray(bones['belt_g'], float)[:3, 3] - (np.array([0.0, 0.0, DRESS_DROP]) if dress else 0.0)
     angle = np.arange(AROUND) * 2 * np.pi / AROUND
     ways = np.stack([np.sin(angle), np.cos(angle), np.zeros(AROUND)], axis=1)
@@ -118,6 +119,7 @@ def made(bones, worn, pieces=PIECES, towel=None, dress=False):
         frame = _frame(0.0)
         # a box hangs down from its corner; its back 1 mm off the strap's face, as the office worker's is published
         corner = centre + (under(0.0) + deep - 0.001) * frame['out'] - frame['right'] * wide / 2 + frame['up'] * tall / 2
+        deep += proud  # its back stays where it was
         _boxed(build, corner, frame, (wide, tall, deep), 0.002, 'buckle')
         marks['buckle'] = (frame, corner, np.array([wide, tall, deep]))
     # the reader's pouch and its flap; the pack on the right hip and its flap
