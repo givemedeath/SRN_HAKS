@@ -126,8 +126,8 @@ What does not exist yet:
 
 - **Long guns.** `procgun.model` writes only the pistol part and the pistol's clips. The base-6 guns use other part
   names, a two-handed hold, other clips and another grip place.
-- **Parts other than a slide.** Revolvers need a turning cylinder and a hammer; submachine guns and rifles a bolt; pump
-  shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
+- **Parts other than a slide.** Revolvers have their turning cylinder and hammer since 2026-12-24 (see Revolvers);
+  submachine guns and rifles need a bolt; pump shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
 - **Cases for the other calibres.** `srn_shell_pst` is recorded as a shared effect, so other pistols can throw it, if
   they package the shipped files. Rifle and shotgun cases have to be made.
 - **Several guns of one kind.** Each design is still its own outline table and shape code. Straight slide pistols are
@@ -152,7 +152,10 @@ Replaced later on 2026-12-23 ("approve the look, replace all twenty in srn_weapo
 Security 600, Browning Ultra-Power, Ruger Thunderbolt, FN 5-7C, Seco LD-120, Fichetti Tiffani Needler, Morrissey Elan
 and Ares Crusader; and nine of the first eleven again, seated higher in the hand (the Beretta 101T and the Savalette
 Guardian already sat right and stay). On 2026-12-24 the Needler got its gas puff back ("approve the look, replace the
-Needler and push to PR 310"). Left: 17 one-hand guns and 16 long guns, which `procgun.model` cannot make yet.
+Needler and push to PR 310").
+
+Replaced on 2026-12-24 ("Approve and replace"): the revolvers Ruger Super Warhawk, Cavalier Deputy, Colt Asp, Taurus
+Multi-6 and Nitama NeMax. Left: 12 one-hand guns and 16 long guns, which `procgun.model` cannot make yet.
 
 ### The bright chamber
 
@@ -196,7 +199,23 @@ hand and the thicknesses are measured on the published gun, so the new one repla
 - Look at what the published gun fires before replacing it. `'fires': 'gas'` gives the pale puff of the Fichetti Tiffani
   Needler, with no flash and no cases; without it a gun gets the flash and throws `srn_shell_pst`. The published
   Morrissey Elan threw none because its picture shows no port; the recreated one has a port, and throws them.
+- `'fires': 'flash only'` gives the flash and throws no case, as the published revolvers do.
 - Trace the outer hammer as a part only where the picture shows one; the closing slide pushes it down and back.
+
+### Revolvers
+
+A gun with a `cylinder` in `traced_pistols.py` goes through `procgun_traced.revolver` instead: a frame with a window, in it a
+round (or six-sided, Nitama NeMax) cylinder with flutes, chambers, bullets and case heads. All six sixths of the cylinder
+read the same piece of the picture, so it looks the same after a sixth of a turn. That is what lets it jump back to 0
+after each shot instead of adding up turns over a clip.
+
+- The hammer goes back before a shot and falls on it. After the shot it comes back while the cylinder turns by one
+  chamber: over .22 s after a lone shot, so it can be seen, and between the shots of a burst.
+- The chrome is six ribs fixed under the lands. At rest the lands cover them (`CHROME SEEN` closed 0); the turning
+  cylinder carries its flutes over them and they shine through.
+- A revolver has no slide or frame tail. `tail` is the hump at the top of the grip's back; it goes 73 to 82 mm over the hand's origin.
+- `root` is the part of the hammer that the frame hides, down to its pin; without it a cocked hammer floats.
+- Where the picture lights one land more than the next, a `face` with a 1 or -1 mirrors half of it, or a line shows between the sixths.
 
 ## Moving slides on existing pistols
 

@@ -11,7 +11,11 @@ Blender worker (`procgun_traced.py -- OUTPUT_DIR`).
 `length` and `hand` lay the gun over the published one: metres over the 1900 pixels, and the pixel at the grip's origin.
 A slide has a window (`port`) over a barrel hood that stays, or ends at a standing `housing`; behind either lies the
 bright chamber the open slide shows. `sleeve` is where the bright part of the barrel under the slide's nose ends. `half` holds half widths in millimetres,
-measured on the published gun: slide, housing, frame, grip. `fires` is gas for a needler: a pale puff, no flash, no cases.
+measured on the published gun: slide, housing, frame, grip. `fires` is what the published gun fires, if not a flash and a spent case: `gas` is a needler's pale puff, `flash only` throws no case.
+
+A revolver has a `cylinder` (columns from, to, row of its axis, radius, sides if it is not round) in a `window` of its frame. `face` is the
+stretch of the picture its six equal sixths read (row, columns from, to; a 1 after them lets the half below that row serve both halves, a -1 the upper), `flutes` where the flutes begin and their half width; `drums` are
+round pieces of the frame on the cylinder's axis (sides, columns with radii), `slopes` the rows at which the barrel's sloped edges end, and `half` holds barrel, frame, grip.
 """
 import argparse
 import json
@@ -191,6 +195,49 @@ PISTOLS = {
         'guard': [(930, 405), (1420, 405), (1420, 640), (1330, 690), (1330, 775), (930, 712), (860, 722), (800, 765), (770, 765), (880, 690), (930, 600)],
         'grip': [(170, 465), (340, 490), (640, 560), (760, 700), (790, 765), (705, 1010), (622, 1080), (617, 1180), (560, 1196), (60, 1196), (-5, 1080), (-5, 1040), (250, 620)], 'floor': [(50, 1185), (560, 1188), (617, 1170), (645, 1200), (645, 1280), (50, 1280)], 'reach': 18,
         'knobs': [(161, 1075, 46, .0010)], 'buttons': [((695, 815), (572, 656), .0014), ((742, 872), (400, 464), .0014)]},
+    'warhawk': {
+        'item': 'sr4-ruger-super-warhawk-cd335c435c', 'part': 21, 'fires': 'flash only', 'half': (13.0, 12.6, 17.0), 'length': .3318, 'hand': (148, 756), 'tail': (195, 315), 'bore': 165, 'barrel': (76, 900, 1897), 'top': 60, 'slopes': (112, 214, 256),
+        'cylinder': (486, 806, 230, 145), 'window': [(462, 78), (816, 78), (816, 382), (484, 382), (462, 340)], 'face': (235, 500, 752, -1), 'flutes': (590, 30), 'drums': [(28, [(335, 24), (368, 62), (430, 88), (464, 118)])],
+        'housing': [(935, 50), (1872, 50), (1872, 262), (935, 262)], 'sights': [('frame', .0025, [(1690, 80), (1690, 50), (1800, -5), (1840, -5), (1862, 80)]), ('frame', .0080, [(412, 58), (412, -5), (610, -5), (610, 58)])],
+        'hammer': [(225, 75), (300, 80), (336, 112), (345, 128), (338, 170), (322, 215), (306, 266), (225, 262)], 'root': [(318, 220), (345, 190), (385, 300), (330, 300)], 'hammerPivot': (352, 292),
+        'trigger': [(440, 440), (575, 440), (560, 480), (540, 520), (545, 570), (590, 612), (565, 628), (520, 600), (495, 560), (490, 505), (455, 490)], 'pivot': (510, 440),
+        'guard': [(425, 440), (660, 446), (740, 470), (740, 680), (400, 680), (396, 560)], 'grip': [(150, 300), (215, 318), (262, 345), (310, 455), (398, 592), (340, 640), (330, 968), (0, 968), (0, 560)],
+        'knobs': [(348, 375, 26, .0010), (133, 590, 24, .0010)]},
+    'deputy': {
+        'item': 'sr4-cavalier-deputy-738a980837', 'part': 35, 'fires': 'flash only', 'half': (14.6, 12.4, 14.2), 'length': .3384, 'hand': (172, 747), 'tail': (240, 316), 'bore': 160, 'barrel': (66, 1000, 1897), 'top': 66, 'slopes': (134, 186, 252),
+        'cylinder': (588, 930, 221, 134), 'window': [(568, 80), (950, 80), (950, 357), (568, 357)], 'face': (215, 600, 912), 'flutes': (685, 28), 'drums': [(28, [(494, 12), (560, 106), (570, 112)])],
+        'housing': [(1036, 58), (1878, 58), (1878, 252), (1036, 252)], 'extras': [('ejector', .0118, [(1036, 252), (1212, 252), (1212, 370), (1036, 370)]), ('rail', .0088, [(1212, 252), (1890, 252), (1890, 310), (1212, 310)])],
+        'sights': [('frame', .0025, [(1742, 80), (1742, 45), (1840, 10), (1852, 80)]), ('frame', .0065, [(522, 74), (522, 20), (795, 20), (795, 70)])],
+        'hammer': [(340, -5), (400, -5), (430, 60), (464, 90), (470, 140), (425, 198), (400, 170), (340, 60)], 'root': [(422, 185), (466, 160), (470, 330), (410, 330)], 'hammerPivot': (440, 305),
+        'trigger': [(515, 478), (600, 470), (575, 530), (585, 585), (618, 615), (600, 630), (565, 605), (540, 565), (532, 525), (515, 510)], 'pivot': (560, 470),
+        'guard': [(440, 535), (500, 500), (540, 470), (700, 455), (800, 455), (800, 680), (470, 680)], 'grip': [(200, 305), (290, 312), (330, 380), (350, 460), (440, 530), (445, 575), (330, 640), (320, 962), (0, 962), (0, 560)],
+        'knobs': [(390, 390, 28, .0010), (422, 470, 22, .0010), (947, 388, 18, .0010), (135, 725, 26, .0010)]},
+    'asp': {
+        'item': 'sr4-colt-asp-7ec96e514a', 'part': 46, 'fires': 'flash only', 'half': (18.2, 17.4, 17.3), 'length': .2458, 'hand': (293, 1095), 'tail': (285, 500), 'bore': 195, 'barrel': (100, 1330, 1897), 'top': 38, 'slopes': (112, 0, 0), 'guardHalf': .0130,
+        'cylinder': (884, 1296, 294, 194), 'window': [(822, 98), (1322, 98), (1322, 496), (822, 496)], 'face': (276, 900, 1284), 'flutes': (1030, 48),
+        'housing': [(1322, 20), (1862, 20), (1862, 440), (1700, 500), (1500, 560), (1322, 560)], 'sights': [('frame', .0030, [(1668, 50), (1690, -5), (1780, -5), (1808, 50)]), ('frame', .0070, [(686, 90), (720, -5), (870, -5), (904, 62), (720, 78)])],
+        'hammer': [(360, 180), (430, 140), (560, 110), (615, 75), (612, 130), (570, 220), (480, 308), (395, 348), (360, 300)], 'root': [(480, 180), (560, 150), (600, 420), (520, 420)], 'hammerPivot': (562, 405), 'hammerBack': 22,
+        'trigger': [(800, 580), (1005, 580), (990, 610), (950, 680), (955, 760), (985, 820), (1032, 862), (1010, 874), (940, 852), (880, 802), (845, 757), (800, 742)], 'pivot': (860, 590),
+        'guard': [(735, 600), (830, 555), (1160, 555), (1240, 620), (1330, 650), (1330, 950), (700, 950), (735, 800)], 'grip': [(270, 485), (450, 478), (515, 515), (535, 580), (500, 680), (488, 790), (520, 845), (635, 908), (640, 960), (600, 1443), (0, 1443), (0, 900), (270, 640)],
+        'knobs': [(562, 407, 56, .0010), (766, 597, 34, .0010), (1370, 565, 34, .0010), (293, 958, 54, .0010), (180, 1250, 54, .0010)]},
+    'multi6': {
+        'item': 'sr4-taurus-multi-6-63d3060422', 'part': 47, 'fires': 'flash only', 'half': (14.6, 13.4, 17.0), 'length': .2779, 'hand': (299, 1003), 'tail': (270, 475), 'bore': 185, 'barrel': (86, 1260, 1897), 'top': 68, 'slopes': (130, 240, 290),
+        'cylinder': (806, 1226, 333, 206), 'window': [(772, 116), (1246, 116), (1246, 546), (772, 546)], 'face': (342, 832, 1216, 1), 'flutes': (902, 44), 'drums': [(28, [(712, 62), (742, 104), (774, 140)])],
+        'housing': [(1246, 60), (1866, 60), (1866, 290), (1482, 290), (1482, 256), (1246, 256)], 'extras': [('lug', .0136, [(1246, 256), (1482, 256), (1486, 480), (1246, 480)]), ('under', .0092, [(1482, 290), (1868, 290), (1868, 390), (1482, 400)])],
+        'sights': [('frame', .0030, [(1698, 80), (1745, 32), (1828, 32), (1856, 80)]), ('frame', .0090, [(526, 104), (548, -5), (662, -5), (692, 74), (622, 78), (590, 105)])],
+        'hammer': [(265, 105), (400, 130), (474, 118), (488, 170), (480, 215), (462, 260), (385, 365), (265, 365)], 'root': [(440, 290), (478, 215), (540, 350), (480, 380)], 'hammerPivot': (500, 330),
+        'trigger': [(780, 595), (960, 590), (925, 660), (935, 740), (975, 800), (1012, 825), (1000, 847), (960, 840), (890, 782), (850, 702), (840, 667), (780, 652)], 'pivot': (880, 590),
+        'guard': [(728, 690), (775, 605), (850, 572), (1120, 572), (1215, 630), (1215, 950), (720, 950), (735, 800)], 'grip': [(255, 440), (470, 438), (535, 478), (595, 575), (652, 750), (728, 755), (740, 830), (620, 900), (600, 1389), (0, 1389), (0, 900), (255, 650)],
+        'knobs': [(585, 308, 62, .0012), (640, 570, 28, .0010)]},
+    'nemax': {
+        'item': 'sr4-nitama-nemax-8e6bcf1fc8', 'part': 59, 'fires': 'flash only', 'half': (17.0, 14.4, 15.0), 'length': .3493, 'hand': (195, 769), 'tail': (165, 350), 'bore': 175, 'barrel': (72, 900, 1897), 'top': 52, 'slopes': (112, 0, 0),
+        'cylinder': (494, 810, 232, 163, 6), 'window': [(492, 66), (930, 66), (930, 398), (492, 398)], 'face': (213, 494, 808), 'flutes': (578, 25), 'drums': [(6, [(816, 160), (822, 163), (918, 163), (928, 158)])],
+        'housing': [(930, 46), (1866, 46), (1866, 270), (930, 270)], 'extras': [('rear', .0180, [(300, 178), (440, 60), (492, 60), (492, 392), (470, 395), (295, 300)]), ('module', .0190, [(943, 395), (1325, 395), (1325, 600), (943, 600)]), ('nose', .0146, [(1728, 285), (1870, 285), (1870, 425), (1728, 425)]), ('lower', .0112, [(930, 270), (1870, 270), (1870, 445), (930, 445)])],
+        'sights': [('frame', .0030, [(1742, 60), (1765, 12), (1862, 12), (1862, 60)]), ('frame', .0090, [(438, 66), (455, 30), (480, -5), (680, -5), (692, 74), (492, 74)])],
+        'hammer': [(280, -5), (345, -5), (432, 108), (405, 165), (372, 200), (325, 180), (325, 100)], 'root': [(345, 170), (402, 165), (410, 285), (345, 285)], 'hammerPivot': (376, 262),
+        'trigger': [(585, 500), (725, 495), (690, 545), (685, 600), (707, 645), (690, 662), (650, 637), (615, 592), (600, 542), (585, 527)], 'pivot': (650, 490),
+        'guard': [(512, 515), (560, 490), (860, 490), (905, 540), (905, 700), (490, 700), (500, 650)], 'grip': [(150, 345), (250, 380), (252, 510), (330, 575), (412, 615), (420, 700), (420, 1062), (0, 1062), (0, 620), (150, 470)],
+        'knobs': [(333, 440, 34, .0010), (450, 560, 24, .0010), (1018, 483, 34, .0010), (183, 705, 36, .0010), (143, 918, 36, .0010), (867, 444, 16, .0010)]},
     'crusader': {
         'item': 'sr4-ares-crusader-1b337dec14', 'part': 31, 'half': (17.6, 0, 16.4, 16.0), 'length': .3212, 'hand': (333, 846), 'bore': 164, 'barrel': (48, 900, 1880), 'ring': (83, 1612, 1897), 'top': 94,
         'slide': [(92, 180), (92, 80), (1600, 80), (1600, 233), (418, 236), (372, 179)], 'port': [(545, 130), (872, 130), (885, 145), (885, 202), (872, 214), (545, 214), (532, 200), (532, 145)], 'sleeve': 1596,
@@ -256,9 +303,11 @@ def trace(name, mask):
     """The picture's outline (a yes/no array 1900 across) cut along the gun's areas."""
     from PIL import Image, ImageDraw
     from scipy import ndimage
-    d = PISTOLS[name]; high, wide = mask.shape
+    d = PISTOLS[name]; high, wide = mask.shape; d = d if 'floor' in d else {**d, 'floor': []}
     def region(points):
-        im = Image.new('1', (wide, high)); ImageDraw.Draw(im).polygon([tuple(p) for p in points], fill=1); return np.asarray(im)
+        im = Image.new('1', (wide, high))
+        if points: ImageDraw.Draw(im).polygon([tuple(p) for p in points], fill=1)
+        return np.asarray(im)
     rows, columns = np.mgrid[:high, :wide]; radius, _, tip = d['barrel']; free = mask.copy(); taken = {}
     def take(key, points, area=None):
         nonlocal free
@@ -267,7 +316,8 @@ def trace(name, mask):
     trigger = region(d['trigger']); take('trigger', None, trigger & (rows >= first)); muzzle = max(p[0] for key in ('slide', 'housing') for p in d.get(key, []) if p[0] < 1900)
     if 'hammer' in d: take('hammer', d['hammer'])
     for i, (part, half, points) in enumerate(d['sights']): take(f'sight {i}', points)
-    take('slide', d['slide'])
+    if 'window' in d: take('window', d['window'])      # the revolver's cylinder and the gaps at its ends
+    if 'slide' in d: take('slide', d['slide'])
     if 'housing' in d: take('housing', d['housing'])
     take('barrel', None, (np.abs(rows - d['bore']) < max(radius, d.get('ring', (0,))[0]) + 8) & (columns >= muzzle - 2))
     if 'port' not in d and 'housing' not in d: take('open barrel', None, (np.abs(rows - d['bore']) < radius + 4) & (columns > d['gap'][0]))
@@ -277,18 +327,20 @@ def trace(name, mask):
     front = np.where(taken['grip'].any(1), wide - taken['grip'][:, ::-1].argmax(1), 0)[:, None]; near = scraps & below & (columns < front + 45)      # what lies further off is the guard's rim
     taken['grip'] |= near; taken['guard'] |= scraps & ~near; taken['body'] = free & ~scraps
     held = np.zeros_like(mask)
-    for key in ('slide', 'trigger', 'hammer', 'barrel', 'open barrel', 'housing'):
+    for key in ('slide', 'trigger', 'hammer', 'barrel', 'open barrel', 'housing', 'window'):
         if key in taken: held |= taken[key]
     grown = {key: ndimage.binary_dilation(area, iterations=d.get('reach', 7)) & mask & ~held if key in ('guard', 'body', 'floor') else area for key, area in taken.items()}      # plates of the frame reach into each other
+    if 'root' in d: grown['hammer'] = taken['hammer'] | (region(d['root']) & mask & ~taken.get('window', False))      # the part the frame hides at rest
+    if 'tail' in d: first = np.flatnonzero(taken['grip'].any(1))[0]; grown['tang'] = taken['grip'] & (rows < first + 70)      # the grip's top, too short for a row of its own
     grown['trigger'] = trigger & mask; grown['grip'] = taken['grip'] | (region(d['grip']) & taken['floor'])
     for i, (part, _, points) in enumerate(d['sights']): grown[f'sight {i}'] = ndimage.binary_dilation(taken[f'sight {i}'], np.ones((13, 1))) & mask & (rows <= d['top'] + 14)
     if 'port' in d:      # the hood under the window: a little larger than it, and lower than the slide's top by its wall
         grown['hood'] = ndimage.binary_dilation(region(d['port']), iterations=10) & taken['slide'] & (rows > d['top'] + WALL / (d['length'] / 1900))
     on = lambda x, y: next((key for key, area in taken.items() if area[int(y), int(x)]), 'body')
     d = {**d, 'knobs': [(*k, on(*k[:2])) for k in d.get('knobs', [])], 'buttons': [(*b, on(sum(b[0]) / 2, sum(b[1]) / 2)) for b in d.get('buttons', [])]}
-    out = {'name': name, 'stroke': STROKE, 'wall': WALL, **{k: v for k, v in d.items() if k not in ('slide', 'housing', 'guard', 'grip', 'floor', 'trigger', 'hammer')}, 'high': high, 'grip': spans(grown['grip']), 'plates': {}}
+    out = {'name': name, 'stroke': STROKE, 'wall': WALL, **{k: v for k, v in d.items() if k not in ('slide', 'housing', 'guard', 'grip', 'floor', 'trigger', 'hammer', 'root')}, 'high': high, 'grip': spans(grown['grip']), 'plates': {}}
     for key, area in grown.items():
-        if key in ('grip', 'barrel', 'open barrel') or not area.any(): continue
+        if key in ('grip', 'barrel', 'open barrel', 'window') or not area.any(): continue
         found = dict(zip(('outer', 'holes'), outline(area)))
         if key == 'guard': found['outer'] = [max(found['outer'], key=lambda p: signed(np.array(p)))]      # not the picture's rim left round the trigger
         out['plates'][key] = found
@@ -298,8 +350,9 @@ def trace(name, mask):
 def seat(d, mask):
     """How high (m) the frame's tail lies over the hand's origin: its underside 12 mm behind the notch at the top of the
     grip's back. The thumb web of the Human male's hand reaches .087 there, the female's .064, and both hold a gun at the
-    same place."""
+    same place. A revolver has no tail: the web lies under the hump at the top of its grip's back, the picture's `tail`."""
     from scipy import ndimage
+    if 'tail' in d: return (d['hand'][1] - d['tail'][1]) * d['length'] / 1900
     k = d['length'] / 1900; first = int(max(y for _, y in d['slide'])) - 40; last = int(max(y for _, y in d['grip'])); back = ndimage.gaussian_filter1d(np.array([mask[row].argmax() for row in range(first, last)], float), 6)
     notch = int(back[:int(len(back) * .6)].argmax()); x = int(back[notch]); columns = range(max(1, x - int(.014 / k)), max(2, x - int(.010 / k))); under = [np.flatnonzero(mask[:first + notch, c]) for c in columns]
     return float(np.median([(d['hand'][1] - rows[-1]) * k for rows in under if len(rows)]))

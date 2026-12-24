@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "d20efad5c75f8166c06c32a24767b7694dfe2f78afdcdb50b2697adff003198f",
-    "docs/items/approved-weapon-waves-release-validation.json": "99edcb9b81fbc867bac10c53b8029d3d9aafac26f3bc887ccec6b1ad1e54451e",
+    "docs/items/approved-weapons-v1.json": "f03b2a3c2280c6104352c998b826d95ededc936cc989d0396525fe8f1d89fbcf",
+    "docs/items/approved-weapon-waves-release-validation.json": "1ba6ff7f7a87acef22e617657d7db788e635ffb61a68f6f8c80631741504624a",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -5141,6 +5141,7 @@
         "iwbwsl_t_011.tga",
         "srcd335c43_021.tga",
         "srcd335c43_1.uti",
+        "srn_chrome.tga",
         "wbwsl_b_021.mdl",
         "wbwsl_m_011.mdl",
         "wbwsl_t_011.mdl"
@@ -7844,6 +7845,7 @@
         "iwbwsl_t_011.tga",
         "sr738a9808_035.tga",
         "sr738a9808_5.uti",
+        "srn_chrome.tga",
         "wbwsl_b_035.mdl",
         "wbwsl_m_011.mdl",
         "wbwsl_t_011.mdl"
@@ -8384,6 +8386,7 @@
         "iwbwsl_t_011.tga",
         "sr7ec96e51_046.tga",
         "sr7ec96e51_6.uti",
+        "srn_chrome.tga",
         "wbwsl_b_046.mdl",
         "wbwsl_m_011.mdl",
         "wbwsl_t_011.mdl"
@@ -8472,6 +8475,7 @@
         "iwbwsl_t_011.tga",
         "sr63d30604_047.tga",
         "sr63d30604_7.uti",
+        "srn_chrome.tga",
         "wbwsl_b_047.mdl",
         "wbwsl_m_011.mdl",
         "wbwsl_t_011.mdl"
@@ -8924,6 +8928,7 @@
         "iwbwsl_t_011.tga",
         "sr8e6bcf1f_059.tga",
         "sr8e6bcf1f_9.uti",
+        "srn_chrome.tga",
         "wbwsl_b_059.mdl",
         "wbwsl_m_011.mdl",
         "wbwsl_t_011.mdl"
@@ -9303,7 +9308,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 8236,
-      "sha256": "857597c40c5907065d6afbd6b67aa1cbc2345ffbafbdd619a871a7b3245edfc3",
+      "sha256": "172e74c439163eacf646908ddfa3e4c93bcaa814facfd7ccd9161058b29c1302",
       "pack": "srn_weapon",
       "item": "sr4-ruger-super-warhawk-cd335c435c",
       "publicationSha256Match": true,
@@ -9435,7 +9440,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 8236,
-      "sha256": "17dd40c6d93815ab3d5fd1bc6193cd8bdd0a7229c1077df724aab2811fb14603",
+      "sha256": "200d7ba748234a428009fe6dbefec65097fc02668874008d864c595fae8e9e3b",
       "pack": "srn_weapon",
       "item": "sr4-cavalier-deputy-738a980837",
       "publicationSha256Match": true,
@@ -9543,7 +9548,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 8236,
-      "sha256": "3459670df8e03b6af7ecd98111afe682f2cdb7bf3dcb6bdf9049131a6933d10e",
+      "sha256": "d0c0e7669c9afac42c6e9356405771972d24a7f6dcd9438c05f3f8e1e5429b7e",
       "pack": "srn_weapon",
       "item": "sr4-colt-asp-7ec96e514a",
       "publicationSha256Match": true,
@@ -9555,7 +9560,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 8236,
-      "sha256": "52d823f6ea38faf1cddb1549410ea4136a4bfd10eca6cebd75565542df034be9",
+      "sha256": "084c1898a8f0e6b0f68d50d14182375343bd7df058d4c2841b861229ced54472",
       "pack": "srn_weapon",
       "item": "sr4-taurus-multi-6-63d3060422",
       "publicationSha256Match": true,
@@ -9639,7 +9644,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 8236,
-      "sha256": "72a2e2f52f0304a7368857816eecad4aeecb4b966ba59d1173bdac2a4876fd53",
+      "sha256": "5acfb0f07344af82060a24c46b36ec9e7e3beb51def75a89922ec42b684d0d57",
       "pack": "srn_weapon",
       "item": "sr4-nitama-nemax-8e6bcf1fc8",
       "publicationSha256Match": true,
@@ -14005,7 +14010,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 12582956,
-      "sha256": "33f337d68ddce3a58efee2ebb69293d6cfa91c7f6b8bdf310cb94ac491fe3ba1",
+      "sha256": "b000de2094873d6b6ad125e6565a0bef0003c6c2973244deff5c8aba5e934751",
       "pack": "srn_weapon",
       "item": "sr4-taurus-multi-6-63d3060422",
       "publicationSha256Match": true,
@@ -14380,7 +14385,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 12582956,
-      "sha256": "7e30cc300cd52a6bf486d45cdb0b8a44f341808140a853b57a1b414e7dd18b3d",
+      "sha256": "b9aa1db0d1b8d71688af5f5a56ae69ad711b5f994b6bd5a11090fa40787139b8",
       "pack": "srn_weapon",
       "item": "sr4-cavalier-deputy-738a980837",
       "publicationSha256Match": true,
@@ -14601,7 +14606,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 12582956,
-      "sha256": "122bbc94c00575c9fc48376099e3efc03c18a1222085f72efda2e857d94935c8",
+      "sha256": "5623137d627f6520f8f5faf7983d7f81a7cfbbfe22c0038a9e8fd07e1284f251",
       "pack": "srn_weapon",
       "item": "sr4-colt-asp-7ec96e514a",
       "publicationSha256Match": true,
@@ -15149,7 +15154,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 12582956,
-      "sha256": "00cea3df7751d3afb85f790322a91cb3fdde37e099d03d287a4c56a6f3e16141",
+      "sha256": "434e74c94369db5338307931d2de0a1fbd4cde116c9992cb80dae3918260d039",
       "pack": "srn_weapon",
       "item": "sr4-nitama-nemax-8e6bcf1fc8",
       "publicationSha256Match": true,
@@ -16625,7 +16630,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 12582956,
-      "sha256": "3ce38de169b2d1af715ed8d4805e71f80f2f24817ee39c0b66ecd337c9278db3",
+      "sha256": "e4969cd31eb983b29caf45902130b5a0be307a5314615ceea0b4f34f12ecaea3",
       "pack": "srn_weapon",
       "item": "sr4-ruger-super-warhawk-cd335c435c",
       "publicationSha256Match": true,
@@ -18130,14 +18135,15 @@
       "resRef": "wbwsl_b_021",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1363312,
-      "sha256": "9711f29c7304d035d9295c08a9bd64f51dc9cc8f23e52a7688f9108bab003ccb",
+      "bytes": 1129472,
+      "sha256": "05e6b3508e647bd7a3b5fa884fc4930bd4cf302935075695196453e4a0d946af",
       "pack": "srn_weapon",
       "item": "sr4-ruger-super-warhawk-cd335c435c",
       "publicationSha256Match": true,
       "sourceArchive": "srcd335c43h.hak",
       "textureRefs": [
-        "srcd335c43_021"
+        "srcd335c43_021",
+        "srn_chrome"
       ],
       "invisiblePart": false
     },
@@ -18317,14 +18323,15 @@
       "resRef": "wbwsl_b_035",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1402844,
-      "sha256": "c960b9eac0c3bd79332a47b0b590b6fd113788ab76c4dd7f1a89b239d8e68ed9",
+      "bytes": 1168016,
+      "sha256": "f3942ba26009c265f5a4431779b8baed973ee60377f1dfb0f8ad45d1b5b76a83",
       "pack": "srn_weapon",
       "item": "sr4-cavalier-deputy-738a980837",
       "publicationSha256Match": true,
       "sourceArchive": "sr738a9808h.hak",
       "textureRefs": [
-        "sr738a9808_035"
+        "sr738a9808_035",
+        "srn_chrome"
       ],
       "invisiblePart": false
     },
@@ -18473,14 +18480,15 @@
       "resRef": "wbwsl_b_046",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1311036,
-      "sha256": "78f0f4291ac022ca20e3ca2a54c1bfcaa814b067fa88c0fc9a876fd0f306dc8b",
+      "bytes": 1216616,
+      "sha256": "6a340bcbbf0978eafdfd7460b58d965db0f21150cb8549bfdd52393fc181271b",
       "pack": "srn_weapon",
       "item": "sr4-colt-asp-7ec96e514a",
       "publicationSha256Match": true,
       "sourceArchive": "sr7ec96e51h.hak",
       "textureRefs": [
-        "sr7ec96e51_046"
+        "sr7ec96e51_046",
+        "srn_chrome"
       ],
       "invisiblePart": false
     },
@@ -18489,14 +18497,15 @@
       "resRef": "wbwsl_b_047",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1332636,
-      "sha256": "0a4fcb23bd40da70dccaa6135073e4cf91caf5fc1ad5c98a653ba5c5476170ee",
+      "bytes": 1193616,
+      "sha256": "d6aada788dd120361f79cc6c38fd198e2236195b81162b4a38e81a60e2495513",
       "pack": "srn_weapon",
       "item": "sr4-taurus-multi-6-63d3060422",
       "publicationSha256Match": true,
       "sourceArchive": "sr63d30604h.hak",
       "textureRefs": [
-        "sr63d30604_047"
+        "sr63d30604_047",
+        "srn_chrome"
       ],
       "invisiblePart": false
     },
@@ -18611,14 +18620,15 @@
       "resRef": "wbwsl_b_059",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1319004,
-      "sha256": "a0359092cc8782d2c31ec990d1c424cd5f35c7d5748e385fc5da68e877f9f067",
+      "bytes": 1232196,
+      "sha256": "a355c7e79a3506b3d122a1cfd76abacd399bd82296106cc596914c49bd3d2e65",
       "pack": "srn_weapon",
       "item": "sr4-nitama-nemax-8e6bcf1fc8",
       "publicationSha256Match": true,
       "sourceArchive": "sr8e6bcf1fh.hak",
       "textureRefs": [
-        "sr8e6bcf1f_059"
+        "sr8e6bcf1f_059",
+        "srn_chrome"
       ],
       "invisiblePart": false
     },
@@ -22262,7 +22272,8 @@
         "Hammerli 620S with a chrome chamber, 2026-12-23. Asked for with \"Add chrome accents inside the chamber that become exposed during firing or something along those lines to make it more apparent at game distance too\"; after the film of a trial beside the published gun, asked \"Should I give the published Hammerli the chrome chamber too, or use it only on the recreated guns?\": \"yes, give the Hammerli the chrome chamber too\"",
         "Ten published pistols recreated in code (Ares Viper Slivergun, Ares Light Fire 70, Beretta 101T, Colt Government 2066, Colt Manhunter, Fichetti Executive Action, HK Urban Fighter, Savalette Guardian, Steyr TMP, Streetline Special) and the Hammerli 620S with the redrawn chrome, 2026-12-23, after the film of all eleven: \"approve the look, replace all eleven in srn_weapon\"",
         "Nine more published pistols recreated in code (Ares Predator IV, Fichetti Security 600, Browning Ultra-Power, Ruger Thunderbolt, FN 5-7C, Seco LD-120, Fichetti Tiffani Needler, Morrissey Elan, Ares Crusader) and the first eleven, of which nine now sit higher in the hand (all but the Beretta 101T and the Savalette Guardian, which already sat right and stay as published), 2026-12-23: \"approve the look, replace all twenty in srn_weapon\"",
-        "Fichetti Tiffani Needler recreated in code, with the gas puff of the published one back and no cases, 2026-12-24, after the film of it firing: \"approve the look, replace the Needler and push to PR 310\""
+        "Fichetti Tiffani Needler recreated in code, with the gas puff of the published one back and no cases, 2026-12-24, after the film of it firing: \"approve the look, replace the Needler and push to PR 310\"",
+        "Five published revolvers recreated in code with a turning cylinder and a working hammer (Ruger Super Warhawk, Cavalier Deputy, Colt Asp, Taurus Multi-6, Nitama NeMax), 2026-12-24, after the film of them firing. Asked whether they approve the look of these five and whether the published ones in srn_weapon should be replaced with them, the user answered: \"Approve and replace\""
       ]
     },
     "productionDeploymentPerformed": false,

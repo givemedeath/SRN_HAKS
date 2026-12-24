@@ -19,7 +19,7 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 947,
-      "sha256": "dee7853d56224a0cad474836bdae34606e4f39ba7ff56907ed00f81ad146ad7d",
+      "sha256": "abb570973360d0bf1e12fde20a0673adfdc46bd999d9f323800a5d467a0a46cd",
       "exactPayload": true
     },
     {
@@ -802,6 +802,22 @@
       "date": "2026-12-24",
       "items": [
         "sr4-fichetti-tiffani-needler-9558738af0"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-ruger-super-warhawk-cd335c435c",
+        "sr4-cavalier-deputy-738a980837",
+        "sr4-colt-asp-7ec96e514a",
+        "sr4-taurus-multi-6-63d3060422",
+        "sr4-nitama-nemax-8e6bcf1fc8"
       ],
       "payloadsByteIdenticalToNativePackages": true,
       "rebuiltArchivesPayloadExact": true,

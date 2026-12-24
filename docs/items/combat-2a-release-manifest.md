@@ -137,7 +137,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwsl_b_017.tga` | sr4-yamaha-pulsar-4ec98e3ab9 | 8236 | `737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783` |  | yes |
 | `srn_weapon/iwbwsl_b_018.tga` | sr4-hk-mp-5-tx-ade01f2396 | 8236 | `737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783` |  | yes |
 | `srn_weapon/iwbwsl_b_019.tga` | sr4-colt-manhunter-c3eaecaa8e | 8236 | `737393c43e5100e502950245539b908aa90203b0e123a9a21745aa2f7a6ff783` |  | yes |
-| `srn_weapon/iwbwsl_b_021.tga` | sr4-ruger-super-warhawk-cd335c435c | 8236 | `857597c40c5907065d6afbd6b67aa1cbc2345ffbafbdd619a871a7b3245edfc3` |  | yes |
+| `srn_weapon/iwbwsl_b_021.tga` | sr4-ruger-super-warhawk-cd335c435c | 8236 | `172e74c439163eacf646908ddfa3e4c93bcaa814facfd7ccd9161058b29c1302` |  | yes |
 | `srn_weapon/iwbwsl_b_022.tga` | sr4-streetline-special-69890a170c | 8236 | `79f35a9355cacfc21a2c1de39e66052ddafb301e69a93d7e0b58b80dee58e444` |  | yes |
 | `srn_weapon/iwbwsl_b_023.tga` | sr4-defiance-ex-shocker-8ba6673d51 | 8236 | `8815f558f53bae67d07327f67346a2ab4b9d29c70527802ad20a968a70be49ef` |  | yes |
 | `srn_weapon/iwbwsl_b_025.tga` | sr4-ares-viper-slivergun-2e8f57ae67 | 8236 | `02cf5c6dc3b10c12c24364fef053b7354f97c36bda29048dd7245a488d331626` |  | yes |
@@ -148,7 +148,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwsl_b_031.tga` | sr4-ares-crusader-1b337dec14 | 8236 | `c8685803ab26129a9843319fa9f03c19648530bc64ab6d429365e1bf5bfcf630` |  | yes |
 | `srn_weapon/iwbwsl_b_032.tga` | sr4-colt-government-2066-6ced0ebb54 | 8236 | `022e152199341b9ec424ee3047e1cf8d005d5cbc1e2b2016ee1fc1dc00065871` |  | yes |
 | `srn_weapon/iwbwsl_b_033.tga` | sr4-remington-roomsweeper-36dd607045 | 8236 | `18e7e9dd3369a33092c3f3ab7a91547256d96e18902f291118dcf07ee9475dec` |  | yes |
-| `srn_weapon/iwbwsl_b_035.tga` | sr4-cavalier-deputy-738a980837 | 8236 | `17dd40c6d93815ab3d5fd1bc6193cd8bdd0a7229c1077df724aab2811fb14603` |  | yes |
+| `srn_weapon/iwbwsl_b_035.tga` | sr4-cavalier-deputy-738a980837 | 8236 | `200d7ba748234a428009fe6dbefec65097fc02668874008d864c595fae8e9e3b` |  | yes |
 | `srn_weapon/iwbwsl_b_036.tga` | sr4-walther-palm-pistol-f4b100c8c1 | 8236 | `dcd478d63600d5d3e9e40bdfbec75d8b6a19cd06c929f764dd79ab29f75770f4` |  | yes |
 | `srn_weapon/iwbwsl_b_037.tga` | sr4-browning-ultra-power-95d4d723da | 8236 | `d25873d0f6afe655b2d5c95ddbae7de13dc429eba285b681e4da4945092d2662` |  | yes |
 | `srn_weapon/iwbwsl_b_038.tga` | sr4-hk-urban-fighter-e224caf1ac | 8236 | `e0849f11920d8dae0fb0d0317c9ee06a2e8062785603f6e205fc03fcd768cdcb` |  | yes |
@@ -157,15 +157,15 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwsl_b_042.tga` | sr4-fichetti-executive-action-493692114e | 8236 | `381e643d2f3a67285c6da3c11a7e62424f2e05e5113145a7e853fc5bafdbb223` |  | yes |
 | `srn_weapon/iwbwsl_b_043.tga` | sr4-beretta-101t-58731cc4fa | 8236 | `6e502a3160096fa8e276fb7389abb0ff50adaf98eeef0ab9b8539c7a89a9dac9` |  | yes |
 | `srn_weapon/iwbwsl_b_045.tga` | sr4-ruger-thunderbolt-4cea7d2590 | 8236 | `afa1b1bc66da10d914d024d24da357e432a64509fefb268b90a0e57ed5c2cb88` |  | yes |
-| `srn_weapon/iwbwsl_b_046.tga` | sr4-colt-asp-7ec96e514a | 8236 | `3459670df8e03b6af7ecd98111afe682f2cdb7bf3dcb6bdf9049131a6933d10e` |  | yes |
-| `srn_weapon/iwbwsl_b_047.tga` | sr4-taurus-multi-6-63d3060422 | 8236 | `52d823f6ea38faf1cddb1549410ea4136a4bfd10eca6cebd75565542df034be9` |  | yes |
+| `srn_weapon/iwbwsl_b_046.tga` | sr4-colt-asp-7ec96e514a | 8236 | `d0c0e7669c9afac42c6e9356405771972d24a7f6dcd9438c05f3f8e1e5429b7e` |  | yes |
+| `srn_weapon/iwbwsl_b_047.tga` | sr4-taurus-multi-6-63d3060422 | 8236 | `084c1898a8f0e6b0f68d50d14182375343bd7df058d4c2841b861229ced54472` |  | yes |
 | `srn_weapon/iwbwsl_b_048.tga` | sr4-savalette-guardian-96ea03454f | 8236 | `2569e26658a76422f3a737f5bcba6303b3bbecca027ec597c0008b9993150712` |  | yes |
 | `srn_weapon/iwbwsl_b_049.tga` | sr4-fn-5-7c-e6e100e574 | 8236 | `a522b585f77406acca4e34b20e6c6f05b7d23f907924230255a4ff9f14a5f78c` |  | yes |
 | `srn_weapon/iwbwsl_b_051.tga` | colt-l36-pistol | 8236 | `afe99a8cfe0c54efbc9aa1647495c5be07117388baedd7fbcceaa14c151fb445` |  | yes |
 | `srn_weapon/iwbwsl_b_052.tga` | colt-l36-pistol | 8236 | `435b6cdb86ccddaefa78ded748ea3f1aac9dece922f1f08fe44d06db6aaf9203` |  | yes |
 | `srn_weapon/iwbwsl_b_053.tga` | sr4-hammerli-620s-bc108e405c | 8236 | `6b94b8efa47102fa7f9a0f2b117f456d74ca96d3f1edc37f1551202f28e7cb57` |  | yes |
 | `srn_weapon/iwbwsl_b_054.tga` | sr4-ares-light-fire-70-3aa24bdc54 | 8236 | `ff806019bcd11d81bb43d0f3e3daf7461a87a10de9f9cd10c986483b0ed30261` |  | yes |
-| `srn_weapon/iwbwsl_b_059.tga` | sr4-nitama-nemax-8e6bcf1fc8 | 8236 | `72a2e2f52f0304a7368857816eecad4aeecb4b966ba59d1173bdac2a4876fd53` |  | yes |
+| `srn_weapon/iwbwsl_b_059.tga` | sr4-nitama-nemax-8e6bcf1fc8 | 8236 | `5acfb0f07344af82060a24c46b36ec9e7e3beb51def75a89922ec42b684d0d57` |  | yes |
 | `srn_weapon/iwbwsl_b_064.tga` | sr4-raecor-sting-b11b14524b | 8236 | `70f0f798037abc08d927d84053a2eb16e71a356c01302a8bbf60523f30c586a0` |  | yes |
 | `srn_weapon/iwbwsl_b_065.tga` | sr4-ares-predator-iv-3ab64906ed | 8236 | `899208029dc0e62418ba6e4c15a494d1e6b34924a58eedc50f9589215f8efe8f` |  | yes |
 | `srn_weapon/iwbwsl_b_074.tga` | sr4-seco-ld-120-bd40833e54 | 8236 | `79bde40b71b29ca16e0fe8c5c6a64b6dc5ca53c3d37a1cbb6b5e94240978f651` |  | yes |
@@ -523,7 +523,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr4ec98e3a_7.uti` | sr4-yamaha-pulsar-4ec98e3ab9 | 743 | `241c44674e6d84161cbc6e48554992c02d9ebaebcda07056521428c604fe8408` |  | yes |
 | `srn_weapon/sr58731cc4_043.tga` | sr4-beretta-101t-58731cc4fa | 12582956 | `c63420ef9e564367a4855ae6e4a8fe7d0f7bf74849e7de6959ec8429598f102c` |  | yes |
 | `srn_weapon/sr58731cc4_3.uti` | sr4-beretta-101t-58731cc4fa | 742 | `dd2e98a2d4191b201f45d764dd84b36a6b25f864c9ae70f6ac9fbd0f52c09282` |  | yes |
-| `srn_weapon/sr63d30604_047.tga` | sr4-taurus-multi-6-63d3060422 | 12582956 | `33f337d68ddce3a58efee2ebb69293d6cfa91c7f6b8bdf310cb94ac491fe3ba1` |  | yes |
+| `srn_weapon/sr63d30604_047.tga` | sr4-taurus-multi-6-63d3060422 | 12582956 | `b000de2094873d6b6ad125e6565a0bef0003c6c2973244deff5c8aba5e934751` |  | yes |
 | `srn_weapon/sr63d30604_7.uti` | sr4-taurus-multi-6-63d3060422 | 744 | `a55e991af1d122fe1d83a29a34e45219e5af6b69b9383b0d79826aceeffa0309` |  | yes |
 | `srn_weapon/sr65882fcd_018.dds` | sr4-defiance-t-250-65882fcd83 | 5592560 | `e1a181e9b0bc6197cb4045d1802d6edb5a86b33318ee7629524b4a21f73176c0` |  | **NO** |
 | `srn_weapon/sr65882fcd_018.mtr` | sr4-defiance-t-250-65882fcd83 | 162 | `9194f876168a5da7cafc7333477f0eec117f21041fc25290fe63bc6ef9ef2b75` |  | **NO** |
@@ -553,7 +553,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr6ced0ebb_2.uti` | sr4-colt-government-2066-6ced0ebb54 | 750 | `9029ddd77d91905335cf8291916b80971a3c430c5f0a3899eb0e7d1fdc3ee63e` |  | yes |
 | `srn_weapon/sr712dfc78_039.tga` | sr4-yamaha-sakura-fubuki-712dfc7818 | 12582956 | `23e2a596b3a2a214b441dff18afc954db24c7bd3b2f28e4717809ae2128d1324` |  | yes |
 | `srn_weapon/sr712dfc78_9.uti` | sr4-yamaha-sakura-fubuki-712dfc7818 | 750 | `3ca13e63b7069ad17dfc6dd92a3a6e1c26b90815be1070eb591afd77a4a1aad6` |  | yes |
-| `srn_weapon/sr738a9808_035.tga` | sr4-cavalier-deputy-738a980837 | 12582956 | `7e30cc300cd52a6bf486d45cdb0b8a44f341808140a853b57a1b414e7dd18b3d` |  | yes |
+| `srn_weapon/sr738a9808_035.tga` | sr4-cavalier-deputy-738a980837 | 12582956 | `b9aa1db0d1b8d71688af5f5a56ae69ad711b5f994b6bd5a11090fa40787139b8` |  | yes |
 | `srn_weapon/sr738a9808_5.uti` | sr4-cavalier-deputy-738a980837 | 745 | `5eaba09d0b90d9b82999b0bfe7b36feb148ddd40d3f2f9bc2ad75d4bc643317a` |  | yes |
 | `srn_weapon/sr76c47acf.uti` | sr4-shuriken-d066df7e74 | 734 | `f07d4d917cd09d08ee5d6992d263012cd275664d3f2324c05b1e30fffa6dfb0b` |  | yes |
 | `srn_weapon/sr76c47acf_05.dds` | sr4-shuriken-d066df7e74 | 2796236 | `991692bee1fa214b3df4546a4ada367572b5a35aeac72f5666cff79916c857a0` |  | yes |
@@ -571,7 +571,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr7cdc7982.uti` | sr4-knife-4951b06237 | 731 | `57f05ccc743d2723d93655fa1dd3188a1c8d9b3bcf3c55ce18eb624a355d5110` |  | yes |
 | `srn_weapon/sr7cdc7982_17.dds` | sr4-knife-4951b06237 | 2796236 | `42d82228a1e7c0e61b45c6596fb329313bfd1f8b923b51066abae772ca9cd671` |  | yes |
 | `srn_weapon/sr7cdc7982_17.tga` | sr4-knife-4951b06237 | 12582956 | `2bee886ef223aff40388a400b9ad694a724ab4ba96d408666ebbe3478d791125` |  | yes |
-| `srn_weapon/sr7ec96e51_046.tga` | sr4-colt-asp-7ec96e514a | 12582956 | `122bbc94c00575c9fc48376099e3efc03c18a1222085f72efda2e857d94935c8` |  | yes |
+| `srn_weapon/sr7ec96e51_046.tga` | sr4-colt-asp-7ec96e514a | 12582956 | `5623137d627f6520f8f5faf7983d7f81a7cfbbfe22c0038a9e8fd07e1284f251` |  | yes |
 | `srn_weapon/sr7ec96e51_6.uti` | sr4-colt-asp-7ec96e514a | 738 | `f3a773026bb41d541be64a5c8763a1a1882c67892d3381cfcdabfaaaa435c2c2` |  | yes |
 | `srn_weapon/sr7eed1f39_029.tga` | sr4-fn-har-7eed1f3941 | 12582956 | `5249e4e184612586c85e34c80afb48a97b820650e78ab9a96a22fc8d2da9669c` |  | yes |
 | `srn_weapon/sr7eed1f39_9.uti` | sr4-fn-har-7eed1f3941 | 736 | `b475ea5fdda1fc48cfd27c36ddb56bb7ebd93e2e684815fa1395410fec3cb653` |  | yes |
@@ -615,7 +615,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr8be642a3_16.tga` | sr4-victorinox-memory-blade-92083024bb | 12582956 | `3269bfb0661352d90b4d2000b2c12d4896f1e671d7b0682305bfb05571096359` |  | yes |
 | `srn_weapon/sr8ce70b3a_037.tga` | sr4-enfield-as-7-8ce70b3acc | 12582956 | `78582e78d599b910acee73a66568a26e9ad817a11a6aaf73b8c65e204d459eef` |  | yes |
 | `srn_weapon/sr8ce70b3a_7.uti` | sr4-enfield-as-7-8ce70b3acc | 742 | `07b9aaa976158bbb1e423435dd87430d4ee6c48cc927a5317a947d9499e31fa3` |  | yes |
-| `srn_weapon/sr8e6bcf1f_059.tga` | sr4-nitama-nemax-8e6bcf1fc8 | 12582956 | `00cea3df7751d3afb85f790322a91cb3fdde37e099d03d287a4c56a6f3e16141` |  | yes |
+| `srn_weapon/sr8e6bcf1f_059.tga` | sr4-nitama-nemax-8e6bcf1fc8 | 12582956 | `434e74c94369db5338307931d2de0a1fbd4cde116c9992cb80dae3918260d039` |  | yes |
 | `srn_weapon/sr8e6bcf1f_9.uti` | sr4-nitama-nemax-8e6bcf1fc8 | 742 | `a0ece8d7a86a3d977ca83a8117b744773a47d7672928842cb66e2981a2e80c82` |  | yes |
 | `srn_weapon/sr92491904_026.tga` | sr4-ceska-black-scorpion-9249190447 | 12582956 | `197c07b581842ff1d8ca2040d81cf4fa748346db45a1864067960db4de83f8e9` |  | yes |
 | `srn_weapon/sr92491904_6.uti` | sr4-ceska-black-scorpion-9249190447 | 750 | `958f812c43a6ca8e876ecc4d31ff50af49cbdc2207ee12c0b486497d0249f8f2` |  | yes |
@@ -733,7 +733,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/src4eb1bc3_7.uti` | sr4-hk-227x-c4eb1bc311 | 737 | `8bba3ab53653612ea717927aadd03dc91f460636c052a44516475f3e2127290c` |  | yes |
 | `srn_weapon/src819d9bd_027.tga` | sr4-sa-retiarius-net-gun-normal-c819d9bd25 | 12582956 | `b4171efa9cb0879782b11a70d80888b41e7cd978e07bb0f3abddafeeea388a11` |  | yes |
 | `srn_weapon/src819d9bd_7.uti` | sr4-sa-retiarius-net-gun-normal-c819d9bd25 | 742 | `ff3f1e350fbeefa0a7896f0517705c6053a6e85f32a812fb3333c0f90a8c7dbb` |  | yes |
-| `srn_weapon/srcd335c43_021.tga` | sr4-ruger-super-warhawk-cd335c435c | 12582956 | `3ce38de169b2d1af715ed8d4805e71f80f2f24817ee39c0b66ecd337c9278db3` |  | yes |
+| `srn_weapon/srcd335c43_021.tga` | sr4-ruger-super-warhawk-cd335c435c | 12582956 | `e4969cd31eb983b29caf45902130b5a0be307a5314615ceea0b4f34f12ecaea3` |  | yes |
 | `srn_weapon/srcd335c43_1.uti` | sr4-ruger-super-warhawk-cd335c435c | 749 | `742c1187a98d1f870103192182c39c09f03e120e966d0d3282ca6fe01224eb30` |  | yes |
 | `srn_weapon/srd1aaa8cd.uti` | sr4-extendable-baton-aa91d3d2e3 | 742 | `2bf4a7a50af7e6823a32c242ad14ed051c6e00aeeb6ee1485f1b0d3b34fe16e7` |  | yes |
 | `srn_weapon/srd1aaa8cd_17.dds` | sr4-extendable-baton-aa91d3d2e3 | 699192 | `111ced975f75f75f25a467b22dbba826a46a6250af2b459db9396bcf5a7d4acb` |  | **NO** |
@@ -851,7 +851,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_017.mdl` | sr4-yamaha-pulsar-4ec98e3ab9 | 1588 | `914223d859d7b19f8c778561a568c9bcf80f6b247d05889691be373bf9f55711` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_018.mdl` | sr4-hk-mp-5-tx-ade01f2396 | 1588 | `901504476e72ee3fb5a19077007cff6519166a76f042eb2e68f45eb32d0d8a80` | (invisible part) | yes |
 | `srn_weapon/wbwsl_b_019.mdl` | sr4-colt-manhunter-c3eaecaa8e | 1588 | `2f9df60f5914f3c5cb41906395a54781d9963a5be94708fdcc4dcbd421edec99` | (invisible part) | yes |
-| `srn_weapon/wbwsl_b_021.mdl` | sr4-ruger-super-warhawk-cd335c435c | 1363312 | `9711f29c7304d035d9295c08a9bd64f51dc9cc8f23e52a7688f9108bab003ccb` | srcd335c43_021 | yes |
+| `srn_weapon/wbwsl_b_021.mdl` | sr4-ruger-super-warhawk-cd335c435c | 1129472 | `05e6b3508e647bd7a3b5fa884fc4930bd4cf302935075695196453e4a0d946af` | srcd335c43_021, srn_chrome | yes |
 | `srn_weapon/wbwsl_b_022.mdl` | sr4-streetline-special-69890a170c | 963664 | `6a59fb557c42d61dc0c860a5be175f841385e30270807a8dd012abb71aa40521` | sr69890a17_022, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_023.mdl` | sr4-defiance-ex-shocker-8ba6673d51 | 1260336 | `b75ff99787c1fbf54ce49f44753d323bec787779fc8499af7123fd0839cb8317` | sr8ba6673d_023 | yes |
 | `srn_weapon/wbwsl_b_025.mdl` | sr4-ares-viper-slivergun-2e8f57ae67 | 961386 | `6d5e7cf02c4a62784905cd4104bd0c522d6b392ca098ec9ba0253192a24956bb` | sr2e8f57ae_025, srn_chrome, srn_shell_pst | yes |
@@ -862,7 +862,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_031.mdl` | sr4-ares-crusader-1b337dec14 | 1191900 | `f41c573979e381ade333b86fc7ec049702206c4592ba0f3eb3ab99ab84654756` | sr1b337dec_031, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_032.mdl` | sr4-colt-government-2066-6ced0ebb54 | 1013424 | `8b52e44c50e17447096bf5f8a2e4702265bdcac4b0ca0c81dcad54cea0f4b34b` | sr6ced0ebb_032, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_033.mdl` | sr4-remington-roomsweeper-36dd607045 | 1339852 | `a63fb4c1f14f2dbd4ddb6ce5ac10fd84ff92c45fc5a3a96ad979914fb5eea2ee` | sr36dd6070_033, srnfx_casing | yes |
-| `srn_weapon/wbwsl_b_035.mdl` | sr4-cavalier-deputy-738a980837 | 1402844 | `c960b9eac0c3bd79332a47b0b590b6fd113788ab76c4dd7f1a89b239d8e68ed9` | sr738a9808_035 | yes |
+| `srn_weapon/wbwsl_b_035.mdl` | sr4-cavalier-deputy-738a980837 | 1168016 | `f3942ba26009c265f5a4431779b8baed973ee60377f1dfb0f8ad45d1b5b76a83` | sr738a9808_035, srn_chrome | yes |
 | `srn_weapon/wbwsl_b_036.mdl` | sr4-walther-palm-pistol-f4b100c8c1 | 1504796 | `06bf398bc368fedafbc43a839ed3e48096ebbc34d57bbda41e9a8b75105e1b46` | srf4b100c8_036 | yes |
 | `srn_weapon/wbwsl_b_037.mdl` | sr4-browning-ultra-power-95d4d723da | 1212554 | `dafce80bdd03877b54048db1336984fac70508aa1f73964682059a08384c8062` | sr95d4d723_037, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_038.mdl` | sr4-hk-urban-fighter-e224caf1ac | 1062258 | `5b24069404d3b9817e5868f7aa09a332955739fa60ff16c650d415d9952846f4` | sre224caf1_038, srn_chrome, srn_shell_pst | yes |
@@ -871,15 +871,15 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_042.mdl` | sr4-fichetti-executive-action-493692114e | 1206698 | `f5dc991dc2f4afe7bcc3736482d5383c5165b750b161800cab60faa3281027f9` | sr49369211_042, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_043.mdl` | sr4-beretta-101t-58731cc4fa | 1140764 | `2e45c102d19de2add88e492fae80d2b89df1b41a2c2e9306a1a2bfce4188cf9c` | sr58731cc4_043, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_045.mdl` | sr4-ruger-thunderbolt-4cea7d2590 | 1224456 | `64aedafc808d25ac7a971e832f3df32b42e57aee0857018fd3748720567e8316` | sr4cea7d25_045, srn_chrome, srn_shell_pst | yes |
-| `srn_weapon/wbwsl_b_046.mdl` | sr4-colt-asp-7ec96e514a | 1311036 | `78f0f4291ac022ca20e3ca2a54c1bfcaa814b067fa88c0fc9a876fd0f306dc8b` | sr7ec96e51_046 | yes |
-| `srn_weapon/wbwsl_b_047.mdl` | sr4-taurus-multi-6-63d3060422 | 1332636 | `0a4fcb23bd40da70dccaa6135073e4cf91caf5fc1ad5c98a653ba5c5476170ee` | sr63d30604_047 | yes |
+| `srn_weapon/wbwsl_b_046.mdl` | sr4-colt-asp-7ec96e514a | 1216616 | `6a340bcbbf0978eafdfd7460b58d965db0f21150cb8549bfdd52393fc181271b` | sr7ec96e51_046, srn_chrome | yes |
+| `srn_weapon/wbwsl_b_047.mdl` | sr4-taurus-multi-6-63d3060422 | 1193616 | `d6aada788dd120361f79cc6c38fd198e2236195b81162b4a38e81a60e2495513` | sr63d30604_047, srn_chrome | yes |
 | `srn_weapon/wbwsl_b_048.mdl` | sr4-savalette-guardian-96ea03454f | 1097100 | `38e2fabf320e6e6f51f91ea6e5eb5aa4616add124bbb68de3f7ad04dcc5cea90` | sr96ea0345_048, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_049.mdl` | sr4-fn-5-7c-e6e100e574 | 1214694 | `8bf38d33fc83df5ed82a5acfb80122d091bcac1acfe7f49ece174bcbba3ed77a` | sre6e100e5_049, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_051.mdl` | colt-l36-pistol | 1308028 | `359152ff28dbd122ee54a8519d6d9b933249c9695726be36c5cb6980234be49f` | sr_cl36_051, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_052.mdl` | colt-l36-pistol | 1308028 | `1b67e772f74658220a8af4ce81b6e59286eb7a7a4444165c40a40654166b4f3e` | sr_cl36_052, srnfx_casing | yes |
 | `srn_weapon/wbwsl_b_053.mdl` | sr4-hammerli-620s-bc108e405c | 1035224 | `d2571ba95fcc1debde6b5180266a4c142f992691feaa1de5eaf4dd856766376d` | srbc108e40_053, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_054.mdl` | sr4-ares-light-fire-70-3aa24bdc54 | 1133524 | `aeea9ba012f7f71bbbba785c09a50ce95358c625d9375d7856109e2bb13e318b` | sr3aa24bdc_054, srn_chrome, srn_shell_pst | yes |
-| `srn_weapon/wbwsl_b_059.mdl` | sr4-nitama-nemax-8e6bcf1fc8 | 1319004 | `a0359092cc8782d2c31ec990d1c424cd5f35c7d5748e385fc5da68e877f9f067` | sr8e6bcf1f_059 | yes |
+| `srn_weapon/wbwsl_b_059.mdl` | sr4-nitama-nemax-8e6bcf1fc8 | 1232196 | `a355c7e79a3506b3d122a1cfd76abacd399bd82296106cc596914c49bd3d2e65` | sr8e6bcf1f_059, srn_chrome | yes |
 | `srn_weapon/wbwsl_b_064.mdl` | sr4-raecor-sting-b11b14524b | 1351356 | `f7145f93b505bc68601433ba71cdbbce07880b3d4621c8fab5c7c7465447765c` | srb11b1452_064 | yes |
 | `srn_weapon/wbwsl_b_065.mdl` | sr4-ares-predator-iv-3ab64906ed | 1100620 | `152ee350f15dc294f325c48e3f6a89720ce9630a8c27935c7c82166d9b8b55b5` | sr3ab64906_065, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_074.mdl` | sr4-seco-ld-120-bd40833e54 | 1046008 | `6b10187c478e03aa36cfe52d6cf8488da09cd6bf3804f21676baa090d72b59f2` | srbd40833e_074, srn_chrome, srn_shell_pst | yes |
