@@ -10,7 +10,7 @@ from tools.itemkit import procgun
 from tools.itemkit import traced_pistols as T
 
 REPO = Path(__file__).resolve().parents[2]
-SLIDES = {gun: d for gun, d in T.PISTOLS.items() if 'slide' in d}; WHEELS = {gun: d for gun, d in T.PISTOLS.items() if 'cylinder' in d}; STILL = {gun: d for gun, d in T.PISTOLS.items() if 'areas' in d}
+ALL = T.PISTOLS | T.CATALOG; SLIDES = {gun: d for gun, d in ALL.items() if 'slide' in d}; WHEELS = {gun: d for gun, d in ALL.items() if 'cylinder' in d}; STILL = {gun: d for gun, d in ALL.items() if 'areas' in d}
 
 
 def inside(points, x, y):
@@ -44,14 +44,22 @@ class Guns(unittest.TestCase):
             self.assertEqual(items[d['item']]['blueprints'], [procgun.names(d['item'], d['part'])['blueprint']], gun)
             self.assertTrue((REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), gun)
 
+    def test_a_catalogue_gun_is_unpublished_under_a_free_part_number(self):
+        items = {i['id'] for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}; self.assertFalse({*T.CATALOG} & {*T.PISTOLS, *T.LONG})
+        parts = [d['part'] for d in ALL.values()]; self.assertEqual(len(parts), len(set(parts)))
+        for gun, d in T.CATALOG.items():
+            self.assertNotIn(d['item'], items, f'{gun} is published: its entry belongs in PISTOLS'); self.assertFalse((REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), gun)
+            rows = sorted(y for _, y in d['grip']); row = (d['hand'][1] + rows[0]) / 2; cross = [xa + (xb - xa) * (row - ya) / (yb - ya) for (xa, ya), (xb, yb) in zip(d['grip'], d['grip'][1:] + d['grip'][:1]) if (ya > row) != (yb > row)]
+            self.assertTrue(.050 < (max(cross) - min(cross)) * d['length'] / 1900 < .090, f'{gun}: the grip is not as deep as a published one')      # those are 54 to 90 mm
+
     def test_the_moving_parts_fit_in_each_other(self):
-        self.assertEqual(sorted([*SLIDES, *WHEELS, *STILL]), sorted(T.PISTOLS), 'one kind each')
+        self.assertEqual(sorted([*SLIDES, *WHEELS, *STILL]), sorted(ALL), 'one kind each')
         for gun, d in SLIDES.items():
             k = d['length'] / 1900; slide, housing, body, grip = d['half']; travel = d.get('stroke', T.STROKE) / k; xs = [x for x, _ in d['slide']]
             self.assertGreater(slide, body, gun); self.assertTrue(12 <= grip <= 18, gun); self.assertEqual(bool(housing), 'housing' in d, gun)
             self.assertTrue(('port' in d) != ('gap' in d), gun); behind = min(x for x, _ in d['port']) if 'port' in d else d['gap'][0]
             self.assertGreater(behind - travel, min(xs), f'{gun}: the bright chamber would stick out of the closed slide')
-            self.assertTrue(.20 < d['length'] < .40 and .03 <= travel * k <= .04, gun)
+            stock = any(key == 'stock' for key, *_ in d.get('extras', [])); self.assertTrue(.18 < d['length'] < (.45 if stock else .40) and .03 <= travel * k <= .04, gun)
 
     def test_the_chamber_floor_stays_above_the_trigger(self):
         for gun, d in SLIDES.items():
@@ -102,6 +110,12 @@ class Guns(unittest.TestCase):
         gun = {'length': .19, 'slide': [(20, 100), (900, 200)], 'grip': [(120, 300), (400, 900)], 'hand': (250, 700)}; area = np.zeros((1000, 1900), bool)      # .1 mm a pixel
         area[100:300, 20:1500] = True; area[300:900, 240:500] = True; self.assertAlmostEqual(T.seat(gun, area), (700 - 299) * 1e-4, delta=.0002)
         self.assertAlmostEqual(T.seat({**gun, 'hand': (250, 800)}, area), (800 - 299) * 1e-4, delta=.0002, msg='a lower origin lifts the gun in the hand')
+
+    def test_the_seat_of_a_short_tail_or_behind_a_stock_is_the_tails_too(self):
+        gun = {'length': .19, 'slide': [(60, 100), (900, 200)], 'grip': [(120, 300), (400, 900)], 'hand': (250, 700)}; area = np.zeros((1000, 1900), bool); area[100:300, 60:1500] = True; area[300:900, 100:500] = True      # a tail of 4 mm
+        self.assertAlmostEqual(T.seat(gun, area), (700 - 299) * 1e-4, delta=.0002); far = {**gun, 'slide': [(560, 100), (1400, 200)], 'grip': [(620, 300), (900, 900)], 'hand': (750, 700)}
+        area = np.zeros((1000, 1900), bool); area[100:300, 520:1800] = True; area[300:900, 740:1000] = True; stock = [(0, 90), (520, 90), (520, 600), (0, 600)]; area[100:600, 0:520] = True
+        self.assertAlmostEqual(T.seat({**far, 'extras': [('stock', .011, stock)]}, area), (700 - 299) * 1e-4, delta=.0002)
 
     def test_a_knob_on_a_sight_and_a_named_slide_piece_belong_to_the_slide(self):
         area = np.ones((1338, 1900), bool); area[530:690, 820:1000] = False      # the trigger's opening

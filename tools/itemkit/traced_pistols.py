@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 
 from . import procgun
+from .traced_catalog import CATALOG
 from .traced_long import LONG
 
 STROKE, WALL = .036, .0020                                                   # metres the slides travel, as the approved Hammerli's; the slides' wall
@@ -334,7 +335,7 @@ PISTOLS = {
         'trigger': [(720, 380), (855, 368), (812, 450), (828, 548), (780, 548), (735, 480)], 'pivot': (780, 375), 'guard': [(690, 360), (850, 340), (1100, 335), (1062, 420), (980, 562), (920, 588), (690, 588)],
         'grip': [(335, 322), (700, 322), (690, 430), (700, 560), (570, 590), (575, 690), (560, 842), (420, 847), (150, 725), (170, 700), (390, 480), (400, 390)], 'knobs': [(607, 392, 42, .0012), (88, 828, 58, .0030), (842, 860, 36, .0010), (1477, 860, 36, .0010)]},
 }
-GUNS = {**PISTOLS, **LONG}
+GUNS = {**PISTOLS, **CATALOG, **LONG}
 
 
 def loops(area):
@@ -501,8 +502,11 @@ def seat(d, mask):
     from scipy import ndimage
     if 'tail' in d:
         turn = np.radians(d.get('pitch', 0)); behind, over = d['hand'][0] - d['tail'][0], d['hand'][1] - d['tail'][1]; return float(over * np.cos(turn) + behind * np.sin(turn)) * d['length'] / 1900      # muzzle-down lifts the tail
+    for key, _, points in d.get('extras', []):
+        if key == 'stock': mask = mask & ~drawn(points, mask.shape)      # it lies behind the grip and is not its back
     k = d['length'] / 1900; first = int(max(y for _, y in d['slide'])) - 40; last = int(max(y for _, y in d['grip'])); back = ndimage.gaussian_filter1d(np.array([mask[row].argmax() for row in range(first, last)], float), 6)
     notch = int(back[:int(len(back) * .6)].argmax()); x = int(back[notch]); columns = range(max(1, x - int(.014 / k)), max(2, x - int(.010 / k))); under = [np.flatnonzero(mask[:first + notch, c]) for c in columns]
+    if not any(len(rows) for rows in under): x = int(np.flatnonzero(mask[first:first + notch].any(0))[0]); under = [np.flatnonzero(mask[:first + notch, c]) for c in range(x + 4, x + 24)]      # a tail shorter than that: its end
     return float(np.median([(d['hand'][1] - rows[-1]) * k for rows in under if len(rows)]))
 
 

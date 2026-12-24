@@ -2899,6 +2899,7 @@
       "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
     "tools/itemkit/test_long_guns.py": [
+      "docs/items/approved-weapons-v1.json",
       "tools/itemkit/__init__.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
@@ -3111,9 +3112,11 @@
       "tools/headkit/common.py",
       "tools/headkit/textures.py"
     ],
+    "tools/itemkit/traced_catalog.py": [],
     "tools/itemkit/traced_long.py": [],
     "tools/itemkit/traced_pistols.py": [
       "tools/itemkit/procgun.py",
+      "tools/itemkit/traced_catalog.py",
       "tools/itemkit/traced_long.py"
     ],
     "tools/itemkit/transfer.py": [
@@ -7480,6 +7483,9 @@
     ],
     "tools/itemkit/test_jointed.py": [
       "srn_body",
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_long_guns.py": [
       "srn_weapon"
     ],
     "tools/itemkit/test_native_stack.py": [
