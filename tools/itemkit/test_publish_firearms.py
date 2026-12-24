@@ -151,6 +151,14 @@ class ReplacementTests(unittest.TestCase):
         self.assertEqual(old['replaced'], {n: P.sha(self.OLD[n]) for n in ('iwbwsl_b_076.tga', 'srgun_076.dds', 'srgun_076.tga', 'wbwsl_b_076.mdl')})
         self.assertEqual((old['sourceArchiveSha256'], record['sources']['srgunh.hak']), ('old archive', 'new archive'))
 
+    def test_the_old_pictures_material_and_maps_leave_with_it(self):
+        pack = self.repo/P.WEAPONS; shared = 'texture4 both_n\n'; pack.joinpath('srgun_076.mtr').write_text('texture0 srgun_076\ntexture1 srgun_076_n\ntexture2 null\n' + shared); pack.joinpath('else.mtr').write_text(shared)
+        for name in ('srgun_076_n.dds', 'both_n.dds'): pack.joinpath(name).write_bytes(name.encode())
+        gun = self.gun(); maps = P.picture_maps(self.repo, gun); self.assertEqual(sorted(maps), ['srgun_076.dds', 'srgun_076.mtr', 'srgun_076_n.dds'], 'a map another material reads stays')
+        self.plan(gun, replace=True); record = P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-23', {'pistol': maps})
+        self.assertEqual(record['items'][0]['replacements'][0]['replaced']['srgun_076_n.dds'], P.sha(b'srgun_076_n.dds'))
+        with mock.patch.object(P, 'survey', lambda *_: self.gun()): self.assertLessEqual(set(maps), set(P.publish(self.repo, [('pistol', 'run')], ['yes'], 'Seen.', None, dry_run=True, replace=True)['replaces']['removed']['pistol']))
+
     def test_a_published_gun_is_replaced_only_when_asked_and_only_whole(self):
         with self.assertRaisesRegex(P.PublishError, 'Already in srn_weapon'): self.plan(self.gun())
         other = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, 76), ('ModelPart2', 0, 11), ('ModelPart3', 0, 11)])
