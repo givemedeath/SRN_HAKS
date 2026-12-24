@@ -12,7 +12,19 @@ from tools.tailorkit import coat_baseline as baseline
 
 class CoatBaselineTest(unittest.TestCase):
     def test_reference_matrix(self):
-        lock = baseline.read(baseline.LOCK)
+        for version, path in baseline.LOCKS.items():
+            with self.subTest(version):
+                self.matrix(baseline.read(path))
+
+    def test_the_current_reference_is_of_the_designs_as_they_are_and_v1_is_kept(self):
+        from tools.tailorkit import design
+        current = baseline.read(baseline.LOCKS['v2'])
+        self.assertEqual(current['designs'], {name: design.digest(design.load(name)) for name in baseline.OUTFITS.values()})
+        self.assertEqual(set(current['builds']), set(baseline.JOBS))
+        self.assertEqual(baseline.LOCK, baseline.LOCKS['v1'])  # what `coat_production` pins by hash
+        self.assertNotEqual(baseline.read(baseline.LOCK)['resources'], current['resources'])
+
+    def matrix(self, lock):
         self.assertEqual(lock['blender']['version'], '5.2.1 LTS')
         self.assertEqual(set(lock['resources']), {'pmh0', 'pfh0', 'pmg0'})
         self.assertEqual(len(lock['inputs']), 8)

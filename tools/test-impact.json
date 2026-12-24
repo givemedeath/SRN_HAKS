@@ -6241,6 +6241,7 @@
     ],
     "tools/tailorkit/coat_baseline.py": [
       "docs/tailorkit/coat-baseline-v1.json",
+      "docs/tailorkit/coat-baseline-v2.json",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/tailor.py"
@@ -6401,7 +6402,8 @@
     ],
     "tools/tailorkit/test_coat_baseline.py": [
       "tools/tailorkit/__init__.py",
-      "tools/tailorkit/coat_baseline.py"
+      "tools/tailorkit/coat_baseline.py",
+      "tools/tailorkit/design.py"
     ],
     "tools/tailorkit/test_design.py": [
       "tools/armorkit/__init__.py",
@@ -6483,11 +6485,24 @@
       "tools/tailorkit/design.py",
       "tools/tailorkit/tailor.py"
     ],
+    "tools/tailorkit/test_unpublish.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/outfits/office.parts.json",
+      "tools/tailorkit/unpublish.py"
+    ],
     "tools/tailorkit/trim.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/unpublish.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/tailorkit/register.py"
     ],
     "tools/tailorkit/utility.py": [
       "tools/armorkit/__init__.py",
@@ -7675,6 +7690,9 @@
     "tools/tailorkit/test_jacket.py": [
       "srn_body"
     ],
+    "tools/tailorkit/test_unpublish.py": [
+      "srn_office"
+    ],
     "tools/test_combat_release_manifest.py": [
       "srn_2da",
       "srn_body",
@@ -8368,6 +8386,7 @@
     "tools/tailorkit/test_seated.py",
     "tools/tailorkit/test_shirt.py",
     "tools/tailorkit/test_uniform.py",
+    "tools/tailorkit/test_unpublish.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",
