@@ -30,6 +30,7 @@ from .traced_long import LONG
 STROKE, WALL = .036, .0020                                                   # metres the slides travel, as the approved Hammerli's; the slides' wall
 LEVEL = 14.                                                    # degrees: the rake at which the rifle, shotgun and SMG clips hold a long gun level (combat_clip_pilot.weapon_marks of the AK-98: 13.97)
 SUPPORT, HOLD = (-.22, .084), .014                              # m: the underside the left palm was solved against (the same marks between front and rear, the clearance of 15 mm added), and how far a gun may miss it
+PUMP_HOLD = (-.345, .077), .048                                   # m: the same for the pump guns' own fire_sg, solved on the Remington's and the Defiance's fore-ends, and how far the hand pulls it. The published fire_sg still stands on the AK-98: it reaches -.30 and pulls .12, into their receivers
 SEAT = .073, .082                                               # m: seat() of every gun, about halfway between the two Human hands' thumb webs (user, 2026-12-23: "are they sitting too low in the male hands?")
 PISTOLS = {
     'slivergun': {
@@ -495,7 +496,7 @@ def trace(name, mask):
 
 def palm(d):
     """Where the left hand of the rifle clips holds a long gun, in the picture's pixels: the fore-end's underside belongs there."""
-    k = d['length'] / 1900; rake = procgun.RAKE - np.radians(d['pitch']); z, y = SUPPORT; ahead, over = -(z - procgun.ORIGIN[2]), y - procgun.ORIGIN[1]
+    k = d['length'] / 1900; rake = procgun.RAKE - np.radians(d['pitch']); z, y = PUMP_HOLD[0] if 'pumpStroke' in d else SUPPORT; ahead, over = -(z - procgun.ORIGIN[2]), y - procgun.ORIGIN[1]
     return d['hand'][0] + (np.cos(rake) * ahead + np.sin(rake) * over) / k, d['hand'][1] - (np.cos(rake) * over - np.sin(rake) * ahead) / k
 
 

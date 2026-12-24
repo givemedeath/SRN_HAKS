@@ -152,6 +152,14 @@ class Hold(unittest.TestCase):
         area[100:round(row) + 20, :] = True; self.assertAlmostEqual(T.hold(gun, area), .010, delta=.0006, msg='the palm lies in the fore-end')
 
 
+    def test_a_pumps_fore_end_lies_under_the_palm_and_has_room_behind_it(self):
+        pumps = {gun: d for gun, d in T.LONG.items() if 'pumpStroke' in d}; self.assertTrue(pumps); self.assertEqual({d['clips'] for d in pumps.values()}, {'fire_sg'})
+        for gun, d in pumps.items():
+            k = d['length'] / 1900; self.assertEqual(d['pumpStroke'], T.PUMP_HOLD[1], gun); areas = {key: (part, [x for x, _ in points]) for key, part, _, points, *_ in d['areas']}; self.assertEqual({key for key, (part, _) in areas.items() if part == 'pump'}, {'pump', 'pump bar'}, gun)
+            left, right = min(areas['pump'][1]), max(areas['pump'][1]); column, _ = T.palm(d); self.assertTrue(left + .02 / k < column < right - .02 / k, f'{gun}: the palm at column {column:.0f} is not on the fore-end, {left} to {right}')
+            receiver = min(x for _, row, rings, *_ in d['tubes'] for x, _ in rings if x > 950) + 6; self.assertGreater(left - d['pumpStroke'] / k, receiver - 6, f'{gun}: the fore-end would go into the receiver'); self.assertLess(min(areas['pump bar'][1]), receiver + 6, f'{gun}: the bar ends in the open')
+
+
 class Fixture(unittest.TestCase):
     def test_the_shooter_has_bolts_and_plays_the_clip_on_the_crossbows_shot(self):
         self.assertIn('nw_wambo001', fixture.ENTER); self.assertIn('INVENTORY_SLOT_BOLTS', fixture.ENTER); self.assertIn('Map(a,"xbowshot",clip)', fixture.ENTER); self.assertIn('Map(a,"xbowrdy",', fixture.ENTER)
