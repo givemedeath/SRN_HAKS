@@ -4036,6 +4036,40 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     return round(float(lift.max()), 4)
 
 
+ROUNDED = (0.015, 2.0, 0.001)  # a Fit body's tucked shirt over its dress belt (`rounded_in`): metres over the waist's joint from
+# where it curves in, how late in that run it does (the power), and how far inside the strap's back it reaches
+# the belt; the first grows with a wider waist as `TAIL` does (`TUCKED_ROUND`)
+
+
+def rounded_in(chest, trousers, bones, belt_top, rounded=ROUNDED):
+    """`chest` (a shirt drawn up to its dress belt, `belted`, changed in place) curved in over the belt all round, so it
+    comes out from behind the strap and not in front of it: how far in it went, in metres at the most. `belted` holds the
+    cloth out to the waist's envelope down to the belt; on a Fit body, whose shirt had curved in there of itself, that
+    stood it 3 to 14 mm in front of the buckle's top, and leaning at ease it hung over half the buckle, torn through by its corner (the Fit
+    Human and Dwarf males, client, 2026-12-24). The contract reads the shirt 5 mm over the joint, near where the curve
+    starts; what little it takes there is held out again after. Not on a Large body: its belly may hang over (user, 2026-12-22)."""
+    over, late, behind = rounded
+    v, f, role = np.array(chest['v'], float), np.asarray(chest['f'], int), np.asarray(chest['role'])
+    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    heights = np.linspace(belt_top - STRAP[0], belt_top, 5)
+    wall = _profile(trousers, centre, heights, 72)
+    round_it = np.arange(72) * 2 * np.pi / 72
+    size = max(1.0, float(wall(round_it, np.full(72, belt_top)).max()) / TUCKED_ROUND)
+    start = float(seams.plane(bones, 'waist')[0][2]) + over * size
+    rel = v[:, :2] - centre[:2]
+    radius, turn = np.hypot(*rel.T), np.arctan2(rel[:, 0], rel[:, 1]) % (2 * np.pi)
+    strap = np.max([wall(turn, np.full(len(v), z)) for z in heights], axis=0) + STRAP_OFF - behind  # as the belt is laid round them (`utility.made`)
+    cloth = np.zeros(len(v), bool)
+    cloth[f[role == ROLES.index('shell')]] = True
+    cloth = np.isin(mesh_ops.weld_ids(v, split.WELD), mesh_ops.weld_ids(v, split.WELD)[cloth])  # every copy of each point
+    cloth &= (v[:, 2] > belt_top) & (v[:, 2] < start)
+    share = np.clip((start - v[:, 2]) / (start - belt_top - BELTED[0]), 0.0, 1.0) ** late
+    drawn = np.where(cloth, np.maximum(radius - strap, 0.0) * share, 0.0)
+    v[:, :2] -= rel * (drawn / np.maximum(radius, 1e-9))[:, None]
+    chest['v'] = v
+    return round(float(drawn.max()), 4)
+
+
 def laid_open(v, f, cloth, centre, waist, rounds=30):
     """`v` with the creases over the belt that fold so far a face of the `cloth` (flags of faces) looks inward laid open:
     the game does not draw such a face, and the trousers would show through it (0.0007 m2 of them on the Large Troll male,
@@ -4514,6 +4548,8 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                  np.asarray(seams.envelope(contract, 'waist', body, TIER)))
         if notes['belted']:
             notes['let in'] = let_in(parts['pelvis'], bones, float(np.asarray(bones['belt_g'], float)[2, 3]) - DRESS_DROP + STRAP[0] / 2)
+        if body.endswith('0'):  # a Fit body's: a Large one's belly may hang over the belt
+            notes['rounded in'] = rounded_in(parts['chest'], legs_worn, bones, float(np.asarray(bones['belt_g'], float)[2, 3]) - DRESS_DROP + STRAP[0] / 2)
         notes['held after the belt'] = held_to_contract(parts, bones, body, contract, joints=('waist',))
     marks = {**landmarks(bones), **({'glow': designed['glow']} if designed.get('glow') else {}), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
              'trousers': garments['trousers'], 'feet': garments['feet'], 'hands': garments['hands']}
@@ -4644,6 +4680,9 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         notes['poked'] = waist.poked(cloth, np.asarray(parts['chest']['role']) == ROLES.index('dome'), *hips)
         notes['waist edge'] = waist.edge(cloth, np.asarray(parts['chest']['role']) == ROLES.index('shell'), bones, *hips[3:])
         failures += [f'{names["chest"]}: {reason}' for reason in waist.failures(notes['bared'], notes['poked'], notes['waist edge'])]
+        if body.endswith('0') and 'buckle' in belt_marks:
+            notes['buckle covered'] = waist.buckled(cloth, belt_marks['buckle'], hips[-1])
+            failures += [f'{names["chest"]}: {reason}' for reason in waist.covered(notes['buckle covered'])]
     skins = ((names['belt'],) if 'belt' in names else ()) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from tools.armorkit import robe

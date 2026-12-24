@@ -231,6 +231,13 @@ commit, result, limits); tests and gates in the kit; README updated. Raw measure
 3. **Order with draft PR 288** (26 Human outfits). It changes `tailor.py` too and already conflicts with `main`.
    Recommended: land this first, since its new shirts use the same yoke; PR 288 then merges `main` and rebuilds its drafts.
 
+## Found in the republished outfits
+
+* The Fit office worker's buckle stood half behind his shirt, its corner torn through (Human and Dwarf males, client,
+  2026-12-24; user: "fix the belt buckle on the Fit bodies"). `belted` held the shirt out to the waist's envelope all the
+  way down to the belt; before, a Fit body's shirt curved in over it. `rounded_in` curves it in again on the Fit bodies,
+  and `waist.buckled` refuses a shirt before the buckle. The Large bodies are unchanged: there the belly may hang over.
+
 ## Ready to use
 
 Ignored, in this worktree:

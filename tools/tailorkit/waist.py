@@ -28,6 +28,11 @@ UNDRAWN = 0.00005  # square metres of them in one view: the hole seen in the cli
 INSIDE = np.array([[4, 1, 1], [1, 4, 1], [1, 1, 4], [1, 3, 3], [3, 1, 3], [3, 3, 1], [2, 2, 2]]) / np.array([[6], [6], [6], [7], [7], [7], [6]])  # points of a face that are read
 OVERTURNED = 0.00015  # square metres of them: the Large Troll male's shirt read 0.0007 before its creases were laid open, creases that did not show under 0.0001
 
+EASE = (7.0, 9.0)  # degrees forward the chest leans, and turns, standing at ease (the males' `pause1`)
+CLEAR = 0.003  # metres behind its buckle's face a Fit wearer's shirt stays, standing straight
+COVERED = {'straight': 0.02, 'at ease': 0.40}  # share of the buckle the shirt may stand before, `CLEAR` counted standing straight. At ease the
+# Human male's read 0.33 and the Troll's 0.73 to 0.80 with the buckle torn through the shirt (client, 2026-12-24), a Troll's own belly up to 0.35
+
 
 def moves():
     """The rotations the chest is read in, by name."""
@@ -197,6 +202,31 @@ def edge(chest, cloth, bones, belt_top, joint):
     turned, area = overturned(vertices, faces, cloth, centre, joint)
     return {'under': round(max(float(belt_top - height.min()), 0.0), 5), 'overturned': round(float(area[turned].sum()), 7),
             'undrawn': round(undrawn(vertices, faces, cloth, centre, joint)[1], 7)}
+
+
+def buckled(chest, buckle, joint):
+    """The share of a dress belt's `buckle` (its frame, corner and size, `utility.made`'s mark) that has the `chest`
+    ((vertices, faces)) before it, seen straight from the front: standing straight, what comes nearer than `CLEAR` behind its face, and leaning and turned at
+    ease (`EASE`) about the waist's `joint`."""
+    frame, corner, size = buckle
+    axes = np.stack([frame['right'], -np.asarray(frame['up'], float), frame['out']], axis=1)
+    across, down = (np.linspace(0.04, 0.96, n) * length for n, length in ((12, size[0]), (10, size[1])))
+    points = np.stack(np.meshgrid(across, down), axis=-1).reshape(1, -1, 2)
+    points = np.concatenate([points, np.full((1, points.shape[1], 1), size[2])], axis=2)  # on its front face: the corner is its back's
+    vertices, joint = np.asarray(chest[0], float), np.asarray(joint, float)
+    corners = vertices[np.asarray(chest[1], int)]
+    out = {}
+    ease = _about(np.array([0.0, 0.0, 1.0]), np.radians(EASE[1])) @ _about(np.array([-1.0, 0.0, 0.0]), np.radians(EASE[0]))
+    for name, turn, back in (('straight', np.eye(3), CLEAR), ('at ease', ease, 0.0)):
+        drawn = ((corners - joint) @ turn.T + joint - np.asarray(corner, float)) @ axes
+        out[name] = round(float(_covered(points - [0.0, 0.0, back], drawn).mean()), 3)
+    return out
+
+
+def covered(shares):
+    """Why an outfit's `buckled` does not pass."""
+    return [f'{share:.0%} of the buckle is behind the shirt {"standing straight" if name == "straight" else "leaning at ease"}, over {COVERED[name]:.0%}'
+            for name, share in shares.items() if share > COVERED[name]]
 
 
 def failures(bare, poke=None, line=None):
