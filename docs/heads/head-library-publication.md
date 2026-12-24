@@ -51,9 +51,11 @@ must be four non-negative integers.
 1. Write the record from `OUT/NAME-draft.md`. The draft has the slot table, galleries and loading note. Write the
    user-accepted exceptions and known limitations from the manifest's `reviewNotes`, quoting the user.
 2. Add a `PROVENANCE.md` entry.
-3. Rebuild and verify: `Test-Repository.ps1 -ChangedSince origin/main`, then `publish_library.py verify` against every
+3. Run `python tools/heads/large_heads.py write`. It adds a copy for the Large bodies when a head's number is taken there
+   ([why](large-body-heads-v1.md)); `test_large_heads.py` fails until then.
+4. Rebuild and verify: `Test-Repository.ps1 -ChangedSince origin/main`, then `publish_library.py verify` against every
    library manifest, with every revision record of a published head (`--revision`).
-4. Ask the user whether to re-measure the armorkit head envelopes (`python -m tools.armorkit measure --only heads`). Both
+5. Ask the user whether to re-measure the armorkit head envelopes (`python -m tools.armorkit measure --only heads`). Both
    library publications did, by the user's decision.
 
 ## Crop boxes

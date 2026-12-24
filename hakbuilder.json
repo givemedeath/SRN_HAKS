@@ -656,6 +656,20 @@
       ]
     },
     {
+      "Resource": "pfg2_head001.mdl",
+      "Packs": [
+        "srn_body",
+        "srn_head"
+      ]
+    },
+    {
+      "Resource": "pmg2_head001.mdl",
+      "Packs": [
+        "srn_body",
+        "srn_head"
+      ]
+    },
+    {
       "Resource": "dumpster.dds",
       "Packs": [
         "srn_placeable",
