@@ -566,6 +566,18 @@
      "value": 0.35
     }
    ]
+  },
+  "ek_bk_dfstatue": {
+   "source": "draco-foundation/meshy/models/draco-dragon-statuette-t1",
+   "height": 0.6,
+   "colour": 1024,
+   "placeable": {
+    "label": "Draco Foundation, Dragon Statuette",
+    "sound": 27,
+    "category": 218,
+    "light": null
+   },
+   "measuredAt": 0.6
   }
  }
 }

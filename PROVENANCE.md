@@ -2503,6 +2503,43 @@ height. The cargo scanner's green strips stand still and its blue screen alone m
 the desk were seen again by night (c7rva); walking through them was not tried. A second look lit the arch's two corner
 tubes and its control panel's screen and lamp, which had stayed dark, and it was seen so by night (c7rvc).
 
+## Floating parts of eight props joined (`srn_envprop`; 2026-12-24)
+
+The check for parts that hang in the air, new with the baggage carts' correction, was run over every prop built in code
+(operator, 2026-12-24: "Check them") and named fourteen. Eight had parts joined to nothing and were built again from the
+same drawings, under their own rows: the arms of the three barriers (`ek_bk_cas_arm`, `ek_bk_gg_arm`, `ek_bk_pcc_arm`)
+stood 5 to 9 cm off their cabinets, the stone bench's seat (`ek_bk_kt_bench`) 2.5 cm over its legs, the solar canopy's
+lamps (`ek_bk_pccsolar`) and the stage light rig's (`ek_bk_welights`) under what holds them, the pipe bundle's two large
+pipes (`ek_bk_stpipebu`) behind their brackets, and the lift's sign (`ek_bk_rtlift`) before its glass, now on a bar.
+Five hang on purpose and say so (reader panels, sponsor banners, a hologram, an orb, cyberware in glass tubes), and the
+road sign gantry was named wrongly. Seen in the client the same day from the front, behind and one side, all eight
+(fixtures c12b and c12c); the lift stood in the way of the canopy's side view.
+
+## Dragon statuette through Meshy, from a description (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+One more prop of the operator's concept sheets joins `srn_envprop` as a placeable, with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp`. No existing row changes.
+It is made by Meshy from words, not from a picture (operator, 2026-12-24: "raise the cap and submit the 2 that need
+meshy", then "use text to model for these two instead of image to model"): text to 3D, smart topology
+(`meshy-t3-preview`), textured, 20 credits, on the operator's paid plan. The concept sheet
+`46_draco_foundation_denver_hub_office.png` told what to describe and was not sent.
+
+- `ek_bk_dfstatue` (row 23436; Draco Foundation, Dragon Statuette; `draco-foundation/dragon-statuette`; 0.6 m high; key
+  `draco-dragon-statuette-t1`, 10000 triangles asked for; dark), described as:
+
+  > A small desk statuette of an eastern dragon in aged gold bronze, sitting upright on its haunches with straight
+  > front legs on a stepped gold plinth, on a plain dark wood block base with a small blank brass plate. Scaled
+  > body, head turned forward with a half open mouth, short thick swept back horns and mane tufts held close to the
+  > head, a thick tail that curls up behind it in an S shape. No wings. Every part is thick and joined solidly, no
+  > thin whiskers, no long thin horns. Worn polished metal with dark patina in the scales, realistic game asset, no
+  > text.
+
+The other of the two, the Centennial Airport's cargo tiltwing (`centennial-cargo-tiltwing-t1`, 20 credits), came back as
+a propeller aeroplane with its engines halfway along the wings, and is not used.
+
+Seen in the client the same day by day beside a figure, from the front, behind and one side (fixture c12d). Not checked:
+the statuette standing on a desk.
+
 ## Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
 
 Seventeen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
