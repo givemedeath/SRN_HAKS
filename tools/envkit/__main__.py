@@ -370,6 +370,8 @@ def command_built(args):
         if boxes and record.get('white'):
             print(f'note: {name} is plain white over much of the front of ' + ', '.join(f'box {index} ({share:.0%})' for index, share in record['white'].items()) + ': white inside a prop is painted as drawn. '
                   'Where it is the gap between bars, braces or mesh, cut it out of the drawing (an alpha channel) with dark colour under it', file=sys.stderr, flush=True)
+        if boxes and record.get('loose'):
+            print(f'note: {name} has parts that hang in the air: ' + ', '.join(f'block {"+".join(map(str, one))} ({gap * 100:.0f} cm off)' for one, gap in record['loose']) + '. Carry each to what holds it', file=sys.stderr, flush=True)
         if boxes and 'front' in record.get('open', []) and 'rear' in props[name] and 'rear' not in record['open']:
             print(f'note: {name} is cut open in its front drawing and not in its rear one: it is seen through from the front and shows a panel from behind. '
                   'Cut the same gaps out of the rear drawing', file=sys.stderr, flush=True)

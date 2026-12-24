@@ -77,6 +77,7 @@ BACKGROUND = 0.12  # the most of a face that may be its elevation's background: 
 ELEVATIONS = ('front', 'side', 'rear', 'top')
 PAINTED = 0.5  # how fine the paint of a block that states `paint` is beside a drawn face: it has nothing to read on it, and the maps' room goes to what has
 MOST = 40  # boxes in one prop
+LOOSE = 0.025  # how far a part may stand off the rest, in metres, before it is seen to hang in the air
 WHITE = 0.05  # the share of a box's front that may be plain white before `built` names the box: white between bars, rails and rings came out as white panels on fourteen props
 PALE = 0.86  # how light a plain texel counts as white: a `-filled` drawing has its white at 226 of 255, and its bars stood on that (review, 2026-12-17)
 
@@ -265,7 +266,8 @@ def maps(spec, pictures, name='prop', holes=None, white=None):
 
     def painted_plain(index, block):
         """Every face of a block that states its `paint`, laid with that stretch at its own measure, there and back."""
-        a, t, b, u = block['paint']; across, up = (b - a) * length, (u - t) * height; swatch, _ = part('front', a, t, b, u, max(2, round(across * scale * PAINTED)), max(2, round(up * scale * PAINTED)))
+        a, t, b, u = block['paint']; across, up = (b - a) * length, (u - t) * height; swatch, past = part('front', a, t, b, u, max(2, round(across * scale * PAINTED)), max(2, round(up * scale * PAINTED)))
+        require(past <= BACKGROUND, f"{name}: block {index} takes its paint {past:.0%} from the front elevation's ground; move the stretch onto its material")  # it came out in the ground's colour, unsaid (review, 2026-12-24)
         if up > across:
             swatch = swatch.transpose(1, 0, 2)
         back = lambda count, size: (size - 1 - abs(np.arange(count) % max(1, 2 * size - 2) - (size - 1)))
@@ -383,6 +385,53 @@ def mirrored(spec):
     return bool(flat) and 'rear' not in spec and not spec.get('hung') and not any(block.get('plain') or block.get('rear') for block in flat)
 
 
+def loose(spec):
+    """[(block indices, metres to the nearest other part)] of a prop's parts that neither stand on the ground nor touch
+    what does: a handle beside its head, a lamp over its bar, a deck over its wheels (review, 2026-12-24). What touches is
+    told by points on the parts, a pipe by its middle line. A prop that is `hung` has one part that hangs, its largest."""
+    from scipy.spatial import cKDTree
+
+    def points(block):
+        """(points, how far the part reaches round them)"""
+        if 'pipe' in block:
+            line, _, _ = shapes.middle_line(spec['size'], block)
+            return np.concatenate([a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 0.01) + 1))[:, None] for a, b in zip(line, line[1:])]), float(block['thick']) / 2
+        if shapes.shaped(block):
+            flat, wrapped = shapes.solid(spec, block); corners = [face[1] for face in flat] + [face[0] for face in wrapped]
+        else:
+            x0, x1, y0, y1, z0, z1 = shapes.box(spec['size'], block); at = [np.array([x, y, z]) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+            corners = [np.array([at[i] for i in four]) for four in ((0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5))]
+        found = []
+        for face in corners:
+            for one, two in zip(face[1:], face[2:]):
+                steps = int(np.clip(max(np.linalg.norm(one - face[0]), np.linalg.norm(two - face[0])) / 0.02 + 1, 2, 60)); u, v = np.meshgrid(np.linspace(0, 1, steps), np.linspace(0, 1, steps)); inside = u + v <= 1 + 1e-9
+                found.append(face[0] + u[inside][:, None] * (one - face[0]) + v[inside][:, None] * (two - face[0]))
+        return np.concatenate(found), 0.0
+    parts = [points(block) for block in spec['blocks']]; count = len(parts); trees = [cKDTree(one) for one, _ in parts]; group = list(range(count))
+    low, high = np.array([one.min(0) - reach for one, reach in parts]), np.array([one.max(0) + reach for one, reach in parts])
+    apart = lambda i, j: float(np.linalg.norm(np.maximum(np.maximum(low[i] - high[j], low[j] - high[i]), 0)))  # their boxes: no part is nearer
+
+    def near(i, j):
+        i, j = (i, j) if len(parts[i][0]) <= len(parts[j][0]) else (j, i)
+        within = lambda i, j: not shapes.shaped(spec['blocks'][j]) and bool(((parts[i][0] >= low[j]) & (parts[i][0] <= high[j])).all(1).any())  # a plain box is full, wherever a part ends in it
+        if within(i, j) or within(j, i):
+            return 0.0
+        off = parts[i][0] - parts[i][0].clip(low[j] + parts[j][1], high[j] - parts[j][1]); off = np.linalg.norm(off, axis=1); order = np.argsort(off); best = np.inf; reach = parts[i][1] + parts[j][1]
+        for start in range(0, len(order), 256):  # the points nearest the other part's box first: past the nearest found so far none is nearer
+            some = order[start:start + 256]
+            if off[some[0]] >= best or best <= reach:
+                break
+            best = min(best, float(trees[j].query(parts[i][0][some], distance_upper_bound=best)[0].min()))
+        return max(0.0, best - reach)
+    for i in range(count):
+        for j in range(i):
+            if group[i] != group[j] and apart(i, j) <= LOOSE and near(i, j) <= LOOSE:
+                group = [group[i] if one == group[j] else one for one in group]
+    held = {one: [index for index in range(count) if group[index] == one] for one in dict.fromkeys(group)}
+    stands_ = [one for one in held.values() if low[one, 2].min() <= max(low[:, 2].min(), 0) + LOOSE] if not spec.get('hung') else [max(held.values(), key=len)]
+    return [(one, round(min(near(i, j) for i in one for j in range(count) if j not in one), 3)) for one in held.values() if one not in stands_]
+
+
 def check(name, spec):
     require(isinstance(spec, dict) and spec.get('shape') == 'blocks', f'{name}: a prop of boxes states "shape": "blocks"')
     known = {'shape', 'of', 'size', 'blocks', 'hung', 'roughness', 'relief', *ELEVATIONS}
@@ -438,13 +487,13 @@ def build(name, spec, references, output):
     alphas = {key: one.convert('RGBA').getchannel('A') for key, one in read.items() if one.mode in ('RGBA', 'LA') or 'transparency' in one.info}
     # Within the prop's outline only: a cut-out picture's own ground under a box's edge is no gap, and is filled as `maps` fills any ground (review, 2026-12-17).
     alphas = {key: Image.fromarray(np.where(local.subject(pictures[key]), np.asarray(alpha), 255).astype(np.uint8), 'L') for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}
-    holes = {key: alpha for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}; pale = []
+    holes = {key: alpha for key, alpha in alphas.items() if alpha.getextrema()[0] < 128}; pale = []; adrift = loose(spec)
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', *mesh(spec))
         for kind, picture in maps(spec, pictures, name, holes, pale).items():
             require(kind in local.MAPS, 'An unknown map: ' + kind)
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{kind}.png')
-        record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec, 'height': stands(spec)[0], **({'open': sorted(holes)} if holes else {}), **({'white': dict(pale)} if pale else {}),
+        record = {'schemaVersion': 1, 'kind': 'envkit-blocks', 'prop': name, **spec, 'height': stands(spec)[0], **({'open': sorted(holes)} if holes else {}), **({'white': dict(pale)} if pale else {}), **({'loose': adrift} if adrift else {}),
                   'referenceSha256': {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in sources.items()},
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
         (folder / 'built.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
