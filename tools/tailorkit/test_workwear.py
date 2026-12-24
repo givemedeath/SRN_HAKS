@@ -90,6 +90,85 @@ class WorkGearTest(unittest.TestCase):
             design._garment('belt', {'kind': 'leather belt', 'pieces': ['tools']}, 'test.belt')
 
 
+def hipped(waist=0.15, hips=0.185, bloused=0.158, belt=1.2 - gear.utility.DRESS_DROP, around=48):
+    """What is worn, as a standing surface round the belt's axis: a waist the belt lies on, hips widening under it over
+    9 cm, and a shirt bloused out over the belt's top. On a cylinder every piece hangs plumb on the belt whatever it is
+    stood off; a wearer has hips."""
+    levels = np.concatenate([np.linspace(0.4, belt - 0.11, 10), np.linspace(belt - 0.105, belt - 0.016, 12), [belt - 0.0155, belt + 0.0155, belt + 0.0165], np.linspace(belt + 0.03, 1.6, 10)])
+    radius = np.where(levels > belt + 0.016, bloused, np.where(levels > belt - 0.0158, waist, np.interp(belt - levels, [0.016, 0.105], [waist, hips])))
+    angle = np.linspace(0, 2 * np.pi, around, endpoint=False)
+    vertices = [[r * np.cos(a), r * np.sin(a), z] for r, z in zip(radius, levels) for a in angle] + [[0.0, 0.0, levels[-1]], [0.0, 0.0, levels[0]]]
+    faces, rings = [], len(levels)
+    for k in range(rings - 1):
+        for i in range(around):
+            a, b, c, d = k * around + i, k * around + (i + 1) % around, (k + 1) * around + i, (k + 1) * around + (i + 1) % around
+            faces += [(a, b, d), (a, d, c)]
+    top, bottom, last = len(vertices) - 2, len(vertices) - 1, (rings - 1) * around
+    faces += [(top, last + i, last + (i + 1) % around) for i in range(around)] + [(bottom, (i + 1) % around, i) for i in range(around)]
+    return np.array(vertices), np.array(faces)
+
+
+def _over(vertices, faces, step=0.0015):
+    """Points all over a surface, `step` apart at the most."""
+    a, b, c = (np.asarray(vertices, float)[np.asarray(faces, int)[:, k]] for k in range(3))
+    long = np.maximum(np.linalg.norm(b - a, axis=1), np.maximum(np.linalg.norm(c - a, axis=1), np.linalg.norm(c - b, axis=1)))
+    counts = np.clip(np.ceil(long / step), 1, 60).astype(int)
+    found = []
+    for n in np.unique(counts):
+        k = counts == n
+        found += [a[k] + (b[k] - a[k]) * (i / n) + (c[k] - a[k]) * (j / n) for i in range(n + 1) for j in range(n + 1 - i)]
+    return np.concatenate(found)
+
+
+def shells(faces):
+    """A surface's faces by the shell each is of: faces that share a point are of one."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    faces = np.asarray(faces, int)
+    size = int(faces.max()) + 1
+    _, label = connected_components(coo_matrix((np.ones(3 * len(faces)), (faces.ravel(), np.roll(faces, 1, axis=1).ravel())), shape=(size, size)), directed=False)
+    return [faces[label[faces[:, 0]] == k] for k in np.unique(label[faces[:, 0]])]
+
+
+class OnTheBeltTest(unittest.TestCase):
+    """User, 2026-12-24, of a game picture of the custodian: "looks like some belt parts are disconnected from the belts". Every
+    belt pouch of the twelve drafts that wear them stood 19 to 22 mm off its strap, the tool pouch 28 to 29 mm, the radio
+    18 to 26 mm; the gangs' vials and tusks up to 40 mm, their hip cloths up to 29 mm (measured on the builds of both Human
+    bodies): each was stood clear of the widest of what is worn behind all of it, the hips under the belt and the shirt
+    over it, and not hung on the belt."""
+    BONES = WorkGearTest.BONES
+    LEGS = WorkGearTest.LEGS
+    HUNG = {'belt pouches': ('hippouch',), 'tools': ('toolpouch',), 'radio': ('radio',), 'rag': ('rag',), 'vials': ('vial',), 'tusks': ('tusk',),
+            'hip cloth': ('cloth', 'sash'), 'sling': ('sling',)}  # the roles of each piece that hangs on the belt itself
+
+    def _worn(self):
+        from scipy.spatial import cKDTree
+        worn = hipped()
+        v, f, roles, _ = gear.utility.made(self.BONES, worn, (), dress=True)
+        strap = (v, f[roles == gear.utility.ROLES.index('strap')])
+        return worn, strap, cKDTree(_over(*strap))
+
+    def _made(self, worn, pieces):
+        with mock.patch.object(gear, 'landmarks', return_value={'tall': gear.TALL}):
+            return gear.made(self.BONES, worn, _tube(0.1, 0.08, 0.5, 1.05), self.LEGS, pieces, left=_tube(-0.1, 0.08, 0.5, 1.05))
+
+    def test_every_piece_that_hangs_on_the_belt_touches_its_strap(self):
+        from scipy.spatial import cKDTree
+        worn, strap, tree = self._worn()
+        apart = {}
+        for pieces in (WORK, ('vials',), ('tusks',), ('hip cloth',), ('sling',)):
+            v, f, roles, _ = self._made(worn, pieces)
+            for piece in pieces:
+                mine = f[np.isin(roles, [gear.ROLES.index(name) for name in self.HUNG[piece]])]
+                self.assertTrue(len(mine), piece)
+                over = [_over(v, shell) for shell in shells(mine)]
+                gaps = [float(tree.query(points)[0].min()) for points in over]
+                for k, points in enumerate(over):  # a shell that stands on another of its piece (a radio's aerial) is as far off as that one
+                    stood = [gaps[j] for j, other in enumerate(over) if j != k and cKDTree(other).query(points)[0].min() < 0.0015]
+                    apart[f'{piece} {k}'] = round(1000 * min([gaps[k]] + stood), 1)
+        self.assertEqual({name: gap for name, gap in apart.items() if gap > 1.5}, {})  # mm from its strap, each shell
+
+
 class WordTest(unittest.TestCase):
     PLAIN = dict(stripe=None, patch=None, pocket=None)
 
