@@ -3819,6 +3819,9 @@ TAIL = (0.03, 0.03, 0.4, np.radians(9))  # metres such a shirt's hidden end hang
 # straighter (0.05, 0.03, 0.3, not turned) it came out through the belt at the hip of every Large female standing and walking (client, 2026-12-22)
 TUCKED_ROUND = 0.19  # metres out the trousers stand at the belt that `TAIL` and `LET_IN` are given for, the Large Human male's:
 # an edge farther out rises by as much more in the same bend, so both grow with a wider waist (the Troll's, by 1.6)
+TAIL_DEEP = 0.04  # metres under its line such a shirt's hidden end runs at the least: what the far edge of a waist `TUCKED_ROUND`
+# out rises when the chest leans as the belt's gate reads it (`waist.LEAN`), and grown as `TAIL` with a wider one. At 0.03
+# the Fit Dwarf male still bared 1.6 mm on the average all round; at 0.06 the Fit Human male's tail came 1.6 mm through his belt, of the 2 allowed
 
 
 def taut(radius):
@@ -3875,8 +3878,8 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     its buckle (every Large body and the Fit females, 2026-12-22). The cloth is drawn up along the surface it lies in,
     evenly over `belted[1]` above the line, so the belly stands as it stood, and its last centimetre rounds in to the belt
     (`UNDERCUT`), no farther than the waist's envelope `ring` (`seams.envelope`) lets it. Drawn straight up, the belly's underside stood where the contract reads the waist, too far in, and held
-    out to it again flared in a ledge over the belt. What is hidden under the line turns in at once behind the belt, inside the `trousers` ((vertices, faces)), and its deepest point stays, so the shirt
-    still runs as far into them as the contract asks."""
+    out to it again flared in a ledge over the belt. What is hidden under the line turns in at once behind the belt, inside the `trousers` ((vertices, faces)), and its deepest point stays or runs deeper
+    (`TAIL_DEEP`), so the shirt still runs as far into them as the contract asks."""
     over, ease, behind, turn, columns = belted
     v, f, role = np.array(chest['v'], float), np.asarray(chest['f'], int), np.asarray(chest['role'])
     place = mesh_ops.weld_ids(v, split.WELD)
@@ -3950,6 +3953,14 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     moved[ids] = at[ids] + np.clip(up[ids] / BELTED[0], 0.0, 1.0)[:, None] * (moved[ids] - at[ids])
     # and it hangs straight a while before it closes: closing at once, as the body does, it left the trousers to be seen
     # over the belt wherever the chest turned or bent against the hips (the client, 2026-12-22)
+    size = max(1.0, float(wall(turns, np.full(columns, belt_top)).max()) / TUCKED_ROUND)
+    # and it runs `TAIL_DEEP` under its line at the least. The contract asks a Fit body's shirt only 16 to 23 mm into its
+    # trousers, so its tail hung that far and no farther, and a bend that lifts the far side of a wide waist 4 cm bared the
+    # trousers under it: 20 mm of them over the Fit Dwarf male's belt there, 4.0 mm on the average all round (2026-12-23)
+    hung = (here + up)[ids] - moved[ids, 2]
+    deepest = float(hung.max()) if len(ids) else 0.0
+    if 0.0 < deepest < TAIL_DEEP * size:
+        moved[ids, 2] -= np.maximum(hung, 0.0) * (TAIL_DEEP * size / deepest - 1.0)
     hung = (here + up)[ids] - moved[ids, 2]
     # inside the trousers where they are narrowest within the turn: no waist is round, and turned, its wide side came out
     # through the belt at the hip
@@ -3957,7 +3968,6 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     room = np.min([wall((a[ids] + turned) % (2 * np.pi), np.minimum(moved[ids, 2], belt_top)) for turned in ways_round], axis=0)
     inside = room - behind - TAIL[2] * np.maximum(hung, 0.0)
     radius = np.hypot(moved[ids, 0] - centre[0], moved[ids, 1] - centre[1])
-    size = max(1.0, float(wall(turns, np.full(columns, belt_top)).max()) / TUCKED_ROUND)
     t = np.clip((TAIL[0] + TAIL[1] - hung / size) / TAIL[1], 0.0, 1.0) * (hung > 0)
     moved[ids, :2] += (t * t * (3 - 2 * t) * (inside - radius))[:, None] * ways[ids, :2]
     mine = np.isin(np.arange(len(v)), f[np.isin(role, [ROLES.index('shell'), ROLES.index('dome')])])
