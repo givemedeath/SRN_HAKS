@@ -124,12 +124,7 @@ Their pictures, judged by eye on one sheet and not measured:
 
 What does not exist yet:
 
-- **Long guns.** `procgun.model` writes only the pistol part and the pistol's clips. The base-6 guns use other part
-  names, a two-handed hold, other clips and another grip place.
-- **Parts other than a slide.** Revolvers have their turning cylinder and hammer since 2026-12-24 (see Revolvers);
-  submachine guns and rifles need a bolt; pump shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
-- **Cases for the other calibres.** `srn_shell_pst` is recorded as a shared effect, so other pistols can throw it, if
-  they package the shipped files. Rifle and shotgun cases have to be made.
+- **Shotgun clips for real pump guns**: see Long guns.
 - **Several guns of one kind.** Each design is still its own outline table and shape code. Straight slide pistols are
   alike enough to share the slide, barrel and trigger code.
 
@@ -160,8 +155,32 @@ Multi-6 and Nitama NeMax.
 Replaced later on 2026-12-24 ("Approve, test overnight"): Ingram Smartgun X, HK MP-5 TX, Ceska Black Scorpion, Remington
 Roomsweeper, Yamaha Pulsar, Defiance EX Shocker, Raecor Sting, Walther Palm Pistol and Yamaha Sakura Fubuki. The Ingram
 left the effects table of `firearm_fx_pilot.py`; `combat_clip_pilot.BEFORE_CODE` keeps the old one, which the SMG clips
-were measured on. Left: three one-hand guns (Colt L36, SA Retiarius, Ares Super Squirt) and 16 long guns, which
-`procgun.model` cannot make yet.
+were measured on. Left: three one-hand guns (Colt L36, SA Retiarius, Ares Super Squirt) and 16 long guns, all traced since
+(see Long guns), none replaced.
+
+### Long guns
+
+`procgun.model` takes a top part of the crossbow class (`t_017`), its hidden parts, the rifle clips `fire_rfl`, `fire_rfla`,
+`fire_rflb` and `fire_rflt`, the shotgun clip `fire_sg`, and rifle and shotgun cases. The guns are in
+`tools/itemkit/traced_long.py`. Their lengths are the published guns', found by laying the picture over the model's side
+outline. `traced_pistols.hold` measures how far the fore-end misses the left palm; past 14 mm the build stops unless the
+entry says in `held` what the hand holds instead (the AS-7's drum, the Uzi IV's barrel, the Striker's tube).
+
+- **Pump guns** (`pumpStroke`: Remington 990, Defiance T-250). The fore-end, part `pump`, goes with the left hand of
+  `fire_sg`: forward at the shot, back at .90 of the clip, when the hull flies. **Open:** that clip was solved on the AK-98, so
+  the hand is too far forward and pulls 12 cm. Measured 2026-12-24: every body can hold the real fore-ends
+  (`PUMP_HOLD`), but the published clips in `srn_body` have to be made anew for it. The Roomsweeper is a pump gun too
+  (user, 2026-12-24); under its pistol clip both hands stay on the grip and its pump moves by itself.
+- **What a gun fires** (`fires`): flash and case, `flash only`, `gas`, `shock`, `jet` (Super Squirt: splashes and streams of
+  droplets while it fires) or `rocket` (Striker: fire at the mouth and out of the back, smoke behind; `breech` is the
+  column of its back end). The numbers are read from the published models.
+- **Pictures.** A picture drawn at an angle gives a warped side. Seven published guns and six of the catalogue have a
+  clean side drawn by the local Qwen edit model from the published model's flat side view and the catalogue picture (user, 2026-12-24:
+  "these look a bit warped", "you can use local Qwen for redraws"). The Striker's drawing had no trigger; one is painted in.
+
+Mistakes found in the first builds, each with a test: a hollow that cuts through a sloped edge (Remington 990), a slide's
+hollow that comes out of its top where that falls away before the muzzle (Colt L36, `traced_pistols.dip`), and a white line round some
+catalogue pictures that showed on the gun (`procgun.rim`).
 
 ### The bright chamber
 
