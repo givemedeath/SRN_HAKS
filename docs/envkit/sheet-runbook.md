@@ -155,8 +155,23 @@ envkit sheet submit  --plan ... --root <root>
 envkit sheet collect --plan ... --root <root>
 ```
 
-Low-level single-call ledger actions are also available via `envkit meshy <action>` (`init`, `status`, `cap`, `prop`,
+Low-level single-call ledger actions are also available via `envkit meshy <action>` (`init`, `status`, `cap`, `prop`, `text`,
 `building`, `remesh`, `wait`, `download`, `master`), though full sheets normally go through `envkit sheet`.
+
+A prop can be made from words instead of a picture (user, 2026-12-24: "use text to model for these two instead of image
+to model"), at a prop's price and with a triangle target it keeps close to (10,598 for 10,000):
+
+```
+envkit meshy text --key <sheet>-<asset>-t1 --asset <asset> --prompt <file of at most 800 characters> --triangles <n> --work <root>/meshy/work
+```
+
+then `wait` and `download` as for any call. A thing Meshy knows well comes out better than from a small sheet crop (the
+Draco dragon statuette). One it does not know turns into the nearest it does: a cargo tiltwing, described part by part,
+came back as a propeller aeroplane. Send that from a picture.
+
+A call whose answer the ledger cannot read is entered as `uncertain`, and its key is not sent again. Read the answer kept in
+`<work>/<key>/create/stdout.json` and Meshy's own task list first: both text calls of 2026-12-24 had been taken and paid
+for, with the task's id one level deeper than the tool looked (`test_meshy` holds that form now).
 
 `status` says what the sheet's unsent calls cost (`unsentCredits`) against what the cap has left. Raise the cap only on the
 user's word, and say so in the reason. `submit` finds every chosen reference's picture in `<root>/references/sent` and checks the whole of what is unsent
@@ -484,7 +499,9 @@ a placeable (`…x`). What they taught:
   holds, not on its stated `size`: `lit` boxes and the light's place are stated on the centred model, or a cable that
   hangs out behind moves the lamps out of their boxes. `built` names the parts that touch nothing which stands on the
   ground (review, 2026-12-24: a camera's handle stood 4 cm off its head and carts rode 6 cm over their wheels, both seen
-  in the client and passed): carry each to what holds it, or know why it hovers.
+  in the client and passed): carry each to what holds it. One that hangs on
+  purpose (a hologram, one of a row of wall panels) has one of its blocks named in the prop's `apart`: `[2]`. `test_blocks`
+  holds the whole set to it.
   A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
   through", "at least 0.9 x troll height", then "make them 1.1 x male troll height", then "drop them down to
   2.7"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it 2.7 m high: over 0.9 of the

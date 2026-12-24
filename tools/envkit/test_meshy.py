@@ -34,6 +34,8 @@ class FakeMeshy:
         self.calls.append(arguments)
         if arguments[1] == 'create':
             return (0, {'result': {'task': {'id': 'task-' + arguments[arguments.index('--operation-id') + 1]}}}) if self.answer else (1, {})
+        if arguments[:3] == ['api', 'POST', '/text-to-3d']:  # answers with the task itself, and its id again as `result`
+            return 0, {'ok': True, 'result': {'http_status': 202, 'path': '/text-to-3d', 'body': {'id': 'task-words', 'status': 'PENDING', 'consumed_credits': 20, 'result': 'task-words'}}}
         if arguments[1] == 'wait':
             Path(arguments[arguments.index('--save-json') + 1]).parent.mkdir(parents=True, exist_ok=True)
             Path(arguments[arguments.index('--save-json') + 1]).write_text('{}', encoding='utf-8')
@@ -170,6 +172,22 @@ class MeshyTests(unittest.TestCase):
             meshy.submit(self.ledger, 'a', 'vending', 'prop', meshy.prop_arguments(self.image, 6000), self.root / 'work',
                          run=FakeMeshy(answer=False))
         self.assertEqual((self.ledger.entry('a')['state'], self.ledger.committed()), ('uncertain', 20))
+
+    def test_a_prop_is_made_from_a_description_under_the_same_cap(self):
+        # User, 2026-12-24: "use text to model for these two instead of image to model".
+        words = 'a "gold" dragon,\n  50% worn'; run = FakeMeshy(triangle_counts=(10000,))
+        arguments = meshy.text_arguments(words, 10000)
+        self.assertEqual(arguments, ['--prompt', 'a "gold" dragon, 50% worn', '--target-polycount', '10000'])
+        self.assertEqual(meshy.submit(self.ledger, 'words', 'dragon', 'text', arguments, self.root / 'work', run=run), 'task-words')
+        call = run.calls[0]; body = json.loads(Path(call[-1][1:]).read_text(encoding='utf-8'))
+        self.assertEqual(call[:-1], ['api', 'POST', '/text-to-3d', '--v2', '--data'])  # by file: cmd.exe rewrites quotes and per cent signs
+        self.assertEqual((body['prompt'], body['target_polycount'], body['ai_model'], body['should_texture']), ('a "gold" dragon, 50% worn', 10000, 'meshy-t3-preview', True))
+        row = self.ledger.entry('words'); self.assertEqual((row['state'], self.ledger.committed(), meshy.sent_target(row), meshy.sent_images(row)), ('submitted', 20, 10000, None))
+        meshy.wait(self.ledger, 'words', self.root / 'work', run=run); self.assertEqual(run.calls[1][:3], ['text-to-3d', 'wait', 'task-words'])
+        self.assertEqual(sum(meshy.download(self.ledger, 'words', self.root / 'work', self.root / 'bank', run=run).values()), 10000)  # a working model
+        for wrong, count in ((' ', 10000), ('a' * 801, 10000), ('a crate', 99), ('a crate', 15001)):
+            with self.assertRaises(ValueError):
+                meshy.text_arguments(wrong, count)
 
     def test_a_submission_meshy_refuses_gives_its_reservation_back(self):
         def full(arguments, folder):  # the plan's queue is full: Meshy answers, and creates nothing

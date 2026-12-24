@@ -9988,6 +9988,18 @@
    "added": "2026-12-23",
    "blueprint": "ek_bk_usscan",
    "category": 210
+  },
+  {
+   "row": 23436,
+   "model": "ek_bk_dfstatue",
+   "label": "[envkit]Draco Foundation, Dragon Statuette",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/machines-game.json",
+   "provenance": "Dragon statuette through Meshy, from a description (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_bk_dfstatue",
+   "category": 218
   }
  ],
  "tileGroups": [

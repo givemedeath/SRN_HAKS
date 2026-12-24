@@ -109,6 +109,7 @@ def triangles(points):
     """An outline that may bend inward cut into triangles of its corners, by its ears."""
     points = np.asarray(points, float); left = list(range(len(points))); sign = 1.0 if _area(points) > 0 else -1.0; found = []
     turn = lambda a, b, c: sign * ((points[b][0] - points[a][0]) * (points[c][1] - points[a][1]) - (points[b][1] - points[a][1]) * (points[c][0] - points[a][0]))
+    same = (np.abs(points[:, None] - points) <= 1e-8 + 1e-5 * np.abs(points)).all(2).tolist()  # `np.allclose` of every two corners, once
     while len(left) > 3:
         for place in range(len(left)):
             a, b, c = left[place - 1], left[place], left[(place + 1) % len(left)]
@@ -116,7 +117,7 @@ def triangles(points):
                 if abs(turn(a, b, c)) <= 1e-12 and (points[b] - points[a]) @ (points[c] - points[b]) >= 0:  # a corner on a straight side
                     left.pop(place); break
                 continue
-            if not any(min(turn(a, b, d), turn(b, c, d), turn(c, a, d)) >= -1e-12 for d in left if d not in (a, b, c) and not any(np.allclose(points[d], points[e]) for e in (a, b, c))):
+            if not any(min(turn(a, b, d), turn(b, c, d), turn(c, a, d)) >= -1e-12 for d in left if d not in (a, b, c) and not any(same[d][e] for e in (a, b, c))):
                 found.append((a, b, c)); left.pop(place); break
         else:
             require(False, 'An outline that crosses itself has no inside')

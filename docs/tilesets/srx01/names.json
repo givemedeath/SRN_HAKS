@@ -2295,7 +2295,7 @@
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 207
+    "blueprints": 208
    }
   ],
   "blueprints": [
@@ -5690,6 +5690,11 @@
     "resref": "ek_bk_usscan",
     "name": "Union Station, Baggage Scanner",
     "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_dfstatue",
+    "name": "Draco Foundation, Dragon Statuette",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]
  },
