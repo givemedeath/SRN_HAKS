@@ -3056,6 +3056,12 @@
       "tools/itemkit/texture_check.py",
       "tools/itemkit/workspace.py"
     ],
+    "tools/itemkit/test_traced_pistols.py": [
+      "docs/items/approved-weapons-v1.json",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/traced_pistols.py"
+    ],
     "tools/itemkit/test_trial_policy.py": [
       "tools/headkit/common.py",
       "tools/headkit/generation.py",
@@ -3086,6 +3092,9 @@
     "tools/itemkit/textures.py": [
       "tools/headkit/common.py",
       "tools/headkit/textures.py"
+    ],
+    "tools/itemkit/traced_pistols.py": [
+      "tools/itemkit/procgun.py"
     ],
     "tools/itemkit/transfer.py": [
       "tools/headkit/common.py",
@@ -7422,6 +7431,9 @@
     "tools/itemkit/native_stack.py": [
       "srn_body"
     ],
+    "tools/itemkit/procgun.py": [
+      "srn_weapon"
+    ],
     "tools/itemkit/publish.py": [
       "srn_2da",
       "srn_weapon"
@@ -7452,6 +7464,9 @@
       "srn_weapon"
     ],
     "tools/itemkit/test_stock_slots.py": [
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_traced_pistols.py": [
       "srn_weapon"
     ],
     "tools/pbr/check.py": [
@@ -8069,6 +8084,7 @@
     "tools/itemkit/test_straightness.py",
     "tools/itemkit/test_thrown.py",
     "tools/itemkit/test_toolkit_driver.py",
+    "tools/itemkit/test_traced_pistols.py",
     "tools/itemkit/test_trial_policy.py",
     "tools/itemkit/test_visible_only_probe.py",
     "tools/itemkit/test_workflow.py",

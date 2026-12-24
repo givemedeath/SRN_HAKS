@@ -124,8 +124,6 @@ Their pictures, judged by eye on one sheet and not measured:
 
 What does not exist yet:
 
-- **Replacing a published gun.** `publish.py` refuses a name that is already published. It needs a replace mode that
-  keeps the item, model, texture and blueprint names, so nothing in SR_NWN has to change, and records the old hashes.
 - **Long guns.** `procgun.model` writes only the pistol part and the pistol's clips. The base-6 guns use other part
   names, a two-handed hold, other clips and another grip place.
 - **Parts other than a slide.** Revolvers need a turning cylinder and a hammer; submachine guns and rifles a bolt; pump
@@ -136,6 +134,47 @@ What does not exist yet:
   alike enough to share the slide, barrel and trigger code.
 
 The casings that start up to 45 cm from the port go away with each recreated gun.
+
+### Replacing a published gun
+
+`publish.py --replace` puts a package in the place of a published gun. The model, icon and texture change under their
+old names. The blueprint stays byte for byte (`procgun package` copies the published one) and so do the hidden parts, so
+SR_NWN needs no change. DDS and TXI files of a replaced picture leave with it. The record keeps the old hashes under the
+item's `replacements`. The Hammerli was the first, for its chamber. A shared file such as `srn_chrome.tga` changes only when
+every published gun that uses it is in the same run. Each package needs a fixture film of its own (`fixture/`).
+
+Replaced on 2026-12-23 ("approve the look, replace all eleven in srn_weapon"): Ares Viper Slivergun, Ares Light Fire 70,
+Beretta 101T, Colt Government 2066, Colt Manhunter, Fichetti Executive Action, HK Urban Fighter, Savalette Guardian,
+Steyr TMP, Streetline Special, and the Hammerli 620S with the redrawn chrome.
+
+### The bright chamber
+
+User, 2026-12-23: "Add chrome accents inside the chamber that become exposed during firing or something along those lines
+to make it more apparent at game distance too". The open slide used to show a dark gap. A traced gun now names `chrome`
+bars that lie inside the closed slide's hollow; `procgun.model` makes them one node with the shared picture `srn_chrome`
+that lights itself (`SHINE`). After a lone shot the slide stays open until .11 s and is home at .19 s, before .045 and
+.125 s; bursts and full auto keep their timing. Compared in the client from 5 m: painted chrome alone showed, lighting
+itself made it clearer, the longer opening helped most. Check for every gun that nothing bright shows at rest.
+
+The first picture was mostly light and glowed at .55, so in daylight it came out as white paint (user, 2026-12-23: "the
+chrome parts look white"). Metal reads by contrast: the picture is now steel grey with a dark horizon and one thin bright
+streak, the glow is .35, and top faces show the picture's upper half instead of its lightest band. Filmed beside it: a
+glow of .15 looked much the same, and a reflection map (`envmaptexture`) put green patches on the metal.
+
+### Recreating a published pistol
+
+`tools/itemkit/traced_pistols.py` holds the guns: for each, rough areas over its catalogue picture that only separate
+the slide from the frame, the grip, the guard and so on. The outer edge is the picture's own. The size, the place in the
+hand and the thicknesses are measured on the published gun, so the new one replaces it at the same size with a level bore.
+
+    python -m tools.itemkit.traced_pistols GUN PICTURE MASK OUT [--left]     (diffuse.png and trace.json)
+    blender -b --python-exit-code 1 --python tools/itemkit/procgun_traced.py -- OUT [POSE:VIEW ...]
+
+- A slide with an ejection port moves over a barrel hood that stays; one that ends at a fixed front opens a gap there.
+  A gun whose picture shows no port (Light Fire 70) gets one along its own lines, closed at rest by the same picture.
+- Behind the port and under the slide's nose the barrel is bright. The worker prints `CHROME SEEN`: the share of the
+  bright surface nothing covers, seen from all round, with the slide closed and open. Closed it must be near nothing.
+- Trace the outer hammer as a part only where the picture shows one; the closing slide pushes it down and back.
 
 ## Moving slides on existing pistols
 

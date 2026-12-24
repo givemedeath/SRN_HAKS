@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.itemkit import publish as P
 from tools.itemkit.test_publish import erf, gff, make_repo, tga
@@ -116,6 +117,76 @@ class SharedCaseTests(unittest.TestCase):
             record = P.update_publication(Path(folder), [self.gun('a')], {}, ['yes'], 'seen', 'as is')
             self.assertEqual({r['sourceResource']: r['item'] for r in record['resources']},
                              {'a.mdl': 'a', 'srn_shell_pst.mdl': 'firearm-effects', 'srn_shell_pst.tga': 'firearm-effects'})
+
+
+class ReplacementTests(unittest.TestCase):
+    """A published gun, with hidden parts of its own and a DDS twin, and the package that takes its place."""
+    UTI = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, 76), ('ModelPart2', 0, 16), ('ModelPart3', 0, 16)])
+    OLD = {'wbwsl_b_076.mdl': b'old model', 'iwbwsl_b_076.tga': b'old icon', 'srgun_076.tga': b'old picture', 'srgun_076.dds': b'twin', 'wbwsl_m_016.mdl': b'hidden', 'iwbwsl_m_016.tga': b'none', 'srgun_6.uti': UTI}
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup)
+        checked = mock.patch.object(P, 'folder_dds_problems', lambda *_: ([], {})); checked.start(); self.addCleanup(checked.stop)      # the twin here is not a real DDS
+        self.repo = make_repo(Path(folder.name)); (self.repo/P.BASEITEMS).write_bytes(SLING.replace(b' 65 ', b' 99 '))
+        for name, body in self.OLD.items(): (self.repo/P.WEAPONS/name).write_bytes(body)
+        rows = [{'item': 'pistol', 'sourceArchive': 'srgunh.hak', 'sourceResource': n, 'approvedSourceSha256': P.sha(b), 'path': f'srn_weapon/{n}', 'sha256': P.sha(b), 'bytes': len(b), 'resourceType': 3,
+                 **({'preEffectsSha256': 'x', 'firearmEffects': 'old emitters'} if n == 'wbwsl_b_076.mdl' else {})} for n, b in self.OLD.items()]
+        P.dump(self.repo/P.PUBLICATION, {'items': [{'id': 'pistol', 'name': 'Pistol', 'blueprints': ['srgun_6'], 'sourceArchive': 'srgunh.hak', 'status': 'user-approved', 'family': 'F7'}],
+               'resources': rows, 'sharedResourceItems': ['firearm-effects'], 'sources': {'srgunh.hak': 'old archive'}, 'approvalEvidence': {'userStatements': []}, 'clientReview': '',
+               'blueprintPublicationPolicy': '', 'groupingPlan': {'families': [{'id': 'F7', 'baseItemId': 61}]}}, False)
+
+    def gun(self, **changes):
+        files = {'wbwsl_b_076.mdl': b'new model', 'iwbwsl_b_076.tga': b'new icon', 'srgun_076.tga': b'new picture', 'srgun_6.uti': self.UTI, 'srn_chrome.tga': b'chrome', **changes}
+        return P.Package('pistol', Path('run'), 'Pistol', 'srgun_6', 61, 76, Path('srgunh.hak'), Path('m.mod'), files={n: (b, 'srgunh.hak') for n, b in files.items() if b}, archives={'srgunh.hak': 'new archive'}, firearm=True)
+
+    def plan(self, gun, **mode):
+        with mock.patch.object(P, 'survey', lambda *_: gun): return P.plan(self.repo, [('pistol', 'run')], **mode)
+
+    def test_a_replacement_keeps_names_blueprint_and_hidden_parts(self):
+        gun = self.gun(); self.plan(gun, replace=True); record = P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-23')
+        rows = {r['sourceResource']: r for r in record['resources']}; self.assertEqual(sorted(rows), sorted({*self.OLD, 'srn_chrome.tga'} - {'srgun_076.dds'})); self.assertEqual(len(rows), len(record['resources']))
+        self.assertEqual((rows['wbwsl_b_076.mdl']['sha256'], rows['wbwsl_m_016.mdl']['sha256'], rows['srn_chrome.tga']['item']), (P.sha(b'new model'), P.sha(b'hidden'), 'firearm-effects'))
+        self.assertEqual({n for n, r in rows.items() if r.get('sourceArchiveSha256') == 'old archive'}, {'wbwsl_m_016.mdl', 'iwbwsl_m_016.tga'}, 'the hidden parts are not in the new archive')
+        self.assertNotIn('firearmEffects', rows['wbwsl_b_076.mdl']); item, = record['items']; old, = item['replacements']
+        self.assertEqual(old['replaced'], {n: P.sha(self.OLD[n]) for n in ('iwbwsl_b_076.tga', 'srgun_076.dds', 'srgun_076.tga', 'wbwsl_b_076.mdl')})
+        self.assertEqual((old['sourceArchiveSha256'], record['sources']['srgunh.hak']), ('old archive', 'new archive'))
+
+    def test_a_published_gun_is_replaced_only_when_asked_and_only_whole(self):
+        with self.assertRaisesRegex(P.PublishError, 'Already in srn_weapon'): self.plan(self.gun())
+        other = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, 76), ('ModelPart2', 0, 11), ('ModelPart3', 0, 11)])
+        with self.assertRaisesRegex(P.PublishError, 'blueprint unchanged'): self.plan(self.gun(**{'srgun_6.uti': other}), replace=True)
+        with self.assertRaisesRegex(P.PublishError, "nothing would use: .'srgun_076.dds', 'srgun_076.tga'"): self.plan(self.gun(**{'srgun_076.tga': None}), replace=True)
+        gun = self.gun(); gun.item = 'unknown'
+        with self.assertRaisesRegex(P.PublishError, 'only a published firearm'): self.plan(gun, replace=True)
+        (self.repo/P.WEAPONS/'other.tga').write_bytes(b'x')
+        with self.assertRaisesRegex(P.PublishError, "Already in srn_weapon or listed twice: .'other.tga'"): self.plan(self.gun(**{'other.tga': b'y'}), replace=True)
+
+    def test_a_shared_picture_changes_only_with_every_gun_that_uses_it(self):
+        pack = self.repo/P.WEAPONS; pack.joinpath('srn_chrome.tga').write_bytes(b'white'); pack.joinpath('wbwsl_b_076.mdl').write_bytes(b'old model srn_chrome')
+        pub, ascii_only = P.load_exact(self.repo/P.PUBLICATION); pub['resources'].append({'item': 'firearm-effects', 'path': 'srn_weapon/srn_chrome.tga', 'sourceResource': 'srn_chrome.tga', 'sha256': P.sha(b'white')}); P.dump(self.repo/P.PUBLICATION, pub, ascii_only)
+        gun = self.gun(); self.plan(gun, replace=True); self.assertIn('srn_chrome.tga', gun.files); record = P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-23')
+        row, = [r for r in record['resources'] if r['path'].endswith('srn_chrome.tga')]; self.assertEqual((row['item'], row['sha256']), ('firearm-effects', P.sha(b'chrome')))
+        self.assertEqual(record['items'][0]['replacements'][0]['replaced']['srn_chrome.tga'], P.sha(b'white'))
+        pack.joinpath('wbwsl_b_044.mdl').write_bytes(b'another gun srn_chrome')
+        with self.assertRaisesRegex(P.PublishError, "outside this run use it: .'wbwsl_b_044.mdl'"): self.plan(self.gun(), replace=True)
+        with self.assertRaisesRegex(P.PublishError, 'differs from the file that ships'): self.plan(self.gun())
+
+    def test_guns_replaced_together_carry_the_same_shared_picture(self):
+        self.repo.joinpath(P.WEAPONS, 'srn_chrome.tga').write_bytes(b'white')
+        def other(chrome): gun = self.gun(**{'srn_chrome.tga': chrome}); gun.item = 'other'; gun.files['wbwsl_b_044.mdl'] = gun.files.pop('wbwsl_b_076.mdl'); return gun
+        for order in (1, -1):
+            with self.assertRaisesRegex(P.PublishError, 'different versions of a shared file'): P.share_cases(self.repo, [self.gun(), other(b'white')][::order], True)
+        self.assertEqual(P.share_cases(self.repo, [self.gun(), other(b'chrome')], True), {'srn_chrome.tga'})
+        self.repo.joinpath(P.WEAPONS, 'wbwsl_b_044.mdl').write_bytes(b'another gun srn_chrome')
+        with self.assertRaisesRegex(P.PublishError, 'guns outside this run use it'): P.share_cases(self.repo, [self.gun(), other(None)], True)       # in the run, but approved without the new picture
+
+    def test_a_failed_replacement_puts_the_old_gun_back(self):
+        def fail(*_): raise RuntimeError('compile failed')
+        before = {p.name: p.read_bytes() for p in (self.repo/P.WEAPONS).iterdir()}; gun = self.gun()
+        with mock.patch.object(P, 'survey', lambda *_: gun), mock.patch.object(P, 'reviewer_plan', lambda *_: ([('sw1_', 1)], [])), mock.patch.object(P, 'Tools', mock.Mock()), \
+             mock.patch.object(P, 'stock_names', lambda *_: set()), mock.patch.object(P, 'rebuild', fail), self.assertRaisesRegex(RuntimeError, 'compile failed'):
+            P.publish(self.repo, [('pistol', 'run')], ['yes'], 'Seen.', 'nwn', replace=True)
+        self.assertEqual({p.name: p.read_bytes() for p in (self.repo/P.WEAPONS).iterdir()}, before)
 
 
 class FirearmReviewerTests(unittest.TestCase):
