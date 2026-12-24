@@ -348,7 +348,7 @@ class BeltedTest(unittest.TestCase):
     WAIST, TOP = np.array([0.0, 0.0, 1.0]), 0.99
     BONES = {'belt_g': np.array([[1, 0, 0, 0.0], [0, 1, 0, 0.0], [0, 0, 1, 1.0], [0, 0, 0, 1.0]])}
 
-    def shirt(self, dip=0.03, around=48, rows=14):
+    def shirt(self, dip=0.03, around=48, rows=14, tip=0.93):
         turn = np.arange(around) * 2 * np.pi / around
         hem = 0.995 - dip * (1 + np.cos(turn)) / 2  # lowest in front
         v, f, role = [], [], []
@@ -365,7 +365,7 @@ class BeltedTest(unittest.TestCase):
                 f += [(a, b, c), (b, d, c)]
                 role += [SHELL if ring < rows - 1 else tailor.ROLES.index('dome')] * 2
         last = (len(v) - 1) * around
-        v = np.concatenate(v + [np.array([[0.0, 0.0, 0.93]])])
+        v = np.concatenate(v + [np.array([[0.0, 0.0, tip]])])
         f += [(last + i, last + (i + 1) % around, len(v) - 1) for i in range(around)]
         role += [tailor.ROLES.index('dome')] * around
         f = np.array(f)
@@ -493,6 +493,16 @@ class BeltedTest(unittest.TestCase):
         self.assertGreater(tail.sum(), 20)
         self.assertGreater(r[tail].min(), 0.12)  # not closing at once, as the body does
         self.assertLess(r[tail].max(), 0.14)
+
+    def test_a_shallow_hidden_end_is_let_down_to_hang_as_deep_as_a_bend_lifts_it(self):
+        was, now = self.shirt(dip=0.01, tip=0.972), self.shirt(dip=0.01, tip=0.972)  # 13 to 23 mm under its line, as a Fit body's
+        self.assertGreater(self.belted(now), 0.0)
+        hidden = np.setdiff1d(now['f'][now['role'] != SHELL], self.line(now))
+        self.assertGreater(was['v'][hidden, 2].min(), self.TOP - 0.025)
+        self.assertLess(now['v'][hidden, 2].min(), self.TOP + 0.002 - tailor.TAIL_DEEP + 0.004)
+        hung, r = self.TOP - now['v'][hidden, 2], np.hypot(*now['v'][hidden, :2].T)
+        self.assertLess(r[hung > 0.004].max(), 0.14)  # and inside the trousers all the way
+        np.testing.assert_array_equal(now['v'][np.unique(now['f'][now['role'] == SHELL]), 2] >= self.TOP, True)
 
     def test_trousers_let_in_behind_the_belt_leave_the_shirt_to_be_seen_when_the_chest_leans(self):
         from tools.armorkit.test_lanyard import cylinder
