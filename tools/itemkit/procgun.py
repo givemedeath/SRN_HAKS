@@ -316,7 +316,7 @@ def package(resources, out, part, item, title):
     if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')
     if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE)): raise ValueError('The models are not compiled')
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
-    for shared in (f'{CASE}.mdl', f'{CASE}.tga', f'{CHROME}.tga'):       # every gun uses the published ones; the compiler does not write the same bytes twice
+    for shared in (f'{CASE}.mdl', f'{CASE}.tga'):       # every gun uses the published case; the compiler does not write the same bytes twice
         if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
     item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title} pistol.'}
     with tempfile.TemporaryDirectory() as work:

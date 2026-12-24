@@ -140,7 +140,12 @@ The casings that start up to 45 cm from the port go away with each recreated gun
 `publish.py --replace` puts a package in the place of a published gun. The model, icon and texture change under their
 old names. The blueprint stays byte for byte (`procgun package` copies the published one) and so do the hidden parts, so
 SR_NWN needs no change. DDS and TXI files of a replaced picture leave with it. The record keeps the old hashes under the
-item's `replacements`. The Hammerli was the first, for its chamber.
+item's `replacements`. The Hammerli was the first, for its chamber. A shared file such as `srn_chrome.tga` changes only when
+every published gun that uses it is in the same run. Each package needs a fixture film of its own (`fixture/`).
+
+Replaced on 2026-12-23 ("approve the look, replace all eleven in srn_weapon"): Ares Viper Slivergun, Ares Light Fire 70,
+Beretta 101T, Colt Government 2066, Colt Manhunter, Fichetti Executive Action, HK Urban Fighter, Savalette Guardian,
+Steyr TMP, Streetline Special, and the Hammerli 620S with the redrawn chrome.
 
 ### The bright chamber
 

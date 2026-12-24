@@ -19,13 +19,13 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 957,
-      "sha256": "a24e7fa76db64b9dc06fe845098e7b056315f2affbb9d5c174dbe46d43d29cc5",
+      "sha256": "546962394477870fd0812e61906e1987698b9a0482d5da5bd32f2431940fd7cb",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "1c9ecfa58451fba0a66fb2629f7733ecf1c5be070f35b8c24238872898538728",
+      "sha256": "9e823f913804d4f108873eb76b3515080a0fd52ffe3e54e54d39fbe2f5f34327",
       "exactPayload": true
     },
     {
@@ -43,7 +43,7 @@
     {
       "archive": "sw_weapon_w2.mod",
       "resources": 238,
-      "sha256": "47ba2c83b3c3c57c883fc862ff5e8d3ce905b736f60b7561ec3c217fd72f2606",
+      "sha256": "7d5de36679e4d06064e1be63671bb1cd769c79221e760f5433f9a03f5af30629",
       "exactPayload": true
     }
   ],
@@ -738,6 +738,28 @@
     {
       "date": "2026-12-23",
       "items": [
+        "sr4-hammerli-620s-bc108e405c"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        "sr4-ares-viper-slivergun-2e8f57ae67",
+        "sr4-ares-light-fire-70-3aa24bdc54",
+        "sr4-beretta-101t-58731cc4fa",
+        "sr4-colt-government-2066-6ced0ebb54",
+        "sr4-colt-manhunter-c3eaecaa8e",
+        "sr4-fichetti-executive-action-493692114e",
+        "sr4-hk-urban-fighter-e224caf1ac",
+        "sr4-savalette-guardian-96ea03454f",
+        "sr4-steyr-tmp-351213c494",
+        "sr4-streetline-special-69890a170c",
         "sr4-hammerli-620s-bc108e405c"
       ],
       "payloadsByteIdenticalToNativePackages": true,

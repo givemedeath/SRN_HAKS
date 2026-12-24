@@ -29,7 +29,8 @@ chamber (srn_chrome).
 
 --replace puts firearm packages in the place of published guns (user, 2026-12-23: "recreate all our existing published
 guns"). The item keeps its names, its blueprint byte for byte and its hidden parts, so nothing outside srn_weapon has to
-change; the record keeps the hashes of what was replaced under the item's `replacements`. No reviewer is added.
+change; the record keeps the hashes of what was replaced under the item's `replacements`. No reviewer is added. A shared
+file (srn_chrome) may change too, when every published gun that uses it is replaced in the same run.
 
 Publishing grants no production acceptance. The user's own words go in --statement; the client-review sentence in --review.
 """
@@ -646,16 +647,22 @@ def update_records(repo, packages, needs, statements, tags, total, today, replac
     return built
 
 
-def share_cases(repo, packages):
-    """Drop a firearm's shared files (SHARED_CASE) that already ship, or that an earlier package of this run adds, unchanged."""
-    held = {}
+def share_cases(repo, packages, replace=False):
+    """Drop a firearm's shared files (SHARED_CASE) that already ship, or that an earlier package of this run adds, unchanged.
+    A replacement may change one, when every published model that names it is replaced in the same run. Returns the changed ones."""
+    held, changed = {}, set(); carried = {n for p in packages for n in p.files}
     for p in packages:
         for name in [n for n in p.files if p.firearm and SHARED_CASE.match(n)]:
             path = Path(repo)/WEAPONS/name; body = p.files[name][0]
             first = held.setdefault(name, path.read_bytes() if path.is_file() else None)
             if first is None: held[name] = body; continue
+            if replace and first != body and name not in changed:
+                stem = name[:-4].encode(); others = sorted(f.name for f in path.parent.glob('*.mdl') if f.name not in carried and stem in f.read_bytes().lower())
+                require(not others, f'{p.item}: {name} differs from the one that ships, and guns outside this run use it: {others}')
+                held[name] = body; changed.add(name); continue
             require(first == body, f'{p.item}: {name} differs from the file that ships under that name; package the shipped files')
             del p.files[name]
+    return changed
 
 
 def replaced_files(repo, pub, p):
@@ -678,7 +685,8 @@ def replace_publication(repo, packages, statements, review, today):
     path = repo/PUBLICATION; pub, ascii_only = load_exact(path)
     for p in packages:
         same, left = replaced_files(repo, pub, p); item = next(i for i in pub['items'] if i['id'] == p.item)
-        rows = {Path(r['path']).name: r for r in pub['resources'] if r['item'] == p.item}
+        rows = {Path(r['path']).name: r for r in pub['resources'] if r['item'] in (p.item, SHARED_EFFECTS)}
+        same = same | {n for n in p.files if SHARED_CASE.match(n) and n in rows}        # a shared file that changes for all its guns at once
         item.setdefault('replacements', []).append({'date': today, 'sourceArchive': item['sourceArchive'], 'sourceArchiveSha256': pub['sources'].get(item['sourceArchive']),
                                                     'replaced': {n: rows[n]['sha256'] for n in sorted(same | left) if n in left or rows[n]['sha256'] != sha(p.files[n][0])}})
         item['sourceArchive'] = p.hak.name
@@ -701,7 +709,7 @@ def plan(repo, items, stock=None, replace=False):
     """The surveyed packages, the MaxRange changes and the declared stock overrides ({} when `stock` is None: unchecked)."""
     packages = [survey(item, run) for item, run in items]
     require(len({p.item for p in packages}) == len(packages), 'An item is listed twice')
-    share_cases(repo, packages)
+    changed = share_cases(repo, packages, replace)
     published = {f.name.lower() for f in (repo/WEAPONS).iterdir()}
     # A DDS already in srn_weapon that fails its twin check would fail the post-rebuild check: refuse before any write.
     _, broken = folder_dds_problems(repo/WEAPONS)
@@ -709,7 +717,7 @@ def plan(repo, items, stock=None, replace=False):
     pub, _ = load_exact(repo/PUBLICATION)
     known = {i['id'] for i in pub['items']}
     names = [n for p in packages for n in p.files]
-    replaced = {n for p in packages for n in replaced_files(repo, pub, p)[0]} if replace else set()
+    replaced = {n for p in packages for n in replaced_files(repo, pub, p)[0]} | changed if replace else set()
     clashes = sorted({n for n in names if n in published - replaced} | {n for n in names if names.count(n) > 1})
     require(not clashes, f'Already in srn_weapon or listed twice: {clashes}')
     require(replace or not known & {p.item for p in packages}, f'Already published: {sorted(known & {p.item for p in packages})}')

@@ -160,6 +160,16 @@ class ReplacementTests(unittest.TestCase):
         (self.repo/P.WEAPONS/'other.tga').write_bytes(b'x')
         with self.assertRaisesRegex(P.PublishError, "Already in srn_weapon or listed twice: .'other.tga'"): self.plan(self.gun(**{'other.tga': b'y'}), replace=True)
 
+    def test_a_shared_picture_changes_only_with_every_gun_that_uses_it(self):
+        pack = self.repo/P.WEAPONS; pack.joinpath('srn_chrome.tga').write_bytes(b'white'); pack.joinpath('wbwsl_b_076.mdl').write_bytes(b'old model srn_chrome')
+        pub, ascii_only = P.load_exact(self.repo/P.PUBLICATION); pub['resources'].append({'item': 'firearm-effects', 'path': 'srn_weapon/srn_chrome.tga', 'sourceResource': 'srn_chrome.tga', 'sha256': P.sha(b'white')}); P.dump(self.repo/P.PUBLICATION, pub, ascii_only)
+        gun = self.gun(); self.plan(gun, replace=True); self.assertIn('srn_chrome.tga', gun.files); record = P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-23')
+        row, = [r for r in record['resources'] if r['path'].endswith('srn_chrome.tga')]; self.assertEqual((row['item'], row['sha256']), ('firearm-effects', P.sha(b'chrome')))
+        self.assertEqual(record['items'][0]['replacements'][0]['replaced']['srn_chrome.tga'], P.sha(b'white'))
+        pack.joinpath('wbwsl_b_044.mdl').write_bytes(b'another gun srn_chrome')
+        with self.assertRaisesRegex(P.PublishError, "outside this run use it: .'wbwsl_b_044.mdl'"): self.plan(self.gun(), replace=True)
+        with self.assertRaisesRegex(P.PublishError, 'differs from the file that ships'): self.plan(self.gun())
+
     def test_a_failed_replacement_puts_the_old_gun_back(self):
         def fail(*_): raise RuntimeError('compile failed')
         before = {p.name: p.read_bytes() for p in (self.repo/P.WEAPONS).iterdir()}; gun = self.gun()
