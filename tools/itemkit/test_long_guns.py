@@ -130,8 +130,18 @@ class Published(unittest.TestCase):
     def test_the_picture_is_cut_in_whole_areas(self):
         for gun, d in T.LONG.items():
             keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d['hollows']}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = d['stroke'] / k
-            moving = [[x for x, _ in points] for _, part, _, points, *_ in d['areas'] if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
+            moving = [[x for x, _ in points] for part, points in (*((a[1], a[3]) for a in d['areas']), *((t[0], t[2]) for t in d['tubes'])) if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
             for (a, b), *_ in d['chrome']: self.assertTrue(any(min(xs) - 5 <= a and b <= max(xs) + 5 and max(xs) - travel < b for xs in moving), f'{gun}: the chrome at {a} to {b} shows at rest or never')
+
+    def test_no_hollow_comes_out_of_a_sloped_edge(self):
+        """The bolt's channel in the R990 once cut through its receiver's rounded top: a black hole behind the bolt."""
+        for gun, d in T.LONG.items():
+            areas = {key: (half, (more or [{}])[0]) for key, _, half, _, *more in d['areas']}
+            for key, cuts in d['hollows'].items():
+                half, more = (d['half'][0], d) if key == 'body' else areas[key]
+                for _, rows, hollow, *_ in cuts:
+                    for name, row in zip(('slope', 'under'), rows):
+                        if name in more: end, full, share = more[name]; wall = half * (share + (1 - share) * float(np.clip((row - end) / (full - end), 0, 1))); self.assertGreater(wall, hollow + .4, f'{gun}: {key} at row {row}')
 
     def test_a_bored_tube_is_open_at_its_end(self):
         for gun, d in T.LONG.items():

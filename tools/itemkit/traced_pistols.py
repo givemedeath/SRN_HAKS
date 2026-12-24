@@ -312,8 +312,8 @@ PISTOLS = {
                   ('top block', 'frame', 17.0, [(1450, 114), (1455, 20), (1480, -5), (1762, -5), (1762, 106), (1745, 116)], {'bevel': 2.0, 'slope': (4, 32, .80)}), ('cap', 'frame', 27.0, [(1762, -5), (1905, -5), (1905, 525), (1743, 525), (1743, 116), (1762, 106)], {'whole': True, 'bevel': 3.0, 'slope': (4, 134, .66), 'under': (512, 398, .70)}),
                   ('shell', 'frame', 25.0, [(526, 104), (1745, 112), (1745, 380), (1420, 378), (1366, 504), (1190, 504), (1160, 456), (795, 456), (735, 440), (640, 220), (526, 212)], {'bevel': 1.8, 'slope': (108, 184, .72), 'under': (500, 404, .74)}),
                   ('front block', 'frame', 21.0, [(1420, 378), (1745, 380), (1745, 525), (1360, 510)], {'bevel': 2.0, 'under': (512, 404, .74)}), ('grip foot', 'frame', 16.2, [(30, 1064), (160, 1096), (410, 1166), (490, 1130), (490, 1230), (30, 1230)], {'bevel': 3.4, 'grow': 6})],
-        'hollows': {'shell': [((530, 1350), (206, 340), 23.7)], 'slide piston': [((796, 1352), (214, 270), 23.4)], 'slide lower piston': [((796, 1352), (276, 332), 23.4)], 'cap': [((1700, 1960), (112, 398), 20.4)], 'slide rail': [((1000, 1462), (46, 130), 9.6)]},
-        'chrome': [((1112, 1338), (226, 258), 23.1, .4), ((1112, 1338), (288, 320), 23.1, .4), ((1225, 1444), (48, 104), 9.3, .4)],
+        'hollows': {'shell': [((530, 1350), (206, 340), 23.7)], 'slide piston': [((796, 1352), (214, 270), 23.4)], 'slide lower piston': [((796, 1352), (276, 332), 23.4)], 'cap': [((1700, 1960), (112, 398), 20.4)], 'slide rail': [((1000, 1462), (62, 130), 9.6)]},
+        'chrome': [((1112, 1338), (226, 258), 23.1, .4), ((1112, 1338), (288, 320), 23.1, .4), ((1225, 1444), (64, 104), 9.3, .4)],
         'tubes': [('frame', 255, [(1750, 146), (1880, 146), (1886, 142)], 16.5)],
         'trigger': [(710, 455), (788, 455), (768, 530), (802, 622), (775, 645), (735, 605), (712, 540)], 'pivot': (750, 462), 'guard': [(568, 446), (1190, 446), (1196, 508), (1120, 512), (1062, 640), (980, 702), (620, 702), (540, 748), (518, 720), (575, 640)],
         'grip': [(95, 440), (568, 446), (575, 640), (518, 720), (540, 748), (528, 830), (492, 900), (494, 970), (466, 1060), (490, 1140), (490, 1230), (30, 1230), (30, 1070), (195, 640), (210, 590)],
@@ -517,7 +517,18 @@ def trace(name, mask):
         found = dict(zip(('outer', 'holes'), outline(area)))
         if key == 'guard': found['outer'] = [max(found['outer'], key=lambda p: signed(np.array(p)))]      # not the picture's rim left round the trigger
         out['plates'][key] = found
-    return out, taken
+    fall = dip(out, out['plates']['slide']['outer'][0], d['sleeve'] + 2 if 'sleeve' in d and 'housing' not in d else 1900) if 'slide' in out['plates'] else None
+    return {**out, 'dip': fall} if fall else out, taken
+
+
+def dip(d, plate, end):
+    """Where the slide's top falls towards the muzzle, behind the front sight: (first column, row), None for a level one. The hollow
+    under it has to go down there too, or it comes out of the top as a slit. Never as deep as the barrel."""
+    points = [tuple(p) for p in plate]; low = {}
+    for (a, y), (b, z) in zip(points, points[1:] + points[:1]):
+        for x in range(max(1500, int(np.ceil(min(a, b)))), min(int(end), int(np.floor(max(a, b)))) + 1): row = y if a == b else y + (z - y) * (x - a) / (b - a); low[x] = min(low.get(x, 1e9), row)
+    found = [x for x, row in sorted(low.items()) if row > d['top'] + .6 * d['wall'] / (d['length'] / 1900)]
+    return (found[0] - 6, min(max(low[x] for x in found), d['bore'] - d['barrel'][0] - d['wall'] / (d['length'] / 1900) - 4)) if found else None
 
 
 def palm(d):
@@ -528,8 +539,8 @@ def palm(d):
 
 def hold(d, mask):
     """How far (m) the underside of a long gun lies below that point: above 0 the palm is inside it, below 0 it holds air."""
-    column, row = palm(d); reach = round(.012 / (d['length'] / 1900)); under = [np.flatnonzero(mask[:, c]) for c in range(int(column) - reach, int(column) + reach)]
-    return float(np.median([rows[-1] + 1 for rows in under if len(rows)]) - row) * d['length'] / 1900
+    column, row = palm(d); reach = round(.012 / (d['length'] / 1900)); under = [np.flatnonzero(mask[:, c]) for c in range(int(column) - reach, min(int(column) + reach, mask.shape[1]))]; ends = [rows[-1] + 1 for rows in under if len(rows)]
+    return float(np.median(ends) - row) * d['length'] / 1900 if ends else float("-inf")      # a short gun ends before the hand
 
 
 def seat(d, mask):

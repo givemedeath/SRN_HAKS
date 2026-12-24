@@ -133,4 +133,16 @@ class Guns(unittest.TestCase):
         self.assertEqual([on for *_, on in found['knobs']], ['grip', 'guard']); self.assertFalse((taken['slide'] & taken['body']).any()); self.assertLess(found['grip'][0][0], found['grip'][-1][0])
 
 
+class Dip(unittest.TestCase):
+    """The Colt's and the Elite's slides fall away before the muzzle; the hollow under them came out of the top as a black slit."""
+    def test_a_level_slide_has_none(self): self.assertIsNone(T.dip(self.gun, [(100, 60), (1900, 60), (1900, 300), (100, 300)], 1850))
+
+    def test_the_hollow_goes_down_where_the_top_does(self):
+        column, row = T.dip(self.gun, [(100, 60), (1700, 60), (1860, 100), (1860, 300), (100, 300)], 1850); self.assertTrue(1700 < column < 1760, column); self.assertAlmostEqual(row, 97.5, delta=1)
+
+    def test_it_never_cuts_into_the_barrel(self):
+        row = T.dip(self.gun, [(100, 60), (1600, 60), (1650, 180), (1860, 190), (1860, 300), (100, 300)], 1850)[1]; k = self.gun['length'] / 1900; self.assertLess(row + self.gun['wall'] / k, self.gun['bore'] - self.gun['barrel'][0])
+
+    gun = {'top': 60, 'wall': .002, 'length': .2, 'bore': 220, 'barrel': (70, 1100, 1897)}
+
 if __name__ == '__main__': unittest.main()

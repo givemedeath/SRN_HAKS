@@ -153,6 +153,21 @@ class Model(unittest.TestCase):
                 rows = re.search(rf'(?ms)^  node emitter {name}\n.*?birthratekey (\d+)\n(.*?)endlist', body); t, v = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]).T
                 self.assertEqual(len(t), int(rows[1])); self.assertTrue((np.diff(t) > 0).all()); at = lambda x: np.interp(x, t, v); self.assertTrue(at(first) > 0 and at(last) > 0 and at(0) == at(.3) == at(.7) == at(1) == 0, (clip, name))
 
+    def test_a_launcher_blows_out_of_its_back_too_and_throws_no_case(self):
+        design = {**procgun.DESIGN, 'fires': 'rocket', 'breech': procgun.DESIGN['muzzle'] - .9}; text = procgun.model(self.root, design, 't_047', 'srn_rocket', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text)
+        self.assertEqual({name[:-2]: sum(n[:-2] == name[:-2] for n in made) for name in made}, {'srn_flash': 9, 'srn_blast': 9, 'srn_smoke': 5}); tip = np.array(procgun.native((0, design['muzzle'], design['boreZ']))); along = procgun.direction((0, 1., 0))
+        far = lambda name: (np.array([float(v) for v in re.search(r'(?m)^\s*position (.*)$', made[name])[1].split()]) - tip) @ along
+        self.assertAlmostEqual(far('srn_flash01'), 0, 4); self.assertGreater(far('srn_flash09'), .1); self.assertAlmostEqual(far('srn_blast01'), -.9, 4); self.assertLess(far('srn_smoke05'), far('srn_blast01') - .3)
+        clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; self.assertTrue(all(f'node emitter {name}\n' in clip for name in made))
+
+    def test_a_white_line_along_the_edge_is_left_out_of_the_texture(self):
+        """Seen on the Browning Scout and three more of the catalogue: ten pixels of white round the whole gun."""
+        from PIL import Image
+        inside = np.zeros((300, 700), bool); inside[50:250, 50:650] = True; picture = np.zeros((300, 700, 3), np.uint8); picture[inside] = 235; picture[60:240, 60:640] = 70; picture[120:140, 200:400] = 240      # a bright part in the middle stays
+        Image.fromarray(picture).save(self.root / 'line.png'); Image.fromarray((255 * inside).astype(np.uint8)).save(self.root / 'line-mask.png'); sheet = np.asarray(procgun.skin(self.root / 'line.png', self.root / 'line-mask.png', self.root / 'line')); k = 2048 / 600
+        self.assertLess(sheet[2:int(60 * k), 2:].max(), 90); self.assertGreater(sheet[int(80 * k), int(250 * k)].min(), 180)
+        picture[inside] = 200; self.assertFalse(procgun.rim(picture, inside).any(), 'a bright gun has no line')
+
     def test_a_needler_puffs_gas_and_throws_no_case(self):
         text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'gas'}, 29, 'srn_needler', self.old); puffs = re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)
         self.assertEqual([name for name, _ in puffs], [f'srn_flash{i:02}' for i in range(1, 6)]); self.assertNotIn(procgun.CASE, text); self.assertNotIn('srn_casing', text)

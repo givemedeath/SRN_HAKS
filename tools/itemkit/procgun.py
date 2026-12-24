@@ -44,7 +44,7 @@ HULL = .0095, .054                                              # that hull's ra
 SHELLS = {'shotgun': HULL, 'rifle': (.0060, .043)}              # the published guns are about .85 of life size, their cases as large as life or a little more, to be seen
 NECK = .60, .72, .74                                            # a rifle case: where the shoulder begins and ends along it, and the neck's share of the radius
 CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
-FIRES = ('flash', 'flash only', 'gas', 'shock', 'jet')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning, a jet of droplets
+FIRES = ('flash', 'flash only', 'gas', 'shock', 'jet', 'rocket')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning, a jet of droplets, a rocket's blast at both ends
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
@@ -310,6 +310,19 @@ def jet(flash, tip):
     return out
 
 
+def rocket(flash, tip, breech):
+    """The flash as a launcher's: a burst of fire at the mouth, a longer one out of the open back, `breech` m behind it, and smoke
+    behind that. The numbers are those of the Striker published in weapon wave 12."""
+    out = {}; white, amber = ('1 1 1', '1 1 1'), ('0.988235 0.858824 0', '0.968628 0.890196 0')
+    def puff(name, back, size, end, colours, **more):
+        out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': ' '.join(f'{v:.5f}' for v in tip + (0, 0, back)), 'xgrid': 4, 'ygrid': 4, 'fps': 40, 'frameStart': 0, 'frameEnd': 15, 'texture': 'fxpa_explode1', 'colorStart': colours[0], 'colorEnd': colours[1],
+                             'alphaStart': 1, 'alphaEnd': 0, 'sizeStart': round(size, 4), 'sizeEnd': round(end, 4), 'sizeStart_y': round(size, 4), 'sizeEnd_y': round(end, 4), **more})
+    for i in range(9):
+        colours = amber if i in (1, 4, 5) else white; puff(f'srn_flash{i + 1:02}', -.022 * i, .132 - .009 * i, .22 - .015 * i, colours, lifeExp=.3); puff(f'srn_blast{i + 1:02}', breech + .045 * i, .15 - .01 * i, .30 - .02 * i, colours, lifeExp=.35)
+    for i in range(5): puff(f'srn_smoke{i + 1:02}', breech + .05 + .1 * i, .125 + .04 * i, .4 + .128 * i, ('0.62 0.6 0.56', '0.45 0.44 0.42'), texture='fxpa_smoke01', xgrid=8, random=1, fps=0, frameEnd=31, alphaStart=.75, lifeExp=round(1.1 + .15 * i, 2))
+    return out
+
+
 def sprayed(clip):
     """The jet runs from just before the first shot of a clip to just after its last."""
     shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; rates = {f'srn_flash{i + 3:02}': one[0] for i, one in enumerate(JET)}
@@ -331,6 +344,7 @@ def effects(d, root, old, **case):
     if fires == 'gas': made = gas(made['srn_flash01'], tip)
     if fires == 'shock': made = shock(made)
     if fires == 'jet': made = jet(made['srn_flash01'], tip)
+    if fires == 'rocket': made = rocket(made['srn_flash01'], tip, d['muzzle'] - d['breech'])
     if fires != 'flash': made.pop('srn_casing', None)
     lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
     for name, block in made.items():      # the old flash is strung along -z; the bore sits nose-up
@@ -428,6 +442,13 @@ def sheet_width(tall):
     return max(1., tall / TALL)
 
 
+def rim(picture, inside, wide=14):
+    """Pixels of a white line drawn along the edge of some catalogue pictures: close to it and half again as bright as the metal behind."""
+    from scipy import ndimage
+    value = picture.max(-1).astype(np.float32); deep = ndimage.distance_transform_edt(np.pad(inside, 1))[1:-1, 1:-1]; far = (deep > wide).astype(np.float32); sigma = 1.5 * wide
+    behind = ndimage.gaussian_filter(value * far, sigma) / np.maximum(ndimage.gaussian_filter(far, sigma), 1e-3); return ndimage.binary_dilation(inside & (deep <= wide) & (value > 1.5 * behind) & (value > 90) & (behind > 0), iterations=2)
+
+
 def skin(picture, mask, out, size=2048):
     """The catalogue picture as a traced gun's texture: its foreground from edge to edge, the outside filled with the
     nearest inside colour, and five plain squares for what the picture does not show (procgun_traced.SWATCH). A gun
@@ -437,7 +458,7 @@ def skin(picture, mask, out, size=2048):
     picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
     tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
-    solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
+    solid = ndimage.binary_erosion(inside, iterations=5) & ~rim(picture, inside)      # the outermost pixels are the picture's bright or black rim
     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
     filled = Image.fromarray(filled).resize((round(size / sheet_width(tall)), round(size * tall / sheet_width(tall))), Image.LANCZOS)

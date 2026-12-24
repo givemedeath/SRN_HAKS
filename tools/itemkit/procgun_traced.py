@@ -126,7 +126,8 @@ def recreated(t):
         (a, z), (b, bottom) = t.at(x[0], top), t.at(x[1], low); z -= wall + lower; inward = slide * .42; drop = .0095
         return pb.extruded(name, [(-half, bottom), (half, bottom), (half, z - drop), (half - inward, z), (inward - half, z), (-half, z - drop)], a, b, 'y', part, material)
     for one in loop_plate(t, 'slide', plates['slide'], slide, 'slide'):
-        t.sloped(one, slide, slide * .42, (top - 2, top + slope)); pb.cut(one, hollowed(hollow, 'c', (back, end), '', 'inside'))
+        t.sloped(one, slide, slide * .42, (top - 2, top + slope)); low_end = d.get('dip'); break_at = low_end[0] if low_end else end; pb.cut(one, hollowed(hollow, 'c', (back, break_at), '', 'inside'))
+        if low_end: pb.cut(one, hollowed(hollow, 'c', (break_at - 1, end), '', 'inside', (low_end[1] - top) * k))
         if end < 1900: pb.cut(one, t.tube('c', bore, radius * k + .0007, (end - 60, 1950), '', 'inside'))
         if 'port' in d: pb.cut(one, t.plate('c', d['port'], .05, '', 'inside'))
         made.append(pb.bevel(one, .0009))
@@ -340,6 +341,7 @@ def main():
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
         design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke') if key in t.d})
+        if 'breech' in t.d: design['breech'] = t.at(t.d['breech'], 0)[0]
         (out / 'design.json').write_text(json.dumps({'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'boreZ': z, 'muzzle': y, 'chrome': chrome, **design}, indent=1), encoding='utf-8')
     else: (out / 'design.json').write_text(json.dumps({
         'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'barrelPivot': (0., z), 'boreZ': z, 'muzzle': y, 'boreRadius': .0056,
