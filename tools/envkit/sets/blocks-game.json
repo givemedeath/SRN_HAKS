@@ -15164,6 +15164,7 @@
    "height": 4.6,
    "colour": 1024,
    "square": false,
+   "walkUnder": true,
    "lit": [
     {
      "part": "head",
@@ -15249,30 +15250,30 @@
   },
   "ek_bk_chhang": {
    "source": "built/council-hall--overhead-hanging-sign",
-   "height": 1.25,
+   "height": 0.79,
    "colour": 1024,
-   "lift": 2.45,
+   "lift": 2.21,
    "lit": [
     {
      "part": "lines",
      "box": [
       [
-       -0.85,
+       -0.71,
        -0.065,
-       2.48
+       2.235
       ],
       [
-       0.85,
+       0.71,
        0.065,
-       3.24
+       2.745
       ]
      ],
      "value": 0.6
     }
    ],
    "measuredAt": {
-    "height": 1.25,
-    "lift": 2.45
+    "height": 0.79,
+    "lift": 2.21
    },
    "placeable": {
     "label": "Council Hall, Overhead Sign",
@@ -15605,7 +15606,7 @@
       [
        0.17,
        0.33,
-       1.17
+       1.22
       ]
      ],
      "value": 0.6
