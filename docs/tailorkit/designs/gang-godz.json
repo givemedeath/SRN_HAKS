@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-godz",
+ "number": 7010,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "07 Godz Highway Raider",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7010 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-godz.json",
+ "wear": 0.8,
+ "glow": {
+  "colour": [
+   1.0,
+   0.12,
+   0.08
+  ],
+  "channels": {
+   "chest": "metal2",
+   "leg": "leather1",
+   "shin": "leather1"
+  }
+ },
+ "notes": [
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a black T-shirt, a horned skull printed on its chest in red and GODZ painted under it by hand, lit, two steel chains round the neck; over it a cut-off, a sleeveless black leather jacket hanging open over the print, frayed where its sleeves were torn off, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch, a diamond between two rockers, in red. On the shoulder slot, shoulder pads of their own (`pads`, style `spiked`; user, 2026-12-23: \"we are missing the shoulder pads\"): a cap over each shoulder and two plates lapped down the arm under it, riveted steel bound in black hide along every edge and daubed with the gang's red, steel spikes standing on them, a strap round the arm (user, 2026-12-23: \"make them bigger and more steel-coloured like the sheet\").",
+  "Forearms: a moulded guard of dark red-brown leather strapped to the outside of each, riveted, over a black sleeve from under the elbow. Hands: black fingerless gloves, a strap and snap across each.",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): a belt of brass cartridges slung round the hips under it, and a holster strapped to the right thigh with its pistol.",
+  "Trousers: black work trousers with cargo pockets, red flames printed up each leg, lit, a hard black shell strapped over each knee and a moulded guard strapped to each shin under it, the gang's diamond on it in red; a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots, red laces.",
+  "Glow: the skull, the word and the flames glow red (user, 2026-12-22: glow on outfits where it suits them).",
+  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops, the legs ripped; the T-shirt holed (user, 2026-12-22: \"they aren't baggy or tattered enough\").",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Godz are a go-gang of a hundred or more, heavily elven, that holds Denver's highways and taxes smugglers; Denver's top gang until the Zombies wipe them out in 2074. No colours are given in the books: the red on black is the sheet's.",
+  "Cut-off: its hem in tatters. The print glows with the back patch (one lit channel)."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "tee",
+   "sleeve": {
+    "to": 0.6,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "vest": "cut-off",
+   "dark": true,
+   "print": "skull",
+   "lettering": "GODZ",
+   "necklace": true,
+   "dark_vest": true,
+   "vest_detail": true,
+   "torn": true,
+   "lit_print": true,
+   "vest_rags": "tatters"
+  },
+  "forearms": {
+   "kind": "arm guards"
+  },
+  "hands": {
+   "kind": "fingerless gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": true,
+   "knee_shells": true,
+   "stripe": false,
+   "bandana": false,
+   "chain": true,
+   "flames": true,
+   "patches": false,
+   "torn": true,
+   "shin_guards": true,
+   "boot_tops": true,
+   "baggy": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "bullets",
+    "holster"
+   ]
+  },
+  "neck": null,
+  "robe": [],
+  "shoulders": {
+   "kind": "pads",
+   "style": "spiked"
+  }
+ },
+ "variants": []
+}

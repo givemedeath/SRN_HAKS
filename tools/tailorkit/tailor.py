@@ -68,7 +68,9 @@ DEEPER = 0.004  # metres an under end runs past the plane beyond the contract's 
 SET_IN = 3  # rounds a set-in sleeve's deepening eases in from where the chest hides it (`shirt`)
 BLEND = 0.06  # metres from a joint plane over which an end is brought to its envelope
 MARGIN = 0.004  # metres an over end stands outside the envelope and an under end inside it: a coarse end's section, read between its rings, lies up to a millimetre nearer
-SLEEVE = 0.45  # of the upper arm from the shoulder joint to the elbow: where a short sleeve's hem lies
+SLEEVE = 0.6  # of the upper arm from the shoulder joint to the elbow: where a short sleeve's hem lies. 0.45 until 2026-12-23, read off the street vendor's
+# sheet and kept by every kind after it: measured from the joint, which lies inside the shoulder, it left a sleeve that ended on the shoulder's own curve
+# (user: "many of our procedural short-sleeved outfits have the sleeves a bit too short", then "fix the vendor and any others")
 CUFF = 0.032  # metres of the sleeve above its hem turned up as a cuff
 CUFF_OUT = 0.0025  # metres the cuff stands over the sleeve
 ROLL = (0.050, 0.007)  # metres: a long sleeve rolled up to the elbow, how tall its roll and how far it stands over the sleeve
@@ -90,7 +92,7 @@ TUCK = 0.004  # metres an under end is drawn back inside the part over it
 TUCK_ROUNDS = 12
 GRAIN = 0.0021  # metres of surface a cloth texel spans at most (`texture.TEXEL` is the generated outfits')
 SLOT_LIMIT = {'chest': 1024, 'bicep': 512, 'pelvis': 1024, 'leg': 1024, 'shin': 1024, 'foot': 512, 'fore': 512, 'hand': 512}  # texels a side of a part's cloth: a sleeve shares its texture with the arm's skin
-ROLES = ('shell', 'cuff', 'hem', 'dome', 'cap', 'collar', 'skin', 'sole', 'hood', 'tie')  # appended only: the indices are kept
+ROLES = ('shell', 'cuff', 'hem', 'dome', 'cap', 'collar', 'skin', 'sole', 'hood', 'tie', 'pad', 'rag')  # appended only: the indices are kept
 HEM_SHADE = 0.9  # the shade the shirt's hem turns under at, past the waist, against its cloth's
 INSIDE_SHADE = 0.6  # what is seen only up a gap (domes, caps, a hem's underside) is drawn this much of its cloth's shade
 
@@ -718,6 +720,22 @@ def inside(part, neighbours):
     return hidden
 
 
+def cuff_share(points, height, rim, tall):
+    """Per point of a sleeve, 0-1 how far it stands out with its cuff: in full from the hem up to `tall` over it (`height`:
+    metres past the hem's plane, below zero toward the shoulder), easing off over `CUFF_EASE` above that, and not at all
+    below the hem. The hem's own points (`rim`; none for a sleeve that is not cut) and their copies on a texture seam
+    stand out in full whatever their height says: they lie on the plane to a rounding either way, and read by
+    `height <= 0` alone near half of them (36 of the Human male's 83) stood no cuff out, the hem's line stepping 2.5 mm
+    from point to point; where a seam's two copies fell either side, the sleeve stood open (the Large Human male's at
+    0.6, 2.5 mm by 15: `gaping`, 2026-12-23)."""
+    t = np.clip((np.asarray(height, float) + tall) / CUFF_EASE, 0.0, 1.0)
+    on_hem = np.zeros(len(points), bool)
+    if rim is not None and len(rim):
+        place = mesh_ops.weld_ids(points, split.WELD)
+        on_hem = np.isin(place, place[np.asarray(rim, int)])
+    return t * t * (3 - 2 * t) * ((np.asarray(height, float) <= 0) | on_hem)
+
+
 def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=True, sleeve_end='cuff', neck='buttoned', set_in=False):
     """{'chest', 'bicepl', 'bicepr'}: the work shirt on one body, each part {'v', 'f', 'role'} in body space (an upper
     arm also the body's texture coordinates and normals on its skin, `skin_uv` and `skin_n`), and the measures of its
@@ -729,7 +747,9 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
     shoulder into the sleeve, and the upper arm's cap is its under end, rounded in inside the chest. Only the neck is
     opened, where the chest's skin comes out from under the body's neck, for the collar. `hooded`: the hoodie worn
     under it shows as its hood bunched round the neck and down the back (`hood`). `sleeve_end`: the sleeve's end, a cuff turned
-    up (`CUFF`) or a long sleeve rolled up (`ROLL`, thicker and taller). `set_in`: a sleeve's head is drawn on deeper
+    up (`CUFF`) or a long sleeve rolled up (`ROLL`, thicker and taller), or `long`: the sleeve is the whole upper arm,
+    its end at the elbow an over end of the contract's (drawn to the join and held out of its envelope, its cap the
+    dome into the forearm's sleeve, `long_sleeves`), and no skin is left on the part. `set_in`: a sleeve's head is drawn on deeper
     under the chest only where the body's chest hides it, and what is seen of it keeps the arm's own round top; without
     it the whole head is stretched, which on the Human female (her arm's top 2.8 cm past the joint, 5.5 asked) stood
     6 cm up in a point over the shirt's shoulder (user, 2026-12-16: "the female biceps have a sharp point at the top")."""
@@ -795,18 +815,34 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
         start, end = split.bone_line(bones, token)
         along = seams.unit(end - start)
         hem = start + sleeve * float(np.linalg.norm(end - start)) * along
-        columns = np.concatenate([ways, arm['n'], arm['uv']], axis=1)
-        v, columns, near, far, rim = cut_round(arm['v'], arm['f'], columns, hem, along, 'near', f'{body} {token}')
-        ways, normals, uv = _unit(columns[:, :3]), _unit(columns[:, 3:6]), columns[:, 6:8]
+        long = sleeve_end == 'long'
+        if long:  # the whole upper arm: nothing is cut, and no skin is left below a hem
+            v, near, far, rim = np.asarray(arm['v'], float), np.asarray(arm['f'], int), np.zeros((0, 3), int), None
+            normals, uv = _unit(arm['n']), np.asarray(arm['uv'], float)
+        else:
+            columns = np.concatenate([ways, arm['n'], arm['uv']], axis=1)
+            v, columns, near, far, rim = cut_round(arm['v'], arm['f'], columns, hem, along, 'near', f'{body} {token}')
+            ways, normals, uv = _unit(columns[:, :3]), _unit(columns[:, 3:6]), columns[:, 6:8]
         height = (v - hem) @ along  # below zero: above the hem, toward the shoulder
-        cuff_tall, cuff_out = (CUFF, CUFF_OUT) if sleeve_end == 'cuff' else ROLL
-        t = np.clip((height + cuff_tall) / CUFF_EASE, 0.0, 1.0)
-        cuff = t * t * (3 - 2 * t) * (height <= 0)
+        cuff_tall, cuff_out = (0.0, 0.0) if long else (CUFF, CUFF_OUT) if sleeve_end == 'cuff' else ROLL
+        cuff = cuff_share(v, height, rim, cuff_tall)
         down = np.clip(((v - start) @ along) / (sleeve * float(np.linalg.norm(end - start))), 0.0, 1.0)
         loose = SLEEVE_LOOSE[0] + (SLEEVE_LOOSE[1] - SLEEVE_LOOSE[0]) * down ** 2
+        if long:  # no open hem to stand off the arm: evenly full, and closing on the elbow's join
+            loose = LONG_UPPER[0] + (LONG_UPPER[1] - LONG_UPPER[0]) * np.sin(np.pi * np.clip(down, 0.0, 1.0)) ** 2
         sleeve_v = draped(v + loose[:, None] * ways, v, ways, near, GAP['bicep'])
         sleeve_v = untangled(sleeve_v, v, ways, near, GAP['bicep'])
         sleeve_v = sleeve_v + (cuff_out * cuff)[:, None] * ways
+        elbow_dome = np.zeros(len(near), bool)
+        if long:  # its end at the elbow: drawn to the join and held out of its envelope, as a trouser leg's at the knee
+            e_point, e_normal = seams.plane(bones, 'elbow', side)
+            e_normal = seams.unit(e_normal)
+            e_ring = np.asarray(seams.envelope(contract, 'elbow', body, tier, side))
+            sleeve_v = shaped(sleeve_v, e_point, e_normal, e_ring + 2 * MARGIN, under=True, blend=JOIN_GATHER)
+            sleeve_v = shaped(sleeve_v, e_point, e_normal, e_ring, under=False)
+            beyond = (v[near].mean(axis=1) - e_point) @ e_normal
+            axial = np.abs(_unit(np.cross(v[near[:, 1]] - v[near[:, 0]], v[near[:, 2]] - v[near[:, 0]])) @ e_normal) > 0.5
+            elbow_dome = inside({'v': v, 'f': near}, [part('fore' + side)]) & ((beyond > 0) | axial)
         point, normal = seams.plane(bones, 'shoulder', side)
         normal = seams.unit(normal)
         # the end under the chest runs past the plane by the contract's overlap: what lies past it is drawn on deeper
@@ -822,18 +858,24 @@ def shirt(bones, skin, own, contract, body, sleeve=SLEEVE, tier=TIER, hooded=Tru
         sleeve_v = shaped(sleeve_v, point, normal, np.asarray(seams.envelope(contract, 'shoulder', body, tier, side)), under=True)
         sleeve_v, out = tucked(sleeve_v, ways, np.isin(np.arange(len(v)), np.unique(near)) & hidden, over)
         cap = inside({'v': v, 'f': near}, [part('chest')])
+        elbow_dome &= ~cap
         build = Builder()
         top = build.add_points(sleeve_v)
         cuffed = np.isin(near, np.flatnonzero(cuff > 0.5)).all(axis=1)
-        build.add_faces(near[~cap & ~cuffed], 'shell')
-        build.add_faces(near[~cap & cuffed], 'cuff')
+        build.add_faces(near[~cap & ~cuffed & ~elbow_dome], 'shell')
+        build.add_faces(near[~cap & cuffed & ~elbow_dome], 'cuff')
         build.add_faces(near[cap], 'cap')
-        arm_v = build.add_points(v)  # the body's arm, as it is, below the hem and turned in under it
-        build.add_faces(arm_v[far], 'skin')
-        build.add_faces(chain([build.ring(sleeve_v[rim]), build.ring(v[rim])]), 'hem')  # on copies: the hem creases
-        mv, mf, role = build.mesh()
-        skin_uv, skin_n = np.zeros((len(mv), 2)), np.zeros((len(mv), 3))
-        skin_uv[arm_v], skin_n[arm_v] = uv, normals  # the body's own texture coordinates and authored normals on its skin
+        if long:
+            build.add_faces(near[elbow_dome], 'dome')
+            mv, mf, role = build.mesh()
+            skin_uv, skin_n = np.zeros((len(mv), 2)), np.zeros((len(mv), 3))
+        else:
+            arm_v = build.add_points(v)  # the body's arm, as it is, below the hem and turned in under it
+            build.add_faces(arm_v[far], 'skin')
+            build.add_faces(chain([build.ring(sleeve_v[rim]), build.ring(v[rim])]), 'hem')  # on copies: the hem creases
+            mv, mf, role = build.mesh()
+            skin_uv, skin_n = np.zeros((len(mv), 2)), np.zeros((len(mv), 3))
+            skin_uv[arm_v], skin_n[arm_v] = uv, normals  # the body's own texture coordinates and authored normals on its skin
         made[token] = {'v': mv, 'f': mf, 'role': role, 'skin_uv': skin_uv, 'skin_n': skin_n}
         notes[token] = {'tuckedOut': out, 'faces': int(len(mf)), 'hemAt': round(float(sleeve * np.linalg.norm(end - start)), 4)}
     return made, notes
@@ -1084,6 +1126,7 @@ RELIEF = 1.0  # how steeply the drawn relief tilts the normal map: 1 is as the h
 # rigid parts came to 1.62 GB in their own hak; at 512 to 1.10 GB, and alike in the client on pmh0 and pfh0 (user,
 # 2026-12-08: "Use 512 px"). The tint and roughness maps keep their sizes; a jacket's is `robe.RELIEF_SIDE`.
 RELIEF_SIDE = 512
+GLOW = (0.55,)  # how bright a lit texel is at its darkest shade, of its colour; at the lightest shade it is the colour
 ROUGH = 0.85  # the cloth's roughness
 STITCH = 0.004  # metres from one stitch to the next
 SHIRT = design.DEFAULTS['shirt']['work shirt']  # a shirt's settings where no design gives them (`paint`'s `marks['shirt']`)
@@ -1102,6 +1145,41 @@ TIE = {'narrow': 0.034, 'wide': 0.074, 'point': 0.042, 'above': 0.024, 'off': 0.
 # and how far it stands off the shirt; how far below the neckline's front a neat knot's top and a loose one's lie;
 # below a fullness (the chest) the blade hangs clear of the shirt by this share of the hollow, this far at the most
 PATCH = (0.07, 0.05, 0.035)  # metres: the right sleeve's patch, its top down from the shoulder, its height and half width
+ZIP = (0.0026, 0.0032, 0.0042, 0.028, 0.016)  # metres: a zip's teeth, half their width and their pitch; its pull, half its width, its top below the neck's plane and its height
+NAME = (0.046, 0.022, 0.012)  # metres: a name tape, half its width, its height, and its foot above the pocket's top
+SHIELD = (0.021, 0.034, 0.062)  # metres: a badge, half its width, how far its point hangs below its middle, and its middle above the pocket's top
+JERSEY = 0.3  # a T-shirt's jersey and a hoodie's fleece against a work shirt's twill
+DARK_EVEN = 0.75  # how much of its shading a `dark` shirt keeps: at `EVEN` its fading and grime were evened away with its weave and it read as new
+# (user, 2026-12-22: "looks too clean and crisp too")
+BACK_WORD = (0.050, 0.230, 0.30, 204.0, 0.016, 0.078)  # a word stencilled across the back (`back`): its letters' height at the most; the width it must fit in; its first line's
+# middle as a share of the neck to the waist (under a hood, `PATCH_BACK`'s); its shade; and a word over the breast (`breast`): its letters' height at the most and the width it must fit in
+SOIL = {'shirt': 30.0, 'trousers': 44.0}  # how dark a `soiled` garment's grease and dirt are drawn at the most, at a wear of 1
+LETTERING = (0.030, 0.140, 0.80)  # a word painted on a chest: its letters' height at the most; the width it must fit in (between a cut-off's fronts);
+# and how far under a print's middle it starts, as a share of the print's reach
+VEST_DETAIL = {'lapel': (0.030, 0.40), 'zip': 0.0042, 'pocket': (0.128, 0.31, 0.066, 0.068, 0.022), 'welt': (0.128, 0.74, 0.072, 0.30),
+               'patch': (0.128, 0.215, 0.021, 0.013), 'badge': (0.128, 0.205, 0.017), 'pins': ((0.108, 0.105), (0.150, 0.125), (0.160, 0.255)), 'pin': 0.0052,
+               'panel': 0.158}  # a cut-off's `vest_detail`: its lapel's width at the neck and how far down it runs (a share of neck to waist); its zip's teeth;
+# a chest pocket's middle from the front's middle, its top (a share), its width, depth and flap; a hand pocket's welt, its middle, height (a share),
+# width and slant; a sewn patch on the wearer's left (middle, height as a share, half width, half height) and a round badge on the right (middle,
+# height, radius); pins on the left (each: from the middle, height as a share) and their radius; the side panel's seam from the middle
+SHIRT_TORN = (0.045, 0.85, 0.05)  # a `torn` shirt: the size of its rips' grain, the share of it left whole, and the share beside a hole that is frayed
+DARK_VEST = 104  # a `dark_vest`'s even shade: at the shirt's own (`SHADE`) a black cut-off read slate and a brown leather one a light tan (client, 2026-12-22)
+DARK_SHADE = 48  # a `dark` shirt's even shade: on the neutral grey row (cloth 60) it reads black, where the darkest rows read navy or slate
+POUCH = (0.60, 0.93, 0.115, 0.035)  # a hoodie's pouch pocket: its top and foot as shares of the neck to the waist, its half width at its foot and how much narrower at its top
+CORD = (0.030, 0.17, 0.0022)  # metres: a hoodie's drawstrings, either side of the middle, how far below the neck's plane they hang, half their width
+STUDS = (0.013, 0.019, 0.0042)  # metres: a cut-off's studs, in from its edge, apart, and their radius
+PATCH_BACK = (0.46, 0.060, 0.075, 0.098, 0.024)  # a cut-off's back patch: its middle as a share of the neck to the waist; a diamond's half width and half height; its rockers' inner radius and their width
+VESTS = {'hi-vis': {'armhole': 0.098, 'above_waist': 0.028, 'v': (0.062, 0.19), 'back': 0.045, 'binding': 0.007, 'bands': (0.078, 0.66, 0.046)},
+         'cut-off': {'armhole': 0.094, 'above_waist': 0.022, 'v': (0.058, 0.32), 'back': 0.032, 'binding': 0.006, 'open': 0.034}}  # a vest by kind: metres from a shoulder's joint its armhole lies; above the waist's
+# plane its hem; its V's half width at the neck's plane and its depth below it; below the neck's plane its back begins; its
+# binding's width; its reflective bands: either side of the middle they run over the shoulders, the chest's band as a share of
+# the neck to the waist, their width; a cut-off's fronts hang `open` this far either side of the middle
+SIZED = ('uniform shirt', 'tee', 'hoodie')  # the kinds whose chest details are sized to the wearer's build (`paint`)
+BUILD = (0.201, 0.469)  # metres: the Human male's half span between the shoulders' joints, and his neck's plane over his waist's
+HI_VIS = 208.0  # the shade a high-visibility vest's mesh is drawn about
+PRINT_INK = (196, 40, 0.080)  # a print's shade, light and dark (a design's `ink`), and metres from the middle a cut-off hangs open over one
+PRINT = (0.40, 0.098)  # a T-shirt's chest print: its middle as a share of the neck to the waist, and metres from it to its longest rays' ends
+NECKLACE = ((0.050, 0.046, 0.0030), (0.058, 0.078, 0.0037))  # a T-shirt's chains, each: metres either side of the middle it leaves the neck, how far below the neck's plane it hangs at the middle, half its width
 PLACKET = 0.017  # metres either side of the front's middle the button strip spans
 BUTTON = 0.0062  # metres: a button's radius
 BUTTONS = 0.085  # metres between buttons
@@ -1193,6 +1271,29 @@ def occlusion(points, normals, scene, reach=AO_REACH, rays=AO_RAYS, cell=0.025, 
     return np.maximum(result, AO_LEAST)
 
 
+def near_scene(scene, points, reach=AO_REACH):
+    """(vertices, faces): the faces of `scene` that `occlusion` may read from `points` within `reach`, in their order,
+    on their own vertices. `occlusion` of them is `occlusion` of the whole scene; a kept result (`cache`) is asked for
+    by them, so a part is not shaded again for a change out of its sight."""
+    scene_v, scene_f = np.asarray(scene[0], float), np.asarray(scene[1], int)
+    points = np.asarray(points, float)
+    if not len(points) or not len(scene_f):
+        return scene_v[:0], scene_f[:0]
+    corners = scene_v[scene_f]
+    low, high = points.min(axis=0) - reach - 1e-6, points.max(axis=0) + reach + 1e-6
+    near = np.all((corners.max(axis=1) >= low) & (corners.min(axis=1) <= high), axis=1)
+    used, faces = np.unique(scene_f[near], return_inverse=True)
+    return scene_v[used], faces.reshape(-1, 3)
+
+
+def staged(store, stage, function, given, keyed=None, tools=None, files=()):
+    """`function(**given, **keyed, **tools)`, read from `store` (a `cache.Store`) where there is one and it was made
+    before from the same (`cache.Store.memo`)."""
+    if store is None:
+        return function(**given, **(keyed or {}), **(tools or {}))
+    return store.memo(stage, function, given, keyed=keyed, tools=tools, files=files)
+
+
 def _band(distance, width):
     """1 within `width` of zero, falling off over a texel's worth either side."""
     return np.clip(1.0 - (np.abs(distance) - width) / 0.0008, 0.0, 1.0)
@@ -1266,7 +1367,21 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     front = normals[:, 1] > 0.25
     cut = marks.get('shirt', SHIRT)  # the design's shirt (`design`): its placket, pocket, stripe and patch
     dress = cut.get('kind') == 'dress shirt'  # an office shirt: a smooth poplin, a pointed collar, a pocket without a flap
-    weave = POPLIN if dress else 1.0
+    zipped = bool(cut.get('zip'))  # a uniform shirt's or a coverall's front: a zip under a narrow strip
+    knit = cut.get('kind') in ('tee', 'hoodie')  # a jersey or a fleece: no weave to speak of, its collar and cuffs ribbed
+    worn_over = cut.get('vest') if cut.get('vest') in VESTS else None
+    # the wearer's build against the Human male's (`BUILD`), whose shoulders and torso the kinds added after him had their details measured on: a vest's
+    # armholes and bands, a back patch, a pocket, a name tape, a badge and a pouch are as wide as the shoulders and as tall as the torso allow. Drawn at his
+    # measures on the Human female, a third narrower, a vest was a bib between armholes wider than her chest (client, 2026-12-22). The work shirt and the
+    # dress shirt keep theirs: their builds are published
+    sized = cut.get('kind') in SIZED and len(marks.get('arms', ())) == 2
+    build_w = round(float(np.linalg.norm(np.asarray(marks['arms'][0]) - np.asarray(marks['arms'][1]))) / 2 / BUILD[0], 3) if sized else 1.0
+    build_h = round(float(marks['tall']) / BUILD[1], 3) if sized else 1.0
+    at_pocket = {**POCKET, 'x': POCKET['x'] * build_w, 'width': POCKET['width'] * build_w}
+    tape_size, shield_size = (NAME[0] * build_w, NAME[1], NAME[2]), (SHIELD[0] * build_w, SHIELD[1] * build_w, SHIELD[2])
+    pouch_size, cord_size = (POUCH[0], POUCH[1], POUCH[2] * build_w, POUCH[3] * build_w), (CORD[0] * build_w, CORD[1] * build_h, CORD[2])
+    back_patch = (PATCH_BACK[0], *(value * build_w for value in PATCH_BACK[1:]))
+    weave = POPLIN if dress else JERSEY if knit else 1.0
     # the cloth: a fine twill in the relief, heathered threads in the shade
     height += weave * 0.00011 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0021)
     height += weave * 0.00005 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, -0.7])) / 0.0009)
@@ -1274,6 +1389,12 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     fold = folds(token, points, normals, marks, None if hem is None else hem[:2])
     height += fold
     shade += FOLD_SHADE * (fold / 0.0034 - 0.35)
+    plain = (shade.copy(), height.copy())  # the cloth alone: what a vest drawn over the shirt is drawn on (`VEST`)
+    vest = np.zeros(len(points), bool)  # the second leather
+    reflective = np.zeros(len(points), bool)  # a hi-vis vest's bands (the second cloth) or a cut-off's back patch (the second metal, lit by a design's glow)
+    badge = np.zeros(len(points), bool)  # a patch sewn on a cut-off's front (`vest_detail`): the first leather
+    holed = np.zeros(len(points), bool)  # a torn shirt's holes: the wearer's own skin
+    ink = np.zeros(len(points), bool)  # a chest print's under a cut-off: the second leather, or under a hooded one, whose hood has that, the second metal
     role = lambda name: roles == ROLES.index(name)
     grime = np.zeros(len(points))  # 0-1: where hands, sweat and dust darken a worn shirt
     trim = np.zeros(len(points), bool)  # the first leather
@@ -1291,12 +1412,22 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         throat = front & ~hooded & (points[:, 1] > marks['neck'][1])  # before the neck: behind it the inside of the collar faces forward too
         bare = throat & open_neck & (below < OPEN[1]) & (np.abs(x) < OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8)
         strip = front & (below > (OPEN[1] - 0.005 if open_neck else -0.02)) & bool(cut['placket'])
-        trim |= strip & (np.abs(x) < PLACKET + 0.0006)
+        trim |= strip & (np.abs(x) < PLACKET + 0.0006) & (not zipped)
         height += 0.0011 * _smooth(PLACKET + 0.0012, PLACKET - 0.0008, np.abs(x)) * strip
         shade -= SEAM_LINE * _band(np.abs(x) - PLACKET - 0.0006, 0.0004) * strip
         shade += 5 * _smooth(PLACKET - 0.002, PLACKET - 0.006, np.abs(x)) * strip
         shade -= STITCHED * _stitches(np.abs(x) - (PLACKET - 0.003), z) * strip
-        for k in range(12 if cut['placket'] else 0):
+        if zipped:  # the zip's teeth down the middle of the strip, its pull under the collar
+            teeth = strip & (np.abs(x) < ZIP[0])
+            tooth = np.mod(z, ZIP[1]) < 0.6 * ZIP[1]
+            snap |= teeth & tooth
+            shade = np.where(teeth, np.where(tooth, 188, 96), shade)
+            height += 0.0007 * teeth * tooth
+            pull = strip & (np.abs(x) < ZIP[2]) & (below > ZIP[3]) & (below < ZIP[3] + ZIP[4])
+            snap |= pull
+            shade = np.where(pull, 200 - 30 * (np.abs(x) < 0.4 * ZIP[2]) * (below > ZIP[3] + 0.6 * ZIP[4]), shade)
+            height += 0.0014 * pull
+        for k in range(12 if cut['placket'] and not zipped else 0):
             at = 0.045 + k * BUTTONS
             if at > tall - 0.04:
                 break
@@ -1313,30 +1444,48 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             shadow = front & ~button & (below - at > 0) & (r < BUTTON + 0.003)
             shade -= 22 * shadow * (1 - (r - BUTTON) / 0.003)
         # the breast pocket: a patch, raised, its flap over its top casting a shade on it
-        px, pw = POCKET['x'] * {'left': 1.0, 'right': -1.0, None: 1.0}[cut['pocket']], POCKET['width']
-        top, bottom, flap = POCKET['top'] * tall, POCKET['bottom'] * tall, POCKET['flap'] * tall
-        inside_x, inside_z = ((np.abs(x - px) < pw / 2) & (cut['pocket'] is not None),
-                              (below > top) & (below < bottom) & (cut['pocket'] is not None))  # no pocket, no stitching of one
-        pocket = front & inside_x & inside_z
-        rim = np.minimum(pw / 2 - np.abs(x - px), np.minimum(below - top, bottom - below))
-        height += 0.0010 * pocket * _smooth(0.0, 0.002, rim)
-        shade -= SEAM_LINE * (front & (_band(np.abs(x - px) - pw / 2, 0.0004) > 0) & inside_z | front & (_band(below - bottom, 0.0004) > 0) & inside_x)
-        shade -= STITCHED * front * (inside_z & (_stitches(np.abs(x - px) - (pw / 2 - 0.004), z) > 0) | inside_x & (_stitches(below - (bottom - 0.004), x) > 0))
-        flap_end = top + flap
-        if dress:  # no flap: the pocket's top turned down in a hem, stitched below it, the opening's shade above
-            hemmed = front & inside_x & (cut['pocket'] is not None)
-            trim |= pocket & (below < top + POCKET_HEM)
-            shade -= SEAM_LINE * hemmed * _band(below - top, 0.0005)
-            shade -= STITCHED * hemmed * (_stitches(below - (top + POCKET_HEM), x) > 0)
-            shade -= 16 * hemmed * (below < top) * (1 - _smooth(0.0, 0.004, top - below))
-        else:
-            under_flap = pocket & (below < flap_end)
-            trim |= front & inside_x & (below > top) & (below < flap_end)
-            height += 0.0008 * under_flap * _smooth(flap_end, flap_end - 0.003, below)
-            shade -= 40 * (front & inside_x & (below > flap_end)) * (1 - _smooth(0.0, 0.007, below - flap_end))
-            shade -= SEAM_LINE * (front & inside_x & (_band(below - flap_end, 0.0005) > 0))
-            shade -= STITCHED * (front & inside_x & (_stitches(below - (top + 0.004), x) > 0) & (below < flap_end))
-            shade -= STITCHED * (front & inside_x & (_stitches(below - (flap_end - 0.004), x) > 0))
+        for way in {'left': (1.0,), 'right': (-1.0,), 'both': (1.0, -1.0), None: (1.0,)}[cut['pocket']]:  # body left is -x
+            px, pw = at_pocket['x'] * way, at_pocket['width']
+            top, bottom, flap = POCKET['top'] * tall, POCKET['bottom'] * tall, POCKET['flap'] * tall
+            inside_x, inside_z = ((np.abs(x - px) < pw / 2) & (cut['pocket'] is not None),
+                                  (below > top) & (below < bottom) & (cut['pocket'] is not None))  # no pocket, no stitching of one
+            pocket = front & inside_x & inside_z
+            rim = np.minimum(pw / 2 - np.abs(x - px), np.minimum(below - top, bottom - below))
+            height += 0.0010 * pocket * _smooth(0.0, 0.002, rim)
+            shade -= SEAM_LINE * (front & (_band(np.abs(x - px) - pw / 2, 0.0004) > 0) & inside_z | front & (_band(below - bottom, 0.0004) > 0) & inside_x)
+            shade -= STITCHED * front * (inside_z & (_stitches(np.abs(x - px) - (pw / 2 - 0.004), z) > 0) | inside_x & (_stitches(below - (bottom - 0.004), x) > 0))
+            flap_end = top + flap
+            if dress:  # no flap: the pocket's top turned down in a hem, stitched below it, the opening's shade above
+                hemmed = front & inside_x & (cut['pocket'] is not None)
+                trim |= pocket & (below < top + POCKET_HEM)
+                shade -= SEAM_LINE * hemmed * _band(below - top, 0.0005)
+                shade -= STITCHED * hemmed * (_stitches(below - (top + POCKET_HEM), x) > 0)
+                shade -= 16 * hemmed * (below < top) * (1 - _smooth(0.0, 0.004, top - below))
+            else:
+                under_flap = pocket & (below < flap_end)
+                trim |= front & inside_x & (below > top) & (below < flap_end)
+                height += 0.0008 * under_flap * _smooth(flap_end, flap_end - 0.003, below)
+                shade -= 40 * (front & inside_x & (below > flap_end)) * (1 - _smooth(0.0, 0.007, below - flap_end))
+                shade -= SEAM_LINE * (front & inside_x & (_band(below - flap_end, 0.0005) > 0))
+                shade -= STITCHED * (front & inside_x & (_stitches(below - (top + 0.004), x) > 0) & (below < flap_end))
+                shade -= STITCHED * (front & inside_x & (_stitches(below - (flap_end - 0.004), x) > 0))
+        if cut.get('name'):  # a name tape sewn over the wearer's right pocket: a strip in the stripe's channel, its letters stitched dark
+            nx, low = -at_pocket['x'], POCKET['top'] * tall - tape_size[2]
+            rim = np.minimum(tape_size[0] - np.abs(x - nx), np.minimum(below - (low - tape_size[1]), low - below))
+            tape = front & (rim > 0)
+            stripe |= tape
+            height += 0.0005 * tape
+            shade -= STITCHED * tape * (_stitches(rim - 0.002, x + z) > 0)
+            letters = tape & (np.abs(below - (low - tape_size[1] / 2)) < 0.0042) & (np.abs(x - nx) < 0.7 * tape_size[0]) & (np.mod(x - nx, 0.0072) < 0.0048)
+            shade = np.where(letters, shade - 70, shade)
+        if cut.get('badge'):  # a metal shield pinned over the wearer's left pocket
+            bx, at = at_pocket['x'], POCKET['top'] * tall - shield_size[2]
+            wide = shield_size[0] * np.clip(1.0 - np.clip(below - at, 0.0, None) / shield_size[1], 0.0, 1.0) ** 0.5
+            shield = front & (np.abs(x - bx) < wide) & (below > at - 0.45 * shield_size[1]) & (below < at + shield_size[1])
+            snap |= shield
+            rise = np.clip(1.0 - np.abs(x - bx) / shield_size[0], 0.0, 1.0)
+            shade = np.where(shield, 150 + 60 * rise - 30 * (np.hypot(x - bx, below - at) < 0.006), shade)
+            height += 0.0016 * shield * (0.4 + 0.6 * rise)
         # side and shoulder seams: where the front meets the back, a soft ridge with its fold's shade and a stitch beside it
         sides = np.abs(x) > 0.08
         seam = _ridge(y, 0.0025) * sides
@@ -1351,7 +1500,30 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         collar = role('collar')
         trim |= collar
         shade = np.where(collar, shade - 4, shade)
-        shade -= STITCHED * collar * _stitches(z - marks['neck'][2], x)
+        if knit:  # a ribbed band round the neck
+            ribs = 0.5 + 0.5 * np.sin(2 * np.pi * np.arctan2(x, y) * 0.06 / 0.0028)
+            shade -= 9 * collar * (1 - ribs)
+            height += 0.00025 * collar * ribs
+        else:
+            shade -= STITCHED * collar * _stitches(z - marks['neck'][2], x)
+        if cut.get('pouch'):  # a hoodie's pouch pocket over the belly, its openings slanting in at either side; its drawstrings
+            top, low = pouch_size[0] * tall, pouch_size[1] * tall
+            half = pouch_size[2] - pouch_size[3] * np.clip((low - below) / (low - top), 0.0, 1.0)  # narrower at its top
+            rim = np.minimum(half - np.abs(x), np.minimum(below - top, low - below))
+            pouch = front & (rim > 0)
+            height += 0.0011 * pouch * _smooth(0.0, 0.003, rim)
+            shade -= SEAM_LINE * front * _band(rim, 0.0005) * (below > top - 0.002) * (below < low + 0.002)
+            shade -= STITCHED * pouch * _stitches(rim - 0.004, x + z)
+            shade -= 26 * pouch * (rim < 0.012) * (np.abs(x) > 0.5 * pouch_size[2]) * (1 - _smooth(0.0, 0.012, rim)) * (below < low - 0.02)
+            for way in (-1.0, 1.0):
+                cord = front & (np.abs(x - way * cord_size[0]) < cord_size[2]) & (below > 0.02) & (below < cord_size[1])
+                trim |= cord
+                shade = np.where(cord, shade - 10 + 8 * np.sin(2 * np.pi * z / 0.002), shade)
+                height += 0.0009 * cord
+                tip = front & (np.abs(x - way * cord_size[0]) < cord_size[2] + 0.0008) & (below > cord_size[1]) & (below < cord_size[1] + 0.012)
+                snap |= tip
+                shade = np.where(tip, 185.0, shade)
+                height += 0.0011 * tip
         if dress and 'throat' in marks:  # a pointed collar's leaves, laid down on the chest either side of the front's middle
             down = marks['throat'] - z  # metres below the neckline's front
             away = np.abs(x)
@@ -1366,6 +1538,34 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             shade -= SEAM_LINE * 1.5 * leaf * _band(into, 0.0006)
             beside = throat & role('shell') & ~leaf & (away > LEAF[0] - 0.01) & (away < LEAF[3]) & (into > -0.014)
             shade -= 46 * beside * (1 - _smooth(0.0, 0.014, -into))  # the leaf's shade on the shirt under its edge
+        if (cut.get('print') or cut.get('lettering')) and worn_over in (None, 'cut-off'):  # a motif printed on the chest (`motif`), in the stripe's channel: its ink cracked with wear.
+            # Under a cut-off, which is drawn in that channel, it has a channel of its own (`ink`) and shows between the vest's fronts
+            from . import motif
+            inked = np.zeros(len(points), bool)
+            if cut.get('print'):
+                inked |= motif.printed(cut['print'], x, PRINT[0] * tall - below, PRINT[1] * build_w)
+            if cut.get('lettering'):  # a word painted under it by hand; read from before the wearer, whose left is -x
+                word = str(cut['lettering'])
+                letter = min(LETTERING[0], LETTERING[1] / (motif.LETTERED[0] / 6.0 * len(word))) * build_w
+                under = PRINT[1] * build_w * motif.SPAN[cut['print']] * LETTERING[2] if cut.get('print') else 0.0
+                inked |= motif.lettered(word, -x, PRINT[0] * tall + under + 0.75 * letter - below, letter)
+            inked &= front & throat & role('shell')
+            inked &= texture.grain(points, 0.0035, seed=141) > 0.42 * wear
+            if worn_over is None:
+                stripe |= inked
+            else:
+                ink = inked
+            shade = np.where(inked, (PRINT_INK[1] if cut.get('ink') == 'dark' else PRINT_INK[0]) + 8 * (texture.grain(points, 0.002, seed=143) - 0.5), shade)
+            height += 0.00012 * inked
+        if cut.get('necklace'):  # two chains hung round the neck, over the shirt: each a curve from the neck's sides, its links lit and dark in turn
+            for half, hang, thick in NECKLACE:
+                half, sag = half * build_w, hang * build_h
+                curve = sag * np.sqrt(np.clip(1.0 - (x / half) ** 2, 0.0, 1.0))
+                links = front & throat & role('shell') & (np.abs(x) < half) & (np.abs(below - curve) < thick) & (below > 0.012)
+                snap |= links
+                shade = np.where(links, 150 + 60 * (np.mod(np.arctan2(x, sag - below + half) * half, 0.0074) < 0.0044), shade)
+                height += 0.0009 * links
+                shade -= 16 * front * ~links * (np.abs(x) < half) * (np.abs(below - curve - thick - 0.002) < 0.002)  # its shade on the cloth under it
         grime += 0.35 * (1 - _smooth(-0.02, 0.05, -waist))  # the waistband (more read as a dark band over the belt, 2026-12-05)
         for arm in marks['arms']:
             grime += 0.7 * (1 - _smooth(0.02, 0.09, np.linalg.norm((points - (arm - np.array([0, 0, 0.05]))) * np.array([1.6, 1.0, 1.0]), axis=1)))
@@ -1391,6 +1591,11 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
                     height += 0.0010 * _ridge(d + fold + tall / 4, tall / 5) * (fold < tall)
                 shade += 6 * (np.mod(d + tall, tall / 2) < tall / 4) * (d > -tall)
                 grime += 0.5 * (1 - _smooth(0.0, 0.02, -d))
+            elif cut['sleeve']['end'] == 'long':  # it runs on over the forearm: creased above the elbow's inside
+                bent = 0.0020 * creases(points, d, 91, 0.017) * (1 - _smooth(0.0, 0.08, -d)) * np.clip(0.35 + normals[:, 1], 0.0, 1.0)
+                height += bent
+                shade += FOLD_SHADE * (bent / 0.0034)
+                grime += 0.3 * (1 - _smooth(0.0, 0.05, -d)) * (normals[:, 1] < 0)
             else:
                 shade -= STITCHED * (_stitches(d + CUFF - 0.004, ring) + _stitches(d + 0.004, ring))
                 shade -= SEAM_LINE * _band(d + CUFF, 0.0004)
@@ -1401,7 +1606,7 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
             from_shoulder = (points - start) @ along
             if band_at is not None:
                 stripe |= (from_shoulder > band_at[2]) & (from_shoulder < band_at[2] + band_at[1])
-            if cut.get('patch') is not None and token.endswith(cut['patch'][0]):
+            if cut.get('patch') is not None and (cut['patch'] == 'both' or token.endswith(cut['patch'][0])):
                 outside = (points[:, 0] - start[0]) * (1.0 if token.endswith('r') else -1.0)  # +x is the wearer's right
                 spot = (from_shoulder > PATCH[0]) & (from_shoulder < PATCH[0] + PATCH[1]) & (outside > 0.0) & (np.abs(points[:, 1] - start[1]) < PATCH[2])
                 stripe |= spot
@@ -1409,6 +1614,160 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         trim |= (cuff if cut['sleeve']['end'] == 'cuff' else False) | role('hem')  # a rolled sleeve is the shirt's own cloth
         shade = np.where(cuff, shade - 5, shade)
         grime += 0.4 * np.clip(-normals[:, 2], 0.0, 1.0)
+    studs = np.zeros(len(points), bool)
+    if token == 'chest' and worn_over is not None:  # a vest drawn over the shirt (`VESTS`): bound or frayed at its edges, the
+        # shirt left at the neck's V, round each shoulder's joint and in a band over the waist. A high-visibility vest: a
+        # mesh cloth closed down the front, two reflective bands over the shoulders and one round the chest. A cut-off: a
+        # sleeveless jacket open down the front, frayed where its sleeves were torn off, studs on its shoulders and along
+        # its fronts, a diamond patch between two rockers on its back
+        made = VESTS[worn_over]
+        made = {**made, 'armhole': made['armhole'] * build_w, 'above_waist': made['above_waist'] * build_h, 'v': (made['v'][0] * build_w, made['v'][1] * build_h),
+                'back': made['back'] * build_h, **({'bands': (made['bands'][0] * build_w, made['bands'][1], made['bands'][2] * build_w)} if 'bands' in made else {}),
+                **({'open': made['open'] * build_w} if 'open' in made else {})}
+        cutoff = worn_over == 'cut-off'
+        if cutoff and (cut.get('print') or cut.get('lettering')):  # hanging further open over a printed shirt, the print between its fronts
+            made['open'] = PRINT_INK[2] * build_w
+        before = points[:, 1] > marks['neck'][1]
+        edge = np.full(len(points), 1.0)  # metres inside the vest's outline
+        arm_edge = np.full(len(points), 1.0)
+        for arm in marks['arms']:
+            arm_edge = np.minimum(arm_edge, np.linalg.norm(points - arm, axis=1) - made['armhole'])
+        if cutoff:
+            arm_edge = arm_edge + 0.010 * (texture.grain(points, 0.006, seed=121) - 0.5)
+        edge = np.minimum(arm_edge, -waist - made['above_waist'])
+        v_neck = made['v'][0] * np.clip(1.0 - below / made['v'][1], 0.0, 1.0)
+        front_edge = np.abs(x) - np.maximum(v_neck, made.get('open', 0.0))
+        edge = np.minimum(edge, np.where(before, front_edge, below - made['back']))
+        vest = (edge > 0) & (role('shell') | role('dome'))
+        if cutoff:  # a heavy twill, worn pale along its seams
+            twill = np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0026)
+            shade = np.where(vest, plain[0] - 6 + 9 * twill + 8 * (texture.grain(points, 0.01, seed=123) - 0.5), shade)
+            height = np.where(vest, plain[1] + 0.0018 + 0.00016 * twill, height)
+        else:
+            mesh = np.sin(2 * np.pi * x / 0.0022) * np.sin(2 * np.pi * z / 0.0022)
+            shade = np.where(vest, HI_VIS + 0.35 * (plain[0] - plain[0].mean()) + 6 * mesh, shade)  # bright whatever the shirt under it: drawn at the shirt's own shade, a safety orange read as rust (client, 2026-12-22)
+            height = np.where(vest, plain[1] + 0.0012 + 0.00008 * mesh, height)
+        bound = vest & (edge < made['binding'])
+        shade -= (-10 if cutoff else 22) * bound  # a cut-off's edges are frayed pale
+        height += 0.0005 * bound
+        shade -= STITCHED * vest * _stitches(edge - made['binding'] - 0.0015, x + y + z)
+        shade -= 30 * ~vest * (edge > -0.008) * (1 - _smooth(0.0, 0.008, -edge)) * role('shell')  # its edge's shade on the shirt
+        if cutoff:
+            for way in (-1.0, 1.0):  # studs: a row over each shoulder beside the armhole, a row down each front
+                arm = marks['arms'][0 if way < 0 else 1]
+                about = np.arctan2(points[:, 1] - arm[1], points[:, 2] - arm[2])
+                dot = np.hypot(arm_edge - STUDS[0], (np.mod(about * made['armhole'], STUDS[1]) - STUDS[1] / 2))
+                studs |= vest & (points[:, 2] > arm[2] - 0.02) & ((points[:, 0] - marks['x']) * way > 0) & (dot < STUDS[2])
+            dot = np.hypot(front_edge - STUDS[0], np.mod(z, STUDS[1]) - STUDS[1] / 2)
+            studs |= vest & before & (below > made['v'][1] * 0.5) & (dot < STUDS[2])
+            lit_front = np.zeros(len(points), bool)
+            if cut.get('vest_detail'):  # a jacket's making: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket
+                # on each chest and a hand pocket's welt under it, a panel's seam down each side; a sewn patch and pins on the wearer's left, a
+                # round badge on the right in the back patch's channel
+                made_of = VEST_DETAIL
+                panel = vest & before
+                lapel_w = made_of['lapel'][0] * build_w * np.clip(1.0 - below / (made_of['lapel'][1] * tall), 0.0, 1.0) ** 0.6
+                lapel = panel & (front_edge < lapel_w)
+                shade += 15 * lapel
+                height += 0.0009 * lapel
+                shade -= SEAM_LINE * 2.4 * panel * (lapel_w > 0.003) * _band(front_edge - lapel_w - 0.0008, 0.0011)
+                studs |= panel & (front_edge < made_of['zip']) & (below > made_of['lapel'][1] * tall * 0.5) & (np.mod(z, 0.0028) < 0.0016)
+                shade -= SEAM_LINE * vest * _band(np.abs(x) - made_of['panel'] * build_w, 0.0005) * (below > 0.06)
+                for way in (-1.0, 1.0):
+                    u = x * way - made_of['pocket'][0] * build_w
+                    v = below - made_of['pocket'][1] * tall
+                    half = made_of['pocket'][2] * build_w / 2
+                    inside = panel & (np.abs(u) < half) & (v > 0) & (v < made_of['pocket'][3])
+                    flap_end = made_of['pocket'][4] + 0.008 * (1.0 - np.abs(u) / half)
+                    flap = inside & (v < flap_end)
+                    height += 0.0009 * inside + 0.0007 * flap
+                    rim = np.minimum(half - np.abs(u), np.minimum(v, made_of['pocket'][3] - v))
+                    shade -= STITCHED * inside * _stitches(rim - 0.003, u + v)
+                    shade -= SEAM_LINE * 2.6 * inside * _band(v - flap_end - 0.0006, 0.0009)
+                    shade += 12 * flap
+                    shade -= 8 * inside * ~flap
+                    shade -= 20 * panel * ~inside * (np.abs(u) < half + 0.002) * (v > made_of['pocket'][3]) * (v < made_of['pocket'][3] + 0.005)  # its shade on the hide under it
+                    studs |= flap & (np.hypot(u, v - flap_end + 0.007) < 0.0042)
+                    slit = below - made_of['welt'][1] * tall + made_of['welt'][3] * u
+                    on_welt = panel & (np.abs(u) < made_of['welt'][2] * build_w / 2)
+                    shade -= SEAM_LINE * 2.2 * on_welt * _band(slit, 0.0013)
+                    height -= 0.0006 * on_welt * (np.abs(slit) < 0.0013)
+                    shade -= STITCHED * on_welt * _stitches(np.abs(slit) - 0.005, u)
+                u, v = x + made_of['patch'][0] * build_w, below - made_of['patch'][1] * tall  # the wearer's left is -x
+                rim = np.minimum(made_of['patch'][2] - np.abs(u), made_of['patch'][3] - np.abs(v))
+                badge = panel & (rim > 0)
+                shade = np.where(badge, 152 + 10 * (texture.grain(points, 0.003, seed=127) - 0.5) - 26 * (np.abs(v) < 0.0022) * (np.abs(u) < made_of['patch'][2] - 0.005), shade)
+                shade -= STITCHED * badge * _stitches(rim - 0.002, u + v)
+                height += 0.0006 * badge
+                around_badge = np.hypot(x - made_of['badge'][0] * build_w, below - made_of['badge'][1] * tall) / made_of['badge'][2]
+                lit_front = panel & ((around_badge < 0.42) | ((around_badge > 0.70) & (around_badge < 1.0)))
+                height += 0.0006 * panel * (around_badge < 1.12)
+                shade -= STITCHED * panel * (np.abs(around_badge - 1.12) < 0.06) * (np.mod(np.arctan2(x - made_of['badge'][0] * build_w, below - made_of['badge'][1] * tall), 0.5) < 0.3)
+                for across, down in made_of['pins']:
+                    studs |= panel & (np.hypot(x + across * build_w, below - down * tall) < made_of['pin'])
+                badge &= ~studs
+            shade = np.where(studs, 150 + 70 * (normals[:, 2] > 0.1), shade)
+            height += 0.0016 * studs
+            behind = vest & ~before & (normals[:, 1] < -0.2)
+            mid = back_patch[0] * tall
+            diamond = np.abs(x) / back_patch[1] + np.abs(below - mid) / back_patch[2]
+            around_patch = np.hypot(x, (below - mid) * 0.9)
+            emblem = (diamond < 1.0) & ((diamond > 0.72) | (diamond < 0.36))
+            rockers = (around_patch > back_patch[3]) & (around_patch < back_patch[3] + back_patch[4]) & (np.abs(below - mid) > 0.55 * back_patch[2]) & (np.abs(x) < 1.7 * back_patch[1])
+            reflective = (behind & (emblem | rockers)) | (lit_front & ~studs)
+            shade = np.where(reflective, 186 + 10 * (texture.grain(points, 0.002, seed=125) - 0.5), shade)
+            height += 0.0006 * reflective
+            shade -= STITCHED * behind * ~reflective * ((np.abs(diamond - 1.06) < 0.03) & (np.mod(x + z, STITCH) < 0.6 * STITCH))
+            shade -= SEAM_LINE * vest * ~before * _band(below - 0.105, 0.0005)  # its back yoke's seam
+        else:
+            over = np.abs(np.abs(x) - made['bands'][0]) < made['bands'][2] / 2
+            round_chest = np.abs(below - made['bands'][1] * tall) < made['bands'][2] / 2
+            reflective = vest & ~bound & (over | round_chest)
+            shade = np.where(reflective, 178 + 9 * np.sin(2 * np.pi * (x + z) / 0.0018) * np.sin(2 * np.pi * (x - z) / 0.0018), shade)
+            height += 0.0003 * reflective
+            tape_edge = np.minimum(np.abs(np.abs(np.abs(x) - made['bands'][0]) - made['bands'][2] / 2), np.abs(np.abs(below - made['bands'][1] * tall) - made['bands'][2] / 2))
+            shade -= SEAM_LINE * vest * ~bound * _band(tape_edge, 0.0005)
+            closure = vest & front & before
+            shade -= SEAM_LINE * 1.6 * closure * _band(x, 0.0007)
+            shade -= STITCHED * closure * _stitches(np.abs(x) - 0.006, z)
+        grime = np.where(vest, 0.5 * grime, grime)
+        trim, stripe, snap, ink = trim & ~vest, stripe & ~vest, (snap & ~vest) | studs, ink & ~vest
+    if token == 'chest' and (cut.get('back') or cut.get('breast')) and worn_over != 'cut-off':  # stencilled words (`BACK_WORD`): across the shoulder blades, and over
+        # the wearer's left breast; their ink cracked with wear. Read from behind, the wearer's left is on the reader's left
+        from . import motif
+        worded = np.zeros(len(points), bool)
+        if cut.get('back'):
+            lines = str(cut['back']).split('/')
+            letter = min(BACK_WORD[0], BACK_WORD[1] / (motif.LETTERED[0] / 6.0 * max(map(len, lines)))) * build_w
+            behind = (normals[:, 1] < -0.25) & (points[:, 1] < marks['neck'][1]) & ~hooded
+            first = PATCH_BACK[0] if cut.get('hood') else BACK_WORD[2]  # under a hood's bag, where a cut-off's patch lies: across the shoulder blades it was half hidden
+            for row, word in enumerate(lines):
+                worded |= behind & motif.lettered(word, x, first * tall + row * 1.5 * letter - below, letter, neat=True)
+        if cut.get('breast') and worn_over is None:
+            word = str(cut['breast'])
+            letter = min(BACK_WORD[4], BACK_WORD[5] / (motif.LETTERED[0] / 6.0 * len(word))) * build_w
+            worded |= front & throat & motif.lettered(word, -(x - at_pocket['x']), POCKET['top'] * tall - NAME[2] - letter / 2 - below, letter, neat=True)
+        worded &= (role('shell') | vest) & (texture.grain(points, 0.0035, seed=147) > 0.36 * wear)
+        shade = np.where(worded, (PRINT_INK[1] if cut.get('ink') == 'dark' else BACK_WORD[3]) + 8 * (texture.grain(points, 0.002, seed=149) - 0.5), shade)
+        height += 0.00012 * worded
+        stripe |= worded
+        reflective = reflective | (worded & vest)
+    if cut.get('soiled'):  # grease and dirt (`SOIL`): wiped down the front and rubbed into the sleeves, in broad ragged patches
+        wiped = _smooth(0.50, 0.76, texture.grain(points * np.array([1.0, 1.0, 0.6]), 0.065, seed=221 + sum(map(ord, token)) % 5))
+        where = (0.35 + 0.65 * front) if token == 'chest' else 1.0
+        grime = grime + SOIL['shirt'] / 26.0 * wiped * where * (0.5 + 0.9 * texture.grain(points, 0.007, seed=223)) * ~vest
+    if cut.get('torn'):  # torn: ragged holes, what is under them in shadow, their edges frayed pale
+        rip = texture.grain(points * np.array([1.0, 1.0, 0.6]), SHIRT_TORN[0], seed=181 + sum(map(ord, token)) % 7)
+        strands = np.sin(2 * np.pi * z / 0.0019)
+        sound = role('shell') & ~vest & ~ink & ~stripe & ~snap & ~tie & ~badge & ~hooded
+        hole = sound & (rip > SHIRT_TORN[1])
+        frayed = sound & (rip > SHIRT_TORN[1] - SHIRT_TORN[2]) & ~hole
+        lip = texture.grain((points + np.array([0.0, 0.0, HOLE[1]])) * np.array([1.0, 1.0, 0.6]), SHIRT_TORN[0], seed=181 + sum(map(ord, token)) % 7) <= SHIRT_TORN[1]
+        shade = np.where(hole, HOLE[0] - 46.0 * lip, shade)  # the wearer's skin in it, in the cloth's shade under its upper edge
+        height = np.where(hole, -0.0010, height)
+        shade += 34 * frayed * (0.4 + 0.6 * (strands > 0.2))
+        grime = np.where(hole, 0.0, grime)
+        holed = hole
     if tie.any():  # a necktie: a woven silk, its ribs running across it on the slant, its knot's wraps
         knot = marks['tie']['knot']  # (top, bottom) heights
         ribs = np.sin(2 * np.pi * (x + z) / 0.0017)
@@ -1427,10 +1786,18 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
     mottle = texture.grain(points, 0.03, seed=7) - 0.5
     fine = texture.grain(points, 0.004, seed=11) - 0.5
     shade += wear * (20 * mottle + 8 * fine) + wear * WEATHER * weathered(points, normals, 201)
-    shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=37))
+    shade -= wear * 26 * np.clip(grime, 0, 2.0 if cut.get('soiled') else 1.0) * (0.5 + texture.grain(points, 0.012, seed=37))
     layer = np.where(snap, export.LAYERS['metal1'], np.where(trim, export.LAYERS['leather1'], np.where(stripe, export.LAYERS['cloth2'], export.LAYERS['cloth1'])))
     layer = np.where(hooded, export.LAYERS['leather2'], layer)
+    if worn_over == 'cut-off':
+        layer = np.where(vest & ~studs, np.where(reflective, export.LAYERS['metal2'], export.LAYERS['cloth2']), layer)
+        layer = np.where(badge, export.LAYERS['leather1'], layer)
+    elif worn_over is not None:  # the vest the second leather, its reflective bands the second cloth, with the shirt's own bands. In a metal channel the
+        # vest read as bronze at any shade and its bands near black (client, 2026-12-22): the client draws a metal channel as metal, dark under a dark sky
+        layer = np.where(vest & ~studs, np.where(reflective, export.LAYERS['cloth2'], export.LAYERS['leather2']), layer)
     layer = np.where(tie, export.LAYERS['cloth2'], layer)
+    layer = np.where(ink & ~snap, export.LAYERS['metal2' if hooded.any() or cut.get('lit_print') else 'leather2'], layer)  # `lit_print`: with the back patch, where a glow lights both
+    layer = np.where(holed, export.LAYERS['skin'], layer)
     if token == 'chest' and cut['neck'] == 'open':  # the bare chest in the open neck: the body's own skin (`laid_part` copies its
         # shades in), its edges the shirt's fronts laid open, shaded where they turn, a thin chain hung across it
         edge = OPEN[0] * np.clip(1 - below / OPEN[1], 0, 1) ** 0.8 - np.abs(x)
@@ -1443,6 +1810,19 @@ def paint(token, points, roles, normals, marks, wear=0.5, hem=None, opened=None)
         shade = np.where(chain, 175 + 40 * (np.sin(2 * np.pi * x / 0.003) > 0), shade)
         height = np.where(bare, 0.0, height) + 0.0006 * chain
     shade = np.where(tie, TIE_SHADE + EVEN * (shade - TIE_SHADE), shade)
+    if cut.get('dark'):  # a black shirt: its cloth and trim drawn low on the neutral grey row, as dress trousers are (`DRESS_SHADE`, `EVEN`)
+        dark = np.isin(layer, [export.LAYERS['cloth1'], export.LAYERS['leather1']]) | hooded
+        shade = np.where(dark, DARK_SHADE + DARK_EVEN * (shade - SHADE), shade)
+    if cut.get('dark_vest'):  # a cut-off of black or dark leather: its hide drawn low, where a brown row reads a dark brown and the darkest row black
+        hide = vest & (layer == export.LAYERS['cloth2']) & ~badge
+        shade = np.where(hide, DARK_VEST + DARK_EVEN * (shade - SHADE), shade)
+    strips = role('rag')  # a cut-off's ragged hem or fringe (`rag_strips`): its hide, cut into strips, paler where each is torn off
+    if strips.any():
+        fallen = np.clip((marks['waist'][2] - z) / 0.09, 0.0, 1.0)
+        hide = (DARK_VEST if cut.get('dark_vest') else SHADE - 20.0) + 9 * (texture.grain(points, 0.006, seed=197) - 0.5) + 22 * _smooth(0.6, 1.0, fallen) * (texture.grain(points, 0.003, seed=199) > 0.4)
+        shade = np.where(strips, hide, shade)
+        height = np.where(strips, 0.0002, height)
+        layer = np.where(strips, export.LAYERS['cloth2'], layer)
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 
@@ -1496,7 +1876,7 @@ def normals_by_role(vertices, faces, roles, groups):
     return normals
 
 
-GROUPS = (('shell', 'cuff', 'dome', 'cap'), ('collar',), ('hem',), ('sole',), ('hood',), ('tie',))
+GROUPS = (('shell', 'cuff', 'dome', 'cap'), ('collar',), ('hem',), ('sole',), ('hood',), ('tie',), ('pad',), ('rag',))
 
 
 def kind_of(token):
@@ -1526,10 +1906,22 @@ def laid_part(xatlas, token, part, marks, own, bones, wear=0.5, legs=None):
     if kind in ('pelvis', 'leg', 'shin', 'foot'):
         painter = paint_shoe if kind == 'foot' else paint_trousers
         shade, layer, height = painter(token, *at, marks, legs, wear, opened.reshape(-1))
+    elif kind == 'fore' and (marks.get('forearms') or {}).get('kind') == 'shirt sleeves':
+        shade, layer, height = paint_sleeve(token, *at, split.bone_line(bones, token), marks, wear, opened.reshape(-1))
     elif kind in ('fore', 'hand'):
         forearms = marks.get('forearms') or design.DEFAULTS['forearms']['knit sleeves']
-        shade, layer, height = paint_arm(token, *at, split.bone_line(bones, 'fore' + token[-1]), wear, opened.reshape(-1),
-                                         sleeve_from=forearms['from'], marked=forearms['marks'])
+        forearms = {**design.DEFAULTS['forearms']['knit sleeves'], **forearms}  # a glove on a long sleeve: no knit sleeve's settings
+        elbow, wrist = split.bone_line(bones, 'fore' + token[-1])
+        cut_off = kind == 'hand' and (marks.get('hands') or {}).get('kind') == 'fingerless gloves'
+        gear_kind = FOREARM_GEAR.get((marks.get('forearms') or {}).get('kind')) if kind == 'fore' else None
+        shade, layer, height = paint_arm(token, *at, (elbow, wrist), wear, opened.reshape(-1), sleeve_from=forearms['from'], marked=forearms['marks'] and gear_kind is None,
+                                         gear=gear_kind,
+                                         fingerless=float(((v - wrist) @ seams.unit(wrist - elbow)).max()) if cut_off else None,
+                                         bare_wrist=kind == 'hand' and marks.get('forearms') is None and 'hands' in marks)
+        if kind == 'hand':  # a fingerless glove's fingers: the body's own skin
+            shade = skin_shades(at[0], shade, layer, covered.reshape(-1), own(token))
+        elif gear_kind == 'straps':  # a strapped forearm's bare skin: the body's own, darker where a strap's shade was painted on it
+            shade = skin_shades(at[0], shade, layer, covered.reshape(-1), own(token)) + np.where(layer == export.LAYERS['skin'], shade - ARM_STRAPS[3], 0.0)
     else:
         start, end = split.bone_line(bones, token) if token != 'chest' else (None, None)
         sleeve = marks.get('shirt', SHIRT)['sleeve']['to']
@@ -1541,6 +1933,10 @@ def laid_part(xatlas, token, part, marks, own, bones, wear=0.5, legs=None):
     _, shade, layer = texture.spread(covered, shade, layer, passes=None)
     image = relief(height, covered, span)
     rough = np.full((side, side), GLOVE_ROUGH if kind == 'hand' else ROUGH)
+    glow = None
+    lit = marks.get('glow')  # the design's: what this part draws in its lit channel glows from within (`write_part`)
+    if lit is not None and kind in lit['channels'] and (layer == export.LAYERS[lit['channels'][kind]]).any():
+        glow = (layer == export.LAYERS[lit['channels'][kind]])[..., None] * np.asarray(lit['colour'], float) * (GLOW[0] + (1.0 - GLOW[0]) * shade[..., None] / 255.0)
     out_v, out_f, out_uv, out_n = v[mapping], laid, uvs, normals[mapping]
     if skin.any():  # the body's own arm, its textures in the last quarter
         body = own(token)
@@ -1561,11 +1957,14 @@ def laid_part(xatlas, token, part, marks, own, bones, wear=0.5, legs=None):
         layer = quartered(layer, body['tint'][..., 1], 'pick').astype(int)
         image = quartered(image, body['relief'], 'normal')
         rough = quartered(rough, body['rough'])
+        if glow is not None:
+            glow = quartered(glow, np.zeros(np.shape(body['relief'])[:2] + (3,)))
         out_v = np.concatenate([out_v, v[used]])
         out_f = np.concatenate([out_f, faces])
         out_uv = np.concatenate([uvs / 2, 0.5 + part['skin_uv'][used] / 2])
         out_n = np.concatenate([out_n, normals[used]])
-    return {'v': out_v, 'f': out_f, 'uv': out_uv, 'n': _unit(out_n), 'tint': (shade, layer), 'relief': image, 'rough': rough, 'span': span}
+    return {'v': out_v, 'f': out_f, 'uv': out_uv, 'n': _unit(out_n), 'tint': (shade, layer), 'relief': image, 'rough': rough, 'span': span,
+            **({} if glow is None else {'glow': glow})}
 
 
 def eased_in(values, faces, unread, points, rounds=40):
@@ -1665,7 +2064,85 @@ def hung_along(points, start, end, slope):
     return local @ turn + start
 
 
-def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, gap, tier=None, shape=None, bridge=BRIDGE):
+HIP_GATHER = (0.09, 0.012, 0.35, 0.85, 0.035)  # (`seat_gathered`) metres over a hip's joint the seat and the lap are drawn in to the leg; what they are left
+# standing outside the joint's envelope there; round the joint, how far toward the body's middle (the cosine of the way from straight inward) it is done in
+# full and where not at all; and metres from the body's middle over which it eases in. The knee and the ankle are drawn to their joins (`JOIN_GATHER`);
+# the seat was not, and ended 15 to 32 mm outside the thigh, a rim hung round each leg (user, 2026-12-24: the shape fixes with the detail pass)
+TAUT = (0.02, 0.014, ('uniform trousers', 'street trousers'))  # (`taut_leg`) metres of a leg read together, the most a point is set out, and the kinds of
+# trousers whose thighs are drawn taut: the kinds added on 2026-12-22 (the published kinds' builds are pinned as they are)
+
+
+def outline(across, ways):
+    """How far out the convex outline of the points `across` ((n, 2), round the origin) reaches along each of the unit
+    `ways` ((m, 2)); None where the origin lies outside it or the points span no area."""
+    import scipy.spatial
+    across = np.asarray(across, float)
+    if len(across) < 4:
+        return None
+    try:
+        hull = scipy.spatial.ConvexHull(across)
+    except scipy.spatial.QhullError:
+        return None
+    normal, offset = hull.equations[:, :2], hull.equations[:, 2]
+    if (offset >= 0).any():
+        return None
+    reach = np.asarray(ways, float) @ normal.T
+    return np.where(reach > 1e-9, -offset / np.where(reach > 1e-9, reach, 1.0), np.inf).min(axis=1)
+
+
+def taut_leg(points, start, end, slice_=TAUT[0], most=TAUT[1]):
+    """`points`, a trouser leg's, drawn taut round the limb from `start` to `end`: each set out from the limb's line to
+    the convex outline of the leg at its height, as cloth lies over what stands out under it and does not follow a
+    hollow beside it, by `most` at the most. The Human male's thigh has a ridge down its front a centimetre proud of
+    the hollows either side; a leg cut `LEG`'s gap off it kept the ridge, which stood through a strap round the thigh
+    as a fin (user, 2026-12-22: "shouldn't the strap stay where it is and whatever is protruding down the thigh be
+    fixed?"). Read `slice_` of the leg at a time with the slices either side, each point's distance first divided
+    by the leg's own taper so a slice's outline is not its widest ring's."""
+    points = np.array(points, float)
+    start, end = np.asarray(start, float), np.asarray(end, float)
+    axis = seams.unit(end - start)
+    rel = points - start
+    along = rel @ axis
+    flat = rel - along[:, None] * axis
+    u = seams.unit(np.cross(axis, np.array([0.0, 1.0, 0.0])))
+    w = np.cross(axis, u)
+    radius = np.maximum(np.hypot(flat @ u, flat @ w), 1e-9)
+    ways = np.column_stack([flat @ u, flat @ w]) / radius[:, None]
+    taper = np.maximum(np.polyval(np.polyfit(along, radius, 2), along), 1e-6) if len(points) > 8 else np.ones(len(points))
+    level = radius / taper
+    rows = np.floor(along / slice_).astype(int)
+    out = level.copy()
+    for row in np.unique(rows):
+        window = (rows >= row - 1) & (rows <= row + 1)
+        mine = rows == row
+        reach = outline(ways[window] * level[window, None], ways[mine])
+        if reach is not None:
+            out[mine] = np.maximum(level[mine], np.minimum(reach, level[mine] + most / taper[mine]))
+    return start + along[:, None] * axis + flat * (out / level)[:, None]
+
+
+def seat_gathered(points, point, normal, ring, outward, middle=0.0, gather=HIP_GATHER):
+    """`points` of a pelvis with what stands outside a hip's envelope `ring` (16 radii about the joint's axis, `seams.frame`) drawn in to
+    `gather[1]` outside it: fully at the joint's plane, less with the height over it, none `gather[0]` over it (one smooth slope, no shelf);
+    on the leg's own side of the body (`outward` is its sign along x, `middle` the body's middle) and not toward the crotch, which is no leg's."""
+    points = np.array(points, float)
+    normal = seams.unit(normal)
+    u, w = seams.frame(normal)
+    relative = points - point
+    height = relative @ normal
+    flat = np.stack([relative @ u, relative @ w], axis=1)
+    radius = np.linalg.norm(flat, axis=1)
+    target = seams.around(ring, np.arctan2(flat[:, 1], flat[:, 0]) % (2 * np.pi)) + gather[1]
+    way = (flat @ np.stack([u, w])) / np.maximum(radius, 1e-9)[:, None]  # each point's way out from the joint's axis
+    inward = way[:, 0] * -outward  # 1: straight toward the body's middle
+    t = np.clip(1.0 - (np.abs(height) - PLATEAU) / gather[0], 0.0, 1.0)
+    weight = t * t * (3 - 2 * t) * (1.0 - _smooth(gather[2], gather[3], inward)) * _smooth(0.0, gather[4], (points[:, 0] - middle) * outward)
+    moved = np.where(radius > target, radius + weight * (target - radius), radius)
+    scale = np.where(radius > 1e-9, moved / np.maximum(radius, 1e-9), 1.0)
+    return point + height[:, None] * normal + (flat * scale[:, None]) @ np.stack([u, w])
+
+
+def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, gap, tier=None, shape=None, bridge=BRIDGE, gathered=False):
     """A garment part cut from the body's part `token` (of `slot`, on `side`): its points stood `loose` off the body
     (metres, or one per point), evened as cloth and its folds smoothed out, shaped by `shape` (points -> points), then
     each end brought to the seam contract as the shirt's are: an over end drawn to the join over `JOIN_GATHER` and held
@@ -1689,7 +2166,7 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
         v, n = v[kept], n[kept]
     body_part = lambda name: (np.asarray(skin[name][0], float), np.asarray(skin[name][1], int))
     ways = smooth_ways(v, f, n)
-    loose = np.broadcast_to(np.asarray(loose, float), (len(v),))
+    loose = np.broadcast_to(np.asarray(loose(v, ways) if callable(loose) else loose, float), (len(v),))
     shell = draped(v + loose[:, None] * ways, v, ways, f, gap, bridge=bridge)
     shell = untangled(shell, v, ways, f, gap)
     if shape is not None:
@@ -1711,6 +2188,8 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
             role[inside({'v': v, 'f': f}, [body_part(other)]) & ((beyond > 0) | axial) & (role == ROLES.index('shell'))] = ROLES.index('dome')
             if joint in ('knee', 'ankle'):  # one width either side of the join: drawn in to it, then held out of its envelope
                 shell = shaped(shell, point, normal, ring + 2 * MARGIN, under=True, blend=JOIN_GATHER)
+            if joint == 'hip' and gathered:  # the seat and the lap drawn in to each leg, so no rim hangs round it
+                shell = seat_gathered(shell, point, normal, ring, -1.0 if letter == 'l' else 1.0, middle=float(np.asarray(bones['belt_g'], float)[0, 3]))
             shell = shaped(shell, point, normal, ring, under=False)
         else:
             other = token_of(spec['over'], letter)
@@ -1727,7 +2206,8 @@ def fitted(token, slot, side, bones, skin, own, contract, body, built, loose, ga
                 factor = seams.around(factor, np.arctan2((shell - point) @ w, (shell - point) @ u))  # a sector is centred on its direction (`seams.sectors`)
                 shell = shell + np.where(height < 0, height * (factor - 1.0), 0.0)[:, None] * normal
             shell = shaped(shell, point, normal, ring, under=True, fade=BOOT_FADE if slot == 'foot' else None)
-            if joint == 'knee':  # its top drawn out to the envelope, so no lip is seen under the thigh's hem (2026-12-05)
+            if joint == 'knee' or (joint == 'elbow' and slot == 'forearm'):  # its top drawn out to the envelope, so no lip is
+                # seen under the thigh's hem (2026-12-05), nor under a long sleeve's upper arm at the elbow (2026-12-22)
                 shell = flared(shell, point, normal, ring - KNEE_FLARE[0], KNEE_FLARE[1])
             hidden = wound(v, *body_part(other)) > 0.5
             role[cap] = ROLES.index('cap')
@@ -1871,28 +2351,70 @@ def _toe(spread, main):
     return _unit(across * (1 - end)[:, None] + np.outer(np.sign(along) * end * 0.04, main))
 
 
-def trousers_and_shoes(bones, skin, own, contract, body, chest, feet='work boots'):
+BAGGY = {'thigh': (0.044, 0.25, 0.10), 'shin': (0.042, 0.0), 'inside': 0.022, 'boot': (0.14, 0.21, 0.014), 'grow': 0.09, 'fold': 2.0, 'slack': 0.0026, 'under a cloth': (-10.0, 140.0)}
+# baggy trouser legs (`baggy`): a thigh's ease below a share of its length from the hip, and how it draws in as it falls; a shin's; the ease kept on the
+# inside of a leg, where the other leg is; metres over the ankle's joint under which a shin hugs a tall boot, over which it has its ease in full, and
+# its ease there (`boot_tops`: the leg bloused over the boot); how much the legs are grown before they fall as cloth; how much deeper their
+# painted folds are, and the slack folds added; degrees round the left thigh, from its front toward its outside, that stay as cut under a hip cloth, which
+# hangs there: the Human female's baggy thigh stood 4 mm through it running (`gear_motion`), and hung clearer of it the cloth stood off the leg (user,
+# 2026-12-23: "The female's sash is also popping out over the thigh again"); that thigh is not grown before it falls either
+
+
+def baggy_ease(start, end, out, full, base, from_share=0.0, boot=None, under=None):
+    """A leg part's ease per point (`fitted`'s `loose`): `full` on its outside, front and back and `BAGGY['inside']` on
+    the inside, where the other leg is (`out`: +1 or -1, the way its outside faces); `base` at its top, eased out to
+    `full` by `from_share` of the way from `start` to `end`; with `boot` (the ankle's height), drawn in to a tall
+    boot's shaft under it; with `under` (degrees round the leg from its front toward its outside, from and to), as it
+    was cut there: a cloth hung over that side lies on the leg (`BAGGY['under a cloth']`)."""
+    def ease(v, ways):
+        along = seams.unit(np.asarray(end, float) - start)
+        share = ((v - start) @ along) / float(np.linalg.norm(np.asarray(end, float) - start))
+        mine = base + (full - base) * (_smooth(0.0, from_share, share) if from_share > 0 else 1.0)
+        mine = np.minimum(mine, BAGGY['inside'] + (mine - BAGGY['inside']) * _smooth(-0.75, 0.0, ways[:, 0] * out))
+        if under is not None:
+            round_leg = np.degrees(np.arctan2(ways[:, 0] * out, ways[:, 1]))
+            covered = _smooth(under[0] - 30.0, under[0], round_leg) * (1.0 - _smooth(under[1], under[1] + 30.0, round_leg))
+            mine = mine + (np.minimum(mine, base) - mine) * covered
+        if boot is not None:
+            low, high, hugged = BAGGY['boot']
+            mine = hugged + (mine - hugged) * _smooth(boot + low, boot + high, v[:, 2])
+        return mine
+    return ease
+
+
+def trousers_and_shoes(bones, skin, own, contract, body, chest, feet='work boots', drawn_taut=False, baggy=None, gathered=False):
     """{'pelvis', 'legl', 'legr', 'shinl', 'shinr', 'footl', 'footr'}: the work trousers and shoes on one body, cut from
     its parts, each brought to the contract at its joins and drawn back under what goes over it (the shirt's chest
-    over the trousers at the waist, the trousers over the shoes at the ankles), and the notes of their making."""
+    over the trousers at the waist, the trousers over the shoes at the ankles), and the notes of their making. With
+    `drawn_taut` each thigh is drawn taut round the leg (`taut`). `baggy` (`{'boot_tops': bool, 'hip_cloth': bool}` or None): the legs cut
+    with ease (`BAGGY`), bloused over a tall boot's shaft or wide to the hem. `gathered`: the seat drawn in to each leg at the hip (`seat_gathered`)."""
     from . import boot
     made, notes = {}, {}
     built = {'chest': chest}
     loose, gap = LEG['pelvis']
-    made['pelvis'], notes['pelvis'] = fitted('pelvis', 'pelvis', None, bones, skin, own, contract, body, built, loose, gap)
+    made['pelvis'], notes['pelvis'] = fitted('pelvis', 'pelvis', None, bones, skin, own, contract, body, built, loose, gap, gathered=gathered)
     built['pelvis'] = made['pelvis']
     for side in 'lr':
         hip, knee = split.bone_line(bones, 'leg' + side)
         _, ankle = split.bone_line(bones, 'shin' + side)
         loose, gap = LEG['thigh']
+        outward = -1.0 if side == 'l' else 1.0  # the body's left is -x
+        thigh_hang, shin_hang = LEG_HANG['thigh'], LEG_HANG['shin']
+        if baggy is not None:
+            loose = baggy_ease(hip, knee, outward, BAGGY['thigh'][0], loose, from_share=BAGGY['thigh'][1],
+                               under=BAGGY['under a cloth'] if side == 'l' and baggy.get('hip_cloth') else None)
+            thigh_hang, shin_hang = BAGGY['thigh'][2], BAGGY['shin'][1]
         token = 'leg' + side
         made[token], notes[token] = fitted(token, 'thigh', side, bones, skin, own, contract, body, built, loose, gap,
-                                           shape=lambda shell, base, ways, faces, a=hip, b=knee: hung_along(shell, a, b, LEG_HANG['thigh']))
+                                           shape=lambda shell, base, ways, faces, a=hip, b=knee, slope=thigh_hang: (taut_leg(hung_along(shell, a, b, slope), a, b) if drawn_taut
+                                                                                                                      else hung_along(shell, a, b, slope)))
         built[token] = made[token]
         token = 'shin' + side
         loose, gap = LEG['shin']
+        if baggy is not None:
+            loose = baggy_ease(knee, ankle, outward, BAGGY['shin'][0], loose, boot=float(ankle[2]) if baggy.get('boot_tops') else None)
         made[token], notes[token] = fitted(token, 'shin', side, bones, skin, own, contract, body, built, loose, gap,
-                                           shape=lambda shell, base, ways, faces, a=knee, b=ankle: hung_along(shell, a, b, LEG_HANG['shin']))
+                                           shape=lambda shell, base, ways, faces, a=knee, b=ankle, slope=shin_hang: hung_along(shell, a, b, slope))
         built[token] = made[token]
         token = 'foot' + side
         foot_v = np.asarray(own(token)['v'], float)
@@ -1925,7 +2447,7 @@ def arms(bones, skin, own, contract, body, built, tier=TIER, sleeve_from=FOREARM
     as the body does, its elastic top a band turned in to the arm; at the wrist it is drawn in to the join over
     `JOIN_GATHER` and held out of the envelope over the glove, as a trouser leg is over the boot. A glove is the hand cut
     close (`fitted`), its cuff run up inside the sleeve."""
-    made, notes = {}, {}
+    made, notes, built = {}, {}, dict(built)  # what is made here is worn here, in a list of this function's own
     body_part = lambda name: (np.asarray(skin[name][0], float), np.asarray(skin[name][1], int))
     for side in 'lr':
         token = 'fore' + side
@@ -1974,13 +2496,252 @@ def arms(bones, skin, own, contract, body, built, tier=TIER, sleeve_from=FOREARM
     return made, notes
 
 
+LONG_UPPER = (0.004, 0.009)  # metres a long sleeve stands off the upper arm at its ends and at its middle
+LONG_LOOSE = (0.008, 0.003, 0.12)  # a shirt's sleeve over the forearm: metres off the arm, least gap, and how far it draws in for each metre it falls
+LONG_CUFF = {'buttoned': 0.058, 'elastic': 0.042}  # metres above the wrist's joint a long sleeve's cuff begins, by its kind
+LONG_BAND = (0.42, 0.05)  # a reflective band round a long sleeve: its top, of the forearm from the elbow, and its width in metres
+
+
+def long_sleeves(bones, skin, own, contract, body, built, tier=TIER, gloves=False):
+    """{'forel', 'forer'} (and with `gloves` 'handl', 'handr'): a long-sleeved shirt's sleeves over the forearms, and
+    the notes of their making. Each is the body's forearm cut as cloth (`fitted`): its top an under end run up inside
+    the upper arm's sleeve (`built`), its wrist an over end held out of the envelope over the hand, the body's own or a
+    glove. The cuff is drawn on it (`paint_sleeve`): the wrist's envelope is skin-tight (`TIER`), so the cloth closes on
+    the wrist as a buttoned cuff does."""
+    made, notes, built = {}, {}, dict(built)  # as `arms`
+    for side in 'lr':
+        token = 'fore' + side
+        start, end = split.bone_line(bones, token)
+        made[token], notes[token] = fitted(token, 'forearm', side, bones, skin, own, contract, body, built, LONG_LOOSE[0], LONG_LOOSE[1], tier=tier,
+                                           shape=lambda shell, base, ways, faces, a=start, b=end: hung_along(shell, a, b, LONG_LOOSE[2]))
+        built[token] = made[token]
+        if gloves:
+            token = 'hand' + side
+            made[token], notes[token] = fitted(token, 'hand', side, bones, skin, own, contract, body, built, GLOVE_LOOSE[0], GLOVE_LOOSE[1],
+                                               tier=tier, bridge=GLOVE_LOOSE[2])
+            built[token] = made[token]
+    return made, notes
+
+
+def paint_sleeve(token, points, roles, normals, line, marks, wear=0.5, opened=None):
+    """(shade, layer, height) per texel of a long sleeve's forearm (`long_sleeves`); `line` the forearm's bone, elbow to
+    wrist. The shirt's own cloth, drawn as `paint` draws it (the first cloth), creased inside the elbow and stacked
+    above the cuff; the cuff in the first leather (a spare channel, cloth, as the shirt's collar): `buttoned`, a band
+    stitched along both edges, closed by a button (the first metal) behind the wrist's outside, the sleeve's slit run
+    up from it; or `elastic`, ribbed. `band`: a reflective band round the middle of the forearm, in the second cloth."""
+    cut = marks.get('shirt', SHIRT)
+    sleeves = marks.get('forearms') or design.DEFAULTS['forearms']['shirt sleeves']
+    weave = POPLIN if cut.get('kind') == 'dress shirt' else JERSEY if cut.get('kind') in ('tee', 'hoodie') else 1.0  # as `paint` has the chest and the upper
+    # sleeve: drawn as twill, a hoodie's forearm was another cloth below the elbow (review of PR 288, 2026-12-24)
+    start, end = line
+    along = seams.unit(end - start)
+    length = float(np.linalg.norm(end - start))
+    rel = points - start
+    down = rel @ along
+    to_wrist = length - down
+    flat = rel - down[:, None] * along
+    outward = np.array([-1.0 if token[-1] == 'l' else 1.0, 0.0, 0.0])
+    outward = seams.unit(outward - (outward @ along) * along)
+    back = np.cross(along, outward) * (1.0 if token[-1] == 'l' else -1.0)  # toward the body's back on either arm
+    angle = np.arctan2(flat @ back, flat @ outward)  # 0 on the outside of the arm, a quarter turn behind it
+    arc = angle * np.maximum(np.linalg.norm(flat, axis=1), 0.02)
+    role = lambda name: roles == ROLES.index(name)
+    shade = np.full(len(points), float(SHADE))
+    height = weave * 0.00011 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0021)
+    height += weave * 0.00005 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, -0.7])) / 0.0009)
+    shade += weave * (9 * (texture.grain(points, 0.0013, seed=17) - 0.5) + 7 * (texture.grain(points * np.array([1.0, 1.0, 0.12]), 0.0016, seed=19) - 0.5))
+    tall = LONG_CUFF[sleeves['cuff']]
+    above = to_wrist - tall  # metres above the cuff's upper edge
+    fold = 0.0016 * texture.grain(points * np.array([1.0, 1.0, 0.17]), 0.011, seed=21)
+    fold += 0.0020 * creases(points, down, 93, 0.017) * (1 - _smooth(0.0, 0.07, down)) * np.clip(0.35 + normals[:, 1], 0.0, 1.0)  # inside the elbow
+    fold += 0.0022 * creases(points, to_wrist + 0.01 * np.sin(angle * 2), 95, 0.021) * (1 - _smooth(0.0, 0.09, above)) * (above > 0)  # stacked over the cuff
+    height += fold
+    shade += FOLD_SHADE * (fold / 0.0034 - 0.35)
+    cuff = above < 0
+    trim = cuff.copy()
+    snap = np.zeros(len(points), bool)
+    stripe = np.zeros(len(points), bool)
+    if sleeves['cuff'] == 'buttoned':
+        height += 0.0008 * cuff
+        shade -= SEAM_LINE * _band(above, 0.0005)
+        shade -= STITCHED * cuff * (_stitches(above + 0.004, arc) + _stitches(to_wrist - 0.004, arc))
+        shade -= 14 * (above > 0) * (1 - _smooth(0.0, 0.006, above))  # the sleeve's fullness over the cuff's edge
+        slit = np.radians(125)  # behind the wrist's outside: where a shirt's cuff closes
+        off = (angle - slit) * np.maximum(np.linalg.norm(flat, axis=1), 0.02)
+        r = np.hypot(off - 0.012, to_wrist - tall / 2)
+        button = cuff & (r < BUTTON)
+        snap |= button
+        height += np.where(button, 0.0016 * np.sqrt(np.clip(1 - (r / BUTTON) ** 2, 0, 1)), 0.0)
+        shade = np.where(button, 196 - 26 * (r < 0.7 * BUTTON), shade)
+        shade -= SEAM_LINE * 1.5 * _band(off, 0.0005) * (above < 0.09)  # the cuff's opening and the slit above it
+        shade -= STITCHED * _stitches(np.abs(off) - 0.006, to_wrist) * (above > 0) * (above < 0.09)
+    else:
+        ribs = 0.5 + 0.5 * np.sin(2 * np.pi * arc / 0.003)
+        height += 0.0003 * cuff * ribs
+        shade -= 10 * cuff * (1 - ribs)
+        shade -= SEAM_LINE * _band(above, 0.0004)
+        shade -= STITCHED * _stitches(above - 0.003, arc)
+    if sleeves['band']:
+        at = down - LONG_BAND[0] * length
+        band = (at > 0) & (at < LONG_BAND[1])
+        stripe |= band
+        shade = np.where(band, 176 + 10 * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0016) * np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, -0.7])) / 0.0016), shade)
+        height = np.where(band, 0.0003, height)
+        shade -= STITCHED * (_stitches(at - 0.003, arc) + _stitches(at - LONG_BAND[1] + 0.003, arc))
+    shade = np.where(trim, shade - 4, shade)
+    grime = 0.6 * (1 - _smooth(0.0, 0.07, to_wrist)) + 0.3 * np.clip(-normals[:, 2], 0.0, 1.0) + 0.3 * (1 - _smooth(0.0, 0.05, down)) * (normals[:, 1] < 0)
+    shade = np.where(role('dome') | role('cap'), shade * SEEN_INSIDE, shade)
+    if opened is not None:
+        shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
+    shade += wear * (20 * (texture.grain(points, 0.03, seed=7) - 0.5) + 8 * (texture.grain(points, 0.004, seed=11) - 0.5)) + wear * WEATHER * weathered(points, normals, 203)
+    if cut.get('soiled'):  # as the shirt's (`paint`): a forearm is what leans in it
+        grime = grime + SOIL['shirt'] / 26.0 * _smooth(0.46, 0.72, texture.grain(points * np.array([1.0, 1.0, 0.6]), 0.065, seed=221 + sum(map(ord, token)) % 5)) * (0.5 + 0.9 * texture.grain(points, 0.007, seed=223))
+    shade -= wear * 26 * np.clip(grime, 0, 2.0 if cut.get('soiled') else 1.0) * (0.5 + texture.grain(points, 0.012, seed=37))
+    layer = np.where(snap, export.LAYERS['metal1'], np.where(stripe, export.LAYERS['cloth2'], np.where(trim, export.LAYERS['leather1'], export.LAYERS['cloth1'])))
+    if cut.get('dark'):  # a black shirt's sleeves are black to the wrist, as its chest is drawn (`paint`): at the cloth's even shade the neutral row
+        # they share read a pale grey below the elbow (client, 2026-12-22)
+        shade = np.where(snap | stripe, shade, DARK_SHADE + DARK_EVEN * (shade - SHADE))
+    if cut.get('forearm_gear'):  # a guard strapped over the sleeve or strips wound round it (`forearm_gear`), down to the cuff
+        span = length - tall
+        shade, layer, height = forearm_gear(cut['forearm_gear'], points, normals, down / span, span, angle, np.linalg.norm(flat, axis=1), shade, layer, height)
+    return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
+
+
 SLEEVE_SHADE, GLOVE_SHADE = 70, 58  # the protective sleeve's dark knit and the gloves' black
 GLOVE_ROUGH = 0.45  # a glove's coated face takes a sheen the cloth does not
+FINGERLESS = (0.60, 0.034, 0.020)  # a fingerless glove: of the hand's length past the wrist where its fingers are cut off; metres past the wrist its strap's middle lies, and the strap's width
+GLOVED = ('gloves', 'fingerless gloves')  # the kinds of hands that are a glove (`arms`, `long_sleeves`, `fitted`)
 MARKS = ((0.030, 0.006), (0.042, 0.006))  # metres below the sleeve's top and wide: the two bars of its heat-band mark (the reference's "=")
 MARK_SPAN = np.radians(32)  # either side of the arm's outside the bars run
 
 
-def paint_arm(token, points, roles, normals, line, wear=0.5, opened=None, sleeve_from=FOREARM_FROM, marked=True):
+FOREARM_GEAR = {'arm guards': 'guards', 'arm straps': 'straps'}  # the forearm kinds that are a knit sleeve with gear over it, and which
+ARM_GUARD = (0.12, 0.88, 1.25, 0.95, 0.006, (0.26, 0.74), 0.017, 0.0042)  # a forearm guard: the shares of the covered forearm its shell starts and ends
+# at; its half angle round the arm at its upper end and its lower; its rim; its two straps' places (shares of the shell) and their width; a rivet's radius
+ARM_STRAPS = (((0.035, 0.030), (0.30, 0.018), (0.56, 0.022), (0.84, 0.030)), 0.0035, 10, 150.0, 0.0045)  # leather straps buckled round a bare forearm (`straps`):
+# each one's place (a share of the covered forearm) and width; metres each lies aslant; how often a tattoo's figure repeats round the arm; the shade bare skin is
+# painted at, which `laid_part` reads the straps' shade on the arm against; and metres ink keeps off a strap
+ARM_WRAP = (0.021, 4 * 0.021 / (2 * np.pi), (0.05, 0.96))  # forearm wraps: a strip's width; metres it climbs in a turn's radian (its four strips' in a whole
+# turn, so they meet themselves round the arm); the shares of the covered forearm it winds over
+
+
+def forearm_gear(style, points, normals, share, span, angle, radius, shade, layer, height):
+    """(shade, layer, height) with a forearm's gear drawn over what is there: `guards`, a moulded shell on the outside
+    of the arm with a ridge down it, riveted, held by two buckled straps (the second leather; rivets and buckles the
+    first metal); or `wraps`, strips wound round it, each lapped over the last, every other one coloured (the second
+    cloth and the second leather in turn; the rest what the sleeve is). `share` runs 0 to 1 down the covered forearm,
+    `span` metres long; `angle` is 0 on the arm's outside and `radius` each point's from its bone."""
+    shade, layer, height = np.array(shade, float), np.array(layer), np.array(height, float)
+    arc = angle * np.maximum(radius, 0.02)
+    if style == 'guards':
+        low, high, wide_top, wide_end, rim, straps, strap_wide, rivet = ARM_GUARD
+        along = (share - low) / (high - low)
+        half = wide_top + (wide_end - wide_top) * np.clip(along, 0.0, 1.0)
+        down = along * (high - low) * span  # metres from the shell's upper end
+        long = (high - low) * span
+        edge = np.minimum(np.minimum(down, long - down), (half - np.abs(angle)) * np.maximum(radius, 0.02))
+        shell = edge > 0
+        ridge = _ridge(arc, 0.007)
+        lit = 86 + 30 * np.clip(normals[:, 2], 0.0, 1.0) - 16 * np.clip(-normals[:, 2], 0.0, 1.0)
+        shade = np.where(shell, lit + 16 * ridge - 24 * _band(edge - rim, 0.0012) + 7 * (texture.grain(points, 0.003, seed=331) - 0.5), shade)
+        height = np.where(shell, 0.0030 * _smooth(0.0, rim, edge) + 0.0012 * ridge - 0.0009 * _band(edge - rim, 0.0012), height)
+        layer = np.where(shell, export.LAYERS['leather2'], layer)
+        shade -= 26 * ~shell * (edge > -0.006) * (1 - _smooth(0.0, 0.006, -edge))  # its shade on the arm round it
+        strap = np.zeros(len(points), bool)
+        stud = np.zeros(len(points), bool)
+        for at in straps:
+            off = down - at * long
+            mine = ~shell & (np.abs(off) < strap_wide / 2) & (along > 0) & (along < 1)
+            strap |= mine
+            stud |= mine & _buckle_like(arc - np.sign(arc) * (half * np.maximum(radius, 0.02) + 0.016), off) & (angle > 0)
+        shade = np.where(strap, 72 + 6 * np.sin(2 * np.pi * arc / 0.0016), shade)
+        height = np.where(strap, 0.0010, height)
+        layer = np.where(strap, export.LAYERS['leather2'], layer)
+        for at in (0.07, 0.93):
+            for way in (-1.0, 1.0):
+                stud |= shell & (np.hypot(down - at * long, (angle * way - (half - 0.26)) * np.maximum(radius, 0.02)) < rivet)
+        shade = np.where(stud, 198.0, shade)
+        height += 0.0010 * stud
+        layer = np.where(stud, export.LAYERS['metal1'], layer)
+    elif style == 'wraps':
+        width, climb, (low, high) = ARM_WRAP
+        wound = (share > low) & (share < high)
+        along = share * span + climb * angle
+        strip = np.floor(along / width)
+        within = np.mod(along, width) / width
+        colour = np.mod(strip, 4)
+        cloth = 0.5 + 0.5 * np.sin(2 * np.pi * arc / 0.0017)
+        coloured = wound & np.isin(colour, (1, 3))
+        shade = np.where(coloured, 162 + 9 * (cloth - 0.5) + 10 * (texture.grain(points, 0.006, seed=333) - 0.5), shade)
+        shade -= 30 * wound * (within < 0.11)  # each strip's edge on the one it laps
+        shade += 8 * wound * (within > 0.86)
+        height = np.where(wound, height + 0.0008 * (0.35 + 0.65 * within) + 0.00010 * cloth, height)
+        layer = np.where(wound & (colour == 1), export.LAYERS['cloth2'], np.where(wound & (colour == 3), export.LAYERS['leather2'], layer))
+    elif style == 'straps':
+        straps, aslant, repeats, bare, clear = ARM_STRAPS
+        ink = (export.BODY_LAYERS['tattoo1'], export.BODY_LAYERS['tattoo2'])
+        covered = (share > -0.5) & (share < 1.5)
+        down = share * span
+        layer = np.where(covered, export.LAYERS['skin'], layer)  # the arm bare between them: the wearer's own skin (`laid_part` copies its shades in)
+        shade = np.where(covered, bare, shade)
+        height = np.where(covered, 0.0, height)
+        turn = angle * repeats / (2 * np.pi)  # a tattoo's figures round the arm, a whole number of them
+        wave = np.abs(2.0 * np.mod(turn, 1.0) - 1.0)  # 0 to 1 and back in each
+        faded = texture.grain(points, 0.004, seed=335) > 0.16
+        strapped = np.zeros(len(points), bool)
+        nearest = np.full(len(points), np.inf)
+        places = []
+        for k, (at, wide) in enumerate(straps):
+            off = down + aslant * np.sin(angle + 1.7 * k) * (1 if k % 2 else -1) - at * span
+            places.append(off)
+            mine = covered & (np.abs(off) < wide / 2)
+            nearest = np.minimum(nearest, np.abs(off) - wide / 2)
+            hide = 74 + 9 * (texture.grain(points, 0.005, seed=337 + k) - 0.5) + 16 * np.clip(normals[:, 2], 0.0, 1.0) + 8 * _band(np.abs(off) - wide / 2 + 0.0008, 0.0008)
+            shade = np.where(mine, hide - STITCHED * _stitches(np.abs(off) - (wide / 2 - 0.0032), arc), shade)
+            height = np.where(mine, 0.0015 - 0.0004 * _band(np.abs(off) - (wide / 2 - 0.0032), 0.0006), height)
+            layer = np.where(mine, export.LAYERS['leather2'], layer)
+            around = arc - (0.010 if k % 2 else -0.006)  # its buckle on the outside of the arm, its end run on through a keeper
+            buckle = mine & _buckle_like(around, off, half=(0.0085, min(wide / 2 - 0.002, 0.0075)))
+            keeper = mine & (np.abs(around - 0.022) < 0.0022)
+            hole = mine & (np.hypot(np.mod(around + 0.004, 0.008) - 0.004, off) < 0.0011) & (around < -0.012) & (around > -0.05)
+            shade = np.where(buckle, 200.0, np.where(keeper, 58.0, np.where(hole, 30.0, shade)))
+            height += 0.0011 * buckle + 0.0005 * keeper
+            layer = np.where(buckle, export.LAYERS['metal1'], layer)
+            strapped |= mine
+        skin = covered & ~strapped
+        shade -= 34 * skin * (1 - _smooth(0.0, 0.0045, nearest))  # each strap's shade on the arm beside it
+        for k in range(len(straps) - 1):  # between each two straps, ink on the skin in the wearer's two tattoo colours
+            top, low = straps[k][0] * span + straps[k][1] / 2 + clear, straps[k + 1][0] * span - straps[k + 1][1] / 2 - clear
+            room, at = low - top, (down - (top + low) / 2)
+            between = skin & (down > top) & (down < low)
+            if room < 0.012:
+                continue
+            if k % 3 == 0:  # a zigzag round the arm, a dot in each of its hollows
+                first = np.abs(at - (wave - 0.5) * 0.62 * room) < 0.0017
+                second = (np.hypot((np.mod(turn + 0.5, 1.0) - 0.5) * 2 * np.pi * np.maximum(radius, 0.02) / repeats, at - 0.30 * room) < 0.0026) \
+                    | (np.hypot((np.mod(turn, 1.0) - 0.5) * 2 * np.pi * np.maximum(radius, 0.02) / repeats, at + 0.30 * room) < 0.0026)
+            elif k % 3 == 1:  # a row of solid teeth between two rings
+                first = (at > -0.30 * room) & (at < 0.30 * room) & ((at + 0.30 * room) / (0.60 * room) > wave)
+                second = np.abs(np.abs(at) - 0.43 * room) < 0.0012
+            else:  # a row of diamonds on a ring
+                first = np.abs(at) / (0.40 * room) + np.abs(wave - 0.5) / 0.34 < 1.0
+                second = (np.abs(at) < 0.0011) & ~first
+            for mine, channel in ((first, ink[0]), (second & ~first, ink[1])):
+                mine = between & mine & faded
+                layer = np.where(mine, channel, layer)
+                shade = np.where(mine, 146 + 14 * (texture.grain(points, 0.007, seed=339 + k) - 0.5), shade)
+    else:
+        raise ValueError(f'No forearm gear {style!r}: guards, wraps, straps')
+    return shade, layer, height
+
+
+def _buckle_like(across, up, half=(0.008, 0.0065), frame=0.0026):
+    """A small buckle's frame about a point: `across` and `up` metres from it."""
+    inside = (np.abs(across) < half[0]) & (np.abs(up) < half[1])
+    return inside & ((np.abs(across) > half[0] - frame) | (np.abs(up) > half[1] - frame) | (np.abs(across) < 0.0011))
+
+
+def paint_arm(token, points, roles, normals, line, wear=0.5, opened=None, sleeve_from=FOREARM_FROM, marked=True, fingerless=None, bare_wrist=False, gear=None):
     """(shade, layer, height) per texel of a protective sleeve or a glove; `line` the forearm's bone, elbow to wrist.
     The sleeve: a dark knit in the first cloth, its elastic top ribbed, the reference's two bars on the outside of the
     arm below it in the second cloth, its end over the glove turned and stitched. The glove: the first leather, its cuff
@@ -2018,6 +2779,9 @@ def paint_arm(token, points, roles, normals, line, wear=0.5, opened=None, sleeve
         to_wrist = length - down
         shade -= STITCHED * _stitches(to_wrist - 0.012, arc)
         height += 0.0004 * _ridge(to_wrist - 0.008, 0.004)
+        if gear is not None:  # a guard strapped over the sleeve or strips wound round it (`forearm_gear`), on what of the forearm the sleeve covers
+            span = (1.0 - sleeve_from) * length
+            shade, layer, height = forearm_gear(gear, points, normals, np.clip(below / span, -1.0, 2.0), span, angle, radius, shade, layer, height)
         grime = 0.6 * (1 - _smooth(0.0, 0.08, to_wrist)) + 0.3 * (np.abs(angle) > 2.2)  # the wrist and the inside of the arm
         seen_inside = role('dome') | role('hem')
     else:
@@ -2037,6 +2801,24 @@ def paint_arm(token, points, roles, normals, line, wear=0.5, opened=None, sleeve
         shade += 14 * knuckles * _smooth(0.55, 0.8, creased)
         grime = 0.4 * knuckles
         seen_inside = role('cap')
+        if bare_wrist:  # on a bare forearm the cuff's end runs up inside the wrist: drawn as the skin it lies in, so where a facet of it
+            # stands through the forearm it does not show as black teeth (client, 2026-12-22)
+            layer = np.where(past < 0.002, export.LAYERS['skin'], layer)
+        if fingerless is not None:  # cut off at the fingers' first joints (`fingerless`: metres the hand reaches past the wrist): past
+            # it the hand's own skin (`laid_part` copies its shades in), the cut's edge rolled and darker, a strap across the back of
+            # the hand closed by a snap
+            cut_at = FINGERLESS[0] * fingerless
+            bare = past > cut_at
+            layer = np.where(bare, export.LAYERS['skin'], layer)
+            height = np.where(bare, 0.0, height + 0.0007 * _ridge(past - cut_at + 0.003, 0.003))
+            shade -= 14 * ~bare * (past > cut_at - 0.006)
+            strap = ~bare & (np.abs(past - FINGERLESS[1]) < FINGERLESS[2] / 2) & (np.abs(angle) < 1.9)
+            height += 0.0007 * strap
+            shade -= 10 * strap
+            shade -= STITCHED * strap * _stitches(np.abs(past - FINGERLESS[1]) - (FINGERLESS[2] / 2 - 0.003), arc)
+            snap = strap & (np.hypot(arc, past - FINGERLESS[1]) < 0.0045)
+            layer = np.where(snap, export.LAYERS['metal1'], layer)
+            shade = np.where(snap, 196.0, shade)
     shade = np.where(seen_inside, shade * SEEN_INSIDE, shade)
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
@@ -2177,11 +2959,11 @@ def unthrown(cut, fallen, faces, shoulder, limits=THROWN):
     return out, int(thrown.sum())
 
 
-def draped_parts(blender, made, bones, skin, rolled=False):
+def draped_parts(blender, made, bones, skin, rolled=False, grown=None):
     """The garment parts of `made` named in `DRAPED` let fall as cloth in Blender (`drape`), each over the body's own
     part under it, in place: what moved, in metres at the most, by part. `rolled`: a sleeve's roll and hem are held as
     cut, the hold easing off `ROLL_HOLD` up the sleeve (bartender 2026-12-09: let fall, the roll's edge came out
-    ragged)."""
+    ragged). `grown`: how much a part (by token, or by stem) is grown, where not as `DRAPED` has it (baggy legs)."""
     from . import drape
     parts = {}
     for token in sorted(made):
@@ -2189,6 +2971,7 @@ def draped_parts(blender, made, bones, skin, rolled=False):
         if stem not in DRAPED:
             continue
         slot, grow, kept, rest = DRAPED[stem]
+        grow = (grown or {}).get(token, (grown or {}).get(stem, grow))
         part = made[token]
         v = part['v']
         collider = (np.asarray(skin[token][0], float), np.asarray(skin[token][1], int))
@@ -2222,6 +3005,7 @@ TROUSER_SHADE = 160  # the trousers' even shade, in the second cloth
 DRESS_SHADE = 72  # dress trousers': low, so a neutral grey row reads charcoal (cloth 23, the darkest row, is blue: it read navy in the client, 2026-12-16)
 DERBY_SHADE = 78  # a derby shoe's leather, as the work boots': at 104 the brown rows read tan in the client (2026-12-16)
 SHOE_SHADE, SOLE_SHADE = 78, 60  # the boots' leather (dark: the reference's work boots, 2026-12-05) and their rubber soles
+SNEAKER_SHADE = (150, 196)  # a sneaker's canvas, in the middle of its row, and its pale rubber sole and toe cap
 
 
 def leg_marks(bones, feet):
@@ -2250,6 +3034,181 @@ WAISTBAND = 0.038  # metres below the waist's joint dress trousers' waistband en
 POCKET_IN = (0.008, (0.0, 1 / 3, 2 / 3), 0.5, 0.6)  # dress trousers' front pockets: metres their opening keeps inside what faces forward, at which parts of its length; the least it is drawn in by; the normal's forward part that counts as facing forward
 WELT_POCKET = (0.085, 0.085, 0.058)  # metres: a welt pocket behind, its middle out from the seat's seam, below the waist, and its half width
 CARGO = (0.13, 0.31, 0.065, 0.055)  # metres: a cargo pocket's bottom and top above the knee, its half width and its flap's depth
+TRIM_LEG = {'pelvis': 'leather2', 'leg': 'leather1'}  # the channel of a trouser leg's reflective bands and side stripe: a leather the part has no other use for (the pelvis's
+# first is its back pockets', a leg's second its knee pads' with the stripe's over it). In the second metal they read near black: the client draws a metal channel as metal (2026-12-22)
+BANDS = (0.15, 0.24, 0.05)  # metres: a uniform's reflective bands round the shin, each one's foot above the ankle, and their width
+KNEE_PAD = (0.068, 0.085, 0.024, 0.04, -0.012)  # metres: a knee pad's half width and half height, its straps' width, and its middle before and above the knee's joint
+STAINS = {'street trousers': 4.0}  # by kind, how dark `weathered` draws a pair of trousers' small stains: at a ganger's wear the usual scatter read as
+# spots all over (client, 2026-12-22); the published kinds keep theirs
+KNEE_SHELL = (0.058, 0.070, 0.028, 0.010, 0.024, 5, 16, 0.05)  # a knee pad's hard shell (`knee_shells`): metres, its half width and half height, its middle below the knee's
+# joint, how far its rim and its crown stand off the cloth; its rings and spokes; metres behind its middle's cloth it wraps round the leg at the most
+CHECK = 0.009  # metres: a cook's check, the width of one of its stripes
+STRIPE_LEG = 0.013  # metres: half the width of a stripe down a trouser leg's outside
+BANDANA = (0.19, 0.045)  # metres: a bandana tied round the thigh, its foot above the knee, and its width
+HEM_UNDER = 0.035  # metres a trouser leg's hem hangs under the ankle's joint, over the boot: where a shin's heights are measured from
+BOOT_TOP = (0.150, 0.021, 0.023, 0.012, 0.095, 0.016)  # a tall boot's shaft drawn on a shin (`boot_tops`): metres it stands over the shin's foot; half its tongue's
+# width; from one pair of eyelets to the next; its padded collar; a buckled strap's height and its width
+SHIN_GUARD = (0.118, 0.045, 0.050, 0.038, 0.006, (0.22, 0.78), 0.018, 0.0042)  # a shin guard (`shin_guards`): metres its top lies under the knee's joint and its foot
+# over the shin's (over a boot's top, with `boot_tops`); its half width at its top and its foot; its rim; its two straps' places and their width; a rivet's radius
+LEG_MARKS = (0.074, 0.086, 0.42, 0.0034)  # gang marks daubed on a leg (`marks`): a cell's width round the leg and its height; the share of cells marked; a stroke's half width
+LEG_WORD = (0.305, 0.032, 0.16, 0.10)  # a word painted on the right thigh (`lettering`): its middle over the knee's joint, its letters' height at the most, the
+# width round the thigh it must fit in, and how steeply it climbs
+FLAMES = (0.085, 0.025, 0.21, 5.0)  # street trousers' `flames`: metres over the knee they start on a thigh; their least and furthest lick; tongues round a leg
+PATCHES = ((0.012, 0.215, 0.048, 0.052), (-0.006, 0.19, 0.042, 0.047))  # `patches`: one on a thigh's front and one on a shin's, each: metres across from the leg's
+# line towards its outside, its middle above the knee (a shin's above its hem), its half width and half height
+TORN_HEAVY = (0.065, 0.030, 0.022, 0.87, 0.105, 0.06)  # `torn` with `rags`: how much less of the cloth is left whole; metres of threads hung under each hole; the size of a second,
+# finer grain of nicks and the share of it left whole; metres the longest rag hangs over a boot's top (`boot_tops`), heavy and not
+HOLE = (132.0, 0.007, 0.0085, 0.0012)  # a rip's hole (`torn`): the shade the wearer's skin is drawn in it (its own colour), metres of shade under its upper edge,
+# metres between the threads left across it, and a thread's width
+SHIRT_TAILS = (0.045, 0.105, 0.030, 0.006)  # a ragged shirt's tails hung over the trousers (`shirt_tails`, drawn on the pelvis in the pocket bags' channel): metres
+# below the waist the shortest end, how much longer the longest, the width of a strip, and its frayed edge
+RIPPED = (0.05, 0.80, 0.055, 0.07)  # `torn`: the size of its rips' grain, the share of it left whole, the share beside a hole that is frayed, and metres of hem in tatters
+CHAIN_HIP = (0.55, 2.35, 0.03, 0.12, 0.0042)  # a wallet chain: round the hips from before the body (radians) where it begins and ends; metres below the waist its ends hang, how much lower its middle sags, and half its thickness
+def knee_shells(parts, legs):
+    """`parts` (changed in place) with a hard shell on each shin's top, over the knee (`KNEE_SHELL`; a design's
+    `knee_shells`): a domed cap that follows the trouser leg's front and wraps a little round it, its rim sunk into the
+    cloth all round so no gap shows. It is the shin's, so it turns with the lower leg as a strapped pad does. Its faces
+    are of the role `pad`: the seam gate reads them as added to the part (`ADDED_ROLES`). Faces added, by side."""
+    half_w, half_h, drop, rim, crown, rings, spokes, wrap = KNEE_SHELL
+    out = {}
+    for side in 'lr':
+        shin, thigh = parts['shin' + side], parts['leg' + side]
+        cloth_v = np.concatenate([np.asarray(shin['v'], float), np.asarray(thigh['v'], float)])
+        cloth_f = np.concatenate([np.asarray(shin['f'], int), np.asarray(thigh['f'], int) + len(shin['v'])])
+        knee = np.asarray(legs[side]['knee'], float)
+        far = float(cloth_v[:, 1].max()) + 0.3
+        around = np.arange(spokes) * 2 * np.pi / spokes
+        reach = np.linspace(0.0, 1.0, rings + 1)[1:]
+        spots = np.array([(0.0, 0.0)] + [(r * np.cos(a), r * np.sin(a)) for r in reach for a in around])
+        origins = np.column_stack([knee[0] + half_w * spots[:, 0], np.full(len(spots), far), knee[2] - drop + half_h * spots[:, 1]])
+        distance, _ = lanyard.hits(origins, np.tile([0.0, -1.0, 0.0], (len(origins), 1)), cloth_v, cloth_f)
+        cloth = far - distance
+        require(np.isfinite(cloth[0]), f'No trouser leg before the {side} knee for its pad')
+        cloth = np.maximum(np.where(np.isfinite(cloth), cloth, -np.inf), cloth[0] - wrap)  # past the leg's side it wraps no further round
+        lift = rim + (crown - rim) * np.sqrt(np.clip(1.0 - np.hypot(spots[:, 0], spots[:, 1]) ** 2, 0.0, 1.0))
+        points = np.column_stack([origins[:, 0], cloth + lift, origins[:, 2]])
+        skirt = points[-spokes:] - np.array([0.0, rim + 0.006, 0.0])
+        start = len(shin['v'])
+        ring = lambda k: start + 1 + k * spokes + np.arange(spokes)
+        faces = [(start, ring(0)[i], ring(0)[(i + 1) % spokes]) for i in range(spokes)]
+        rows = [ring(k) for k in range(rings)] + [start + len(points) + np.arange(spokes)]
+        for a, b in zip(rows[:-1], rows[1:]):
+            faces += [(a[i], b[i], b[(i + 1) % spokes]) for i in range(spokes)] + [(a[i], b[(i + 1) % spokes], a[(i + 1) % spokes]) for i in range(spokes)]
+        faces = np.asarray(faces, int)
+        added = np.concatenate([points, skirt])
+        corners = np.concatenate([np.asarray(shin['v'], float), added])[faces]
+        if np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])[:, 1].sum() < 0:  # it faces forward
+            faces = faces[:, ::-1]
+        shin['v'] = np.concatenate([np.asarray(shin['v'], float), added])
+        shin['f'] = np.concatenate([np.asarray(shin['f'], int), faces])
+        shin['role'] = np.concatenate([np.asarray(shin['role']), np.full(len(faces), ROLES.index('pad'))])
+        out[side] = int(len(faces))
+    return out
+
+
+RAG_STRIPS = {'thick': 0.0016, 'off': 0.003, 'rows': 5, 'draw': 0.35, 'below': 0.040, 'reach': 0.35,
+              'thigh': ((0.48, 100, 0.105, 0.052), (0.64, -155, 0.080, 0.044), (0.58, 25, 0.070, 0.040)),
+              'shin': ((0.14, 105, 0.115, 0.050), (0.22, -160, 0.095, 0.044), (0.44, 150, 0.085, 0.040), (0.40, 40, 0.070, 0.038)),
+              'vest': {'tatters': (tuple((0.985, a, l, w) for a, l, w in ((-165, 0.090, 0.050), (-122, 0.070, 0.045), (-74, 0.100, 0.050), (-32, 0.062, 0.040),
+                                                                         (30, 0.085, 0.045), (76, 0.070, 0.050), (124, 0.100, 0.045), (168, 0.075, 0.050))), 5, 0.014),
+                       'fringe': (tuple((0.985, a, 0.070 + 0.035 * ((k * 7) % 5) / 4, 0.013) for k, a in enumerate(range(-166, 167, 14)) if abs(a) > 24), 3, 0.012)},
+              'pelvis': ((0.0, -150, 0.062, 0.050), (0.0, -100, 0.088, 0.046), (0.0, -42, 0.050, 0.048), (0.0, 38, 0.055, 0.046), (0.0, 96, 0.066, 0.050), (0.0, 152, 0.084, 0.046))}
+# rags hung off the cloth (`rag_strips`; trousers in `rags`, a shirt's `shirt_tails`): a strip's thickness, metres it hangs off the cloth, its rows, metres it comes
+# in per metre it falls where the cloth under it does, metres under the waist a shirt tail begins, and the angle round its place the cloth is read over; then each
+# part's strips: the share of the way down the part it hangs from, degrees round from the front toward the leg's outside (the wearer's right, on the hips), metres
+# long and wide. `vest`: a cut-off's ragged hem or its fringe (`vest_rags`): its strips hung from its hem round the waist, their rows, and metres they hang
+# off the cloth (over the belt)
+
+
+def rag_strips(part, start, end, outward, specs, front_clear=False, rows=None, off=None, under=None):
+    """`part` (changed in place) with a ragged strip of cloth hung off it for each of `specs` (`RAG_STRIPS`): a thin
+    closed sheet, its top sunk into the cloth, hung down the part clear of it, narrowing unevenly to a torn end. Read
+    about the line from `start` to `end` (a leg's joints; the hips' middle), `outward` the sign of x that is its
+    outside. A rigid part's rag turns with its bone; it is of the role `rag`, which the seam gate reads as added and
+    as no end of the part (`worn_parts`). With `front_clear` none hangs before the leg (a shin guard is there).
+    `under`: the vertices of what it hangs on over, past the part's own end (the hips under a cut-off's hem).
+    Returns [(degrees, top, long)] of the strips hung."""
+    v = np.asarray(part['v'], float)
+    start, end = np.asarray(start, float), np.asarray(end, float)
+    middle = lambda z: start + ((np.asarray(z, float) - start[2]) / (end[2] - start[2]))[..., None] * (end - start)
+    seen = v if under is None else np.concatenate([v, np.asarray(under, float)])
+    rel = seen - middle(seen[:, 2])
+    angle, radius = np.arctan2(rel[:, 0] * outward, rel[:, 1]), np.hypot(rel[:, 0], rel[:, 1])
+    rows, thick, off = rows or RAG_STRIPS['rows'], RAG_STRIPS['thick'], RAG_STRIPS['off'] if off is None else off
+    hung, added, faces = [], [], []
+    count = len(v)
+    specs = [spec for spec in specs if not (front_clear and abs(spec[1]) < 60)]
+    each = 4 * rows * 2 + 4 * (rows + 2)  # a strip's triangles: its two faces and its rim
+    room = max((bake.BUDGET['chest' if len(part['f']) > bake.BUDGET['slot'] else 'slot'] - len(part['f'])) // each, 0)  # no more than the part's budget has room for (pfh0's hips: 4 of 6, client 2026-12-22)
+    if room < len(specs):
+        specs = [specs[i] for i in np.unique(np.round(np.linspace(0, len(specs) - 1, room)).astype(int))] if room else []
+    for k, (share, degrees, long, wide) in enumerate(specs):
+        a = np.radians(degrees)
+        way, across = np.array([np.sin(a) * outward, np.cos(a), 0.0]), np.array([np.cos(a) * outward, -np.sin(a), 0.0])
+        top = start[2] + share * (end[2] - start[2]) if share > 0 else start[2] - RAG_STRIPS['below']
+        heights = top - long * np.linspace(0.0, 1.0, rows + 1)
+        near = np.abs((angle - a + np.pi) % (2 * np.pi) - np.pi) < RAG_STRIPS['reach']
+        found = np.array([radius[near & (np.abs(seen[:, 2] - z) < 0.025)].max(initial=-np.inf) for z in heights])
+        if not np.isfinite(found[0]):
+            continue
+        out = np.empty(rows + 1)
+        out[0] = found[0] + off
+        for r in range(1, rows + 1):  # hung: clear of the cloth under it, coming in under a bulge only slowly
+            out[r] = max(found[r] + off, out[r - 1] - RAG_STRIPS['draw'] * (heights[r - 1] - heights[r]))
+        rng = np.random.default_rng(1000 + 37 * k + int(outward > 0) + int(round(1000 * share)))
+        half = wide / 2 * (1 - 0.86 * np.linspace(0.0, 1.0, rows + 1) ** 1.4) * (1 + 0.3 * (rng.random(rows + 1) - 0.5))
+        drift = np.cumsum(0.007 * (rng.random(rows + 1) - 0.5))
+        drift[0] = 0.0
+        mid = middle(heights) * np.array([1.0, 1.0, 0.0]) + heights[:, None] * np.array([0.0, 0.0, 1.0]) + out[:, None] * way + drift[:, None] * across
+        outer = np.stack([mid - half[:, None] * across, mid + 0.003 * way, mid + half[:, None] * across], axis=1)
+        outer[0] -= (off + 0.004) * way  # its top sunk into the cloth: no gap is seen over it
+        o = count + np.arange((rows + 1) * 3).reshape(rows + 1, 3)
+        twin = (rows + 1) * 3  # each outside point's own on the inside
+        points = np.concatenate([outer.reshape(-1, 3), (outer - thick * way).reshape(-1, 3)])
+        outside = np.asarray([q for r in range(rows) for c in range(2)
+                              for q in ((o[r, c], o[r + 1, c], o[r + 1, c + 1]), (o[r, c], o[r + 1, c + 1], o[r, c + 1]))], int)
+        corners = points[outside - count]
+        if (np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]) @ way).sum() < 0:  # its outside faces out
+            outside = outside[:, ::-1]
+        sides = {(int(q[i]), int(q[(i + 1) % 3])) for q in outside for i in range(3)}
+        rim = [(one, other) for one, other in sides if (other, one) not in sides]  # the sheet's edge, walked as its outside's faces turn
+        walls = [q for one, other in rim for q in ((other, one, one + twin), (other, one + twin, other + twin))]
+        mine = np.concatenate([outside, outside[:, ::-1] + twin, np.asarray(walls, int)])
+        added.append(points)
+        faces.append(mine)
+        count += len(points)
+        hung.append((float(degrees), float(top), float(long)))
+    if added:
+        faces = np.concatenate(faces)
+        part['v'] = np.concatenate([v] + added)
+        part['f'] = np.concatenate([np.asarray(part['f'], int), faces])
+        part['role'] = np.concatenate([np.asarray(part['role']), np.full(len(faces), ROLES.index('rag'))])
+    return hung
+
+
+def ragged(parts, legs, marks, cut, shirt=None):
+    """`parts` (changed in place) with their rags hung (`rag_strips`): off each leg of trousers in `rags`, and a
+    shirt's tails round the hips with `shirt_tails`. Each leg's are kept in `legs` (`'strips'`), for the paint. The
+    strips hung, by part."""
+    out = {}
+    if cut.get('rags'):
+        for side in 'lr':
+            leg = legs[side]
+            outward = -1.0 if side == 'l' else 1.0
+            leg['strips'] = {'thigh': rag_strips(parts['leg' + side], leg['hip'], leg['knee'], outward, RAG_STRIPS['thigh']),
+                             'shin': rag_strips(parts['shin' + side], leg['knee'], leg['ankle'], outward, RAG_STRIPS['shin'], front_clear=bool(cut.get('shin_guards')))}
+            out['leg' + side], out['shin' + side] = len(leg['strips']['thigh']), len(leg['strips']['shin'])
+    if (shirt or {}).get('vest_rags'):  # a cut-off's hem in tatters, or fringed, hung over the belt all round but before, where it hangs open
+        specs, rows, off = RAG_STRIPS['vest'][shirt['vest_rags']]
+        waist = np.array([marks['x'], marks['y'], marks['waist'][2]])
+        out['chest'] = len(rag_strips(parts['chest'], waist + np.array([0.0, 0.0, marks['tall']]), waist, 1.0, specs, rows=rows, off=off,
+                                      under=parts['pelvis']['v']))
+    if cut.get('shirt_tails'):
+        waist = np.array([marks['x'], marks['y'], marks['waist'][2]])
+        out['pelvis'] = len(rag_strips(parts['pelvis'], waist, waist - np.array([0.0, 0.0, 0.3]), 1.0, RAG_STRIPS['pelvis']))
+    return out
+
+
 def creases(points, along, seed, spacing=0.024):
     """0-1 per texel: soft creases across a trouser leg `along` (metres, up the leg), unevenly spaced and tilted, each
     fading in and out round the leg, not the even rings a single wave draws."""
@@ -2267,6 +3226,12 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
     knees, the grime of a working day."""
     cut = marks.get('trousers') or {}
     dress = cut.get('kind') == 'dress trousers'  # a fine wool: welt pockets behind, no rivets or cargo pockets, a pressed crease
+    cargo = not dress and cut.get('cargo', True)  # a uniform's trousers may have none
+    reflect = np.zeros(len(points), bool)  # a uniform's reflective bands and a side stripe: `TRIM_LEG`'s channel
+    pad = np.zeros(len(points), bool)  # the second leather: its knee pads
+    hard = roles == ROLES.index('pad')  # a knee pad's hard shell (`knee_shells`), on a shin
+    seen_through = np.zeros(len(points), bool)  # a rip's hole: the wearer's own skin under it
+    stud = np.zeros(len(points), bool)  # its rivets: metal on the pad, where the pad's own channel is drawn over every other rivet
     shade = np.full(len(points), float(DRESS_SHADE if dress else TROUSER_SHADE))
     height = np.zeros(len(points))
     x, y, z = points[:, 0] - marks['x'], points[:, 1] - marks['y'], points[:, 2]
@@ -2373,7 +3338,7 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
             grime += 0.4 * front * near
             # a cargo pocket on the outside of the thigh: a bellows patch, its flap over its top closed by a snap
             up_k = z - knee[2]
-            pocket = (out > 0.0) & (np.abs(rel[:, 1]) < CARGO[2]) & (up_k > CARGO[0]) & (up_k < CARGO[1]) & (not dress)
+            pocket = (out > 0.0) & (np.abs(rel[:, 1]) < CARGO[2]) & (up_k > CARGO[0]) & (up_k < CARGO[1]) & cargo
             rim = np.minimum(np.minimum(up_k - CARGO[0], CARGO[1] - up_k), CARGO[2] - np.abs(rel[:, 1]))
             height += 0.0014 * pocket * _smooth(0.0, 0.004, rim)
             shade -= SEAM_LINE * pocket * _band(rim, 0.0005)
@@ -2397,6 +3362,237 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
             shade -= STITCHED * _stitches(up - 0.022, rel[:, 0] + rel[:, 1])
             height += 0.0005 * _ridge(up - 0.024, 0.003)
             grime += 0.8 * (1 - _smooth(0.0, 0.10, up))
+            if cut.get('bands'):  # two reflective bands round the shin, sewn on
+                for low in BANDS[:2]:
+                    at = up - low
+                    band = (at > 0) & (at < BANDS[2])
+                    reflect |= band
+                    shade = np.where(band, 204 + 9 * np.sin(2 * np.pi * (rel[:, 0] + z) / 0.0018) * np.sin(2 * np.pi * (rel[:, 1] - z) / 0.0018), shade)
+                    height = np.where(band, 0.0003, height)
+                    fold = np.where(band, 0.4 * fold, fold)
+                    shade -= STITCHED * (_stitches(at - 0.003, rel[:, 0] + rel[:, 1]) + _stitches(at - BANDS[2] + 0.003, rel[:, 0] + rel[:, 1]))
+        if cut.get('knee_pads'):  # a pad strapped over each knee: a ribbed shell on the front, its two straps round the leg
+            off = (points - knee - np.array([0.0, KNEE_PAD[3], KNEE_PAD[4]])) / np.array([KNEE_PAD[0], 1.0, KNEE_PAD[1]])
+            reach = np.hypot(off[:, 0], off[:, 2])
+            shell = (reach < 1.0) & (normals[:, 1] > 0.1)
+            strap = ~shell & (np.minimum(np.abs(z - knee[2] - KNEE_PAD[4] - 0.55 * KNEE_PAD[1]), np.abs(z - knee[2] - KNEE_PAD[4] + 0.55 * KNEE_PAD[1])) < KNEE_PAD[2] / 2)
+            pad |= shell | strap
+            ribs = 0.5 + 0.5 * np.sin(2 * np.pi * (z - knee[2]) / 0.022)
+            shade = np.where(shell, 92 + 16 * ribs * (reach < 0.8) + 8 * (texture.grain(points, 0.004, seed=97) - 0.5), np.where(strap, 84 + 6 * np.sin(2 * np.pi * z / 0.0015), shade))
+            height = np.where(shell, 0.0030 * _smooth(1.0, 0.82, reach) + 0.0008 * ribs * (reach < 0.8), np.where(strap, 0.0009, height))
+            fold = np.where(pad, 0.0, fold)
+            shade -= 26 * ~pad * (reach > 1.0) * (reach < 1.12) * (normals[:, 1] > 0.1)  # the pad's shade on the cloth round it
+    if token != 'pelvis' and cut.get('stripe'):  # a stripe down the outside of each leg, in the gang's colour
+        striped = (out > 0) & (np.abs(rel[:, 1] + 0.004) < STRIPE_LEG)
+        reflect |= striped
+        shade = np.where(striped, 182 + 8 * (texture.grain(points, 0.003, seed=131) - 0.5), shade)
+        fold = np.where(striped, 0.5 * fold, fold)
+    if token == 'pelvis' and cut.get('stripe'):
+        striped = (np.abs(x) > 0.09) & (np.abs(y + 0.004) < STRIPE_LEG) & (waist - z > 0.045) & (np.abs(normals[:, 0]) > 0.5)
+        reflect |= striped
+        shade = np.where(striped, 182 + 8 * (texture.grain(points, 0.003, seed=131) - 0.5), shade)
+    if token == 'legr' and cut.get('bandana'):  # a bandana tied round the right thigh: a band, its knot and two ends on the outside
+        at = z - knee[2] - BANDANA[0]
+        knot = np.hypot(rel[:, 1] + 0.004, at - BANDANA[1] / 2) < 0.016
+        tails = (np.abs(rel[:, 1] + 0.004 + 0.3 * at) < 0.012) & (at < 0) & (at > -0.07)
+        tied = ((at > 0) & (at < BANDANA[1])) | ((out > 0) & (knot | tails))
+        lining |= tied
+        dots = np.sin(2 * np.pi * (rel[:, 0] + z) / 0.011) * np.sin(2 * np.pi * (rel[:, 1] - z) / 0.011)
+        shade = np.where(tied, 168 + 26 * (dots > 0.55) - 12 * (texture.grain(points, 0.004, seed=133) - 0.5), shade)
+        height = np.where(tied, 0.0012 + 0.0008 * ((out > 0) & knot), height)
+        fold = np.where(tied, 0.3 * fold, fold)
+    if token != 'pelvis' and (cut.get('flames') or cut.get('patches') or cut.get('torn')):
+        thigh = token.startswith('leg')
+        side = 1.0 if token[-1] == 'l' else -1.0
+        up = z - (knee[2] if thigh else float(leg['ankle'][2]) - HEM_UNDER)
+        turn = np.arctan2(rel[:, 1], rel[:, 0])
+        if cut.get('flames'):  # flames licking up each leg from its hem and from over the knee, printed in the gang's colour and cracked with wear
+            start = FLAMES[0] if thigh else BOOT_TOP[0] + 0.012 if cut.get('boot_tops') else 0.012
+            tongue = 0.5 + 0.5 * np.sin(FLAMES[3] * (turn + 2.2 * up) + 1.3 * side)
+            lick = FLAMES[1] + FLAMES[2] * tongue ** 2 * (0.55 + 0.9 * texture.grain(points * np.array([1.0, 1.0, 0.2]), 0.03, seed=151))
+            hollow = (up - start) < 0.45 * (lick - FLAMES[1]) * (tongue > 0.75)  # each tongue's heart is the cloth's
+            aflame = (up > start) & (up - start < lick) & ~hollow & ~pad & ~hard & (texture.grain(points, 0.0035, seed=153) > 0.4 * wear)
+            reflect |= aflame
+            shade = np.where(aflame, 178 + 10 * (texture.grain(points, 0.003, seed=155) - 0.5), shade)
+            fold = np.where(aflame, 0.6 * fold, fold)
+        if cut.get('patches'):  # patches of other cloth sewn on the front with big stitches
+            across, middle, half_w, half_h = PATCHES[0 if thigh else 1]
+            lean = rel[:, 0] * side - across + 0.25 * (up - middle)
+            rim = np.minimum(half_w - np.abs(lean), half_h - np.abs(up - middle))
+            patch = (rel[:, 1] > 0.0) & (rim > 0.0) & ~pad & ~hard
+            if thigh == (side > 0):  # a leg's two patches are of two cloths, and the other leg's the other way about
+                lining |= patch
+            else:
+                reflect |= patch
+            shade = np.where(patch, 150 + 22 * (texture.grain(points, 0.012, seed=157) - 0.5) + 10 * np.sin(2 * np.pi * (rel[:, 0] + z) / 0.0021), shade)
+            height += 0.0011 * patch * _smooth(0.0, 0.003, rim)
+            shade -= 2.2 * STITCHED * patch * (np.abs(rim - 0.006) < 0.0012) * (np.mod(lean + up, 0.011) < 0.007)
+            fold = np.where(patch, 0.5 * fold, fold)
+        if cut.get('torn'):  # torn: ragged holes with what is under them in shadow, their edges frayed pale, the hem in tatters
+            heavy = bool(cut.get('rags'))  # in rags: more of it gone, nicked all over, threads hung under each hole
+            seed = 159 + int(side > 0) + 2 * int(thigh)
+            whole = RIPPED[1] - (TORN_HEAVY[0] if heavy else 0.0)
+            rip = texture.grain(points * np.array([1.0, 1.0, 0.55]), RIPPED[0], seed=seed)
+            threads = np.sin(2 * np.pi * z / 0.0019)
+            hole = (rip > whole) & ~pad & ~hard & ~reflect & ~lining
+            if heavy:
+                hole |= (texture.grain(points * np.array([1.0, 1.0, 0.4]), TORN_HEAVY[2], seed=seed + 20) > TORN_HEAVY[3]) & ~pad & ~hard & ~reflect & ~lining
+            ripped = hole.copy()  # a rip in the leg, not a tatter at its hem: the wearer's leg is seen in it, in the cloth's shade under its upper
+            # edge, a few of the weave's threads left across it
+            if not thigh:
+                hole |= (up < RIPPED[3] * texture.grain(points * np.array([1.0, 1.0, 0.08]), 0.011, seed=163)) & (up > 0.004)
+            frayed = (rip > whole - RIPPED[2]) & ~hole & ~pad & ~hard
+            lip = texture.grain((points + np.array([0.0, 0.0, HOLE[1]])) * np.array([1.0, 1.0, 0.55]), RIPPED[0], seed=seed) <= whole
+            strand = ripped & (np.mod(z + 0.004 * texture.grain(points * np.array([1.0, 1.0, 0.0]), 0.02, seed=seed + 40), HOLE[2]) < HOLE[3]) \
+                & (texture.grain(points * np.array([0.3, 0.3, 1.0]), 0.006, seed=seed + 41) > 0.35)
+            seen_through |= ripped & ~strand
+            shade = np.where(hole, 24 + 14 * (threads > 0.75), shade)
+            shade = np.where(ripped, np.where(strand, 196.0, HOLE[0] - 46.0 * lip), shade)
+            height = np.where(hole, -0.0012, height)
+            height = np.where(strand, 0.0002, height)
+            shade += 42 * frayed * (0.4 + 0.6 * (threads > 0.2))
+            height += 0.0005 * frayed
+            if heavy:
+                over = texture.grain((points + np.array([0.0, 0.0, TORN_HEAVY[1]])) * np.array([1.0, 1.0, 0.55]), RIPPED[0], seed=seed) > whole
+                hung = over & ~hole & ~pad & ~hard & (np.mod(turn * 0.085, 0.0046) < 0.0015)
+                shade += 34 * hung
+                height += 0.0006 * hung
+            fold = np.where(hole, 0.0, fold)
+    if token != 'pelvis' and (cut.get('shin_guards') or cut.get('boot_tops') or cut.get('marks') or cut.get('lettering')):
+        thigh = token.startswith('leg')
+        side = 1.0 if token[-1] == 'l' else -1.0
+        foot = float(leg['ankle'][2]) - HEM_UNDER  # not the lowest texel: a part's unused texels lie at the origin (client, 2026-12-22: no boot was drawn)
+        up = z - (knee[2] if thigh else foot)
+        round_leg = np.arctan2(rel[:, 0], rel[:, 1])  # 0 before the leg
+        girth = np.maximum(np.hypot(rel[:, 0], rel[:, 1]), 0.02)
+        if cut.get('marks'):  # the gang's marks daubed on in its colour: a cross, a chevron, a triangle, strokes; cracked with wear
+            from . import motif
+            wide, tall_cell, share, half = LEG_MARKS
+            cells = np.floor(round_leg * girth / wide), np.floor(z / tall_cell)
+            pick = np.mod(np.sin(cells[0] * 12.9898 + cells[1] * 78.233 + 3.1 * side + 1.7 * thigh) * 43758.5453, 1.0)
+            a = (np.mod(round_leg * girth, wide) / wide - 0.5) * 2.0  # -1 to 1 in its cell
+            b = (np.mod(z, tall_cell) / tall_cell - 0.5) * 2.0
+            which = np.floor(pick / share * 4.0)  # 0-3 in the marked cells
+            stroke = half / (wide / 2)
+            drawn = np.zeros(len(points), bool)
+            drawn |= (which == 0) & (motif._stroke(a, b, [(-0.5, -0.5), (0.5, 0.5)], stroke) | motif._stroke(a, b, [(-0.5, 0.5), (0.5, -0.5)], stroke))
+            drawn |= (which == 1) & (motif._stroke(a, b, [(-0.55, -0.1), (0.0, 0.45), (0.55, -0.1)], stroke) | motif._stroke(a, b, [(-0.55, -0.55), (0.0, 0.0), (0.55, -0.55)], stroke))
+            drawn |= (which == 2) & motif._stroke(a, b, [(-0.5, -0.45), (0.0, 0.5), (0.5, -0.45), (-0.5, -0.45)], stroke)
+            drawn |= (which == 3) & (motif._stroke(a, b, [(-0.45, -0.5), (-0.15, 0.5)], stroke) | motif._stroke(a, b, [(-0.05, -0.5), (0.25, 0.5)], stroke) | motif._stroke(a, b, [(0.35, -0.5), (0.6, 0.35)], stroke))
+            daubed = (pick < share) & drawn & ~pad & ~hard & ~reflect & ~lining & ~seen_through & (texture.grain(points, 0.0035, seed=165) > 0.45 * wear)
+            if not thigh and cut.get('boot_tops'):
+                daubed &= up > BOOT_TOP[0] + 0.02
+            if token == 'legr' and cut.get('lettering'):  # none across the word painted there
+                daubed &= (np.abs(up - LEG_WORD[0] - LEG_WORD[3] * -round_leg * girth) > 0.6 * LEG_WORD[1] + 0.012) | (np.abs(round_leg) > 1.45)
+            reflect |= daubed
+            shade = np.where(daubed, 172 + 10 * (texture.grain(points, 0.003, seed=167) - 0.5), shade)
+            fold = np.where(daubed, 0.6 * fold, fold)
+        if cut.get('lettering') and token == 'legr':  # a word painted across the right thigh's front by hand, read from before the wearer
+            from . import motif
+            middle, letter, fits, climb = LEG_WORD
+            word = str(cut['lettering'])
+            letter = min(letter, fits / (motif.LETTERED[0] / 6.0 * len(word)))
+            across = -round_leg * girth  # laid round the thigh, so no letter is drawn short where the leg turns away
+            worded = (np.abs(round_leg) < 1.45) & motif.lettered(word, across, up - middle - climb * across, letter) & ~hard
+            worded &= texture.grain(points, 0.0035, seed=169) > 0.40 * wear
+            if cut.get('knee_pads'):  # the pads' channel is the pads' colour: the word goes in the gang's
+                reflect |= worded
+            else:
+                pad |= worded
+            shade = np.where(worded, 186 + 10 * (texture.grain(points, 0.003, seed=171) - 0.5), shade)
+            fold = np.where(worded, 0.6 * fold, fold)
+        booted = np.zeros(len(points), bool)
+        if not thigh and cut.get('boot_tops'):  # a tall boot's shaft up the shin, the trouser leg bloused over its top: laced up the front through
+            # eyelets, a padded collar, a buckled strap round it; in the knee pads' channel, which is the boots' colour
+            shaft, tongue, apart, collar, strap_at, strap_wide = BOOT_TOP
+            rag = np.zeros(len(points))
+            if cut.get('torn'):  # the leg's hem in rags hung down over the boot, each strip its own length, frayed pale at its end
+                rag = TORN_HEAVY[4 if cut.get('rags') else 5] * texture.grain(points * np.array([1.0, 1.0, 0.05]), 0.013, seed=191) ** 1.4
+            booted = (up < shaft - rag) & ~hard
+            across = rel[:, 0]
+            before_leg = rel[:, 1] > 0.0
+            leather = 80 + 7 * (texture.grain(points, 0.006, seed=173) - 0.5) + 10 * np.clip(normals[:, 2], 0.0, 1.0)
+            on_tongue = booted & before_leg & (np.abs(across) < tongue)
+            zig = np.abs(2.0 * np.mod(up / apart, 1.0) - 1.0)  # a lace from one side's eyelet to the other's and back
+            lace = on_tongue & (np.abs(np.abs(across) / tongue - zig) < 0.16) & (up > 0.012) & (up < shaft - collar)
+            eyelet = booted & before_leg & (np.hypot(np.abs(across) - tongue - 0.004, np.mod(up, apart) - apart / 2) < 0.0036) & (up < shaft - collar)
+            banded = booted & (np.abs(up - strap_at) < strap_wide / 2) & ~on_tongue
+            shade = np.where(booted, leather - 10 * on_tongue + 44 * lace - 12 * banded - 20 * _band(np.abs(across) - tongue, 0.0009) * before_leg, shade)
+            height = np.where(booted, 0.0006 + 0.0008 * lace - 0.0005 * on_tongue + 0.0009 * banded + 0.0012 * (up > shaft - collar), height)
+            shade -= STITCHED * booted * _stitches(shaft - collar - up, round_leg * girth)
+            shade -= 30 * ~booted * (up < shaft + 0.014) * (1 - _smooth(0.0, 0.014, up - shaft))  # the bloused leg's shade on the boot under it
+            ragged = ~booted & ~hard & (up < shaft) & (up - (shaft - rag) < 0.006)
+            shade += 30 * ragged * (np.mod(round_leg * girth, 0.0042) < 0.0022)
+            shade -= 22 * booted * (1 - _smooth(0.0, 0.010, shaft - rag - up))  # the rags' shade on the boot
+            height += 0.0026 * ~booted * _ridge(up - shaft - 0.016, 0.016)  # the leg gathered over the boot's top
+            buckle = banded & (out > 0) & _buckle_like(rel[:, 1] - 0.004, up - strap_at)
+            stud |= eyelet | buckle
+            pad |= booted
+            seen_through &= ~booted
+            reflect &= ~booted
+            lining &= ~booted
+            fold = np.where(booted, 0.0, fold)
+        if not thigh and cut.get('shin_guards'):  # a moulded plate on the shin's front under the knee's shell, a ridge down it, riveted, held by two
+            # straps round the calf; the gang's mark on it in its colour
+            under, over, wide_top, wide_end, guard_rim, straps, strap_wide, rivet_size = SHIN_GUARD
+            high = knee[2] - under
+            low = foot + (BOOT_TOP[0] + 0.012 if cut.get('boot_tops') else over)
+            long = max(high - low, 1e-6)
+            down = high - z
+            half = wide_top + (wide_end - wide_top) * np.clip(down / long, 0.0, 1.0)
+            edge = np.minimum(np.minimum(down, long - down), half - np.abs(rel[:, 0]))
+            plate = (edge > 0) & (rel[:, 1] > 0.0) & ~hard
+            ridge = _ridge(rel[:, 0], 0.007)
+            lit = 84 + 30 * np.clip(normals[:, 2], 0.0, 1.0) - 16 * np.clip(-normals[:, 2], 0.0, 1.0)
+            shade = np.where(plate, lit + 16 * ridge - 24 * _band(edge - guard_rim, 0.0012) + 7 * (texture.grain(points, 0.003, seed=175) - 0.5), shade)
+            height = np.where(plate, 0.0032 * _smooth(0.0, guard_rim, edge) + 0.0012 * ridge - 0.0009 * _band(edge - guard_rim, 0.0012), height)
+            shade -= 26 * ~plate * (edge > -0.006) * (rel[:, 1] > 0.0) * (1 - _smooth(0.0, 0.006, -edge))
+            held = np.zeros(len(points), bool)
+            for at in straps:
+                held |= ~plate & (np.abs(down - at * long) < strap_wide / 2) & ~hard
+                stud |= ~plate & (out > 0) & _buckle_like(rel[:, 1] - 0.002, down - at * long)
+            shade = np.where(held, 74 + 6 * np.sin(2 * np.pi * round_leg * girth / 0.0016), shade)
+            height = np.where(held, 0.0010, height)
+            for at in (0.06, 0.94):
+                for way in (-1.0, 1.0):
+                    stud |= plate & (np.hypot(down - at * long, rel[:, 0] * way - (half - 0.011)) < rivet_size)
+            sign = plate & (np.abs(rel[:, 0]) / 0.016 + np.abs(down - 0.36 * long) / 0.026 < 1.0) & (np.abs(rel[:, 0]) / 0.016 + np.abs(down - 0.36 * long) / 0.026 > 0.55)
+            pad |= (plate | held) & ~sign
+            reflect = (reflect & ~plate & ~held) | sign
+            lining &= ~(plate | held)
+            shade = np.where(sign, 184.0, shade)
+            fold = np.where(plate | held, 0.0, fold)
+    if token == 'pelvis' and cut.get('shirt_tails'):  # a ragged shirt's tails hung out over the trousers all round, each strip its own length,
+        # frayed pale at its end, holed; in the pocket bags' channel, which the look gives the shirt's colour
+        short, longer, strip, fray = SHIRT_TAILS
+        level = np.array([1.0, 1.0, 0.0])
+        round_hips = np.arctan2(x, y) * 0.16  # metres round the hips, about
+        which = np.floor(round_hips / strip + 0.35 * np.sin(z / 0.05))  # each strip torn down a wavering line
+        hang = short + longer * ((np.sin(which * 12.9898) * 43758.5453) % 1.0) + 0.012 * texture.grain(points * level, strip / 3, seed=183)
+        down = waist - z
+        slit = (np.abs(np.mod(round_hips / strip + 0.35 * np.sin(z / 0.05), 1.0) - 0.5) > 0.47) & (down > short * 0.5)
+        tail = (down > 0.0) & (down < hang) & ~slit & (texture.grain(points * np.array([1.0, 1.0, 0.6]), 0.03, seed=185) < 0.86)
+        weave = np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0021)
+        tail_shade = (DARK_SHADE if (marks.get('shirt') or {}).get('dark') else 150.0) + 5 * weave + 8 * (texture.grain(points, 0.012, seed=187) - 0.5)
+        ragged = tail & (hang - down < fray)
+        shade = np.where(tail, tail_shade + 26 * ragged * (np.mod(np.arctan2(x, y) * 0.13, 0.0042) < 0.0022), shade)
+        shade -= 28 * ~tail * (down > 0.0) * (down < hang + 0.012) * (1 - _smooth(0.0, 0.012, down - hang))  # their shade on the trousers
+        height = np.where(tail, 0.0013, height)
+        fold = np.where(tail, 0.5 * fold, fold)
+        lining |= tail
+        rivet &= ~tail
+        canvas &= ~tail
+    if token == 'pelvis' and cut.get('chain'):  # a wallet chain on the wearer's left, hung from the belt before the hip to the back pocket
+        round_hip = np.arctan2(-x, y)  # 0 before the body, a quarter turn at the wearer's left
+        t = (round_hip - CHAIN_HIP[0]) / (CHAIN_HIP[1] - CHAIN_HIP[0])
+        hang = waist - CHAIN_HIP[2] - CHAIN_HIP[3] * np.sin(np.pi * np.clip(t, 0.0, 1.0))
+        linked = (t > 0) & (t < 1) & (np.abs(z - hang) < CHAIN_HIP[4]) & (waist - z > 0.0)
+        rivet |= linked
+        chain_shade = np.where(np.mod(t * 46, 1.0) < 0.55, 205.0, 140.0)
+        height += 0.0012 * linked
+    if cut.get('check'):  # woven in a small check: two tones crossing, darkest where both threads are dark
+        checked = (np.mod(np.floor((points[:, 0] + 0.6 * points[:, 1]) / CHECK), 2) + np.mod(np.floor(points[:, 2] / CHECK), 2))
+        shade += 30 - 34 * checked
     if dress and cut.get('crease') and token != 'pelvis':  # pressed down the middle of each leg's front and back, from
         # below the pockets to the hem: a sharp ridge, lit along its crest and shaded beside it
         leg = legs[token[-1]]
@@ -2404,23 +3600,67 @@ def paint_trousers(token, points, roles, normals, marks, legs, wear=0.5, opened=
         pressed = (front | back) * _smooth(leg['hip'][2] - 0.05, leg['hip'][2] - 0.14, z)
         height += 0.0011 * pressed * _ridge(off, 0.0026)
         shade += pressed * (10 * _ridge(off, 0.0016) - 7 * _ridge(off, 0.007))
+    if cut.get('baggy') and token != 'pelvis':  # cloth to spare: its folds deeper, slack ones across them
+        slack = texture.grain(points * np.array([1.0, 1.0, 0.28]), 0.04, seed=177) ** 2
+        fold = np.where(pad | hard, fold, BAGGY['fold'] * fold + BAGGY['slack'] * slack)
     height += fold
     shade += FOLD_SHADE * (fold / 0.0026 - 0.3)
+    if hard.any():  # a moulded shell: lit from above, a raised boss down its middle, a groove inside its rim, a rivet at each corner
+        knee = legs[token[-1]]['knee']
+        off = (points - np.array([knee[0], 0.0, knee[2] - KNEE_SHELL[2]])) / np.array([KNEE_SHELL[0], 1.0, KNEE_SHELL[1]])
+        reach = np.hypot(off[:, 0], off[:, 2])
+        boss = _smooth(0.34, 0.26, np.abs(off[:, 0])) * _smooth(0.62, 0.52, np.abs(off[:, 2] + 0.05))
+        moulded = 82 + 34 * np.clip(normals[:, 2], 0.0, 1.0) - 20 * np.clip(-normals[:, 2], 0.0, 1.0) + 12 * boss - 22 * _band(reach - 0.84, 0.03) + 7 * (texture.grain(points, 0.003, seed=99) - 0.5)
+        shade = np.where(hard, moulded, shade)
+        height = np.where(hard, 0.0012 * boss - 0.0010 * _band(reach - 0.84, 0.03), height)
+        pad |= hard
+        for across in (-0.62, 0.62):
+            for up in (-0.6, 0.6):
+                stud |= hard & (np.hypot((off[:, 0] - across) * KNEE_SHELL[0], (off[:, 2] - up) * KNEE_SHELL[1]) < 0.0045)
+        rivet |= stud
     shade = np.where(role('dome') | role('cap'), shade * SEEN_INSIDE, shade)
     if opened is not None:
         shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
     shade += wear * (20 * (texture.grain(points, 0.03, seed=75) - 0.5) + 8 * (texture.grain(points, 0.004, seed=77) - 0.5))
-    shade += wear * WEATHER * weathered(points, normals, 211)
+    shade += wear * WEATHER * weathered(points, normals, 211, spots=STAINS.get(cut.get('kind'), 12.0))
     if token != 'pelvis':
         leg = legs[token[-1]]
         shade += wear * WEATHER * dusted(points, leg['ground'], 213)
         kneel = 1 - _smooth(0.03, 0.08, np.linalg.norm((points - leg['knee'] - np.array([0.0, 0.06, 0.0])) * np.array([1.0, 1.0, 0.7]), axis=1))
         shade += wear * WEATHER * 14 * front * kneel * texture.grain(points, 0.01, seed=215) * (not dress)  # dust ground into the knees
+    if cut.get('soiled'):  # grease and dirt (`SOIL`): hands wiped down the thighs, the knees and shins knelt in it, in broad ragged patches
+        wiped = _smooth(0.48, 0.74, texture.grain(points * np.array([1.0, 1.0, 0.6]), 0.065, seed=225 + sum(map(ord, token)) % 5))
+        shade -= wear * SOIL['trousers'] * wiped * (0.4 + 0.6 * front) * (0.5 + 0.9 * texture.grain(points, 0.007, seed=227))
     shade -= wear * 26 * np.clip(grime, 0, 1) * (0.5 + texture.grain(points, 0.012, seed=79))
     if dress:
         shade = DRESS_SHADE + EVEN * (shade - DRESS_SHADE)
+    strips = roles == ROLES.index('rag')  # rags hung off it (`rag_strips`): the trousers' cloth, a shirt's on the hips; woven, grimed, frayed pale at their torn ends
+    if strips.any():
+        down = np.zeros(len(points))
+        if token == 'pelvis':
+            down = np.clip((waist - RAG_STRIPS['below'] - z) / 0.08, 0.0, 1.0)
+        else:
+            leg = legs[token[-1]]
+            a, b = (leg['hip'], leg['knee']) if token.startswith('leg') else (leg['knee'], leg['ankle'])
+            about = points - (a + ((z - a[2]) / (b[2] - a[2]))[:, None] * (np.asarray(b, float) - a))
+            angle = np.arctan2(about[:, 0] * (-1.0 if token[-1] == 'l' else 1.0), about[:, 1])
+            for degrees, top, long in leg.get('strips', {}).get('thigh' if token.startswith('leg') else 'shin', ()):
+                mine = strips & (np.abs((angle - np.radians(degrees) + np.pi) % (2 * np.pi) - np.pi) < 0.7) & (z < top + 0.01) & (z > top - long - 0.01)
+                down = np.where(mine, np.clip((top - z) / long, 0.0, 1.0), down)
+        weave = np.sin(2 * np.pi * (points @ np.array([0.7, 0.0, 0.7])) / 0.0021)
+        base = (DARK_SHADE if token == 'pelvis' and (marks.get('shirt') or {}).get('dark') else 150.0 if token == 'pelvis' else TROUSER_SHADE - 12.0)
+        torn_end = _smooth(0.62, 0.95, down) * (np.sin(2 * np.pi * (points @ np.array([0.7, 0.7, 0.0])) / 0.0034) > -0.1)
+        shade = np.where(strips, base + 5 * weave + 14 * (texture.grain(points, 0.01, seed=193) - 0.5) - wear * 16 * (1 - down) * texture.grain(points, 0.02, seed=195) + 30 * torn_end, shade)
+        height = np.where(strips, 0.0001 * weave, height)
+        lining = (lining | strips) if token == 'pelvis' else (lining & ~strips)
+        rivet, canvas, reflect, pad, stud = rivet & ~strips, canvas & ~strips, reflect & ~strips, pad & ~strips, stud & ~strips
     shade = np.where(rivet, np.where(texture.grain(points, 0.002, seed=80) > 0.5, 200, 176), shade)
+    if token == 'pelvis' and cut.get('chain'):
+        shade = np.where(linked & ~strips, chain_shade, shade)
     layer = np.where(rivet, export.LAYERS['metal1'], np.where(canvas, export.LAYERS['leather1'], np.where(lining, export.LAYERS['cloth1'], export.LAYERS['cloth2'])))
+    layer = np.where(reflect, export.LAYERS[TRIM_LEG['pelvis' if token == 'pelvis' else 'leg']], np.where(pad, export.LAYERS['leather2'], layer))
+    layer = np.where(seen_through & ~pad & ~reflect & ~lining & ~(roles == ROLES.index('rag')), export.LAYERS['skin'], layer)
+    layer = np.where(stud, export.LAYERS['metal1'], layer)
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height
 
 
@@ -2431,10 +3671,13 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     leg = legs[token[-1]]
     ground, ankle = leg['ground'], leg['ankle']
     derby = (marks.get('feet') or {}).get('kind') == 'derby shoes'  # a smooth leather shoe on a thin leather sole, five eyelets
+    sneaker = (marks.get('feet') or {}).get('kind') == 'sneakers'  # a canvas trainer on a thick pale rubber sole with a toe cap
     slab = leg.get('slab') or boot.SLAB
-    shade = np.full(len(points), float(DERBY_SHADE if derby else SHOE_SHADE))
+    shade = np.full(len(points), float(DERBY_SHADE if derby else SNEAKER_SHADE[0] if sneaker else SHOE_SHADE))
     height = (0.00003 if derby else 0.00009) * texture.grain(points, 0.0011, seed=81)
     shade += (6 if derby else 10) * (texture.grain(points, 0.006, seed=83) - 0.5)
+    if sneaker:  # its canvas's weave
+        height += 0.00010 * np.sin(2 * np.pi * points[:, 0] / 0.0016) * np.sin(2 * np.pi * points[:, 2] / 0.0016)
     layer = np.full(len(points), export.LAYERS['leather1'])
     # drawn in the Human male's measures: the boot's lengths over its last's `size`, its heights over its `rise`
     up = (points[:, 2] - ground) / leg['rise']
@@ -2442,10 +3685,10 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     across = (points[:, 0] - ankle[0]) * leg['out'] / leg['size']  # out from the foot's middle
     rubber = roles == ROLES.index('sole')
     layer = np.where(rubber, export.LAYERS['leather2'], layer)
-    shade = np.where(rubber, SOLE_SHADE + 8 * (texture.grain(points, 0.004, seed=85) - 0.5), shade)
+    shade = np.where(rubber, (SNEAKER_SHADE[1] if sneaker else SOLE_SHADE) + 8 * (texture.grain(points, 0.004, seed=85) - 0.5), shade)
     # the sole: a lug tread underneath, a groove round its edge, the welt's top stitched round the boot
     under = rubber & (normals[:, 2] < -0.5)
-    lugs = under & ((np.sin(along * 2 * np.pi / 0.014) > 0.2) | (np.abs(np.sin(across * 2 * np.pi / 0.020)) > 0.85)) & (not derby)
+    lugs = under & ((np.sin(along * 2 * np.pi / 0.014) > 0.2) | (np.abs(np.sin(across * 2 * np.pi / 0.020)) > 0.85)) & (not derby) & (not sneaker)
     shade -= 22 * lugs
     height -= 0.0010 * lugs
     edge = rubber & (np.abs(normals[:, 2]) < 0.5)
@@ -2487,6 +3730,17 @@ def paint_shoe(token, points, roles, normals, marks, legs, wear=0.5, opened=None
     layer = np.where(lace, export.LAYERS['cloth1'], layer)
     shade = np.where(lace, 150 + 30 * (cross < 0.0008), shade)
     height += 0.0010 * lace * (1 - cross / 0.0017)
+    if sneaker:  # a rubber cap over the toes, in the sole's channel, and two slanted stripes on each side in the laces'
+        capped = upper & (cap > 0.004) & (along > toe - 0.12) & ~instep
+        layer = np.where(capped, export.LAYERS['leather2'], layer)
+        shade = np.where(capped, SNEAKER_SHADE[1] - 6 + 6 * (texture.grain(points, 0.004, seed=91) - 0.5), shade)
+        height += 0.0007 * capped
+        slant = along - 0.55 * up
+        side = upper & ~capped & ~instep & (np.abs(across) > 0.018) & (up > slab + 0.006) & (up < 0.062) & (along > 0.0)
+        bars = side & ((np.abs(slant - 0.030) < 0.0055) | (np.abs(slant - 0.050) < 0.0055))
+        layer = np.where(bars, export.LAYERS['cloth1'], layer)
+        shade = np.where(bars, 160.0, shade)
+        height += 0.0004 * bars
     # the creases where the foot bends, and scuffs at the toe
     flex = upper & (np.abs(along - (toe - 0.075)) < 0.02) & (normals[:, 2] > 0.2)
     wave = 0.5 + 0.5 * np.sin((along + 0.3 * across) * 2 * np.pi / 0.008)
@@ -2526,22 +3780,36 @@ def write_part(ascii_dir, resources, body, token, number, laid, bones):
     (Path(ascii_dir) / (name + '.plt')).write_bytes(export.tint(*laid['tint']))
     shutil.copyfile(Path(ascii_dir) / (name + '.plt'), Path(resources) / (name + '.plt'))
     write_relief(resources, name, laid['relief'], rough=laid['rough'])
+    if laid.get('glow') is not None:  # an illumination map, bound as the material's sixth texture: the game adds it to the lit part
+        lit = np.asarray(laid['glow'], float)
+        while len(lit) > RELIEF_SIDE:
+            lit = lit.reshape(len(lit) // 2, 2, lit.shape[1] // 2, 2, 3).mean(axis=(1, 3))
+        require(len(name) < 16, name + ': no room in a resref for its illumination map')
+        (Path(resources) / (name + 'i.tga')).write_bytes(texture.tga(lit))
+        material = Path(resources) / (name + '.mtr')
+        material.write_text(material.read_text(encoding='ascii') + f'texture5 {name}i\n', encoding='ascii', newline='\n')
     return name
 
 
-ADDED_ROLES = ('dome', 'cap', 'collar', 'hem', 'hood', 'tie')  # what the seam gate reads as added to a part, not its own surface
+ADDED_ROLES = ('dome', 'cap', 'collar', 'hem', 'hood', 'tie', 'pad', 'rag')  # what the seam gate reads as added to a part, not its own surface
 HELD = (0.003, 0.03, 24)  # metres past the gate's line an end is held, the band about the plane it is moved over, rounds:
 # a glove's cuff short of the wrist's overlap in some directions is read at its closed end's depth there (`bake._past`'s
 # pole), so each round lengthens it little; in 8 the left glove still fell 3 mm short on pmg0, pmg2 and pmo2 (2026-12-08)
 
 
 def worn_parts(parts):
-    """The parts as the seam gate (`bake.ends`) reads them: what was added to each (`ADDED_ROLES`) flagged, and the
-    body's skin beside a sleeve."""
+    """The parts as the seam gate (`bake.ends`) reads them: what was added to each (`ADDED_ROLES`) flagged, the
+    body's skin beside a sleeve, and a knee's hard shell as the gate's pad over a joint, which is no end of its part."""
     return {token: {'v': part['v'], 'f': part['f'], 'added': np.isin(part['role'], [ROLES.index(r) for r in ADDED_ROLES]),
-                    **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {})} for token, part in parts.items()}
+                    **({'skin': part['role'] == ROLES.index('skin')} if 'skin_uv' in part else {}),
+                    # a knee shell, and a rag hung off the cloth (`rag_strips`): the gate's pad, which is no end of its part
+                    **({'pad': np.isin(part['role'], [ROLES.index('pad'), ROLES.index('rag')])} if np.isin(part['role'], [ROLES.index('pad'), ROLES.index('rag')]).any() else {})}
+            for token, part in parts.items()}
 
 
+YOKED = ('dress shirt', 'uniform shirt', 'tee', 'hoodie')  # the kinds whose sleeves are set in and whose shoulders run out over them (`yoked`): every kind but the work
+# shirt, whose published builds keep their shoulders (`docs/tailorkit/coat-baseline-v1.json`). Left to the dress shirt alone, the kinds added after it had the
+# puffed sleeve heads it was made to end (client, Human female, 2026-12-22)
 SLIM = {'dress shirt': {'g': (0.215, 20, 0.03)}}  # (`sleeves_slimmed`) by the shirt's kind and the body's race letter: of the upper arm's length, the mean radius a sleeve
 # is cut to at the most (a Human male's upper arm is 0.21 of its length round the shoulder, a Troll male's 0.26, bare);
 # rings the sleeve is read in from its shoulder joint to its hem; of the arm's length either side of a ring it is read
@@ -2611,6 +3879,9 @@ TAIL = (0.03, 0.03, 0.4, np.radians(9))  # metres such a shirt's hidden end hang
 # straighter (0.05, 0.03, 0.3, not turned) it came out through the belt at the hip of every Large female standing and walking (client, 2026-12-22)
 TUCKED_ROUND = 0.19  # metres out the trousers stand at the belt that `TAIL` and `LET_IN` are given for, the Large Human male's:
 # an edge farther out rises by as much more in the same bend, so both grow with a wider waist (the Troll's, by 1.6)
+TAIL_DEEP = 0.04  # metres under its line such a shirt's hidden end runs at the least: what the far edge of a waist `TUCKED_ROUND`
+# out rises when the chest leans as the belt's gate reads it (`waist.LEAN`), and grown as `TAIL` with a wider one. At 0.03
+# the Fit Dwarf male still bared 1.6 mm on the average all round; at 0.06 the Fit Human male's tail came 1.6 mm through his belt, of the 2 allowed
 
 
 def taut(radius):
@@ -2667,8 +3938,8 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     its buckle (every Large body and the Fit females, 2026-12-22). The cloth is drawn up along the surface it lies in,
     evenly over `belted[1]` above the line, so the belly stands as it stood, and its last centimetre rounds in to the belt
     (`UNDERCUT`), no farther than the waist's envelope `ring` (`seams.envelope`) lets it. Drawn straight up, the belly's underside stood where the contract reads the waist, too far in, and held
-    out to it again flared in a ledge over the belt. What is hidden under the line turns in at once behind the belt, inside the `trousers` ((vertices, faces)), and its deepest point stays, so the shirt
-    still runs as far into them as the contract asks."""
+    out to it again flared in a ledge over the belt. What is hidden under the line turns in at once behind the belt, inside the `trousers` ((vertices, faces)), and its deepest point stays or runs deeper
+    (`TAIL_DEEP`), so the shirt still runs as far into them as the contract asks."""
     over, ease, behind, turn, columns = belted
     v, f, role = np.array(chest['v'], float), np.asarray(chest['f'], int), np.asarray(chest['role'])
     place = mesh_ops.weld_ids(v, split.WELD)
@@ -2742,6 +4013,14 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     moved[ids] = at[ids] + np.clip(up[ids] / BELTED[0], 0.0, 1.0)[:, None] * (moved[ids] - at[ids])
     # and it hangs straight a while before it closes: closing at once, as the body does, it left the trousers to be seen
     # over the belt wherever the chest turned or bent against the hips (the client, 2026-12-22)
+    size = max(1.0, float(wall(turns, np.full(columns, belt_top)).max()) / TUCKED_ROUND)
+    # and it runs `TAIL_DEEP` under its line at the least. The contract asks a Fit body's shirt only 16 to 23 mm into its
+    # trousers, so its tail hung that far and no farther, and a bend that lifts the far side of a wide waist 4 cm bared the
+    # trousers under it: 20 mm of them over the Fit Dwarf male's belt there, 4.0 mm on the average all round (2026-12-23)
+    hung = (here + up)[ids] - moved[ids, 2]
+    deepest = float(hung.max()) if len(ids) else 0.0
+    if 0.0 < deepest < TAIL_DEEP * size:
+        moved[ids, 2] -= np.maximum(hung, 0.0) * (TAIL_DEEP * size / deepest - 1.0)
     hung = (here + up)[ids] - moved[ids, 2]
     # inside the trousers where they are narrowest within the turn: no waist is round, and turned, its wide side came out
     # through the belt at the hip
@@ -2749,13 +4028,52 @@ def belted(chest, trousers, bones, belt_top, ring, belted=BELTED):
     room = np.min([wall((a[ids] + turned) % (2 * np.pi), np.minimum(moved[ids, 2], belt_top)) for turned in ways_round], axis=0)
     inside = room - behind - TAIL[2] * np.maximum(hung, 0.0)
     radius = np.hypot(moved[ids, 0] - centre[0], moved[ids, 1] - centre[1])
-    size = max(1.0, float(wall(turns, np.full(columns, belt_top)).max()) / TUCKED_ROUND)
     t = np.clip((TAIL[0] + TAIL[1] - hung / size) / TAIL[1], 0.0, 1.0) * (hung > 0)
     moved[ids, :2] += (t * t * (3 - 2 * t) * (inside - radius))[:, None] * ways[ids, :2]
     mine = np.isin(np.arange(len(v)), f[np.isin(role, [ROLES.index('shell'), ROLES.index('dome')])])
     v[mine] = (v + (moved - at)[place])[mine]
     chest['v'] = laid_open(v, f, role == ROLES.index('shell'), centre, waist)
     return round(float(lift.max()), 4)
+
+
+BELLIED = ('pmg0',)  # Fit bodies whose belly hangs over the belt as every Large body's may (user, 2026-12-24)
+ROUNDED = (0.015, 2.0, 0.001)  # a Fit body's tucked shirt over its dress belt (`rounded_in`): metres over the waist's joint from
+# where it curves in, how late in that run it does (the power), and how far inside the strap's back it reaches
+# the belt; the first grows with a wider waist as `TAIL` does (`TUCKED_ROUND`)
+
+
+def buckle_shows(body):
+    """Whether a `body`'s tucked shirt leaves its belt's buckle clear; the others' bellies hang over the belt (`BELLIED`)."""
+    return body.endswith('0') and body not in BELLIED
+
+
+def rounded_in(chest, trousers, bones, belt_top, rounded=ROUNDED):
+    """`chest` (a shirt drawn up to its dress belt, `belted`, changed in place) curved in over the belt all round, so it
+    comes out from behind the strap and not in front of it: how far in it went, in metres at the most. `belted` holds the
+    cloth out to the waist's envelope down to the belt; on a Fit body, whose shirt had curved in there of itself, that
+    stood it 3 to 14 mm in front of the buckle's top, and leaning at ease it hung over half the buckle, torn through by its corner (the Fit
+    Human and Dwarf males, client, 2026-12-24). The contract reads the shirt 5 mm over the joint, near where the curve
+    starts; what little it takes there is held out again after. Not on a Large body: its belly may hang over (user, 2026-12-22)."""
+    over, late, behind = rounded
+    v, f, role = np.array(chest['v'], float), np.asarray(chest['f'], int), np.asarray(chest['role'])
+    centre = np.asarray(bones['belt_g'], float)[:3, 3]
+    heights = np.linspace(belt_top - STRAP[0], belt_top, 5)
+    wall = _profile(trousers, centre, heights, 72)
+    round_it = np.arange(72) * 2 * np.pi / 72
+    size = max(1.0, float(wall(round_it, np.full(72, belt_top)).max()) / TUCKED_ROUND)
+    start = float(seams.plane(bones, 'waist')[0][2]) + over * size
+    rel = v[:, :2] - centre[:2]
+    radius, turn = np.hypot(*rel.T), np.arctan2(rel[:, 0], rel[:, 1]) % (2 * np.pi)
+    strap = np.max([wall(turn, np.full(len(v), z)) for z in heights], axis=0) + STRAP_OFF - behind  # as the belt is laid round them (`utility.made`)
+    cloth = np.zeros(len(v), bool)
+    cloth[f[role == ROLES.index('shell')]] = True
+    cloth = np.isin(mesh_ops.weld_ids(v, split.WELD), mesh_ops.weld_ids(v, split.WELD)[cloth])  # every copy of each point
+    cloth &= (v[:, 2] > belt_top) & (v[:, 2] < start)
+    share = np.clip((start - v[:, 2]) / (start - belt_top - BELTED[0]), 0.0, 1.0) ** late
+    drawn = np.where(cloth, np.maximum(radius - strap, 0.0) * share, 0.0)
+    v[:, :2] -= rel * (drawn / np.maximum(radius, 1e-9))[:, None]
+    chest['v'] = v
+    return round(float(drawn.max()), 4)
 
 
 def laid_open(v, f, cloth, centre, waist, rounds=30):
@@ -2923,15 +4241,20 @@ def torn(parts, places):
 OPENINGS = {'chest': 1}  # how many times a finished part stands open: a shirt round the neck, every other part nowhere
 SHUT = 0.0002  # metres: points this close are one, read so
 SLIT = 0.002  # metres an opening is across at the least
+STOOD_ON = ('pad',)  # roles stood on a part, their rims sunk into its cloth: a knee pad's shell has no back, and that is no opening of the shin
 
 
 def gaping(parts):
     """Per part that stands open more often than `OPENINGS` says, how far across in metres the widest opening too many is
     (the widest of all is taken for the neck's). `torn` reads what comes apart after the parts are made; a part torn while
-    it is cut starts out open, its two sides already two places: the sleeves the old setting-in tore by up to 2.6 cm."""
+    it is cut starts out open, its two sides already two places: the sleeves the old setting-in tore by up to 2.6 cm.
+    Faces of the roles `STOOD_ON` are left out: the part under them is read as it stands without them (the Koshari's
+    shins were refused for their knee pads' shells, 195 mm across, 2026-12-23)."""
     out = {}
     for token, part in parts.items():
         v, f = np.asarray(part['v'], float), np.asarray(part['f'], int)
+        if 'role' in part:
+            f = f[~np.isin(np.asarray(part['role']), [ROLES.index(role) for role in STOOD_ON])]
         near = scipy.spatial.cKDTree(v).query_pairs(SHUT, output_type='ndarray')
         joins = lambda pairs, n: scipy.sparse.csgraph.connected_components(scipy.sparse.coo_matrix((np.ones(len(pairs)), pairs.T), (n, n)), directed=False)[1]
         place = joins(near, len(v))
@@ -3155,7 +4478,7 @@ def joined(meshes):
 
 
 def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=None, packs=(), resources=(), wear=None,
-        model=None, blender=None, designed=None):
+        model=None, blender=None, designed=None, store=None):
     """Build a design's outfit for `body`, write and gate it: the shirt, trousers and boots, and where the design has them
     the protective sleeves and gloves (`arms`); on the belt slot the bib apron (`bib`, a skin) with the belt
     (`utility`), and the design's variants of it (the street vendor's: dirty, the apron alone and the splash-resistant
@@ -3166,7 +4489,10 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
 
     `designed` is the outfit's design (`design.load`; the street vendor's by default): its garments and their settings,
     its number, model and wear where `number`, `model` and `wear` are None. Its `robe`s are not built here but by the
-    `jacket` command (`jacket.write`)."""
+    `jacket` command (`jacket.write`).
+
+    With `store` (a `cache.Store`) the slow stages are read from it where they were made before from the same: the
+    parts' cutting, their shade and their painting (`staged`); the record's notes say how many (`cache`)."""
     import functools
     designed = design.load('street-vendor') if designed is None else designed
     garments = designed['garments']
@@ -3182,17 +4508,35 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
     contract = seams.load_contract()
     measure.require_measured(body_pack, body, contract)
     shirt_cut = garments['shirt']
-    parts, notes = shirt(bones, skin, own, contract, body, sleeve=shirt_cut['sleeve']['to'], hooded=shirt_cut.get('hood', False), sleeve_end=shirt_cut['sleeve']['end'],
-                         neck=shirt_cut['neck'], set_in=shirt_cut['kind'] == 'dress shirt')  # the vendor's without its hood (user, 2026-12-07)
-    legs, leg_notes = trousers_and_shoes(bones, skin, own, contract, body, parts['chest'], feet=garments['feet']['kind'])
+    body_given = {'bones': bones, 'skin': skin, 'contract': contract, 'body': body}
+    parts, notes = staged(store, 'shirt', shirt, {**body_given, 'sleeve': shirt_cut['sleeve']['to'], 'hooded': shirt_cut.get('hood', False), 'sleeve_end': shirt_cut['sleeve']['end'],
+                                                  'neck': shirt_cut['neck'], 'set_in': shirt_cut['kind'] in YOKED}, keyed={'own': own})  # the vendor's without its hood (user, 2026-12-07)
+    hip_cloth = garments['belt'] is not None and 'hip cloth' in garments['belt']['pieces']
+    baggy = {'boot_tops': bool(garments['trousers'].get('boot_tops')), 'hip_cloth': hip_cloth} if garments['trousers'].get('baggy') else None
+    legs, leg_notes = staged(store, 'trousers', trousers_and_shoes, {**body_given, 'chest': parts['chest'], 'feet': garments['feet']['kind'],
+                                                                     'drawn_taut': garments['trousers']['kind'] in TAUT[2], 'baggy': baggy,
+                                                                     'gathered': garments['trousers']['kind'] in TAUT[2] and baggy is None}, keyed={'own': own})
     parts.update(legs)
-    if garments['forearms']['kind'] != 'bare':  # knit sleeves and gloves (`unbuilt_settings`: the two together)
-        sleeves, arm_notes = arms(bones, skin, own, contract, body, dict(parts), sleeve_from=garments['forearms']['from'])
+    if garments['forearms']['kind'] == 'shirt sleeves':  # the shirt's own sleeves run on to the wrists, the hands bare or gloved
+        sleeves, arm_notes = staged(store, 'long sleeves', long_sleeves, {**body_given, 'built': dict(parts), 'gloves': garments['hands']['kind'] in GLOVED}, keyed={'own': own})
+        parts.update(sleeves)
+        notes.update(arm_notes)
+    elif garments['forearms']['kind'] == 'bare' and garments['hands']['kind'] in GLOVED:  # work gloves on bare arms: each cuff
+        # runs up inside the body's own forearm
+        worn_so_far = {**parts, **{token: {'v': np.asarray(skin[token][0], float), 'f': np.asarray(skin[token][1], int)} for token in ('forel', 'forer')}}
+        for side in 'lr':  # its cuff drawn in under the forearm's own skin: left as cut, its closed end stood out of the wrist in teeth (client, 2026-12-22)
+            token = 'hand' + side
+            parts[token], notes[token] = staged(store, 'gloves', fitted, {**body_given, 'token': token, 'slot': 'hand', 'side': side, 'built': worn_so_far, 'loose': GLOVE_LOOSE[0],
+                                                                          'gap': GLOVE_LOOSE[1], 'bridge': GLOVE_LOOSE[2]}, keyed={'own': own})
+    elif garments['forearms']['kind'] != 'bare':  # knit sleeves and gloves (`unbuilt_settings`: the two together)
+        sleeves, arm_notes = staged(store, 'arms', arms, {**body_given, 'built': dict(parts), 'sleeve_from': garments['forearms']['from']}, keyed={'own': own})
         parts.update(sleeves)
         notes.update(arm_notes)
     places = {token: mesh_ops.weld_ids(part['v'], split.WELD) for token, part in parts.items()}
     if blender is not None:  # the shirt, its sleeves and the trouser legs fall as cloth, before what is worn over them is made
-        leg_notes['draped'] = draped_parts(blender, parts, bones, skin, rolled=shirt_cut['sleeve']['end'] == 'rolled')
+        leg_notes['draped'] = draped_parts(blender, parts, bones, skin, rolled=shirt_cut['sleeve']['end'] == 'rolled',
+                                           grown=({'shin': BAGGY['grow'], 'legr': BAGGY['grow'], **({} if hip_cloth else {'legl': BAGGY['grow']})}
+                                                  if baggy is not None else None))
     notes.update(leg_notes)
     aproned = garments['apron'] is not None  # without one (the office worker), the belt slot holds a dress belt alone, or nothing
     if not aproned:  # the shirt's hem and the trousers' seat are seen: their lines evened (`tidied`)
@@ -3210,10 +4554,12 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
                                  np.asarray(seams.envelope(contract, 'waist', body, TIER)))
         if notes['belted']:
             notes['let in'] = let_in(parts['pelvis'], bones, float(np.asarray(bones['belt_g'], float)[2, 3]) - DRESS_DROP + STRAP[0] / 2)
+        if buckle_shows(body):
+            notes['rounded in'] = rounded_in(parts['chest'], legs_worn, bones, float(np.asarray(bones['belt_g'], float)[2, 3]) - DRESS_DROP + STRAP[0] / 2)
         notes['held after the belt'] = held_to_contract(parts, bones, body, contract, joints=('waist',))
-    marks = {**landmarks(bones), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
-             'trousers': garments['trousers'], 'feet': garments['feet']}
-    if shirt_cut['kind'] == 'dress shirt':  # its shoulders run out onto its sleeves (`yoked`)
+    marks = {**landmarks(bones), **({'glow': designed['glow']} if designed.get('glow') else {}), 'shirt': shirt_cut, 'forearms': garments['forearms'] if garments['forearms']['kind'] != 'bare' else None,
+             'trousers': garments['trousers'], 'feet': garments['feet'], 'hands': garments['hands']}
+    if shirt_cut['kind'] in YOKED:  # its shoulders run out onto its sleeves (`yoked`)
         notes['yoke'] = yoked(parts['chest'], {side: parts['bicep' + side] for side in 'lr'}, bones)
         # and the shoulders' ends are held again: a yoke gives a sleeve's head more room in the chest, and the
         # contract's overlap is capped by that room, so a sleeve held before it was then short of it (pfg2 by 0.5 cm,
@@ -3225,6 +4571,11 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         if shirt_cut['tie'] is not None:
             marks['tie'] = notes['tie'] = necktie(parts['chest'], marks, marks['throat'], shirt_cut['tie'])
     leg_at = leg_marks(bones, {side: leg_notes['foot' + side] for side in 'lr'})
+    if garments['trousers'].get('knee_shells'):  # each knee pad's hard shell, stood on the shin as it fell and was held
+        notes['knee shells'] = knee_shells(parts, leg_at)
+    if garments['trousers'].get('rags') or garments['trousers'].get('shirt_tails') or shirt_cut.get('vest_rags'):  # rags hung off the legs, the shirt's tails and a
+        # cut-off's hem, last: no cloth of the parts'
+        notes['rags'] = ragged(parts, leg_at, marks, garments['trousers'], shirt_cut)
     ascii_dir, written = Path(output) / 'ascii', Path(output) / 'resources'
     for folder in (ascii_dir, written):
         folder.mkdir(parents=True, exist_ok=True)
@@ -3242,24 +4593,40 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         channels = bib.LEATHER_CHANNELS if garments['apron']['material'] == 'leather' else bib.BELT_CHANNELS
     elif garments['belt'] is not None:
         belt_v, belt_f, belt_roles, belt_marks = utility.made(bones, joined([(parts[t]['v'], parts[t]['f']) for t in ('pelvis', 'legl', 'legr')]), (), dress=True)
+    geared = None
+    if not aproned and garments['belt'] is not None and garments['belt']['kind'] == 'gear belt':  # a ganger's gear, worn with the belt (`gear`)
+        from . import gear
+        geared = gear.made(bones, worn, (parts['legr']['v'], parts['legr']['f']), leg_at, tuple(garments['belt']['pieces']),
+                           left=(parts['legl']['v'], parts['legl']['f']),
+                           sleeve=(parts['bicepl']['v'], parts['bicepl']['f']) if 'bicepl' in parts else None, strap=(belt_v, belt_f))
+        notes['gear'] = {'pieces': list(garments['belt']['pieces']), 'triangles': int(len(geared[1])),
+                         'off the belt': gear.afloat(*geared[:3], (belt_v, belt_f), garments['belt']['pieces'])}  # millimetres, of each piece that hangs on it
     # the shade each piece lies in: the whole outfit and the body's neck, forearms and hands
-    scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)]
+    scene = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f), (belt_v, belt_f)] + ([geared[:2]] if geared is not None else [])
                    + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
+    def shade(points, normals, scene, wanted=None):  # `occlusion`, kept by what of the scene the points may see (`near_scene`)
+        if store is None:
+            return occlusion(points, normals, scene, wanted=wanted)
+        points = np.asarray(points, float)
+        wanted = np.ones(len(points), bool) if wanted is None else np.asarray(wanted, bool)
+        return store.memo('shade', occlusion, {'points': points, 'normals': np.asarray(normals, float), 'scene': near_scene(scene, points[wanted]), 'wanted': wanted})
+
     for token, part in parts.items():
-        seen = np.isin(part['role'], [ROLES.index(name) for name in ('shell', 'cuff', 'collar', 'hem', 'hood', 'tie')])
-        part['ao'] = occlusion(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
+        seen = np.isin(part['role'], [ROLES.index(name) for name in ('shell', 'cuff', 'collar', 'hem', 'hood', 'tie', 'pad', 'rag')])
+        part['ao'] = shade(part['v'], normals_by_role(part['v'], part['f'], part['role'], GROUPS), scene, wanted=np.isin(np.arange(len(part['v'])), part['f'][seen]))
         if token == 'chest':  # with an arm raised the hidden dome shows: unread and so fully open, it met the shaded cloth
             # at a hard edge, a pale star at the armpit (bartender, 2026-12-09)
             part['ao'] = eased_in(part['ao'], part['f'], np.setdiff1d(part['f'][part['role'] == ROLES.index('dome')], part['f'][seen]), part['v'])
-    belt_ao = occlusion(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene) if len(belt_v) else None
-    apron_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene) if aproned else None
+    belt_ao = shade(belt_v, utility.normals_of(belt_v, belt_f, belt_roles), scene) if len(belt_v) else None
+    apron_ao = shade(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), scene) if aproned else None
     # worn alone the apron lies in no shade of the utility belt: it left a dark band under the waistband (2026-12-08)
     apron_alone_ao = None
     if not all(one['belt'] for one in designed['variants']):
         bare = joined([(part['v'], part['f']) for part in parts.values()] + [(apron_v, apron_f)]
                       + [tuple(np.asarray(a) for a in skin[t][:2]) for t in ('neck', 'forel', 'forer', 'handl', 'handr') if t not in parts])
-        apron_alone_ao = occlusion(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), bare)
-    laid = {token: laid_part(xatlas, token, part, marks, own, bones, wear, leg_at) for token, part in parts.items()}
+        apron_alone_ao = shade(apron_v, bib.normals_of(apron_v, apron_f, apron_roles), bare)
+    laid = {token: staged(store, 'laid', laid_part, {'token': token, 'part': part, 'bones': bones, 'wear': wear, 'legs': leg_at}, keyed={'marks': marks, 'own': own},
+                          tools={'xatlas': xatlas}, files=(xatlas.__file__,) if store is not None else ()) for token, part in parts.items()}
     names = {token: write_part(ascii_dir, written, body, token, number, laid[token], bones) for token in laid}
     # the apron and the utility belt together on the belt slot (the apron a skin), the neck slot left to the cap
     belt_triangles = 0
@@ -3268,6 +4635,11 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         names['belt'], belt_triangles = bib.write_belt(xatlas, ascii_dir, written, body, number, apron, belt, bones, wear, apron_ao, belt_ao,
                                                        dirt=garments['apron']['dirt'], channels=channels,
                                                        skinned=garments['apron']['material'] == 'leather')
+    elif geared is not None:  # the belt with a ganger's gear, one skin (`bag.write`)
+        from . import bag
+        gear_ao = shade(geared[0], gear.normals_of(*geared[:3]), scene)
+        names['belt'], belt_triangles = bag.write(xatlas, ascii_dir, written, body, number, (belt_v, belt_f, belt_roles, belt_marks), geared, bones, wear, belt_ao, gear_ao,
+                                                  painter=gear.paint, lit=gear.normals_of, channels=gear.BELT_CHANNELS)
     elif len(belt_v):  # a dress belt alone
         names['belt'], belt_triangles = bib.write_strap(xatlas, ascii_dir, written, body, number, (belt_v, belt_f, belt_roles, belt_marks), bones, wear, belt_ao)
     # the variants, each the belt part in its own number: the dirty apron, its texture soiled; the apron alone, without
@@ -3278,7 +4650,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
             from . import bag
             carried = bag.made(bones, worn, sleeve=(parts['bicepr']['v'], parts['bicepr']['f']) if 'bicepr' in parts else None)
             notes['bag'] = {'strap': len(carried[3]['path']), 'top': round(carried[3]['top'], 4)}
-            bag_ao = occlusion(carried[0], bag.normals_of(*carried[:3]), scene)
+            bag_ao = shade(carried[0], bag.normals_of(*carried[:3]), scene)
             variant_name, variant_triangles = bag.write(xatlas, ascii_dir, written, body, one['number'], (belt_v, belt_f, belt_roles, belt_marks), carried,
                                                         bones, wear, belt_ao, bag_ao)
             variants[one['name']] = {'slot': 'belt', 'number': one['number'], 'model': variant_name, 'triangles': variant_triangles}
@@ -3303,6 +4675,7 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         if count > ACCESSORY_BUDGET:
             failures.append(f'{name}: {count} triangles, over the budget of {ACCESSORY_BUDGET}')
     failures += [f'{names["neck"]}: {reason}' for reason in cap_failures]
+    failures += [f'{names["belt"]}: its {piece} hang {gap} mm off the belt they hang on' for piece, gap in (notes['gear']['off the belt'] if geared is not None else {}).items()]
     failures += [f'{names[token]}: torn open {apart * 1000:.1f} mm along a texture seam' for token, apart in torn(parts, places).items()]
     failures += [f'{names[token]}: stands open, {across * 1000:.0f} mm across' for token, across in gaping(parts).items()]
     if not aproned and garments['belt'] is not None:  # a shirt tucked in at its belt, drawn up to it (`belted`) or not: what
@@ -3315,12 +4688,17 @@ def run(output, body_pack, body_textures, number, xatlas, *, body='pmh0', game=N
         notes['poked'] = waist.poked(cloth, np.asarray(parts['chest']['role']) == ROLES.index('dome'), *hips)
         notes['waist edge'] = waist.edge(cloth, np.asarray(parts['chest']['role']) == ROLES.index('shell'), bones, *hips[3:])
         failures += [f'{names["chest"]}: {reason}' for reason in waist.failures(notes['bared'], notes['poked'], notes['waist edge'])]
+        if buckle_shows(body) and 'buckle' in belt_marks:
+            notes['buckle covered'] = waist.buckled(cloth, belt_marks['buckle'], hips[-1])
+            failures += [f'{names["chest"]}: {reason}' for reason in waist.covered(notes['buckle covered'])]
     skins = ((names['belt'],) if 'belt' in names else ()) + ((names['neck'],) if 'neck' in names else ()) + tuple(v['model'] for v in variants.values())
     failures += [f'{name}: {pack} holds a model of that name' for name in skins for pack in packs if (Path(pack) / (name + '.mdl')).exists()]
     from tools.armorkit import robe
     for name in skins:  # the model tool's own check: a skin's bones and weights the game cannot bind
         found = lanyard.model_failures(ascii_dir / (name + '.mdl'), body_pack) if badged and name == names['neck'] else robe.model_failures(ascii_dir / (name + '.mdl'), supermodels=Path(body_pack))
         failures += [f'{name}: {reason}' for reason in found]
+    if store is not None:
+        notes['cache'] = store.used
     record = {'model': model, 'body': body, 'tier': TIER, 'number': number, 'models': names, 'built': 'tailor', 'drawn': True,
               'variants': variants, **({'logo': logo.record()} if badged else {}),
               'gates': {'passed': not failures, 'failures': failures, **measures, 'made': notes,
@@ -3352,17 +4730,62 @@ def unbuilt_settings(designed):
     command builds a design's `robe`s apart from `run`."""
     garments, out = designed['garments'], []
     shirt_cut = garments['shirt']
-    if shirt_cut['sleeve']['to'] > 0.95:
+    long = shirt_cut['sleeve']['end'] == 'long'
+    if long != (garments['forearms']['kind'] == 'shirt sleeves') or long != (shirt_cut['sleeve']['to'] == 1.0):
+        out.append('a long sleeve that is not all three of: the shirt\'s sleeve to 1.0, its end long, and shirt sleeves on the forearms')
+    elif shirt_cut['sleeve']['to'] > 0.95 and not long:
         out.append('a sleeve past 0.95 of the upper arm: its hem would lie on the elbow, the join to the forearm')
     if not shirt_cut['collar']:
         out.append('a shirt without its collar')
     arms = (garments['forearms']['kind'], garments['hands']['kind'])
-    if arms not in (('knit sleeves', 'gloves'), ('bare', 'bare')):
+    if arms not in (('knit sleeves', 'gloves'), ('bare', 'bare'), ('bare', 'gloves'), ('shirt sleeves', 'bare'), ('shirt sleeves', 'gloves'),
+                    ('bare', 'fingerless gloves'), ('shirt sleeves', 'fingerless gloves'), ('arm guards', 'gloves'), ('arm guards', 'fingerless gloves'),
+                    ('arm straps', 'gloves'), ('arm straps', 'fingerless gloves')):
         out.append(f'{arms[0]} forearms with {arms[1]} hands')
+    if garments['trousers'].get('knee_shells') and not garments['trousers'].get('knee_pads'):
+        out.append('knee shells without the knee pads whose straps hold them')
+    if (shirt_cut.get('print') or shirt_cut.get('lettering')) and shirt_cut.get('vest') == 'hi-vis':
+        out.append('a print under a high-visibility vest, which is closed over it')
+    for where, word in (('shirt', shirt_cut.get('lettering')), ('trousers', garments['trousers'].get('lettering'))):
+        if word is not None:
+            from . import motif
+            if not (isinstance(word, str) and 1 <= len(word) <= 8 and set(word.upper()) <= set(motif.LETTERS)):
+                out.append(f'the {where}\' lettering {word!r}: one word of up to eight letters')
+    back = shirt_cut.get('back')
+    if back is not None:
+        from . import motif
+        lines = back.split('/') if isinstance(back, str) else []
+        if not (1 <= len(lines) <= 2 and all(1 <= len(line) <= 10 and set(line.upper()) <= set(motif.LETTERS) for line in lines)):
+            out.append(f'the shirt\'s back {back!r}: one word of up to ten letters, or two as ONE/TWO')
+        if shirt_cut.get('vest') == 'cut-off':
+            out.append('a word on the back under a cut-off, whose patch lies there')
+    breast = shirt_cut.get('breast')
+    if breast is not None:
+        from . import motif
+        if not (isinstance(breast, str) and 1 <= len(breast) <= 8 and set(breast.upper()) <= set(motif.LETTERS)):
+            out.append(f'the shirt\'s breast {breast!r}: one word of up to eight letters')
+        if shirt_cut.get('badge') or shirt_cut.get('vest') not in (None, 'none'):
+            out.append('a word over the breast under a badge or a vest')
+    if garments['trousers'].get('rags') and not garments['trousers'].get('torn'):
+        out.append('trousers in rags that are not torn')
+    if garments['belt'] is not None and {'leg pouch', 'hip cloth'} <= set(garments['belt']['pieces']):
+        out.append('a leg pouch under a hip cloth, which hangs over the same thigh')
+    for one, other, why in (('rag', 'hip cloth', 'both hang on the left hip'), ('tools', 'holster', 'both lie on the right hip'), ('vials', 'radio', 'both hang before the left hip'),
+                            ('vials', 'belt pouches', 'both hang before the left hip')):
+        if garments['belt'] is not None and {one, other} <= set(garments['belt']['pieces']):
+            out.append(f'{one} with {other}: {why}')
+    if shirt_cut.get('vest_rags') and shirt_cut.get('vest') != 'cut-off':
+        out.append('a ragged or fringed hem on no cut-off')
+    if shirt_cut.get('vest_detail') and shirt_cut.get('vest') != 'cut-off':
+        out.append('a vest\'s detail without a cut-off to draw it on')
     belt = garments['belt']
     if garments['apron'] is None:  # the belt slot then holds a dress belt alone (`bib.write_strap`), or nothing
-        if belt is not None and (belt['kind'] != 'leather belt' or belt['pieces']):
-            out.append(f'a {belt["kind"]} with its pieces and no apron under it: only a plain leather belt is worn alone')
+        if belt is not None and belt['kind'] != 'gear belt' and (belt['kind'] != 'leather belt' or belt['pieces']):
+            out.append(f'a {belt["kind"]} with its pieces and no apron under it: only a plain leather belt or a gear belt is worn alone')
+        if belt is not None and belt['kind'] == 'gear belt' and (not belt['pieces'] or any(one['bag'] for one in designed['variants'])):
+            out.append('a gear belt without a piece, or with a shoulder bag\'s variant: the bag takes the belt part\'s other piece')
+    elif belt is not None and belt['kind'] == 'gear belt':
+        out.append('a gear belt over an apron')
     elif belt is None:
         out.append('an apron without its belt')
     if belt is not None and 'bottles' in belt['pieces'] and 'holder' not in belt['pieces']:

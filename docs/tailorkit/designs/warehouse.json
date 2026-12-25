@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "warehouse",
+ "number": 4060,
+ "sheet": {
+  "name": "FRFZ workwear outfits concept sheet",
+  "panel": "02 Warehouse (Logistics / Industrial)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png",
+  "sha256": "8a5a292a8ae9b5528ff3acd51a79612682cea7780f5020e0dcf310c8cb9b51cd",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4060 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/warehouse.json",
+ "wear": 0.7,
+ "notes": [
+  "Shirt: a charcoal work shirt, tucked in, its sleeves rolled up to just above the elbows, a collar, a buttoned front, a patch on the right shoulder. Over it a high-visibility vest, drawn on the shirt's chest: yellow (the sheet's is orange: no row read a bright orange in the client), bound at its edges, two reflective bands over the shoulders and one round the chest, closed down the front; the shirt shows at its neck, round the shoulders and in a band over the waist. The sheet's badge on a lanyard, its mark and the scanner are left out.",
+  "Trousers: black work trousers with cargo pockets and a strapped pad over each knee. Boots: black work boots.",
+  "Gloves: yellow work gloves on bare forearms. Belt: a black leather belt, a piece of its own on the belt slot; the sheet's pouches are left out.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): AZTECH across the vest's back, as on the sheet; pouches and a handset on the belt (the sheet's scanner); the trousers soiled; more worn."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "uniform shirt",
+   "sleeve": {
+    "to": 0.92,
+    "end": "rolled"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": "right",
+   "name": false,
+   "badge": false,
+   "vest": "hi-vis",
+   "back": "AZTECH"
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "gloves"
+  },
+  "trousers": {
+   "kind": "uniform trousers",
+   "cargo": true,
+   "bands": false,
+   "knee_pads": true,
+   "check": false,
+   "soiled": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "radio"
+   ]
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

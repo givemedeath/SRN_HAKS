@@ -1,0 +1,78 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "line-cook",
+ "number": 4120,
+ "sheet": {
+  "name": "FRFZ service outfits concept sheet",
+  "panel": "03 Line Cook (Kitchen)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png",
+  "sha256": "e2e63d216ed1f9d6d8becc679b10b05d68e6bc8420baaf7801f81038b25e3e88",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4120 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/line-cook.json",
+ "wear": 0.75,
+ "notes": [
+  "Jacket: a white cook's jacket cut as a work shirt, tucked in, its sleeves rolled up to just above the elbows, a collar buttoned at the throat, a buttoned front; no pocket. The sheet's double-breasted front and its thermometer pocket are left out.",
+  "Apron: a black canvas bib apron to the knees on a strap round the neck, tied behind in a bow, stained; the sheet's apron hangs from the waist alone (TailorKit's has a bib).",
+  "Belt: a black leather belt over the apron with a checked side towel tucked in at the left (drawn as the bar towel). Trousers: a cook's small black and white check, no cargo pockets. Boots: black work boots.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): the jacket and the trousers soiled, the apron dirtier; more worn."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "uniform shirt",
+   "sleeve": {
+    "to": 0.92,
+    "end": "rolled"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "name": false,
+   "badge": false,
+   "vest": "none",
+   "soiled": true
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "bare"
+  },
+  "trousers": {
+   "kind": "uniform trousers",
+   "cargo": false,
+   "bands": false,
+   "knee_pads": false,
+   "check": true,
+   "soiled": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": {
+   "kind": "bib apron",
+   "material": "canvas",
+   "straps": "neck",
+   "pockets": [],
+   "stripe": false,
+   "badge": false,
+   "bow": true,
+   "dirt": 0.85
+  },
+  "belt": {
+   "kind": "leather belt",
+   "pieces": [
+    "towel"
+   ]
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

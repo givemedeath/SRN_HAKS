@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-fronts",
+ "number": 7040,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "01 Fronts Enforcer",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7040 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-fronts.json",
+ "wear": 0.7,
+ "glow": {
+  "colour": [
+   1.0,
+   0.72,
+   0.12
+  ],
+  "channels": {
+   "chest": "metal2",
+   "bicep": "cloth2"
+  }
+ },
+ "notes": [
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a navy zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a gold patch on the left sleeve, the gang's crown printed on its chest in gold and FRONTS painted under it, lit; over it a cut-off, a sleeveless black jacket hanging open over the crown, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch in gold, lit.",
+  "Forearms: a moulded black guard strapped over each sleeve, riveted. Hands: black fingerless gloves, a strap and snap across each.",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): three buckled pouches on a strap round the belly, as the sheet's plate carrier has them, a holster strapped to the right thigh with its pistol and a flapped pouch strapped to the left.",
+  "Trousers: navy work trousers with cargo pockets, the gang's marks daubed on the legs in gold, a hard black shell strapped over each knee, a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots.",
+  "Glow: the crown and its word, the cut-off's back patch and badge and the sleeve's patch glow gold (user, 2026-12-22: glow on outfits where it suits them).",
+  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops, the legs ripped (user, 2026-12-22: \"they aren't baggy or tattered enough\").",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Fronts are Denver's largest gang, about 600 in sets of thirty or so, mostly humans and orks, in smuggling, protection, chips and drugs; the BBs are their dominant set. No colours are given: the navy and gold are the sheet's."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "hoodie",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": null,
+   "hood": true,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": "left",
+   "pouch": true,
+   "vest": "cut-off",
+   "print": "crown",
+   "lettering": "FRONTS",
+   "dark_vest": true,
+   "vest_detail": true,
+   "forearm_gear": "guards"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "elastic",
+   "band": false
+  },
+  "hands": {
+   "kind": "fingerless gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": true,
+   "knee_shells": true,
+   "stripe": false,
+   "bandana": false,
+   "chain": true,
+   "flames": false,
+   "patches": false,
+   "torn": true,
+   "boot_tops": true,
+   "marks": true,
+   "baggy": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "pouches",
+    "holster",
+    "leg pouch"
+   ]
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

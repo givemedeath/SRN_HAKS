@@ -39,6 +39,10 @@ STYLES = {
     'work boots': {},
     'derby shoes': {'LOOSE': 0.006, 'TOE': 0.016, 'LEAST_TALL': ((0.0, 0.30, 0.60, 1.0), (0.098, 0.098, 0.060, 0.050)), 'TOE_DROP': 0.30,
                     'TIP': 0.32, 'NOSE': 0.10, 'TOP': 0.090, 'SLAB': 0.017, 'ARCH': (0.30, 0.60, 0.009), 'WELT': 0.0035, 'SPRING': 0.010},
+    # a sneaker (the convenience clerk, 2026-12-22): low and close as the derby, a rounder toe, on a thick rubber sole
+    # nearly flat underneath
+    'sneakers': {'LOOSE': 0.007, 'TOE': 0.012, 'LEAST_TALL': ((0.0, 0.30, 0.60, 1.0), (0.102, 0.102, 0.066, 0.056)), 'TOE_DROP': 0.22,
+                 'TIP': 0.27, 'NOSE': 0.09, 'TOP': 0.094, 'SLAB': 0.027, 'ARCH': (0.28, 0.58, 0.002), 'WELT': 0.0045, 'SPRING': 0.014},
 }
 
 

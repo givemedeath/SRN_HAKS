@@ -1,0 +1,106 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "transit-worker",
+ "reference": "FRFZ workwear outfits concept sheet, panel 06 Transit Worker (Transit / Operations) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt and trousers a dark navy (cloth row 135; row 139 read a royal blue in the client), the shirt's trim the same; its reflective bands and name tape a silver grey (the second cloth, row 20), the trousers' bands the same (the shins' first leather, row 20: a metal channel read dark in the client); the buttons steel; the belt and boots black (row 23); the cap navy with a silver patch. Detail pass, 2026-12-24: METRO across the back and over the left breast; pouches and a handset on the belt; more worn.",
+ "colours": {
+  "cloth1": 135,
+  "cloth2": 20,
+  "leather1": 135,
+  "leather2": 23,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 135,
+   "cloth2": 20,
+   "leather1": 135,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 135,
+   "cloth2": 20,
+   "leather1": 135
+  },
+  "forearm": {
+   "cloth1": 135,
+   "cloth2": 20,
+   "leather1": 135,
+   "metal1": 4
+  },
+  "pelvis": {
+   "cloth2": 135,
+   "cloth1": 23,
+   "leather1": 135,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 135,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 135,
+   "leather1": 20
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 135,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
+  },
+  "neck": {
+   "cloth1": 135,
+   "cloth2": 20,
+   "leather1": 135,
+   "leather2": 23,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_transit",
+   "name": "Transit Worker's Uniform",
+   "parts": {
+    "neck": 4040,
+    "chest": 4040,
+    "belt": 4040,
+    "pelvis": 4040,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4040,
+    "forearm": 4040,
+    "hand": 1,
+    "thigh": 4040,
+    "shin": 4040,
+    "foot": 4040
+   }
+  },
+  {
+   "resref": "srn_transit_nc",
+   "name": "Transit Worker's Uniform, No Cap",
+   "parts": {
+    "neck": 1,
+    "chest": 4040,
+    "belt": 4040,
+    "pelvis": 4040,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4040,
+    "forearm": 4040,
+    "hand": 1,
+    "thigh": 4040,
+    "shin": 4040,
+    "foot": 4040
+   }
+  }
+ ]
+}

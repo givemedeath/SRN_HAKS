@@ -1,0 +1,113 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "gang-angels",
+ "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 03 Aurora Angels Rider (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt and the jacket black, drawn low on the neutral grey row (cloth 60); the trousers, knee shells, shin guards, pouch, gloves, belt and boots a near black (row 23); the gang's pink (row 144) on the winged A, the jacket's piping, sleeve bands and signs, the stripes and marks on the legs, the shin guards' diamonds and the boots' laces; snaps, buckles and the chain steel, the pistol a dark steel.",
+ "colours": {
+  "cloth1": 60,
+  "cloth2": 144,
+  "leather1": 23,
+  "leather2": 23,
+  "metal1": 4,
+  "metal2": 2
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 60,
+   "cloth2": 144,
+   "leather1": 60,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 60,
+   "leather1": 60
+  },
+  "hand": {
+   "leather1": 23,
+   "metal1": 4
+  },
+  "pelvis": {
+   "cloth2": 23,
+   "cloth1": 23,
+   "leather1": 23,
+   "leather2": 144,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 23,
+   "leather1": 144,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 23,
+   "leather1": 144,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 144,
+   "cloth2": 23,
+   "metal1": 4
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth1": 60,
+   "metal1": 4,
+   "metal2": 2
+  },
+  "robe": {
+   "cloth1": 60,
+   "cloth2": 144,
+   "leather1": 20,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "shoulder": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth2": 144,
+   "metal1": 4,
+   "metal2": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_gang_angels",
+   "name": "Aurora Angels Ganger's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 7020,
+    "belt": 7020,
+    "pelvis": 7020,
+    "robe": 7020,
+    "shoulder": 7020,
+    "bicep": 7020,
+    "forearm": 1,
+    "hand": 7020,
+    "thigh": 7020,
+    "shin": 7020,
+    "foot": 7020
+   }
+  },
+  {
+   "resref": "srn_angels_nj",
+   "name": "Aurora Angels Ganger's Outfit, No Jacket",
+   "parts": {
+    "neck": 1,
+    "chest": 7020,
+    "belt": 7020,
+    "pelvis": 7020,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 7020,
+    "forearm": 1,
+    "hand": 7020,
+    "thigh": 7020,
+    "shin": 7020,
+    "foot": 7020
+   }
+  }
+ ]
+}

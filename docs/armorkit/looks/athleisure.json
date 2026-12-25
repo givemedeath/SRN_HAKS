@@ -1,0 +1,87 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "athleisure",
+ "reference": "FRFZ streetwear outfits concept sheet, panel 05 Urban Athleisure (Fit for the Sprawl) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the hoodie and trousers a near black (cloth row 23), the hood's lining a dark grey (the second leather, row 22); the bands round the chest and sleeves white (the second cloth, row 20) and the trousers' stripes white (the legs' first leather and the pelvis's second, row 20); the sneakers a warm grey (leather row 12) on a white sole. Detail pass, 2026-12-24: the reflective bands round the chest and arms are gone (it read as a second transit worker); FASTER across the chest and RENRAKU on the right thigh, in white, as on the sheet; the legs cut baggy; a pouch strapped to the left thigh; fingerless gloves.",
+ "colours": {
+  "cloth1": 23,
+  "cloth2": 20,
+  "leather1": 23,
+  "leather2": 22,
+  "metal1": 4,
+  "metal2": 0
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 23,
+   "cloth2": 20,
+   "leather1": 23,
+   "leather2": 22,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 23,
+   "cloth2": 20,
+   "leather1": 23
+  },
+  "forearm": {
+   "cloth1": 23,
+   "cloth2": 20,
+   "leather1": 23
+  },
+  "pelvis": {
+   "cloth2": 23,
+   "cloth1": 23,
+   "leather1": 23,
+   "leather2": 20,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 23,
+   "leather1": 20,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 23,
+   "leather1": 20
+  },
+  "foot": {
+   "leather1": 12,
+   "leather2": 20,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 4
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 23,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
+  },
+  "hand": {
+   "leather1": 23,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_athleisure",
+   "name": "Urban Athleisure Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 3020,
+    "belt": 3020,
+    "pelvis": 3020,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 3020,
+    "forearm": 3020,
+    "hand": 3020,
+    "thigh": 3020,
+    "shin": 3020,
+    "foot": 3020
+   }
+  }
+ ]
+}

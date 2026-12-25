@@ -197,7 +197,22 @@ FITTED = {'g': (0.03, 0.10)}  # (`closed_in`) by the body's race letter, a smoot
 # from the hem to the collar, a smooth barrel; the other bodies' blazers stay as approved.
 KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'press': None, 'skirt': None, 'fit': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
          'blazer': {'puff': (0.004, 0.0), 'open': (0.075, 0.10), 'collar': COLLAR_FLAT, 'press': PRESSED, 'skirt': SKIRT, 'fit': FITTED,
-                    'channels': ('cloth1', 'cloth2', 'leather1')}}
+                    'channels': ('cloth1', 'cloth2', 'leather1')},
+         # a ganger's jacket (the gangers' sheet, panel 10; 2026-12-22): the blazer's smooth cut with its collar left standing, cut off
+         # at the waist (`crop`, `cropped`: metres its hem lies over the waist's joint, and from how far over the waist the trunk is
+         # drawn up to it; its hem on the belt, 3 cm under the joint: 1.2 cm over it, it left a hand's breadth of shirt bare over the belt, user, 2026-12-22:
+         # "jacket hem should come down further on the waist"), painted by `paint_street`
+         'street jacket': {'puff': (0.004, 0.0), 'open': (0.07, 0.105), 'collar': None, 'press': PRESSED, 'skirt': None, 'fit': FITTED, 'crop': (-0.030, 0.20),
+                           'channels': ('cloth1', 'cloth2', 'leather1', 'leather2', 'metal1')}}
+STREET_SHADE = 44  # a street jacket's cloth: low, on the neutral grey row (cloth 60), which reads black
+STREET = {'band': (0.007, 0.054), 'hem': 0.036, 'cuff': 0.044, 'collar': 0.028, 'sleeve': (0.44, 0.044, 0.010, 0.022), 'snaps': (0.070, 0.072, 0.0052),
+          'pocket': (0.15, 0.090, 0.075, 0.028), 'back': (0.19, 0.085), 'emblem': (0.20, 0.030), 'epaulette': (0.070, 0.008, 0.021)}  # metres: its woven band, in
+# from a front's edge and wide; its knit hem's, cuffs' and collar's heights; the bands round each upper sleeve, the first one's top as a share of the upper arm,
+# its width, the gap to the second and the second's width; its snaps, in from the edge, apart and their radius; a chest pocket's flap, below the collar's top, in
+# from the edge, wide and tall; the sun sign on its back, its middle below the collar's top and its size; the emblem on the right sleeve, its middle as a share
+# of the upper arm and its size; a shoulder strap, from the middle to its pointed end, its other end inside the shoulder's joint, and half its width
+THREADS = (('cloth1', STREET_SHADE - 10), ('cloth2', 128), ('leather1', 192), ('leather2', 118), ('cloth2', 74), ('leather1', 116))  # a woven band's yarns by
+# `motif`'s codes: the ground, its two colours, a third, and the two again drawn darker
 
 
 def donor(path):
@@ -346,6 +361,66 @@ def skirted(vertices, bones, matrix, frames, skirt=SKIRT):
     matrix[:, chest] -= moved
     matrix[:, hips] += moved
     return bones, matrix
+
+
+def cropped(vertices, faces, torso, on_arm, crop):
+    """A jacket cut off at the waist (`KINDS`' `crop`): the trunk below `crop[1]` over the waist's joint drawn up evenly
+    so its hem, run straight (`levelled`), lies `crop[0]` over it. What hung over the hips now lies round the waist, at
+    the waist's own girth (`boxed` held it within `HEM_ROOM` of that), so the hem stands a little off the belt."""
+    vertices = np.array(vertices, float)
+    trunk = on_arm < 0.3
+    level = float(vertices[trunk, 2].min())
+    top, target = float(torso[2]) + crop[1], float(torso[2]) + crop[0]
+    if level >= target:
+        return vertices
+    low = trunk & (vertices[:, 2] < top)
+    vertices[low, 2] = top - (top - vertices[low, 2]) * (top - target) / (top - level)
+    return evened(vertices, faces, 2, 0.3, keep=~low)
+
+
+PIPING = 0.007  # metres: a piped street jacket's lines (`STYLE`)
+CROP_ROOM = 0.016  # metres a cropped jacket's hem stands outside the shirt and trousers under it
+BACK_ROOM = (0.028, 0.05, 0.10, 0.04)  # a cropped jacket's back: metres it stands off the shirt's at the most; metres behind the torso's line from which that holds
+# in full; and metres under the neck's joint between which it passes to none, the shoulders and collar left. The smooth cut's back bows 7 cm off the shirt
+# between the shoulder blades (on the Human female up to 10 cm under the neck's joint); a long jacket falls straight from there, but drawn in to a hem on the belt it stood as a hump (user, 2026-12-22: "looks like
+# something is puffed up in the upper back of the jacket too")
+
+
+def tapered(vertices, faces, frames, parts, on_arm, crop, room=CROP_ROOM, back=BACK_ROOM):
+    """A cropped jacket's trunk drawn in to its hem (user, 2026-12-22: "what's up with the flare at the bottom of the
+    jacket?": drawn up from the hips, the hem kept their girth and stood off the waist as a bell). From `crop[1]`
+    over the waist's joint down to the hem at `crop[0]` each point is brought towards `room` outside what is worn
+    there (`parts`, round the upright line through the torso), by a share that rises evenly from none to all: one
+    slope from the chest to the hem, no shelf where it starts and none at the hem. Its back is kept within
+    `back` of the shirt's from the hem up to the shoulders (`BACK_ROOM`), passing to the taper below. Nothing is set
+    out, and the sleeves are left."""
+    from scipy.ndimage import maximum_filter
+    vertices = np.array(vertices, float)
+    torso = np.asarray(frames['torso_g'], float)[:3, 3]
+    reach, bottom = robe.round_outside(parts, [name for name in ('chest', 'pelvis') if name in parts], torso)
+    reach = maximum_filter(reach, size=(11, 5), mode=('wrap', 'nearest'))  # sampled faces leave gaps (`closed_in`)
+    rel = vertices[:, :2] - torso[:2]
+    radius = np.linalg.norm(rel, axis=1)
+    turn = ((np.arctan2(rel[:, 1], rel[:, 0]) + np.pi) / robe.ROUND_STEP[0]).astype(int).clip(0, reach.shape[0] - 1)
+    level = ((vertices[:, 2] - bottom) / robe.ROUND_STEP[1]).astype(int)
+    there = np.zeros(len(vertices))
+    within = (level >= 0) & (level < reach.shape[1])
+    there[within] = reach[turn[within], level[within]]
+    top, hem = float(torso[2]) + crop[1], float(torso[2]) + crop[0]
+    share = _smooth(top, hem, vertices[:, 2]) * (on_arm < 0.3) * (there > 0)
+    target = np.minimum(radius, there + room)
+    neck = float(np.asarray(frames['neck_g'], float)[2, 3]) if 'neck_g' in frames else float(torso[2]) + 0.47
+    behind = _smooth(0.0, back[1], -rel[:, 1]) * (1 - _smooth(neck - back[2], neck - back[3], vertices[:, 2])) * (on_arm < 0.3) * (there > 0)
+    drawn = np.maximum(share * (radius - target), behind * (radius - np.minimum(radius, there + back[0])))
+    moved = drawn > 1e-6
+    if not moved.any():
+        return vertices
+    # what is worn is read in samples: the new distances are evened over the mesh, not the points, which evened draw every
+    # ring in by its chords' sag and left a lip at the hem and a step where the slope starts
+    out = radius - drawn
+    out = evened(np.column_stack([out, np.zeros((len(out), 2))]), faces, 4, 0.4, keep=~moved | (on_arm >= 0.3))[:, 0]
+    vertices[:, :2] = torso[:2] + rel * (out / np.maximum(radius, 1e-9))[:, None]
+    return vertices
 
 
 def refined(points, faces, chosen):
@@ -1998,6 +2073,9 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
         surface = closed_in(surface, faces, frames, under, np.maximum(arms['l'], arms['r']), fit)
     surface = shoulders_in(surface, frames, bones, matrix, bind)
     surface = levelled(surface, faces, torso, np.maximum(arms['l'], arms['r']))
+    if cut_as.get('crop') is not None:
+        surface = cropped(surface, faces, torso, np.maximum(arms['l'], arms['r']), cut_as['crop'])
+        surface = tapered(surface, faces, frames, under, np.maximum(arms['l'], arms['r']), cut_as['crop'])
     if cut_as['collar'] is not None:
         surface, record['collarDown'] = collar_flat(surface, np.maximum(arms['l'], arms['r']) < 0.3, cut_as['collar'])
         record['collarDown'] = round(record['collarDown'], 4)
@@ -2273,6 +2351,149 @@ def paint_blazer(points, normals, marks, wear=0.3, opened=None):
     return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough
 
 
+SIGN_SCALE = {'winged a': 1.7}  # a sign's size on the back against the sun sign's: a narrow figure is drawn larger (the Angels' read small in the client, 2026-12-22)
+STYLE = {'trim': ('woven', 'piping'), 'sign': ('sun sign', 'crown', 'winged a', 'eagle', 'skull', 'grin', 'maw')}  # a street jacket's style: its trim woven
+# bands (the Koshari's) or `piping`, plain lines of the first colour along its fronts and a plain band round each sleeve (the Aurora Angels' riding
+# jacket); and the gang's `sign` on its back and its right sleeve (`motif.PRINTS`)
+
+
+def paint_street(points, normals, marks, wear=0.5, opened=None):
+    """(shade, layer, height, rough) per texel of a street jacket (`KINDS`): a black canvas in the first cloth, drawn low for
+    the neutral grey row; a ribbed knit collar, hem and cuffs, two lines of the band's first colour round each; a woven
+    band (`motif.woven`: its colours the second cloth, the first and the second leather, spare channels, thread) down
+    each front inside its edge and two round each upper sleeve (`marks['upper']`: each side's shoulder and elbow), the
+    gang's sign in a ring over them on the right sleeve; a buttoned strap on each shoulder; snaps beside the bands (the
+    first metal); a flapped pocket on each breast; the gang's sun sign on the back in the band's first colour; side
+    seams and a yoke's. `marks['style']` (`STYLE`) pipes it in plain lines and draws another gang's sign."""
+    from . import motif
+    style = marks.get('style') or {}
+    piped, sign = style.get('trim') == 'piping', style.get('sign', 'sun sign')
+    signed = lambda u, v, size: motif.printed(sign, u, v, size / motif.SPAN[sign])
+    count = len(points)
+    canvas = np.sin(2 * np.pi * (points[:, 0] + points[:, 2]) / 0.0022) * np.sin(2 * np.pi * (points[:, 1] - points[:, 2]) / 0.0022)
+    shade = 10 * canvas + 10 * (texture.grain(points, 0.006, seed=801) - 0.5)  # off the cloth's own shade, evened at the end
+    layer = np.full(count, export.LAYERS['cloth1'])
+    height = 0.00009 * canvas
+    rough = np.full(count, 0.8)
+    arm, torso = marks['arm'], marks['torso']
+    trunk, sleeve = arm < 0.5, arm > 0.5
+    x, z = points[:, 0] - torso[0], points[:, 2]
+    front, back = (points[:, 1] > torso[1]) & trunk, (points[:, 1] < torso[1]) & trunk
+    edge = marks['edge'] if marks['open'] else np.abs(x)
+    collar, hem, cuff = marks['collar'], marks['hem'], marks['cuff']
+    top = float(np.max(z[trunk & (collar < 0.01)])) if (trunk & (collar < 0.01)).any() else float(z.max())
+    thread = np.full(count, -1)
+    straps, studs = np.zeros(count, bool), np.zeros(count, bool)
+    creases = np.zeros(count)
+    inset, wide = STREET['band']
+    banded = front & (edge > inset) & (edge < inset + wide) & (collar > STREET['collar']) & (hem > STREET['hem'])
+    thread = np.where(banded, np.where(np.minimum(edge - inset, inset + wide - edge) < PIPING, 1, -1) if piped else motif.woven(z, edge - inset, wide, 'trim'), thread)
+    shade -= SEAM_LINE * front * (_line(edge - inset, 0.0006) + _line(edge - inset - wide, 0.0006))
+    for side, (shoulder, elbow) in marks.get('upper', {}).items():  # round each upper sleeve
+        shoulder, elbow = np.asarray(shoulder, float), np.asarray(elbow, float)
+        long = float(np.linalg.norm(elbow - shoulder))
+        axis = (elbow - shoulder) / long
+        rel = points - shoulder
+        down = rel @ axis
+        flat = rel - down[:, None] * axis
+        ahead = _unit(np.array([0.0, 1.0, 0.0]) - axis[1] * axis)
+        around = np.arctan2(flat @ np.cross(axis, ahead), flat @ ahead)
+        mine = sleeve & ((x > 0) == (side == 'r'))
+        # the sleeve creased where the elbow bends: a few uneven folds across it, none a ripple (even waves read as wood grain, client, 2026-12-22)
+        ridge = (1.0 - np.abs(2.0 * texture.grain(flat + (3.0 * down)[:, None] * axis, 0.05, seed=813) - 1.0)) ** 4
+        creases += mine * (0.25 + 0.75 * np.exp(-((down - long) / 0.07) ** 2)) * (ridge - 0.25)
+        start, wide, gap, narrow = STREET['sleeve']
+        start *= long
+        for begin, width, band in ((start, wide, 'sleeve'), (start + wide + gap, narrow, 'stripe')):
+            ring = mine & (down > begin) & (down < begin + width)
+            thread = np.where(ring, 1 if piped else motif.woven((around + np.pi) * 0.058, down - begin, width, band), thread)
+            shade -= SEAM_LINE * mine * (_line(down - begin, 0.0006) + _line(down - begin - width, 0.0006))
+        if side == 'r':  # the gang's sign in a ring on the right sleeve's outside, over the bands
+            out = _unit(np.array([1.0, 0.0, 0.0]) - axis[0] * axis)
+            turn = np.arctan2(flat @ np.cross(axis, out), flat @ out)
+            u, v = turn * np.linalg.norm(flat, axis=1), down - STREET['emblem'][0] * long
+            size = STREET['emblem'][1]
+            facing = mine & (np.abs(turn) < 1.2)
+            thread = np.where(facing & signed(u, -v, size), 1, thread)
+            thread = np.where(facing & (np.abs(np.hypot(u, v) - 1.28 * size) < 0.0024), 2, thread)
+        # a strap on the shoulder, buttoned at its pointed end by the collar
+        reach, inside, half = STREET['epaulette']
+        far = abs(float(shoulder[0] - torso[0])) - inside
+        along, across = np.abs(x) - reach, np.abs(points[:, 1] - shoulder[1])
+        rim = np.minimum(np.minimum(along - np.clip(across - half * 0.3, 0.0, None), far - np.abs(x)), half - across)
+        strap = ((x > 0) == (side == 'r')) & (normals[:, 2] > 0.3) & (rim > 0) & (z > shoulder[2] - 0.03) & (collar > STREET['collar'])
+        straps |= strap
+        shade += 10 * strap
+        height += 0.0005 * strap * _smooth(0.0, 0.005, rim)  # thin: at 1.2 mm with a sharp rim it read from behind as a pad puffed up on the shoulder (client, 2026-12-22)
+        shade -= STITCHED * strap * _stitches(rim - 0.004, points[:, 0] + points[:, 1])
+        studs |= strap & (np.hypot(along - 0.013, across) < STREET['snaps'][2])
+    knit = (trunk & ((collar < STREET['collar']) | (hem < STREET['hem']))) | (sleeve & (cuff < STREET['cuff']))
+    deep = np.where(sleeve, cuff / STREET['cuff'], np.where(collar < STREET['collar'], collar / STREET['collar'], hem / STREET['hem']))
+    ribs = 0.5 + 0.5 * np.sin(2 * np.pi * (points[:, 0] + points[:, 1]) / 0.004)
+    shade = np.where(knit, -8 + 18 * ribs, shade)
+    height = np.where(knit, 0.0003 * ribs, height)
+    thread = np.where(knit & ((np.abs(deep - 0.34) < 0.075) | (np.abs(deep - 0.66) < 0.075)), 1, thread)
+    shade -= SEAM_LINE * 1.5 * ~knit * _line(np.where(sleeve, cuff - STREET['cuff'], np.minimum(collar - STREET['collar'], hem - STREET['hem'])), 0.0008)
+    # snaps down each front beside its band
+    inside, apart, radius = STREET['snaps']
+    snap = (front & ~knit & (np.hypot(edge - inside, np.mod(z, apart) - apart / 2) < radius)) | (studs & ~knit)
+    thread = np.where(straps, -1, thread)
+    # a flapped pocket on each breast
+    below, inside, wide, tall = STREET['pocket']
+    across, down = edge - inside, (top - below) - z
+    rim = np.minimum(np.minimum(across, wide - across), np.minimum(down, tall - down))
+    flap = front & (rim > 0) & (down > 0)
+    shade += 12 * flap
+    height += 0.0010 * flap * _smooth(0.0, 0.003, rim)
+    shade -= STITCHED * flap * _stitches(rim - 0.004, z + points[:, 0])
+    shade -= 30 * front * ~flap * (down > tall) * (down < tall + 0.008) * (across > 0) * (across < wide)
+    snap |= flap & (np.hypot(across - wide / 2, down - (tall - 0.009)) < radius)
+    # the back: a yoke's seam, a seam down each side, the gang's sun sign
+    shade -= SEAM_LINE * 1.5 * back * _line(top - z - 0.115, 0.0007)
+    shade -= SEAM_LINE * trunk * _line(points[:, 1] - torso[1], 0.0007) * (np.abs(x) > 0.08)
+    at, size = STREET['back']
+    size *= SIGN_SCALE.get(sign, 1.0)
+    on_back = back & (normals[:, 1] < -0.2) & signed(x, z - (top - at), size)
+    thread = np.where(on_back & (texture.grain(points, 0.0035, seed=803) > 0.36 * wear), 1, thread)
+    yarn = thread >= 0
+    picked, tint = motif.worn(points, np.clip(thread, 0, None), [value for _, value in THREADS], wear, 811)
+    thread = np.where(yarn, picked, -1)
+    for k, (channel, _) in enumerate(THREADS):
+        layer = np.where(thread == k, export.LAYERS[channel], layer)
+    shade = np.where(yarn, tint - STREET_SHADE, shade)
+    height += 0.0004 * (thread > 0)
+    lining = (marks['lining'] > 0.5) & (points[:, 1] > torso[1]) & (normals[:, 1] < 0.2) & trunk
+    layer = np.where(lining, export.LAYERS['cloth1'], layer)
+    shade = np.where(lining, -30 + 6 * (texture.grain(points, 0.02, seed=805) - 0.5), shade)
+    height = np.where(lining, 0.0, height)
+    cloth = (layer == export.LAYERS['cloth1']) & ~lining
+    shade = np.where(cloth & ~yarn, DRESS_EVEN * shade, shade)  # its weave evened, drawn low on the neutral row; its wear is not
+    # worn (user, 2026-12-22: "looks too clean and crisp too. Outfits need to look at least a little worn and more natural"): faded unevenly and bleached on
+    # the shoulders, rubbed pale along every edge, crumpled all over and folded at the elbows and over the hem, grimy at the cuffs
+    # (its small stains all but left out: scattered evenly over black they read as dots)
+    shade += cloth * wear * (14 * (texture.grain(points, 0.03, seed=807) - 0.5) + 0.55 * WEATHER * weathered(points, normals, 809, fade=12.0, blotch=10.0, spots=3.0))
+    rim = np.minimum(np.where(front, edge, np.inf), np.minimum(hem, np.minimum(collar, np.where(sleeve, cuff, np.inf))))
+    shade += cloth * wear * 30 * np.clip(1 - _smooth(0.0, 0.016, rim), 0, 1) * (0.3 + texture.grain(points, 0.009, seed=815))
+    crumple = texture.grain(points, 0.023, seed=817) - 0.5
+    ridge = (1.0 - np.abs(2.0 * texture.grain(points * np.array([1.0, 1.0, 3.0]), 0.06, seed=819) - 1.0)) ** 4
+    creases += trunk * (0.2 + 0.8 * np.exp(-((hem - 0.07) / 0.06) ** 2)) * (ridge - 0.25)  # gathered over the hem's knit
+    worked = np.clip(2 * wear, 0.0, 1.0) * ~knit * ~lining
+    shade += worked * (10 * crumple + 14 * creases)
+    height += worked * (0.0012 * crumple + 0.0022 * creases)
+    shade -= cloth * wear * 14 * sleeve * (1 - _smooth(0.0, 0.07, cuff)) * texture.grain(points, 0.014, seed=821)
+    shade = STREET_SHADE + shade
+    layer = np.where(snap, export.LAYERS['metal1'], layer)
+    shade = np.where(snap, 196.0, shade)
+    height += 0.0012 * snap
+    rough = np.where(snap, 0.36, rough)
+    if opened is not None:
+        shade *= 1.0 - AO_DARK * (1.0 - np.clip(opened, 0.0, 1.0))
+    return np.clip(np.round(shade), texture.SHADES[0], texture.SHADES[1]).astype(int), layer, height, rough
+
+
+PAINTERS = {'blazer': paint_blazer, 'street jacket': paint_street}  # by kind; the puffer's is `paint`
+
+
 def finite(mark):
     """A mark as the texture reads it between corners: `FAR` where it is far everywhere off its part, else as it is. Held
     at `FAR` itself, every baffle past the ninth of a Troll's was one dark stitch line (2026-12-11)."""
@@ -2292,14 +2513,18 @@ def zip_line(vertices, faces, marks, step=0.002):
 
 
 def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear=0.5, open_front=False, folders=(), kind='puffer jacket',
-          model='street-vendor', detail=False, shoulders=False, seated=False):
+          model='street-vendor', detail=False, shoulders=False, seated=False, style=None):
     """Build the jacket on `body` as robe `number` into `output` (`ascii`, `resources`, `robe.npz`, `robe.json` and
     `bake.json` as `robe.fixture_record` writes them, hiding the parts of `HIDE`), worn
     open with `open_front`; animated by the robe overlays of the base game's animations in `folders` (`robe.animated`),
     which key its shoulder helpers; the jacket carries those unweighted (`apart`). `kind` is its cut (`KINDS`: the
-    puffer jacket, or a blazer, painted by `paint_blazer`), `model` the outfit it is of. The record."""
+    puffer jacket, or a blazer, painted by `paint_blazer`), `model` the outfit it is of. `style` is a street jacket's
+    (`STYLE`: its `trim` and its `sign`). The record."""
+    require(style is None or (kind == 'street jacket' and set(style) <= set(STYLE) and all(style[key] in STYLE[key] for key in style)),
+            f'A jacket\'s style is a street jacket\'s: {STYLE}')
     require(kind in KINDS, f'TailorKit builds no jacket of kind {kind!r}; it builds {", ".join(KINDS)}')
     require(not detail or kind != 'blazer' or open_front, '--detail requires --open for a blazer')
+    require(not detail or kind in ('puffer jacket', 'blazer'), f'--detail models a puffer\'s or a blazer\'s pieces, none of a {kind}\'s')
     require(len(folders) > 0, "The jacket is rested standing and animated by the base game's animations (--animations)")
     output = Path(output)
     if seated:
@@ -2332,12 +2557,14 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     face_normals = _unit(np.cross(*(vertices[mapping][laid[:, k]] - vertices[mapping][laid[:, 0]] for k in (1, 2))))
     # each mark read where the texel lies between its face's corners: read at one corner, the baffles' shading stepped
     # face by face into triangles in the client (2026-12-08); a mark that is far everywhere off its part held at `FAR`
-    texel_marks = {**marks, **{key: value.reshape(-1) for key, value in samples.items()}}
-    if open_front and (not detail or kind == 'blazer'):
+    texel_marks = {**marks, **{key: value.reshape(-1) for key, value in samples.items()}, **({'style': dict(style)} if style else {})}
+    if open_front and (not detail or kind != 'puffer jacket'):
         texel_marks['edge'] = scipy.spatial.cKDTree(zip_line(vertices, faces, marks)).query(points.reshape(-1, 3))[0]
     if kind == 'blazer':
         texel_marks['arms'] = {side: tuple(np.asarray(frames[side + name], float)[:3, 3] for name in ('forearm_g', 'hand_g')) for side in 'lr'}
-    painter = paint_blazer if kind == 'blazer' else paint
+    if kind == 'street jacket':
+        texel_marks['upper'] = {side: tuple(np.asarray(frames[side + name], float)[:3, 3] for name in ('bicep_g', 'forearm_g')) for side in 'lr'}
+    painter = PAINTERS.get(kind, paint)
     shade, layer, height, rough = painter(points.reshape(-1, 3), face_normals[owner], texel_marks, wear, opened.reshape(-1))
     shade, layer, height, rough = (a.reshape(side, side) for a in (shade, layer, height, rough))
     _, shade, layer = texture.spread(covered, shade, layer, passes=None)
@@ -2374,6 +2601,8 @@ def write(xatlas, output, body_pack, body, number, donor_path, outfit=None, wear
     bake = {'model': model, 'body': body, 'number': number, 'tier': robe.TIER, 'models': {'robe': name}, 'compiled': 0,
             'ascii': ['robe'], 'hide': list(HIDE), 'built': 'tailor', 'drawn': True, 'gates': record['gates'],
             'build': built(body_pack, body, {'wear': wear, 'open': bool(open_front), 'over': record['over'], **({} if kind == 'puffer jacket' else {'kind': kind})})}  # how it was built, for the ledger
+    if style:
+        bake['build']['options']['style'] = dict(style)
     if detail:
         bake['build']['options']['detail'] = True
     if shoulders:

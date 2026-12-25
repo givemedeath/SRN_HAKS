@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "citizen",
+ "number": 3030,
+ "sheet": {
+  "name": "FRFZ streetwear outfits concept sheet",
+  "panel": "01 Street Casual (Everyday City Life), without its jacket and gear",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png",
+  "sha256": "ad44a77d093a0e9a3ffbbdfeaf4db84b918cc9c08d07fb5c0fc93889476c48c0",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 3030 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/citizen.json",
+ "wear": 0.65,
+ "notes": [
+  "Role R1 of docs/armorkit/starter-outfits.md, a citizen on a warm day: a plain T-shirt, a jersey with a ribbed neck and short hemmed sleeves, tucked in. Its chest is left plain for a print (a chest print of armorkit's, applied to a published chest).",
+  "Trousers: grey work trousers with cargo pockets, worn. Shoes: sneakers on a pale sole.",
+  "Forearms and hands bare. Belt: a brown leather belt, a piece of its own on the belt slot. The sheet's jacket (a robe of its own, as Street Casual's), bag, chains and gloves are left out.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): a skull printed on the chest with BURNOUT under it, in white, cracked (the sheet's JACK IN BURN OUT); the trousers patched, ripped and soiled, a wallet chain at the hip; a pouch strapped to the left thigh; fingerless gloves; more worn."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "tee",
+   "sleeve": {
+    "to": 0.6,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "vest": "none",
+   "print": "skull",
+   "lettering": "BURNOUT"
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "fingerless gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": false,
+   "stripe": false,
+   "bandana": false,
+   "chain": true,
+   "patches": true,
+   "torn": true,
+   "soiled": true
+  },
+  "feet": {
+   "kind": "sneakers"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "leg pouch"
+   ]
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

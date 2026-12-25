@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "executive",
+ "number": 5020,
+ "sheet": {
+  "name": "FRFZ corporate outfits concept sheet",
+  "panel": "02 Junior Executive (Middle Management)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png",
+  "sha256": "f33af60589cc82da69e6273240d5efd72f541d6f43e013f478e0c3738e066f46",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 5020 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/executive.json",
+ "wear": 0.2,
+ "notes": [
+  "Shirt: a white dress shirt, tucked in, its sleeves long to the wrists and closed in buttoned cuffs, a pointed collar, a buttoned front; no pocket. The sheet's badge clipped to the chest and its wrist screen are left out.",
+  "Tie: a dark red, plain, worn neat: the knot at the collar. Its blade ends at the waistband (the chest is rigid on the torso). The sheet's tie bar is left out.",
+  "Hands bare (the sheet's dark hands are the mannequin's).",
+  "Trousers: charcoal wool dress trousers with a pressed crease. Belt: black leather with a steel buckle, a piece of its own on the belt slot. Shoes: black leather derby shoes.",
+  "The suit jacket is the office worker's blazer (robe 5010, published), worn over it by the blueprint `srn_exec_suit`: the shirt's chest is cut as the office worker's, so it fits; it hides the four arm parts.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): a badge on a lanyard, as on the sheet; a little more worn. It is shown in the suit blueprint (the office worker's blazer, robe 5010)."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "dress shirt",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "pocket": null,
+   "neck": "buttoned",
+   "tie": "neat"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "buttoned",
+   "band": false
+  },
+  "hands": {
+   "kind": "bare"
+  },
+  "trousers": {
+   "kind": "dress trousers",
+   "crease": true
+  },
+  "feet": {
+   "kind": "derby shoes"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "leather belt",
+   "pieces": []
+  },
+  "neck": {
+   "kind": "badge lanyard"
+  },
+  "robe": []
+ },
+ "variants": []
+}

@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "paramedic",
+ "number": 4090,
+ "sheet": {
+  "name": "FRFZ service outfits concept sheet",
+  "panel": "07 Paramedic (Emergency Response)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png",
+  "sha256": "e2e63d216ed1f9d6d8becc679b10b05d68e6bc8420baaf7801f81038b25e3e88",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4090 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/paramedic.json",
+ "wear": 0.5,
+ "notes": [
+  "Jacket top: a red uniform shirt worn as the sheet's response jacket, tucked in, long sleeves closed in elastic cuffs, a collar, a zip down the front, a flapped pocket on each side of the chest, a name tape over the wearer's right one; a reflective band round the chest and the top of each sleeve and another round each forearm. The sheet's white crosses, radio, shears and chest rig are left out (a mark is a chest print of armorkit's).",
+  "Trousers: black uniform trousers with cargo pockets, a strapped pad over each knee and two reflective bands round each shin. Boots: black work boots.",
+  "Gloves: black work gloves. Belt: a black leather belt, a piece of its own on the belt slot; the sheet's pouches are left out.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): DOCWAGON MEDIC across the back (the setting's armed ambulance service); pouches and a handset on the belt, a pouch strapped to the left thigh; more worn."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "uniform shirt",
+   "sleeve": {
+    "to": 1.0,
+    "end": "long"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": "both",
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": {
+    "below_neck": 0.215,
+    "width": 0.05,
+    "sleeve_from": 0.035
+   },
+   "patch": null,
+   "name": true,
+   "badge": false,
+   "vest": "none",
+   "back": "DOCWAGON/MEDIC"
+  },
+  "forearms": {
+   "kind": "shirt sleeves",
+   "cuff": "elastic",
+   "band": true
+  },
+  "hands": {
+   "kind": "gloves"
+  },
+  "trousers": {
+   "kind": "uniform trousers",
+   "cargo": true,
+   "bands": true,
+   "knee_pads": true,
+   "check": false
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "radio",
+    "leg pouch"
+   ]
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "mechanic",
+ "number": 4030,
+ "sheet": {
+  "name": "FRFZ workwear outfits concept sheet",
+  "panel": "03 Mechanic (Auto / Industrial)",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png",
+  "sha256": "8a5a292a8ae9b5528ff3acd51a79612682cea7780f5020e0dcf310c8cb9b51cd",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4030 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/mechanic.json",
+ "wear": 0.9,
+ "notes": [
+  "Coverall top: a blue-grey work coverall's top, its sleeves rolled up to just above the elbows, a collar, a zip down the front, a flapped pocket on each side of the chest, a name tape over the wearer's right one and a patch on the left shoulder. It is cut as a shirt tucked into trousers of its own cloth, so the two read as one coverall under the belt. The sheet's shoulder straps and its mark are left out.",
+  "Trousers: the coverall's legs, with cargo pockets, worn and oil-stained. Boots: brown work boots.",
+  "Gloves: black work gloves on bare forearms. Belt: a brown leather belt, a piece of its own on the belt slot; the sheet's tool pouches, wrenches and rag are left out (only a plain belt is built without an apron).",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): the shop's name across the back (the sheet's patch); pouches, a tool holder and a red shop rag on the belt; the coverall soiled with grease."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "uniform shirt",
+   "sleeve": {
+    "to": 0.92,
+    "end": "rolled"
+   },
+   "collar": true,
+   "placket": true,
+   "zip": true,
+   "pocket": "both",
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": "left",
+   "name": true,
+   "badge": false,
+   "vest": "none",
+   "back": "KOWALSKI/AUTO",
+   "soiled": true
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "gloves"
+  },
+  "trousers": {
+   "kind": "uniform trousers",
+   "cargo": true,
+   "bands": false,
+   "knee_pads": false,
+   "check": false,
+   "soiled": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "tools",
+    "rag"
+   ]
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

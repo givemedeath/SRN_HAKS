@@ -9,7 +9,8 @@ import numpy as np
 from tools.tilekit import inventory, joins
 
 REPO = Path(__file__).resolve().parents[2]
-PACKS = ('srn_t_srx02', 'srn_t_udp2', 'srn_t_tfb01', 'srn_t_tbx78', 'srn_t_nac01')  # what this reads: named so the test selector runs it when one changes
+PACKS = ('srn_t_srx02', 'srn_t_udp2', 'srn_t_tfb01', 'srn_t_tbx78', 'srn_t_nac01', 'srn_t_sxs01', 'srn_t_sxc01')  # what this reads: named so the test
+# selector runs it when one changes, and so its CI leg checks them out (the two sx packs were not named, and a packs shard without them failed, 2026-12-23)
 SPEC_PATH = REPO / 'docs' / 'tilesets' / 'srx02' / 'joins.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding='utf-8'))
 WALL, FLOOR, ROOF = ('bitmap wall',), ('bitmap floor',), ('bitmap roof',)

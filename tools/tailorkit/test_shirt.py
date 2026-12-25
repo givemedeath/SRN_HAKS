@@ -107,6 +107,13 @@ class LinedPartTest(unittest.TestCase):
         self.assertGreater(tailor.gaping({'bicepl': whole})['bicepl'], 0.009)
         self.assertIn('chest', tailor.gaping({'chest': open_top}))
 
+    def test_a_hems_points_all_stand_out_with_the_cuff(self):
+        points = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.01, 0.0, 0.0], [0.0, 0.0, 0.02], [0.0, 0.0, 0.2], [0.0, 0.0, -0.05]])
+        height = np.array([1e-17, -1e-17, 1.1e-16, -0.02, -0.2, 0.05])  # two copies on a seam and a third point on the hem; in the cuff; above it; the arm below
+        share = tailor.cuff_share(points, height, np.array([0, 2]), tailor.CUFF)
+        np.testing.assert_array_equal(share, [1.0, 1.0, 1.0, 1.0, 0.0, 0.0])
+        np.testing.assert_array_equal(tailor.cuff_share(points, height, None, tailor.CUFF), [0.0, 1.0, 0.0, 1.0, 0.0, 0.0])  # no hem named: by its height alone
+
     def test_a_part_with_no_cap_is_left(self):
         v, f = _ball(0.3, centre=(0.9, 0.0, 0.0))
         part = {'v': v.copy(), 'f': f, 'role': np.full(len(f), SHELL)}
@@ -341,7 +348,7 @@ class BeltedTest(unittest.TestCase):
     WAIST, TOP = np.array([0.0, 0.0, 1.0]), 0.99
     BONES = {'belt_g': np.array([[1, 0, 0, 0.0], [0, 1, 0, 0.0], [0, 0, 1, 1.0], [0, 0, 0, 1.0]])}
 
-    def shirt(self, dip=0.03, around=48, rows=14):
+    def shirt(self, dip=0.03, around=48, rows=14, tip=0.93):
         turn = np.arange(around) * 2 * np.pi / around
         hem = 0.995 - dip * (1 + np.cos(turn)) / 2  # lowest in front
         v, f, role = [], [], []
@@ -358,7 +365,7 @@ class BeltedTest(unittest.TestCase):
                 f += [(a, b, c), (b, d, c)]
                 role += [SHELL if ring < rows - 1 else tailor.ROLES.index('dome')] * 2
         last = (len(v) - 1) * around
-        v = np.concatenate(v + [np.array([[0.0, 0.0, 0.93]])])
+        v = np.concatenate(v + [np.array([[0.0, 0.0, tip]])])
         f += [(last + i, last + (i + 1) % around, len(v) - 1) for i in range(around)]
         role += [tailor.ROLES.index('dome')] * around
         f = np.array(f)
@@ -411,6 +418,29 @@ class BeltedTest(unittest.TestCase):
         for turned in np.radians((-8, 0, 8)):
             at = np.arctan2(p[:, 0], p[:, 1]) + turned
             self.assertLess((np.hypot(p[:, 0], p[:, 1]) - 0.14 * (1 + 0.08 * np.cos(4 * at))).max(), 0.0)
+
+    def test_the_buckle_shows_on_the_fit_bodies_but_the_troll_males(self):
+        self.assertEqual([body for body in ('pmh0', 'pfh0', 'pfg0', 'pmg0', 'pmh2', 'pmg2') if tailor.buckle_shows(body)], ['pmh0', 'pfh0', 'pfg0'])
+
+    def test_a_fit_shirt_curves_in_behind_its_belts_strap_and_leaves_the_buckle_clear(self):
+        from tools.armorkit.test_lanyard import cylinder
+        from tools.tailorkit import waist
+        trousers, now = cylinder((0.0, 0.0), 0.14, 0.7, 1.05, around=96), self.shirt()
+        with mock.patch.object(tailor.seams, 'plane', return_value=(self.WAIST, np.array([0.0, 0.0, 1.0]))):
+            tailor.belted(now, trousers, self.BONES, self.TOP, np.full(16, 0.152))  # held out to a waist wider than the buckle stands
+        was = now['v'].copy()
+        bones = {'belt_g': self.BONES['belt_g'] + np.array([[0] * 4, [0] * 4, [0, 0, 0, self.TOP - tailor.STRAP[0] / 2 + utility.DRESS_DROP - 1.0], [0] * 4])}
+        buckle = utility.made(bones, trousers, (), dress=True)[3]['buckle']
+        read = lambda: waist.buckled((now['v'], now['f']), buckle, self.WAIST)
+        self.assertIn('standing straight', ' '.join(waist.covered(read())))
+        with mock.patch.object(tailor.seams, 'plane', return_value=(self.WAIST, np.array([0.0, 0.0, 1.0]))):
+            self.assertGreater(tailor.rounded_in(now, trousers, self.BONES, self.TOP), 0.004)
+        self.assertEqual(waist.covered(read()), [])
+        line = now['v'][self.line(now)]
+        self.assertLess(np.hypot(*line[:, :2].T).max(), 0.14 + tailor.STRAP_OFF + tailor.STRAP[1])  # out from behind the strap's face, all round
+        np.testing.assert_array_equal(now['v'][:, 2], was[:, 2])
+        high = was[:, 2] > self.WAIST[2] + tailor.ROUNDED[0]
+        np.testing.assert_array_equal(now['v'][high], was[high])  # the belly stands as it stood
 
     def test_a_fold_the_line_doubles_back_in_is_drawn_up_too(self):
         from tools.tailorkit import waist
@@ -486,6 +516,16 @@ class BeltedTest(unittest.TestCase):
         self.assertGreater(tail.sum(), 20)
         self.assertGreater(r[tail].min(), 0.12)  # not closing at once, as the body does
         self.assertLess(r[tail].max(), 0.14)
+
+    def test_a_shallow_hidden_end_is_let_down_to_hang_as_deep_as_a_bend_lifts_it(self):
+        was, now = self.shirt(dip=0.01, tip=0.972), self.shirt(dip=0.01, tip=0.972)  # 13 to 23 mm under its line, as a Fit body's
+        self.assertGreater(self.belted(now), 0.0)
+        hidden = np.setdiff1d(now['f'][now['role'] != SHELL], self.line(now))
+        self.assertGreater(was['v'][hidden, 2].min(), self.TOP - 0.025)
+        self.assertLess(now['v'][hidden, 2].min(), self.TOP + 0.002 - tailor.TAIL_DEEP + 0.004)
+        hung, r = self.TOP - now['v'][hidden, 2], np.hypot(*now['v'][hidden, :2].T)
+        self.assertLess(r[hung > 0.004].max(), 0.14)  # and inside the trousers all the way
+        np.testing.assert_array_equal(now['v'][np.unique(now['f'][now['role'] == SHELL]), 2] >= self.TOP, True)
 
     def test_trousers_let_in_behind_the_belt_leave_the_shirt_to_be_seen_when_the_chest_leans(self):
         from tools.armorkit.test_lanyard import cylinder
