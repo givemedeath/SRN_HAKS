@@ -133,6 +133,26 @@ class OnTheBeltTest(unittest.TestCase):
                 self.assertEqual({gear.ROLES[k] for k in np.unique(made[2])} >= {name for piece in pieces for name in gear.HUNG[piece]}, True, pieces)
                 self.assertEqual(gear.afloat(*made[:3], strap), {}, (pieces, sorted(given)))  # mm off its strap, of each piece that is
 
+    def test_the_moving_belts_check_reads_a_hip_cloth_up_to_its_tucked_top(self):
+        from tools.tailorkit import gear_motion
+        worn, _ = self._worn()
+        belt_v, belt_f, belt_roles, _ = gear.utility.made(self.BONES, worn, (), dress=True)
+        v, f, roles, marks = self._made(worn, ('hip cloth', 'holster', 'pouches'), strap=(belt_v, belt_f[belt_roles == gear.utility.ROLES.index('strap')]))
+        skin_v, skin_f = np.concatenate([belt_v, v]), np.concatenate([belt_f, f + len(belt_v)])  # one skin, the belt first (`bag.write`)
+        weight = np.zeros((len(skin_v), len(gear.BONES)))
+        weight[:len(belt_v), gear.BONES.index('pelvis_g')] = 1.0
+        weight[len(belt_v):] = marks['weights']
+        centre = np.array([0.0, 0.0, 1.2])
+        top = 1.2 - gear.utility.DRESS_DROP - gear.STRAP[0] / 2 - 0.001
+        found = gear_motion.hip_cloth(skin_v, skin_f, {bone: weight[:, k] for k, bone in enumerate(gear.BONES)}, centre, top)
+        hung = f[np.isin(roles, [gear.ROLES.index(name) for name in ('cloth', 'sash')])] + len(belt_v)
+        hung = hung[(skin_v[hung][..., 2] < top + 0.002).any(axis=1)]  # all of them but the rim round their top, which lies level behind the belt
+        gear_found = found[(found >= len(belt_v)).all(axis=1)]
+        self.assertEqual(sorted(map(tuple, gear_found)), sorted(map(tuple, hung)))  # the cloth and the sash, and nothing of the holster or the pouches
+        tucked = (skin_v[gear_found][..., 2] > top + 0.002).any(axis=1)
+        self.assertGreater(tucked.sum(), 40)  # the faces down from the row behind the belt: read by the edge alone they were left out
+        self.assertLess(skin_v[np.unique(found[(found < len(belt_v)).all(axis=1)]), 2].max(), top + 0.002)  # of the belt only its underside, which no hip lies behind
+
     def test_a_piece_stood_off_the_belt_is_found(self):
         worn, strap = self._worn()
         v, f, roles, _ = self._made(worn, WORK)

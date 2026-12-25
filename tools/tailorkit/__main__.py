@@ -56,6 +56,23 @@ def jacket_cut(args):
     return kind, opened, style, model, over_number
 
 
+AS_PUBLISHED = {('office', 5010): 0.5}  # a published coat's wear where it is not its design's: the office worker's blazer, worn 0.5 over an outfit of 0.3 (2026-12-18)
+
+
+def jacket_wear(args):
+    """The wear the `jacket` command paints at: `--wear`; without it, with `--design`, the design's, as `build` and
+    `pads` take it (a published coat's as it was published, `AS_PUBLISHED`); without either, 0.5 as it has always been.
+    It was 0.5 whatever the design said: the Koshari's jacket came out cleaner than the clothes under it, worn 0.7,
+    and passed every gate (review of PR 288, 2026-12-24)."""
+    if args.wear is not None:
+        return args.wear
+    if getattr(args, 'design', None) is None:
+        return 0.5
+    from . import design
+    designed = design.load(args.design)
+    return AS_PUBLISHED.get((designed['model'], args.number), designed['wear'])
+
+
 def command_jacket(args):
     from . import jacket
     from tools.armorkit.registry import require
@@ -64,7 +81,7 @@ def command_jacket(args):
     require(args.over is None or over_number is not None, f'A {kind} is fitted over its own outfit\'s parts: give their number (--over-number)')
     outfit = None if args.over is None else (args.over, over_number)
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
-                          outfit=outfit, wear=args.wear, open_front=opened,
+                          outfit=outfit, wear=jacket_wear(args), open_front=opened,
                           folders=args.animations, kind=kind, model=model, detail=args.detail, shoulders=args.shoulders,
                           seated=args.seated, **({'style': style} if style else {}))
     result = {'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}
@@ -125,7 +142,7 @@ def main(argv=None):
     p.add_argument('--donor', required=True, help="SWLOR's pmh0_robe221.mdl (sw_pt_robe), the ASCII coat it is shaped from")
     p.add_argument('--over', help="folder of the outfit's compiled parts it is fitted over (the vendor build's resources)")
     p.add_argument('--over-number', type=int, help="their part number (the puffer jacket's default: 4020)")
-    p.add_argument('--wear', type=float, default=0.5)
+    p.add_argument('--wear', type=float, help="default the design's with --design, 0.5 without")
     p.add_argument('--open', action='store_true', help='worn open: its front cut away and lined (robe 4021), the shirt showing')
     p.add_argument('--design', help="the outfit's design (a file, or a model's name in docs/tailorkit/designs): its robe of this number says the jacket's cut, whether it is worn open, "
                                     "a street jacket's trim and sign, and the outfit it is of; a flag that says otherwise is refused")

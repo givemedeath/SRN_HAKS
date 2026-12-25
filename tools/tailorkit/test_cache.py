@@ -1,3 +1,4 @@
+import os
 import pickle
 import sys
 import tempfile
@@ -224,6 +225,21 @@ class StoreTest(unittest.TestCase):
         kept.write_bytes(kept.read_bytes()[:20])
         self.assertEqual(cache.Store(self.folder).memo('made', _made, {'points': points})['v'].tolist(), [0.0, 2.0, 4.0])
         self.assertEqual(_made.calls, 2)
+
+    def test_a_result_another_build_holds_open_is_not_stored_and_stands(self):
+        from unittest import mock
+        points = np.arange(3.0)
+        with mock.patch.object(cache.os, 'replace', side_effect=PermissionError):  # the same result, stored by another build and open in a third (Windows)
+            store = cache.Store(self.folder)
+            self.assertEqual(store.memo('made', _made, {'points': points})['v'].tolist(), [0.0, 2.0, 4.0])
+        self.assertEqual((store.used['made'], [path.name for path in self.folder.rglob('*') if path.is_file()]), ({'read': 0, 'made': 1}, []))  # no half of it left
+        real = os.replace
+        with mock.patch.object(cache.os, 'replace', lambda a, b: real(a, b) if str(b).endswith('.pickle') else (_ for _ in ()).throw(PermissionError())):
+            cache.Store(self.folder).memo('made', _made, {'points': points})  # its manifest alone refused: the result without one is made again
+        self.assertEqual(cache.Store(self.folder).memo('made', _made, {'points': points})['v'].tolist(), [0.0, 2.0, 4.0])
+        self.assertEqual(_made.calls, 3)
+        self.assertEqual(cache.Store(self.folder).memo('made', _made, {'points': points})['v'].tolist(), [0.0, 2.0, 4.0])
+        self.assertEqual(_made.calls, 3)  # stored whole the third time, and read
 
     def test_a_prune_and_a_read_beside_another_builds_do_not_fail(self):
         from unittest import mock

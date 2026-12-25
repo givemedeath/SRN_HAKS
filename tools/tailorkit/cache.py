@@ -442,7 +442,11 @@ class Store:
         for suffix, data in (('.pickle', packed), ('.json', json.dumps({'stage': stage, 'function': function.__name__, 'read': read}, sort_keys=True).encode())):
             partial = folder / f'{name}{suffix}.{os.getpid()}.part'
             partial.write_bytes(data)
-            os.replace(partial, folder / (name + suffix))  # the result first: a manifest names a whole one
+            try:
+                os.replace(partial, folder / (name + suffix))  # the result first: a manifest names a whole one
+            except OSError:  # another build made the same and holds it open to read: Windows refuses the move. What was made stands, kept or not
+                partial.unlink(missing_ok=True)
+                break
         count['made'] += 1
         return pickle.loads(packed)
 

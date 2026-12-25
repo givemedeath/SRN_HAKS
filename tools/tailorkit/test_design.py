@@ -241,7 +241,20 @@ class DesignTest(unittest.TestCase):
 class JacketCutTest(unittest.TestCase):
     def _args(self, **given):
         import argparse
-        return argparse.Namespace(**{'kind': None, 'open': False, 'model': None, 'over_number': None, 'trim': None, 'sign': None, 'design': None, 'number': 4020, **given})
+        return argparse.Namespace(**{'kind': None, 'open': False, 'model': None, 'over_number': None, 'trim': None, 'sign': None, 'design': None, 'number': 4020, 'wear': None, **given})
+
+    def test_a_jacket_is_worn_as_its_design_is(self):
+        from tools.tailorkit.__main__ import jacket_wear
+        for model in ('gang-koshari', 'gang-angels'):
+            designed = design.load(model)
+            self.assertNotEqual(designed['wear'], 0.5)
+            self.assertEqual(jacket_wear(self._args(design=model, number=designed['garments']['robe'][0]['number'])), designed['wear'])  # as `build` and `pads` take it
+            self.assertEqual(jacket_wear(self._args(design=model, number=designed['garments']['robe'][0]['number'], wear=0.2)), 0.2)
+        self.assertEqual(jacket_wear(self._args()), 0.5)  # without a design, as it has always been: the published coats' recipes
+        self.assertEqual(jacket_wear(self._args(kind='blazer', model='office', number=5010)), 0.5)
+        self.assertEqual(design.load('office')['wear'], 0.3)
+        self.assertEqual(jacket_wear(self._args(design='office', number=5010)), 0.5)  # the published blazer stays as it was published
+        self.assertEqual(jacket_wear(self._args(design='street-vendor', number=4020)), design.load('street-vendor')['wear'])
 
     def test_a_jacket_is_built_as_its_designs_robe_says(self):
         from tools.tailorkit.__main__ import jacket_cut
