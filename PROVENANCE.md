@@ -4193,3 +4193,47 @@ their model and node names changed; two published Troll textures are also kept u
 `pfg2_head001`. They draw the published textures and keep the provenance of those heads. In a module that
 loads the pack they replace the base game's Large heads of those names, and none of the base game's data is used. See
 [docs/heads/large-body-heads-v1.md](docs/heads/large-body-heads-v1.md).
+
+## Aircraft, a containment pod and plants built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+The last seven props of the operator's concept sheets that no pack held join `srn_envprop` as placeables, each with a row
+appended to `srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models
+`ek_bk_*`; operator, 2026-12-24: "try to build the rest in code"). No existing row changes.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`), and their paint is drawn in code after the sheets, without a picture model or a
+Meshy task. One part is not new: the pod's sleeper (`tools/envkit/sets/figures/sleeper`) is made in code out of models this
+repository publishes already, the Human male body (`srn_body/pmh0_*001`, the c8 bodies) and the head `srn_head/pmh0_head090`,
+whose origins are recorded with them; they are fused, posed, reduced and dressed anew. Maps are 2048 pixels on the aircraft
+and the pod and 1024 on the rest.
+
+- **Centennial Airport, Cargo Jet** (28 m long, 26.5 m across), **Executive Jet** (17 by 15.3 m) and **Cargo Tiltwing**
+  (15.4 by 17.6 m): parked, their doors shut; they cannot be entered and do not move. They bear no airline's name. Each
+  blocks at its body and at what of its wings and engines hangs under head height, so one walks under the rest.
+- **Apex Plasmids, Containment Pod** (2.74 m): a sleeper in a medical suit, with a breathing mask,
+  hangs in a glass tube between two lit plates. Plates and panels glow and it casts a green light.
+- **Draco Foundation, Bamboo Plant** (2.44 m), **Ghostwalker Compound, Planter with Conifer** (2.74 m) and **Koshari
+  Trading House, Planter with Agave**: solid leaves and branches, not crossed pictures of a plant; they do not sway.
+
+## Council Hall props built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+Thirty-five props of the Council of Denver's administration hall (`tools/envkit/sets/council-hall.json`, sheet 62), rows
+23444-23478, appended to `srn_2da/placeables.2da` and a blueprint each offered through `srn_placeable` (`ek_bk_ch*`; the user
+lifted the kit's hold on 2026-12-24: "Start Council Hall"). No existing row changes.
+
+Origin: the shapes are original work, built in code (`envkit built`, `tools/envkit/sets/blocks-built.json`), and all their
+paint is drawn in code after the sheet: no picture model, no Meshy task and no outside source had a part in them. The
+Council's emblem, a mountain in a laurel, is drawn in code too; the lettering is set in Bahnschrift, a font of Windows, and only
+its picture is shipped. The flags of the United States and of Colorado are drawn from their public patterns. The ready-made
+models once offered for this sheet were not used. Maps are 1024 pixels.
+
+- **Outdoors:** Entry Canopy (7.4 m, walked under, its ceiling and posts lit, casts a warm light), Facade Sign, Crest
+  Plaque, Round Seal, Facade Light and Civic Lamp Post (both cast a warm light), Lit Planter, Council, US and Colorado
+  Flagpoles (6.6 m; the flags do not move), Drop-Off Marker, Folding Barricade, Pavement Seal (laid underfoot), Direction
+  Sign, Site Map Board, Emergency Call Box, Banner Bracket.
+- **Banners:** CAS, UCAS, PCC and Sioux Nation, each as a Hanging Banner for a wall and as a Banner Stand.
+- **Indoors:** Reception Desk, Chamber Desk, Speaker Podium, Wall Screen, Lobby Directory, Overhead Sign, Side Table with
+  Lamp (casts a warm light), Records Shelving, Records Boxes, Translation Console.
+
+Twelve more props of the sheet repeat ones the packs hold and name those instead: a guard booth, a kiosk, an awning, a
+loading door, a speaker, a roof beacon, a wall floodlight, a second bracket and four desks.

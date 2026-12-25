@@ -123,7 +123,9 @@ def row_of_props(models, sizes, wanted, *, x=12.0, y=40.0):
         require(model in models, 'No such model in the game set: ' + model)
         size = sizes[model]; x += size[0] / 2
         props.append({'model': model, 'position': [x, y], 'static': not convert.scripted(models[model])})  # its light is a node of its model, not of the fixture's table; a lit prop is reached by script
-        distance = max(3.5, max(size[0], size[2] + models[model].get('lift', 0.0)) * 1.5); view = {'distance': distance, 'height': 1.0}
+        lift = models[model].get('lift', 0.0); distance = max(3.5, max(size[0], size[2] + lift) * 1.5)
+        # Aimed at the prop's middle: at a man's waist, a flagpole's flag and a wall sign's top stood out of every picture (2026-12-24).
+        view = {'distance': distance, 'height': round(max(1.0, lift + size[2] / 2), 2)}
         shots += [{'label': model + '-front', 'stand': [x, y - size[1] / 2 - 1.2], 'pitch': 76, **view},
                   {'label': model + '-back', 'stand': [x, y + size[1] / 2 + 1.2], 'facing': 270, 'pitch': 76, **view},
                   {'label': model + '-side', 'stand': [x + size[0] / 2 + 1.2, y], 'facing': 180, 'pitch': 70, **view}]
