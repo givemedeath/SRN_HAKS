@@ -20,7 +20,9 @@ def taken_out(root, models, *, outfits=register.OUTFITS, apply=False):
     """What `models` have published under `root`, and with `apply` its removal: {'parts', 'entries', 'blueprints',
     'icons', 'files'} (counts) and 'packs'. A model's parts are those its registry parts file lists
     (`outfits/<model>.parts.json`); a file another outfit's entry still names stays. Nothing is written unless every
-    part is published, no number is shared with another outfit, no file is in the copies list and every file is there."""
+    part is published, no number is shared with another outfit, no file is in the copies list, every file is there and
+    no material of an outfit that stays names a map that would go: the bartender taken out alone would have left 649 of
+    the street vendor's materials naming maps that were gone (review of PR 312, 2026-12-25)."""
     root = Path(root)
     registry_path, handoff_path = root / publish.REGISTRY, root / publish.HANDOFF
     registry, handoff = (json.loads(path.read_text(encoding='utf-8')) for path in (registry_path, handoff_path))
@@ -40,6 +42,16 @@ def taken_out(root, models, *, outfits=register.OUTFITS, apply=False):
     files = sorted(({resource['name'] for entry in out for resource in entry['resources']} - still) | {one['name'] for one in blueprints + icon_files})
     copies = publish.copies(root)
     require(not set(files) & (set(copies) | set(copies.values())), 'A file of theirs is in the copies list')
+    shared = {}  # a map several outfits wear is recorded once, with the entry that kept it (`publish.shared_maps`): the others' materials name it all the same
+    for entry in kept:
+        for resource in entry['resources']:
+            material = root / publish.pack_of(resource['name']) / resource['name']
+            if resource['name'].endswith('.mtr') and material.is_file():
+                named = {name + '.tga' for name in publish.material_maps(material.read_bytes().decode('ascii', errors='replace'))} & set(files)
+                if named:
+                    shared.setdefault(entry['model'], set()).update(named)
+    require(not shared, 'Materials of outfits that stay name maps that would go: take them out together: '
+            + '; '.join(f'{model} ({len(names)} maps, the first {sorted(names)[0]})' for model, names in sorted(shared.items())))
     paths = [root / publish.pack_of(name) / name for name in files]
     missing = [str(path.relative_to(root)) for path in paths if not path.is_file()]
     require(not missing, f'{len(missing)} published files are gone, the first {missing[:3]}')

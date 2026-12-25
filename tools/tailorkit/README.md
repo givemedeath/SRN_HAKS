@@ -85,7 +85,8 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
    and the publication of 200 bakes took an hour each, and the first two can run side by side), and ends with a commit;
    what then differs from the last publication is what the rebuild changed (the office worker's Trolls, 2026-12-18;
    all three outfits for the fitting corrections, 2026-12-24). Outfits whose materials share a map are taken out and
-   published again together, those not rebuilt from their last builds: a map the others still use stays in its pack
+   published again together, those not rebuilt from their last builds (`unpublish` refuses to take out a map that a material
+   of an outfit that stays still names, and says which outfits go together): a map the others still use stays in its pack
    and `publish` refuses its name (the office worker alone, 2026-12-24, over a map it shares with the vendor and the
    bartender). A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
    (`[tailor.py:write_variant]`). Before a build is written, every end is held to the seam contract as armorkit's gate
