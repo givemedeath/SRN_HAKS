@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_rt_straight
+texture1 ek_rt_straight_n
+texture2 ek_rt_straight_s
+texture3 ek_rt_straight_r
+texture4 null
+texture5 ek_rt_buffer_i

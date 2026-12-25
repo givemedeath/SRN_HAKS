@@ -703,8 +703,8 @@ def main(argv=None):
     sub.set_defaults(run=command_smears)
     sub = commands.add_parser('track', help='a piece of railway track, built to gauge, as a model folder a game set reads')
     sub.add_argument('--output', required=True, help="a fresh folder under the set's output root"); sub.add_argument('--seed', type=int, default=0, help='the seed of its maps')
-    sub.add_argument('--piece', choices=['straight', 'merge', 'crane'], default='straight',
-                     help="a straight 10 m piece, a 30 m merge of the next row's track into this one, or 10 m of a gantry crane's runway rail")
+    sub.add_argument('--piece', choices=['straight', 'merge', 'crane', 'loose', 'parallel', 'switch-left', 'switch-right', 'crossing', 'curve', 'buffer', 'service'], default='straight',
+                     help="a straight 10 m piece, a 30 m merge of the next row's track into this one, 10 m of a gantry crane's runway rail, or a piece of the loose track a builder lays (`trackkit.PIECES`)")
     sub.set_defaults(run=command_track)
     sub = commands.add_parser('bar', help='pieces of a modular bar counter, built to one cross-section, as model folders a game set reads')
     sub.add_argument('--output', required=True, help="a folder under the set's output root: each piece gets <style>-<piece>-s<seed> in it")

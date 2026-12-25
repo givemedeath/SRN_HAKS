@@ -4266,3 +4266,22 @@ models once offered for this sheet were not used. Maps are 1024 pixels.
 
 Twelve more props of the sheet repeat ones the packs hold and name those instead: a guard booth, a kiosk, an awning, a
 loading door, a speaker, a roof beacon, a wall floodlight, a second bracket and four desks.
+
+## Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+Eight pieces of loose railway track a builder lays (`tools/envkit/sets/rail-track-game.json`, `ek_rt_*`), rows 23479-23486,
+appended to `srn_2da/placeables.2da` and a blueprint each offered through `srn_placeable` (the user, 2026-12-24: "we'll need the
+track pieces"). No existing row changes.
+
+Origin: original work, built and painted in code (`envkit track --piece loose|parallel|switch-left|switch-right|crossing|curve|
+buffer|service`, seed 0; `tools/envkit/trackkit.py`) after the track modules of the rail freight yard's sheet, on the gauge,
+rails, sleepers and ballast of the depot's own track (`tools/envkit/track.py`): no picture model, no Meshy task and no outside
+source had a part in them. Maps are 2048 pixels; seven of the pieces show the straight track's pictures.
+
+- **Straight Track, Parallel Tracks** (5 m apart), **Switch, Left**, **Switch, Right** (motor and a lit stand), **Track Crossing**
+  (60 degrees), **Curved Track** (30 degrees, weeds), **Buffer Stop** (5 m long, a lit red lamp) and **Service Track** (an
+  inspection pit with lamps, a signal, a hose cabinet, and a loading gauge whose floodlights cast a warm light).
+- Track is walked across; only what stands above the knee blocks: the buffer stop, a switch's stand and motor, and the
+  service track's posts, signal and cabinet. The pit is painted and 0.3 m deep under the rails: a placeable cannot cut the ground.
+
+The service track leaves out the grey container the sheet stands beside it: the packs hold two.

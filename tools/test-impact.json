@@ -912,8 +912,10 @@
     "tools/envkit/test_track.py": [
       "tools/envkit/convert.py",
       "tools/envkit/local.py",
+      "tools/envkit/sets/rail-track-game.json",
       "tools/envkit/tile.py",
-      "tools/envkit/track.py"
+      "tools/envkit/track.py",
+      "tools/envkit/trackkit.py"
     ],
     "tools/envkit/test_view.py": [
       "tools/envkit/__main__.py",
@@ -939,7 +941,11 @@
     ],
     "tools/envkit/track.py": [
       "tools/envkit/convert.py",
-      "tools/envkit/local.py"
+      "tools/envkit/local.py",
+      "tools/envkit/trackkit.py"
+    ],
+    "tools/envkit/trackkit.py": [
+      "tools/envkit/track.py"
     ],
     "tools/envkit/view.py": [
       "tools/envkit/convert.py",
