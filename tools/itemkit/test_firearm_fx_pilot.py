@@ -181,6 +181,15 @@ class TaggedGun(unittest.TestCase):
             self.assertTrue((fx.REPO / 'srn_weapon' / part).is_file(), part)
             self.assertIn(stem, fx.HIT_TIMES)
 
+    def test_every_gun_goes_quiet_in_each_stance_the_body_takes(self):
+        """The Roomsweeper had no clip for its own stance and would have gone on firing in it (review, 2026-12-25)."""
+        body = (fx.REPO / 'srn_body/a_ba_custom.mdl').read_text(encoding='cp1252')
+        played = {m.rsplit('_', 1)[0] for m in re.findall(r'(?m)^newanim ((?:ready|reload|throw)_\S+)', body)}; self.assertIn('ready_psg', played); self.assertLessEqual(played, set(fx.QUIET_STEMS))
+        for path in sorted((fx.REPO / 'srn_weapon').glob('w*.mdl')):
+            names = set(re.findall(rb'(?:fire|ready)_[a-z]+_[a-z]{2}l?(?=\0)', data)) if b'srn_flash' in (data := path.read_bytes()) else ()
+            for stem in ('rfl', 'sg', 'pst', 'smg', 'psg'):
+                if f'fire_{stem}_hm'.encode() in names: self.assertLessEqual({f'ready_{stem}_{slot}'.encode() for slot in fx.slots()}, names, f'{path.name} {stem}')
+
     def test_no_gun_built_in_code_gets_its_old_mesh_back(self):
         """The Colt and the AK-98 were still listed after their replacement; `--ship` writes every listed gun (review, 2026-12-24)."""
         from tools.itemkit import procgun, traced_pistols

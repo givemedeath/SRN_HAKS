@@ -889,7 +889,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwsl_b_029.mdl` | sr4-fichetti-tiffani-needler-9558738af0 | 773648 | `91314e0ca5414ca25ffae55a53d6dbb65a22de64ed6acc91a3b5744d5199167b` | sr9558738a_029, srn_chrome | yes |
 | `srn_weapon/wbwsl_b_031.mdl` | sr4-ares-crusader-1b337dec14 | 1191900 | `f41c573979e381ade333b86fc7ec049702206c4592ba0f3eb3ab99ab84654756` | sr1b337dec_031, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_032.mdl` | sr4-colt-government-2066-6ced0ebb54 | 1013424 | `8b52e44c50e17447096bf5f8a2e4702265bdcac4b0ca0c81dcad54cea0f4b34b` | sr6ced0ebb_032, srn_chrome, srn_shell_pst | yes |
-| `srn_weapon/wbwsl_b_033.mdl` | sr4-remington-roomsweeper-36dd607045 | 1066496 | `54ea19c2b4d8d137336ce3ea1fb3a8d0b8ee282503f77c10301829abd2605ab8` | sr36dd6070_033, srn_chrome, srn_shell_sg | yes |
+| `srn_weapon/wbwsl_b_033.mdl` | sr4-remington-roomsweeper-36dd607045 | 1076096 | `74da4e0852645fb2be5046cb7a1868ea05592e4afda4d1306619518f6c6fb2ef` | sr36dd6070_033, srn_chrome, srn_shell_sg | yes |
 | `srn_weapon/wbwsl_b_034.mdl` | sr4-walther-secura-9da71225d6 | 1088260 | `857225d4b23fe4da65e8f8619b8202af171f334db87fbe1caf06afd83abd3288` | sr9da71225_034, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwsl_b_035.mdl` | sr4-cavalier-deputy-738a980837 | 1168016 | `f3942ba26009c265f5a4431779b8baed973ee60377f1dfb0f8ad45d1b5b76a83` | sr738a9808_035, srn_chrome | yes |
 | `srn_weapon/wbwsl_b_036.mdl` | sr4-walther-palm-pistol-f4b100c8c1 | 898462 | `0ddbf3631d4605f39d819a89e32b2c758262f001ce20cc14b052a7588eabe419` | srf4b100c8_036, srn_chrome | yes |

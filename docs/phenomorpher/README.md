@@ -38,6 +38,10 @@ tenth larger and its clips solved again on it.
   the Remington Roomsweeper, pulled 3.6 cm. Every other clip is byte-identical to 1.11.0: 338 -> 368 clips, 5,392,155 -> 6,047,808 bytes.
 * **Desk check** (`test_pump_clips.py`): on all 15 bodies the palm stays within 12 mm of the pump through the whole clip.
   Seen in the client on Human male and female only.
+* **Coat overlays** `srn_ba_coat.mdl` and `srn_fa_coat.mdl` rewritten (2026-12-25, code review), so that a long coat's shoulders and
+  flaps follow the arms. They were last written before 1.8.0's stances and lacked the burst and full-auto clips too: 130 clips
+  added and 75 changed in each. The other nine overlays came out byte for byte as they were. Not seen in the client yet.
+  `test_pump_clips.CoatOverlays` compares them with `a_ba_custom.mdl` from now on.
 * **Armorkit seam contract** re-measured on these clips (version 11, [seam contract](../armorkit/seam-contract.md)).
 * **SR_NWN:** the shotguns need no change. For the Roomsweeper (`wbwsl_b_033`) map `throwr` to `fire_psg` and the stance names
   to `ready_psg`; under `fire_pst` its pump stays shut ([handoff](firearm-clips-handoff.md)).
@@ -84,8 +88,8 @@ animation models in this pack with the base game's coat flaps keyed, and go stal
   carries no clips. 31 MB in all.
 * **When the body animations change** (a new clip in `srn_an_*`, `srn_fa_h0` or the stock chain's overrides), rewrite
   the overlays in the same release: `python -m tools.armorkit coat-overlays <folder> --body-pack srn_body --animations
-  <stock folder with the base game's *_coat.mdl>`, and record their new hashes here. `a_ba_custom` is not in a robe's
-  chain: its clips play on a robe without flap keys, the flaps at rest.
+  <stock folder with the base game's *_coat.mdl>`, and record their new hashes here. The clips of `a_ba_custom` are in
+  the two stock overlays as well, so a change to it needs them rewritten too (corrected 2026-12-25).
 * No body, rig, head, texture or clip changes. The runtime rules pass (structural): the overlays are no rig role and
   shadow no stock model. `tools/armorkit/publish.py` now finds a robe's overlays in `srn_body` (gate `overlays`) and
   publishes none.

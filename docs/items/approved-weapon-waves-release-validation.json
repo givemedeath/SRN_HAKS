@@ -3,7 +3,7 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "weaponDesigns": 117,
   "blueprints": 119,
   "weaponResources": 974,
@@ -19,13 +19,13 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 974,
-      "sha256": "812e77db96ba14a0099b96b2150fed41f6f9edd4c8831ad40e42807e3ccedd92",
+      "sha256": "dd137de84be3da918c503ddde918af5b7e7b0f5f9dfb1da00001696c7477d483",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "80466ebf72c3746f3127be5413d4764e7b6eab23f34f9b5615412a7f0bb145b9",
+      "sha256": "6d1bb4b611e250f8499ed0ad003c17d04c963103ce42790bcbf5982c40631eed",
       "exactPayload": true
     },
     {
@@ -974,6 +974,18 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "The 30 fire_psg and ready_psg clips of contract 1.12.0-rc.3 added, copied from its fire_sg and ready_sg clips (the line reeled in); shape and the 513 clips it had unchanged. Not filmed."
+    },
+    {
+      "date": "2026-12-25",
+      "items": [
+        "sr4-remington-roomsweeper-36dd607045"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "15 empty ready_psg clips added (code review of PR 319, 2026-12-25): without them the gun would go on playing its fire clip while its shooter stands ready. Shape, pictures and the 226 clips it had unchanged. Not filmed."
     }
   ],
   "ddsTwinsChecked": 41

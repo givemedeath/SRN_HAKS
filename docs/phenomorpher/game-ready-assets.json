@@ -16300,24 +16300,24 @@
   },
   {
    "path": "srn_body/srn_ba_coat.mdl",
-   "sha256": "20cb9e52f83090eb3d403b4def738dab73972a5f641b31f1161570635ef4108c",
-   "bytes": 6765904,
+   "sha256": "7684ef223757e2b4c8103933f40ca4141b54d091a65d26d1004e53df6339e029",
+   "bytes": 8446968,
    "role": "coat-overlay",
    "sourceResource": "srn_ba_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "20cb9e52f83090eb3d403b4def738dab73972a5f641b31f1161570635ef4108c",
+   "sourceSHA256": "7684ef223757e2b4c8103933f40ca4141b54d091a65d26d1004e53df6339e029",
    "nameOnlyChanges": [],
    "supermodel": "a_ba_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
   },
   {
    "path": "srn_body/srn_fa_coat.mdl",
-   "sha256": "e5a5080556f4d4b7553675cc89d5ba6898fd52381748f28054b0265313ac23ef",
-   "bytes": 6761765,
+   "sha256": "8670d198a21bc6c204acaf3cfc8334ba38b6cd7c60802f751ffe10b2dc797dc2",
+   "bytes": 8442829,
    "role": "coat-overlay",
    "sourceResource": "srn_fa_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "e5a5080556f4d4b7553675cc89d5ba6898fd52381748f28054b0265313ac23ef",
+   "sourceSHA256": "8670d198a21bc6c204acaf3cfc8334ba38b6cd7c60802f751ffe10b2dc797dc2",
    "nameOnlyChanges": [],
    "supermodel": "a_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -21094,7 +21094,7 @@
   "1.11.0 (SR_NWN EA23 sitting r2 request 2026-12-04, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl adds 15 fire_pstt clips (pistol ten-round full auto, 16 rounds a second, then a hold) for every slot and Female Large, built like fire_pstb from the shipped fire_pst and placed after each slot's fire_pstb; no events. Every other clip is byte-identical to 1.10.0. The Colt L36 part srn_weapon/wbwsl_b_051.mdl gets the matching detonate clips (docs/items/approved-weapons-v1.json).",
   "1.12.0-rc.1 proposes Large R23 across all five races. See docs/phenomorpher/large-bodies-r23.md for changes and review limits. Production approval is pending.",
   "1.12.0-rc.2 (user request 2026-12-23, docs/phenomorpher/neck-tone.md): the twenty neck001.plt skins move from shade 119 (male) and 99 (female) to their chest's 145 and 128, and the dark slit at the male nape is filled. No model, rig, UV or other texture changes. The user accepted the appearance on 2026-12-23.",
-  "1.12.0-rc.3 (user request 2026-12-24, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl refits the 30 shotgun clips (fire_sg, ready_sg) to the fore-ends of the Remington 990 and the Defiance T-250, and adds 30 clips for the Remington Roomsweeper (fire_psg, ready_psg), for every slot and Female Large. Every other clip is byte-identical to 1.11.0. No model, rig, texture or 2DA changes."
+  "1.12.0-rc.3 (user request 2026-12-24, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl refits the 30 shotgun clips (fire_sg, ready_sg) to the fore-ends of the Remington 990 and the Defiance T-250, and adds 30 clips for the Remington Roomsweeper (fire_psg, ready_psg), for every slot and Female Large. Every other clip is byte-identical to 1.11.0. The coat overlays srn_ba_coat and srn_fa_coat are rewritten to match (2026-12-25), with the firearm clips added since 1.8.0 that they lacked. No body model, rig, texture or 2DA changes."
  ],
  "raceSelection": {
   "rows": {

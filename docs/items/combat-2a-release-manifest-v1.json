@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "7f33dcaf5332a09236f44d277b425b946ee87de1640789c8361f93db3bd61ad8",
-    "docs/items/approved-weapon-waves-release-validation.json": "fcdcb27a7a4f9247e92e7b8e05622b99ae4b7a60e2e0fb5dd18e1b832c3b463b",
+    "docs/items/approved-weapons-v1.json": "8e381e127cdaa3b7caa4bdf917fe9fba789c616620d73a9e754ad3ced5f9834b",
+    "docs/items/approved-weapon-waves-release-validation.json": "0005cb79b0665817332651afc074af92c939378649e336a03b93d460ecc874be",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -19793,8 +19793,8 @@
       "resRef": "wbwsl_b_033",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1066496,
-      "sha256": "54ea19c2b4d8d137336ce3ea1fb3a8d0b8ee282503f77c10301829abd2605ab8",
+      "bytes": 1076096,
+      "sha256": "74da4e0852645fb2be5046cb7a1868ea05592e4afda4d1306619518f6c6fb2ef",
       "pack": "srn_weapon",
       "item": "sr4-remington-roomsweeper-36dd607045",
       "publicationSha256Match": true,

@@ -66,4 +66,25 @@ class PumpClips(unittest.TestCase):
         columns = [x for x, _ in points]; self.assertTrue(min(columns) + 60 < column < max(columns) - 60, column); self.assertLess(abs(row - 378) * k, .004, row); self.assertEqual(travel, d['stroke'])
 
 
+class CoatOverlays(unittest.TestCase):
+    def test_a_long_coat_moves_with_every_firearm_clip(self):
+        """The coats' own copies of the clips still held the shotgun as before the pump guns, and had none of the bursts (review, 2026-12-25)."""
+        def arms(name):
+            """{clip: the left and right upper arm's keys as (time, turn matrix)} of the clips that end in a body's slot."""
+            text = (BODIES / name).read_text(encoding='cp1252'); found = {}
+            for clip in re.finditer(r'(?ms)^newanim ((?:fire|ready|reload|throw)_\S+) .*?^doneanim', text):
+                found[clip[1]] = []
+                for arm in sorted(re.findall(r'(?ms)^\s*node \S+ ([lr]bicep_g)\n(.*?)^\s*endnode', clip[0])):
+                    block = re.search(r'(?s)orientationkey[^\n]*\n(.*?)endlist', arm[1]); found[clip[1]].append(np.array([line.split() for line in block[1].strip().splitlines()], float))
+            return found
+        body = arms('a_ba_custom.mdl'); self.assertEqual(len(body), 365)
+        for name in ('srn_ba_coat.mdl', 'srn_fa_coat.mdl'):
+            coat = arms(name); self.assertEqual(set(body) - set(coat), set(), name)
+            for clip, tracks in body.items():
+                self.assertEqual([len(t) for t in tracks], [len(t) for t in coat[clip]], f'{name} {clip}')
+                for one, two in zip(tracks, coat[clip]):
+                    np.testing.assert_allclose(one[:, 0], two[:, 0], atol=1e-4); turn = [np.c_[t[:, 1:4] / np.maximum(np.linalg.norm(t[:, 1:4], axis=1, keepdims=True), 1e-9) * np.sin(t[:, 4:] / 2), np.cos(t[:, 4:] / 2)] for t in (one, two)]
+                    self.assertGreater(np.abs((turn[0] * turn[1]).sum(1)).min(), .99999, f'{name} {clip}')
+
+
 if __name__ == '__main__': unittest.main()
