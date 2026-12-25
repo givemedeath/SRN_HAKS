@@ -1343,6 +1343,12 @@ class GhostRidersTests(unittest.TestCase):
             convert_it(underfoot=True)
             walk = (Path(scratch) / 'ek_x.pwk').read_text()  # one laid underfoot is walked across, and still used from beside it
             self.assertNotIn('ek_x_wg', walk); self.assertIn('ek_x_pwk_use01', walk)
+            # Track with a buffer stop on it: walked across up to the stop, whose block holds all that stands above the knee (2026-12-24).
+            made['vertices'] = np.vstack([slab, [[1.5, 0.5, 0.3], [1.8, 0.5, 1.2], [1.8, 1.5, 1.2]]]); stop = [[1.4, 0.4], [1.9, 0.4], [1.9, 1.6], [1.4, 1.6]]
+            told = convert_it(underfoot=True, blocks=[stop]); walk = (Path(scratch) / 'ek_x.pwk').read_text()
+            self.assertEqual((told['walkBlocks'], told['underfoot']), (1, True)); self.assertIn('ek_x_wg', walk); self.assertIn('  verts 8\n', walk); self.assertIn('1.40000 0.40000', walk)
+            with self.assertRaisesRegex(ValueError, 'leave 2 of its corners under head height outside them'):
+                convert_it(underfoot=True, blocks=[[[0, 0], [0.5, 0], [0.5, 0.5]]])
         # A group draws no fire: a model with one is no part of a group, where it would stand cold.
         yard = {'source': 'meshy/y', 'height': 5.0, 'measuredAt': 5.0, 'tiles': {**group, 'parts': [{'model': 'ek_x', 'at': [0, 0, 0]}]}}
         path.write_text(json.dumps({'models': {'ek_x': good, 'ek_y': yard}}), encoding='utf-8')
@@ -1562,7 +1568,7 @@ class WalkUnderTests(unittest.TestCase):
             convert.load_models(path)
         dented = [[0, 0], [3, 0], [3, 1], [1, 1], [1, 3], [0, 3]]  # the two as one polygon: its hull shuts the floor it bends round
         for wrong in ({**placed, 'blocks': []}, {**placed, 'blocks': [[[0, 0], [1, 0]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [2, 0]]]}, {**placed, 'blocks': [dented]},
-                      {**placed, 'blocks': [[[0, 0], [1, 0], [1]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [1, 'a']]]}, {**placed, 'blocks': [[0, 0, 1]]}, {**placed, 'blocks': ell, 'walkUnder': True}, {**placed, 'blocks': ell, 'underfoot': True},
+                      {**placed, 'blocks': [[[0, 0], [1, 0], [1]]]}, {**placed, 'blocks': [[[0, 0], [1, 0], [1, 'a']]]}, {**placed, 'blocks': [[0, 0, 1]]}, {**placed, 'blocks': ell, 'walkUnder': True},
                       {'source': 'bar/x', 'height': 1.1, 'blocks': ell}):
             given({**wrong, 'measuredAt': 1.1})
             with self.assertRaisesRegex(ValueError, 'blocks are convex polygons|walkUnder is true|underfoot is true'):

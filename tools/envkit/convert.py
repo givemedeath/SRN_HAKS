@@ -2419,7 +2419,8 @@ def load_models(path):
     and a `light` {colour, at} that lights what stands round it, as a lamp post does (`placeables.light_values`).
     `underfoot` (true; false states that a low slab is meant to block, see `placeable`) lays the model on the ground as railway track is laid (`track`): a group it is placed in is walked
     flat across it, and it may run off the group's edges (`tile.group`). It is a part of groups, never a group itself;
-    as a placeable it has no block to walk into and stands no higher than the knee (`placeable`). `walkUnder` (true)
+    as a placeable it has no block to walk into and stands no higher than the knee (`placeable`), but for the `blocks` it
+    states, which hold all of it that stands higher (a buffer stop on its track). `walkUnder` (true)
     gives a placeable on legs a block for each part of it that stands under head height in place of one on its whole
     footprint, so it is walked under between them (`standing`; a gantry crane). `level` lays a floor
     marking that came back a wedge flat, that many metres thick (`levelled`), on a model that is neither lifted nor a
@@ -2653,9 +2654,9 @@ def load_models(path):
         corner = lambda point: isinstance(point, list) and len(point) == 2 and all(number(value) for value in point)
         require('blocks' not in model or (isinstance(stated, list) and stated and all(isinstance(one, list) and all(corner(point) for point in one)
                                                                                      and len(hull(one)) >= 3 and not dented(one) for one in stated)
-                                          and placed and not tiles and not model.get('underfoot') and not model.get('walkUnder')),
+                                          and placed and not tiles and not model.get('walkUnder')),
                 'blocks are convex polygons, each three or more [x, y] corners in metres on the finished model, that a placeable blocks the ground with in place of '
-                'its whole footprint; it is neither a group, laid underfoot nor walked under: ' + name)
+                'its whole footprint; it is neither a group nor walked under: ' + name)
         require(model.get('walkUnder', True) is True and not ('walkUnder' in model and (tiles or not placed or model.get('underfoot') or model.get('lift'))),
                 f'walkUnder is true, for a placeable on legs that is walked under between them, and that is neither a group, laid underfoot nor lifted (what hangs is walked under from {OVERHEAD} metres up by itself): ' + name)
         require(tiles is None or ({'ground', 'group', 'label', 'sets'} <= set(tiles) <= {'ground', 'group', 'label', 'sets', 'fade', 'door', 'parts', 'nodes', 'lamps', 'least'} and isinstance(tiles['sets'], dict) and tiles['sets']
@@ -3073,13 +3074,14 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
                                         encoding='cp1252', newline='\n')
     stated = [hull(one) for one in blocks] if blocks else None; blocks = standing(vertices, made['faces']) if walk_under else None
     if stated:  # they are the model's: blocks measured on another build of it would leave part of it to walk through
-        free = outside(vertices[vertices[:, 2] < OVERHEAD], stated, BLOCK_SLACK)
+        # A piece of track with a buffer stop on it is walked across up to the stop: what stands above the knee lies in a block (user, 2026-12-24).
+        free = outside(vertices[(vertices[:, 2] < OVERHEAD) & (vertices[:, 2] > (UNDERFOOT_MOST if underfoot else -np.inf))], stated, BLOCK_SLACK)
         require(not len(free), f'The blocks of {name} leave {len(free)} of its corners under head height outside them (one at {[round(float(v), 2) for v in free[:1].ravel()]}): '
                 'state them on the finished model')
     # What is walked across is low enough to step over, as a part laid underfoot in a group is (`tile.group`).
-    require(not underfoot or float(vertices[:, 2].max()) <= UNDERFOOT_MOST + 1e-6, f'{name} is laid underfoot and stands {float(vertices[:, 2].max()):.2f} metres high: '
+    require(not underfoot or stated or float(vertices[:, 2].max()) <= UNDERFOOT_MOST + 1e-6, f'{name} is laid underfoot and stands {float(vertices[:, 2].max()):.2f} metres high: '
             f'what is walked across stands no higher than the knee, {UNDERFOOT_MOST} metres')
-    (folder / f'{name}.pwk').write_text(walk_text(name, vertices, overhead=underfoot or float(vertices[:, 2].min()) >= OVERHEAD, blocks=blocks, stated=stated), encoding='cp1252', newline='\n')
+    (folder / f'{name}.pwk').write_text(walk_text(name, vertices, overhead=(underfoot and not stated) or float(vertices[:, 2].min()) >= OVERHEAD, blocks=blocks, stated=stated), encoding='cp1252', newline='\n')
     panels = shipped_blank_panels(made, maps, keywords.get('smooth'))
     # A low thing lying on the ground that is not laid underfoot is an obstacle the size of its footprint. The report says so, since a floor
     # marking or a slab wants `underfoot` (the Talismonger ritual circle was packed as a block 2.6 metres across, 2026-12-04).

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from . import convert, local, tile, track
+from . import convert, local, tile, track, trackkit
 
 
 class TrackTest(unittest.TestCase):
@@ -107,6 +107,82 @@ class TrackTest(unittest.TestCase):
             self.assertAlmostEqual(made['scale'], 1.0, places=6); self.assertEqual(made['angles'], (0.0, 0.0, 0.0))
             self.assertEqual((made['facesTurned'], made['repaired'], made['turned']), (0, 0, 0))
             np.testing.assert_allclose(made['vertices'], track.mesh()[0], atol=1e-5)  # along x, as it was built
+
+
+class LooseTrackTest(unittest.TestCase):
+    """The pieces a builder lays (user, 2026-12-24: "we'll need the track pieces")."""
+
+    def test_every_piece_is_wound_and_stands_on_the_ground(self):
+        for name, build in trackkit.PIECES.items():
+            with self.subTest(name):
+                vertices, normals, uvs, faces = build(); corner = vertices[faces]; turn = np.cross(corner[:, 1] - corner[:, 0], corner[:, 2] - corner[:, 0])
+                self.assertTrue((np.einsum('ij,ij->i', turn, normals[faces[:, 0]]) > 0).all()); self.assertAlmostEqual(vertices[:, 2].min(), 0.0)
+                self.assertTrue((uvs >= 0).all() and (uvs <= 1).all())
+                np.testing.assert_allclose(np.linalg.norm(normals, axis=1), 1.0, atol=1e-9)
+
+    def ends(self, name, x=0.0, y=0.0, turn=0.0):
+        """{(x, y, way out in degrees)} of every open end of a piece laid at x, y and turned: where a rail's end face closes its track."""
+        vertices, normals, _, faces = trackkit.PIECES[name](); high = track.HEIGHT; found = {}
+        for face in faces:
+            points = vertices[face]; way = normals[face[0]]
+            if abs(way[2]) < 1e-9 and np.isclose(points[:, 2].max(), high) and np.isclose(points[:, 2].min(), high - track.HEAD_DEPTH):
+                across = np.ptp(points @ [-way[1], way[0], 0.0])
+                if np.isclose(across, track.HEAD, atol=1e-6):  # the head's cross-section, not a long side of it
+                    found.setdefault((round(float(points[0] @ way), 4), int(round(np.degrees(np.arctan2(way[1], way[0]))))), []).append(points[:, :2])
+        spots = set(); a = np.radians(turn); spin = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+        for (_, way), points in found.items():
+            left = np.array([-np.sin(np.radians(way)), np.cos(np.radians(way))]); lateral = np.concatenate(points) @ left; heads = np.unique(lateral.round(4))
+            for low in heads:  # a pair of rails to gauge: two heads whose outer edges are the gauge and two heads apart
+                if np.isclose(heads, low + track.GAUGE + 2 * track.HEAD, atol=2e-4).any():
+                    middle = low + track.GAUGE / 2 + track.HEAD; depth = float(points[0][0] @ [np.cos(np.radians(way)), np.sin(np.radians(way))])
+                    spot = spin @ (middle * left + depth * np.array([np.cos(np.radians(way)), np.sin(np.radians(way))])) + [x, y]
+                    spots.add((round(float(spot[0]), 2) + 0.0, round(float(spot[1]), 2) + 0.0, int(round(way + turn)) % 360))
+        return spots
+
+    def test_each_arm_ends_five_metres_from_the_pieces_place(self):
+        self.assertEqual(self.ends('loose'), {(-5.0, 0.0, 180), (5.0, 0.0, 0)})
+        self.assertEqual(self.ends('parallel'), {(x, y, way) for x, way in ((-5.0, 180), (5.0, 0)) for y in (-2.5, 2.5)})
+        self.assertEqual(self.ends('service'), self.ends('loose')); self.assertEqual(self.ends('buffer'), {(-2.5, 0.0, 180), (2.5, 0.0, 0)})
+        self.assertEqual(self.ends('curve'), {(-5.0, 0.0, 180), (4.33, 2.5, 30)})
+        self.assertTrue({(-5.0, 0.0, 180), (5.0, 0.0, 0), (2.5, 4.33, 60), (-2.5, -4.33, 240)} <= self.ends('crossing'))
+
+    def test_a_switch_and_a_curve_make_a_passing_loop_on_the_grid(self):
+        opposite = lambda spots: {(x, y, (way + 180) % 360) for x, y, way in spots}
+        for name, side, near, _ in (('switch-left', 1, 180, 0), ('switch-right', -1, 330, 0)):
+            leg = {spot for spot in self.ends(name) if spot[1]}; self.assertEqual(len(leg), 1, name)
+            bend = self.ends('curve', 10.0, side * trackkit.OFFSET, near)
+            self.assertTrue(leg <= opposite(bend), (name, leg, bend)); self.assertIn((15.0, side * trackkit.OFFSET, 0), bend)
+        # The loop's other end: the other switch turned about, its curve turned the other way.
+        self.assertTrue({spot for spot in self.ends('switch-right', 40.0, 0.0, 180) if spot[1]} <= opposite(self.ends('curve', 30.0, 5.0, 150)))
+        self.assertIn((25.0, 5.0, 180), self.ends('curve', 30.0, 5.0, 150))
+
+    def test_only_what_stands_above_the_knee_blocks_and_the_rest_is_walked_across(self):
+        models = convert.load_models(Path(track.__file__).with_name('sets') / 'rail-track-game.json'); self.assertEqual({model['source'] for model in models.values()}, {f'{name}-s0' for name in trackkit.PIECES})
+        for name, model in models.items():
+            with self.subTest(name):
+                vertices = trackkit.PIECES[model['source'][:-3]]()[0]; by = np.array((model.get('move') or [{'by': [0, 0, 0]}])[0]['by'], float)
+                np.testing.assert_allclose(by[:2], (vertices.min(0) + vertices.max(0))[:2] / 2, atol=2e-5)  # the converter's middle, put back on the grid
+                self.assertAlmostEqual(model['height'], vertices[:, 2].max(), places=5); self.assertIs(model['underfoot'], True)
+                stands = vertices[(vertices[:, 2] > convert.UNDERFOOT_MOST) & (vertices[:, 2] < convert.OVERHEAD)]; self.assertEqual('blocks' in model, bool(len(stands)))
+                if len(stands):
+                    self.assertEqual(len(convert.outside(stands, [convert.hull(block) for block in model['blocks']], convert.BLOCK_SLACK)), 0)
+                for block in model.get('blocks', []):  # and none of it on the track of a piece that is not its end
+                    self.assertTrue(name == 'ek_rt_buffer' or min(abs(y) for _, y in block) > track.BED_TOP)
+
+    def test_a_car_clears_the_loading_gauge(self):
+        vertices, _, _, faces = trackkit.service(); beside = 1.75; high = 4.91  # the yard's locomotive and boxcar are 4.6 metres high and stand on the rails
+        middle = vertices[faces].mean(1); inside = (np.abs(middle[:, 1]) < beside) & (middle[:, 2] > track.HEIGHT + 0.02) & (middle[:, 2] < high)
+        self.assertFalse(inside.any())
+
+    def test_the_pieces_on_ballast_share_one_picture_and_every_lit_paint_is_bright(self):
+        maps = {kind: trackkit.maps(kind) for kind in ('loose', 'service')}; plain = track.maps(0)
+        for name, picture in maps['loose'].items():  # the paints and weeds lie where the depot's track shows nothing
+            for band in track.BANDS:
+                if band != 'concrete':
+                    top, bottom = track.BANDS[band]; np.testing.assert_array_equal(picture[top:bottom], plain[name][top:bottom])
+        top, bottom = track.BANDS['concrete']
+        for index, paint in enumerate(trackkit.PAINTS):
+            bright = maps['service']['base_color'][top:bottom, index * trackkit.SLOT:(index + 1) * trackkit.SLOT].max(-1).mean(); self.assertEqual(bright > 0.9, paint in ('green', 'signal', 'lamp'), paint)
 
 
 if __name__ == '__main__':
