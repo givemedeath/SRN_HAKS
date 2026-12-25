@@ -11,7 +11,10 @@ runs 4 cm into its trousers (user, 2026-12-23: "Publish"). [The v2 reference](co
 and their three coats as republished on all twenty bodies, on the same three bodies, inputs, Blender and layout library as
 v1: 534 files, 257 of them v1's own bytes. Its `builds` name the commit and code digest of each job (the vendor and its
 coats `3acdbadeb`, the office worker and its blazer `cc974a181`, which differ only in the tuck) and its `runtime` the
-Python they ran on (3.12.10, with v1's packages). The commands below verify and build against v2.
+Python they ran on (3.12.10, with v1's packages). The commands below verify and build against v2. Before v2 was merged the
+office worker was republished once more, on the Fit bodies but the Troll male, with its shirt curved in behind the belt so
+that the buckle shows (user, 2026-12-24: "Republish them"): v2 pins those files for `pmh0` and `pfh0`, and `bodies` under
+`office` and `coat5010` names their commits (outfits `803c3b61d`, blazers `a523d2505`).
 
 v1 stays as it was written: the [nine staged coats](coat-production.md) were built over v1's outfits, and their reference
 pins v1's hash. `--reference v1` verifies saved v1 builds; a `--build` against v1 stops at the street vendor's changed design.

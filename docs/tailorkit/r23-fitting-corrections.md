@@ -239,6 +239,7 @@ commit, result, limits); tests and gates in the kit; README updated. Raw measure
   and `waist.buckled` refuses a shirt before the buckle. The Fit
   Troll male is left out of both (`tailor.BELLIED`): with the curve and a buckle 3 mm thicker it came through
   his shirt in the client, though the check read 80% clear, and the user chose his belly over the belt (2026-12-24). The Large bodies are unchanged: there the belly may hang over.
+  The other nine and their blazers were republished on 2026-12-24 (user: "Republish them").
 
 ## Ready to use
 

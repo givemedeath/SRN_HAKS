@@ -3712,7 +3712,14 @@ shoulder bag and its blazer, at commit `cc974a181`: with the fitting corrections
 cuff, and the shirt's hidden end run 4 cm into the trousers, so that they do not show over the belt when the wearer
 leans (the Dwarf male's read 4.0 mm on the average all round, now 0.4). Nothing was generated and no third-party file
 added; the blazer's donor is the one named above. The part numbers, blueprints and table rows are unchanged. The history
-record is the new build ledger (`office-r23/ledger.json` in `docs/armorkit/parts-handoff.json`).
+record was the build ledger `office-r23/ledger.json`.
+
+Republished again on 2026-12-24 (user: "Republish them") on nine of the ten Fit bodies, all but the Troll male: the tucked
+shirt curves in behind the belt, so that the belt's buckle shows in front of it (`docs/tailorkit/r23-fitting-corrections.md`).
+Their outfits and belts with the bag are of commit `803c3b61d`, their blazers, rebuilt over them, of `a523d2505`. The Troll
+male, whose belly hangs over his belt (user, 2026-12-24), and the ten Large bodies keep the files of `cc974a181`. Nothing
+was generated and no third-party file added; the part numbers, blueprints and table rows are unchanged. The history record
+is the new build ledger (`office-buckle/ledger.json` in `docs/armorkit/parts-handoff.json`).
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
