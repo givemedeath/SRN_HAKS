@@ -19,7 +19,7 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 974,
-      "sha256": "2a436f64a42c5295ee08115d4438ef91658672122aa7dbe8f872b4a60a3a452b",
+      "sha256": "af6cffb760c34e4e905d41b0cfc42858c494dd89f6046f171b8b4a24f21ae568",
       "exactPayload": true
     },
     {
@@ -950,6 +950,18 @@
         "sw32_f0"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "colt-l36-pistol"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
     }
   ],
   "ddsTwinsChecked": 41

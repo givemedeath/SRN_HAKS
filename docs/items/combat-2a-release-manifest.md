@@ -181,7 +181,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwsl_b_048.tga` | sr4-savalette-guardian-96ea03454f | 8236 | `2569e26658a76422f3a737f5bcba6303b3bbecca027ec597c0008b9993150712` |  | yes |
 | `srn_weapon/iwbwsl_b_049.tga` | sr4-fn-5-7c-e6e100e574 | 8236 | `a522b585f77406acca4e34b20e6c6f05b7d23f907924230255a4ff9f14a5f78c` |  | yes |
 | `srn_weapon/iwbwsl_b_051.tga` | colt-l36-pistol | 8236 | `535d4126e43c61a140b2d5af6b6d44f72a505f214d9b35fbe675ed3d6e288448` |  | yes |
-| `srn_weapon/iwbwsl_b_052.tga` | colt-l36-pistol | 8236 | `4487c14cc75a1c90f3681f373b67f08fd8a9c06fca4b8eb5b6e2d3e94de9c85d` |  | yes |
+| `srn_weapon/iwbwsl_b_052.tga` | colt-l36-pistol | 8236 | `7134a1fa553fc731a2937482de654125f8566cfdb2fc7061c7938220e98a8da0` |  | yes |
 | `srn_weapon/iwbwsl_b_053.tga` | sr4-hammerli-620s-bc108e405c | 8236 | `6b94b8efa47102fa7f9a0f2b117f456d74ca96d3f1edc37f1551202f28e7cb57` |  | yes |
 | `srn_weapon/iwbwsl_b_054.tga` | sr4-ares-light-fire-70-3aa24bdc54 | 8236 | `ff806019bcd11d81bb43d0f3e3daf7461a87a10de9f9cd10c986483b0ed30261` |  | yes |
 | `srn_weapon/iwbwsl_b_055.tga` | sr4-walther-pb-120-1e19db0ac3 | 8236 | `b436f94c7b4b33474902e33cab2aa81ab2eddfd66ae4e38af235ccfae92d3d99` |  | yes |
@@ -696,7 +696,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr_cfs_10_r.dds` | cougar-fineblade-longsword | 174904 | `e86cc15120891bc3ec1aa07c26d1eceaca86ee1e690cf513eb3d45edecc29443` |  | **NO** |
 | `srn_weapon/sr_cfs_10_s.dds` | cougar-fineblade-longsword | 174904 | `2f15d42b6518ad5c4c71c881ce13c93d5693926a039cb391d9db13daf90447e9` |  | **NO** |
 | `srn_weapon/sr_cl36_051.tga` | colt-l36-pistol | 12582956 | `f493d5cf72617387e46f7bfcc5dcd52bec38eb04adf89d7634d9497835083623` |  | yes |
-| `srn_weapon/sr_cl36_052.tga` | colt-l36-pistol | 12582956 | `428d5c7e439a3865c39653ecd6801baeb3e889de2c3574084d6b9eb668f5d2bb` |  | yes |
+| `srn_weapon/sr_cl36_052.tga` | colt-l36-pistol | 12582956 | `12bf36355ffdc493531bb3328f10828a45af7ea40ea3ef60dbdefac0d62b58ca` |  | yes |
 | `srn_weapon/sr_cl36_1.uti` | colt-l36-pistol | 691 | `c756b97521eb56af7f09a967bf1d54f3bc5a99e1f6afeb87cc5a00cd25ac8f46` |  | yes |
 | `srn_weapon/sr_cl36_2.uti` | colt-l36-pistol | 707 | `23fbd6e1564766748ae825904249edcc95d129a8b48fda39cf30d07c807793fe` |  | yes |
 | `srn_weapon/sr_cougar.uti` | cougar-fineblade-longblade | 709 | `476f89a39e53baf081c8c6836733c8661aa6b05f6bb87c1e23d151efd78a8bdc` |  | yes |
