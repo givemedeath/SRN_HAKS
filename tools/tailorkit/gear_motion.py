@@ -55,6 +55,23 @@ def hung(build):
     return 'hip cloth' in (belt.get('pieces') or ())
 
 
+def hip_cloth(v, f, weights, centre, top):
+    """The faces of a belt part's skin (`skin`, about the belt's `centre`) that are its hip cloth and the sash before
+    it: round the wearer's left, on neither the chest nor the right thigh, and under `top`, the belt's lower edge.
+    Their top row is drawn up behind the belt (`gear.TUCK`): a face is theirs with every point under that row and one
+    under the edge. Read by the edge alone, the row's faces were left out, 96 of 2008 on each Human body, and the
+    hips went unread from the belt down to the first row under it (review of PR 288, 2026-12-24)."""
+    v, f = np.asarray(v, float), np.asarray(f, int)
+    rear = gear.CLOTH[1]
+    around = np.arctan2(v[:, 0] - centre[0], v[:, 1] - centre[1])
+    mine = (around > rear - 2 * EDGE) & (around < 2 * EDGE)  # the cloth and the sash before it
+    for other in ('rthigh_g', 'torso_g'):  # not the holster's straps, whose points by the crotch lie at any angle round the middle
+        mine &= weights.get(other, np.zeros(len(v))) == 0
+    under = mine & (v[:, 2] < top + 0.002)
+    tucked = mine & (v[:, 2] < top + 0.002 + gear.TUCK + 0.002)
+    return f[tucked[f].all(axis=1) & under[f].any(axis=1)]
+
+
 def through(build, body, number, body_pack, animations, clips=CLIPS):
     """{'worst': metres, 'points': count, 'where': (clip, share, part)}: the most the trousers' hips and left thigh
     stand outside the hip cloth of the build in `build` over the poses of `clips`."""
@@ -70,11 +87,7 @@ def through(build, body, number, body_pack, animations, clips=CLIPS):
     hip, knee = float(np.asarray(bind['lthigh_g'])[2, 3]), float(np.asarray(bind['lshin_g'])[2, 3])
     top = centre[2] - utility.DRESS_DROP - STRAP[0] / 2 - 0.001
     front, rear, foot = gear.CLOTH[:3]
-    around = np.arctan2(v[:, 0] - centre[0], v[:, 1] - centre[1])
-    mine = (around > rear - 2 * EDGE) & (around < 2 * EDGE) & (v[:, 2] < top + 0.002)  # the cloth and the sash before it
-    for other in ('rthigh_g', 'torso_g'):  # not the holster's straps, whose points by the crotch lie at any angle round the middle
-        mine &= weights.get(other, np.zeros(len(v))) == 0
-    cloth = f[mine[f].all(axis=1)]
+    cloth = hip_cloth(v, f, weights, centre, top)
     require(len(cloth), f'{build}: its belt part has no hip cloth')
     plays = robe.animated(body, body_pack, [str(animations)])
     models, owners = plays['body']

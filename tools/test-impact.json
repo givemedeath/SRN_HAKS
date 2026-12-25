@@ -6517,6 +6517,7 @@
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/gear.py",
+      "tools/tailorkit/gear_motion.py",
       "tools/tailorkit/motif.py",
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/test_bag.py",
