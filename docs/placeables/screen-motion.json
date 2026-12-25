@@ -82,7 +82,7 @@
    "ek_bk_ggwall",
    "ek_bk_ocvendor",
    "ek_bk_smtread",
-   "ek_bk_fcnegot", "ek_bk_fcworks", "ek_bk_usscan"
+   "ek_bk_fcnegot", "ek_bk_fcworks", "ek_bk_usscan", "ek_bk_chscreen", "ek_bk_chrecept", "ek_bk_chcons", "ek_bk_chmap"
  ],
  "blue": [
   "ek_bk_wxarch"

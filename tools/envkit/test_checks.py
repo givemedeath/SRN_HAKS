@@ -34,6 +34,7 @@ class CheckTests(unittest.TestCase):
         self.assertEqual([shot['label'] for shot in shots[:3]], ['ek_desk-front', 'ek_desk-back', 'ek_desk-side'])
         self.assertEqual((shots[0]['stand'], shots[1]['stand'], shots[2]['stand']), ([13.0, 38.3], [13.0, 41.7], [15.2, 40.0]))
         self.assertEqual((shots[0]['distance'], shots[6]['distance']), (3.5, 6.0))  # the sign hangs three metres up: seen from further off
+        self.assertEqual((shots[0]['height'], shots[6]['height']), (1.0, 3.5))  # aimed at the prop's middle, never lower than a man's waist
         self.assertEqual((len(shots), len(people)), (9, 6)); self.assertEqual(people[0]['position'], [14.8, 39.2])
         laid = {**MODELS, 'ek_crate': {**MODELS['ek_crate'], 'underfoot': True}}  # one walked across has a figure in its middle, feet in it
         self.assertEqual([one['position'] for one in checks.row_of_props(laid, SIZES, ['ek_crate'])[2]][2:], [[12.5, 40.0]])

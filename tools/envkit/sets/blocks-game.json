@@ -14651,6 +14651,1051 @@
     "category": 217,
     "light": null
    }
+  },
+  "ek_bk_chcanopy": {
+   "source": "built/council-hall--main-hall-entry-canopy",
+   "height": 3.9499,
+   "colour": 1024,
+   "walkUnder": true,
+   "square": false,
+   "lit": [
+    {
+     "part": "panels",
+     "box": [
+      [
+       -3.0,
+       -1.72,
+       2.915
+      ],
+      [
+       3.0,
+       1.72,
+       2.954
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "letters",
+     "box": [
+      [
+       -3.2,
+       -1.72,
+       3.18
+      ],
+      [
+       3.2,
+       1.72,
+       3.89
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.45
+    },
+    {
+     "part": "strip",
+     "box": [
+      [
+       -3.6,
+       -1.72,
+       1.68
+      ],
+      [
+       3.6,
+       1.72,
+       2.52
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.35
+    }
+   ],
+   "measuredAt": {
+    "height": 3.9499,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, Entry Canopy",
+    "sound": 28,
+    "category": 217,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.75,
+      2.9
+     ]
+    }
+   }
+  },
+  "ek_bk_chsign": {
+   "source": "built/council-hall--illuminated-facade-sign",
+   "height": 1.98,
+   "colour": 1024,
+   "lift": 3.0,
+   "lit": [
+    {
+     "part": "face",
+     "box": [
+      [
+       -1.7,
+       0.0,
+       3.08
+      ],
+      [
+       1.7,
+       0.1,
+       4.97
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": {
+    "height": 1.98,
+    "lift": 3.0
+   },
+   "placeable": {
+    "label": "Council Hall, Facade Sign",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chcrest": {
+   "source": "built/council-hall--facade-crest-plaque",
+   "height": 1.35,
+   "colour": 1024,
+   "lift": 1.6,
+   "lit": [
+    {
+     "part": "emblem",
+     "box": [
+      [
+       -0.59,
+       0.0,
+       1.67
+      ],
+      [
+       0.59,
+       0.07,
+       2.85
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": {
+    "height": 1.35,
+    "lift": 1.6
+   },
+   "placeable": {
+    "label": "Council Hall, Crest Plaque",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chseal": {
+   "source": "built/council-hall--council-seal-plaque",
+   "height": 1.1825,
+   "colour": 1024,
+   "lift": 1.7,
+   "lit": [
+    {
+     "part": "emblem",
+     "box": [
+      [
+       -0.48,
+       0.01,
+       1.8
+      ],
+      [
+       0.48,
+       0.08,
+       2.78
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1825,
+    "lift": 1.7
+   },
+   "placeable": {
+    "label": "Council Hall, Round Seal",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chbancas": {
+   "source": "built/council-hall--cas-hanging-banner",
+   "height": 1.9979,
+   "colour": 1024,
+   "lift": 2.0,
+   "measuredAt": {
+    "height": 1.9979,
+    "lift": 2.0
+   },
+   "placeable": {
+    "label": "Council Hall, CAS Hanging Banner",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chstdcas": {
+   "source": "built/council-hall--cas-ceremonial-banner-stand",
+   "height": 2.205,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.205,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, CAS Banner Stand",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chbanuc": {
+   "source": "built/council-hall--ucas-hanging-banner",
+   "height": 1.9979,
+   "colour": 1024,
+   "lift": 2.0,
+   "measuredAt": {
+    "height": 1.9979,
+    "lift": 2.0
+   },
+   "placeable": {
+    "label": "Council Hall, UCAS Hanging Banner",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chstduc": {
+   "source": "built/council-hall--ucas-ceremonial-banner-stand",
+   "height": 2.205,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.205,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, UCAS Banner Stand",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chbanpcc": {
+   "source": "built/council-hall--pcc-hanging-banner",
+   "height": 1.9979,
+   "colour": 1024,
+   "lift": 2.0,
+   "measuredAt": {
+    "height": 1.9979,
+    "lift": 2.0
+   },
+   "placeable": {
+    "label": "Council Hall, PCC Hanging Banner",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chstdpcc": {
+   "source": "built/council-hall--pcc-ceremonial-banner-stand",
+   "height": 2.205,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.205,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, PCC Banner Stand",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chbansi": {
+   "source": "built/council-hall--sioux-nation-hanging-banner",
+   "height": 1.9979,
+   "colour": 1024,
+   "lift": 2.0,
+   "measuredAt": {
+    "height": 1.9979,
+    "lift": 2.0
+   },
+   "placeable": {
+    "label": "Council Hall, Sioux Nation Hanging Banner",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chstdsi": {
+   "source": "built/council-hall--sioux-nation-ceremonial-banner-stand",
+   "height": 2.205,
+   "colour": 1024,
+   "square": false,
+   "measuredAt": {
+    "height": 2.205,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, Sioux Nation Banner Stand",
+    "sound": 24,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chbrack": {
+   "source": "built/council-hall--wall-arm-banner-bracket",
+   "height": 0.53,
+   "colour": 1024,
+   "lift": 2.8,
+   "measuredAt": {
+    "height": 0.53,
+    "lift": 2.8
+   },
+   "placeable": {
+    "label": "Council Hall, Banner Bracket",
+    "sound": 27,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chlight": {
+   "source": "built/council-hall--vertical-facade-light",
+   "height": 2.4999,
+   "colour": 1024,
+   "lift": 0.8,
+   "lit": [
+    {
+     "part": "tube",
+     "box": [
+      [
+       -0.05,
+       0.0,
+       0.92
+      ],
+      [
+       0.05,
+       0.11,
+       1.58
+      ]
+     ],
+     "value": 0.6
+    },
+    {
+     "part": "tube",
+     "box": [
+      [
+       -0.05,
+       0.0,
+       1.72
+      ],
+      [
+       0.05,
+       0.11,
+       3.18
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 2.4999,
+    "lift": 0.8
+   },
+   "placeable": {
+    "label": "Council Hall, Facade Light",
+    "sound": 27,
+    "category": 209,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.35,
+      2.3
+     ]
+    }
+   }
+  },
+  "ek_bk_chplant": {
+   "source": "built/council-hall--illuminated-frontage-planter",
+   "height": 1.1482,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "strip",
+     "box": [
+      [
+       -1.02,
+       -0.42,
+       0.485
+      ],
+      [
+       1.02,
+       0.42,
+       0.53
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.35
+    }
+   ],
+   "measuredAt": 1.1482,
+   "placeable": {
+    "label": "Council Hall, Lit Planter",
+    "sound": 26,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_chflagcn": {
+   "source": "built/council-hall--council-flagpole",
+   "height": 6.5948,
+   "colour": 1024,
+   "square": false,
+   "walkUnder": true,
+   "measuredAt": {
+    "height": 6.5948,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, Council Flagpole",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chflagus": {
+   "source": "built/council-hall--us-flagpole",
+   "height": 6.5948,
+   "colour": 1024,
+   "square": false,
+   "walkUnder": true,
+   "measuredAt": {
+    "height": 6.5948,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, US Flagpole",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chflagco": {
+   "source": "built/council-hall--colorado-flagpole",
+   "height": 6.5948,
+   "colour": 1024,
+   "square": false,
+   "walkUnder": true,
+   "measuredAt": {
+    "height": 6.5948,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, Colorado Flagpole",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chmarker": {
+   "source": "built/council-hall--diplomatic-drop-off-marker",
+   "height": 1.7199,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "face",
+     "box": [
+      [
+       -0.33,
+       -0.27,
+       0.3
+      ],
+      [
+       0.33,
+       0.27,
+       1.66
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.45
+    }
+   ],
+   "measuredAt": 1.7199,
+   "placeable": {
+    "label": "Council Hall, Drop-Off Marker",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chfence": {
+   "source": "built/council-hall--retractable-barricade",
+   "height": 1.1501,
+   "colour": 1024,
+   "measuredAt": 1.1501,
+   "placeable": {
+    "label": "Council Hall, Folding Barricade",
+    "sound": 28,
+    "category": 211,
+    "light": null
+   }
+  },
+  "ek_bk_chlamp": {
+   "source": "built/council-hall--civic-lamp-post",
+   "height": 4.6,
+   "colour": 1024,
+   "square": false,
+   "walkUnder": true,
+   "lit": [
+    {
+     "part": "head",
+     "box": [
+      [
+       -0.67,
+       -0.77,
+       4.02
+      ],
+      [
+       0.67,
+       0.77,
+       4.62
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 4.6,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, Civic Lamp Post",
+    "sound": 28,
+    "category": 209,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.0,
+      3.95
+     ]
+    }
+   }
+  },
+  "ek_bk_chfloor": {
+   "source": "built/council-hall--pavement-seal",
+   "height": 0.035,
+   "colour": 1024,
+   "underfoot": true,
+   "measuredAt": 0.035,
+   "placeable": {
+    "label": "Council Hall, Pavement Seal",
+    "sound": 26,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_chdirect": {
+   "source": "built/council-hall--sector-directional-sign",
+   "height": 1.4501,
+   "colour": 1024,
+   "lift": 1.2,
+   "lit": [
+    {
+     "part": "lines",
+     "box": [
+      [
+       -0.625,
+       0.0,
+       1.25
+      ],
+      [
+       0.625,
+       0.065,
+       2.6
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 1.4501,
+    "lift": 1.2
+   },
+   "placeable": {
+    "label": "Council Hall, Direction Sign",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chhang": {
+   "source": "built/council-hall--overhead-hanging-sign",
+   "height": 0.79,
+   "colour": 1024,
+   "lift": 2.21,
+   "lit": [
+    {
+     "part": "lines",
+     "box": [
+      [
+       -0.71,
+       -0.065,
+       2.235
+      ],
+      [
+       0.71,
+       0.065,
+       2.745
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": {
+    "height": 0.79,
+    "lift": 2.21
+   },
+   "placeable": {
+    "label": "Council Hall, Overhead Sign",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chlist": {
+   "source": "built/council-hall--lobby-directory-sign",
+   "height": 1.9501,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "lines",
+     "box": [
+      [
+       -0.37,
+       0.0,
+       0.1
+      ],
+      [
+       0.37,
+       0.24,
+       1.9
+      ]
+     ],
+     "value": 0.5
+    }
+   ],
+   "measuredAt": 1.9501,
+   "placeable": {
+    "label": "Council Hall, Lobby Directory",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chmap": {
+   "source": "built/council-hall--wayfinding-map-board",
+   "height": 1.8499,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "map",
+     "box": [
+      [
+       -1.01,
+       0.0,
+       0.43
+      ],
+      [
+       1.01,
+       0.295,
+       1.76
+      ]
+     ],
+     "value": 0.3
+    }
+   ],
+   "measuredAt": 1.8499,
+   "placeable": {
+    "label": "Council Hall, Site Map Board",
+    "sound": 28,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chcall": {
+   "source": "built/council-hall--emergency-call-box",
+   "height": 1.75,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "head",
+     "box": [
+      [
+       -0.23,
+       -0.23,
+       1.45
+      ],
+      [
+       0.23,
+       0.23,
+       1.72
+      ]
+     ],
+     "value": 0.45
+    },
+    {
+     "part": "panel",
+     "box": [
+      [
+       -0.155,
+       0.004,
+       0.775
+      ],
+      [
+       0.155,
+       0.224,
+       1.365
+      ]
+     ],
+     "value": 0.45
+    }
+   ],
+   "measuredAt": 1.75,
+   "placeable": {
+    "label": "Council Hall, Emergency Call Box",
+    "sound": 27,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_bk_chrecept": {
+   "source": "built/council-hall--curved-reception-desk",
+   "height": 1.4051,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "line",
+     "box": [
+      [
+       -2.15,
+       -1.347,
+       0.93
+      ],
+      [
+       2.15,
+       0.993,
+       0.97
+      ]
+     ],
+     "value": 0.6,
+     "saturation": 0.4
+    },
+    {
+     "part": "emblem",
+     "box": [
+      [
+       -0.38,
+       -1.347,
+       0.13
+      ],
+      [
+       0.38,
+       0.993,
+       0.89
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.55
+    },
+    {
+     "part": "screens",
+     "box": [
+      [
+       -1.25,
+       -1.347,
+       1.085
+      ],
+      [
+       1.25,
+       0.993,
+       1.41
+      ]
+     ],
+     "value": 0.25
+    }
+   ],
+   "measuredAt": {
+    "height": 1.4051,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, Reception Desk",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_chcmbr": {
+   "source": "built/council-hall--council-chamber-desk-segment",
+   "height": 1.1894,
+   "colour": 1024,
+   "square": false,
+   "lit": [
+    {
+     "part": "line",
+     "box": [
+      [
+       -2.35,
+       -0.001,
+       0.85
+      ],
+      [
+       2.35,
+       1.269,
+       0.89
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.55
+    },
+    {
+     "part": "emblem",
+     "box": [
+      [
+       -0.37,
+       -0.001,
+       0.11
+      ],
+      [
+       0.37,
+       1.269,
+       0.83
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.55
+    }
+   ],
+   "measuredAt": {
+    "height": 1.1894,
+    "square": false
+   },
+   "placeable": {
+    "label": "Council Hall, Chamber Desk",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_chpodium": {
+   "source": "built/council-hall--speaker-podium",
+   "height": 1.5968,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "emblem",
+     "box": [
+      [
+       -0.25,
+       -0.02,
+       0.35
+      ],
+      [
+       0.25,
+       0.37,
+       0.85
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.55
+    },
+    {
+     "part": "line",
+     "box": [
+      [
+       -0.35,
+       -0.02,
+       0.985
+      ],
+      [
+       0.35,
+       0.37,
+       1.02
+      ]
+     ],
+     "value": 0.5,
+     "saturation": 0.55
+    }
+   ],
+   "measuredAt": 1.5968,
+   "placeable": {
+    "label": "Council Hall, Speaker Podium",
+    "sound": 18,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_chscreen": {
+   "source": "built/council-hall--wall-display-monitor",
+   "height": 1.12,
+   "colour": 1024,
+   "lift": 1.3,
+   "lit": [
+    {
+     "part": "screen",
+     "box": [
+      [
+       -0.91,
+       0.0,
+       1.36
+      ],
+      [
+       0.91,
+       0.075,
+       2.38
+      ]
+     ],
+     "value": 0.2
+    }
+   ],
+   "measuredAt": {
+    "height": 1.12,
+    "lift": 1.3
+   },
+   "placeable": {
+    "label": "Council Hall, Wall Screen",
+    "sound": 27,
+    "category": 208,
+    "light": null
+   }
+  },
+  "ek_bk_chtable": {
+   "source": "built/council-hall--side-table-and-lamp",
+   "height": 1.2001,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "shade",
+     "box": [
+      [
+       -0.17,
+       -0.33,
+       0.88
+      ],
+      [
+       0.17,
+       0.33,
+       1.22
+      ]
+     ],
+     "value": 0.6
+    }
+   ],
+   "measuredAt": 1.2001,
+   "placeable": {
+    "label": "Council Hall, Side Table with Lamp",
+    "sound": 17,
+    "category": 218,
+    "light": {
+     "colour": 6,
+     "at": [
+      0.0,
+      0.0,
+      1.05
+     ]
+    }
+   }
+  },
+  "ek_bk_chshelf": {
+   "source": "built/council-hall--records-shelving",
+   "height": 1.6499,
+   "colour": 1024,
+   "measuredAt": 1.6499,
+   "placeable": {
+    "label": "Council Hall, Records Shelving",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_chboxes": {
+   "source": "built/council-hall--evidence-and-records-boxes",
+   "height": 0.8001,
+   "colour": 1024,
+   "measuredAt": 0.8001,
+   "placeable": {
+    "label": "Council Hall, Records Boxes",
+    "sound": 17,
+    "category": 218,
+    "light": null
+   }
+  },
+  "ek_bk_chcons": {
+   "source": "built/council-hall--translation-and-audio-console",
+   "height": 1.3901,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "monitor",
+     "box": [
+      [
+       0.07,
+       -0.495,
+       1.03
+      ],
+      [
+       0.69,
+       0.495,
+       1.39
+      ]
+     ],
+     "value": 0.3
+    },
+    {
+     "part": "desk",
+     "box": [
+      [
+       -0.92,
+       -0.495,
+       0.76
+      ],
+      [
+       0.92,
+       0.495,
+       0.955
+      ]
+     ],
+     "value": 0.3
+    }
+   ],
+   "measuredAt": 1.3901,
+   "placeable": {
+    "label": "Council Hall, Translation Console",
+    "sound": 28,
+    "category": 218,
+    "light": null
+   }
   }
  }
 }
