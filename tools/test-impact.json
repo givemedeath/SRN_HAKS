@@ -2469,7 +2469,8 @@
       "tools/Invoke-NwnMdlComp.ps1",
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py",
-      "tools/itemkit/firearm_lean.py"
+      "tools/itemkit/firearm_lean.py",
+      "tools/itemkit/pump_clips.py"
     ],
     "tools/itemkit/firearm_grip.py": [
       "tools/headkit/common.py",
@@ -2569,6 +2570,7 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/client.py",
       "tools/itemkit/fixture.py",
+      "tools/itemkit/procgun.py",
       "tools/itemkit/publish.py"
     ],
     "tools/itemkit/native.py": [
@@ -2645,6 +2647,11 @@
       "tools/phenomorpher/validation.json",
       "tools/replace_archive.py",
       "tools/shared_tools.py"
+    ],
+    "tools/itemkit/pump_clips.py": [
+      "tools/itemkit/combat_clip_pilot.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/recovery.py": [
       "tools/headkit/common.py",
@@ -2795,6 +2802,7 @@
       "tools/itemkit/chain_motion.py"
     ],
     "tools/itemkit/test_combat_clip_pilot.py": [
+      "docs/items/approved-weapons-v1.json",
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py"
     ],
@@ -2836,7 +2844,10 @@
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py",
       "tools/itemkit/firearm_fx_pilot.py",
-      "tools/itemkit/test_firearm_lean.py"
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/pump_clips.py",
+      "tools/itemkit/test_firearm_lean.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/test_firearm_lean.py": [
       "tools/itemkit/firearm_lean.py"
@@ -2905,6 +2916,19 @@
       "tools/itemkit/jointed.py",
       "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
+    "tools/itemkit/test_long_guns.py": [
+      "docs/items/approved-weapons-v1.json",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/combat_clip_pilot.py",
+      "tools/itemkit/firearm_fx_pilot.py",
+      "tools/itemkit/moving_gun_fixture.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/procgun_traced.py",
+      "tools/itemkit/publish.py",
+      "tools/itemkit/pump_clips.py",
+      "tools/itemkit/test_procgun.py",
+      "tools/itemkit/traced_pistols.py"
+    ],
     "tools/itemkit/test_material_palette.py": [
       "tools/itemkit/textures.py"
     ],
@@ -2955,6 +2979,13 @@
       "tools/itemkit/__init__.py",
       "tools/itemkit/publish.py",
       "tools/itemkit/test_publish.py"
+    ],
+    "tools/itemkit/test_pump_clips.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/combat_clip_pilot.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/pump_clips.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/test_recovery.py": [
       "tools/headkit/common.py",
@@ -3109,8 +3140,12 @@
       "tools/headkit/common.py",
       "tools/headkit/textures.py"
     ],
+    "tools/itemkit/traced_catalog.py": [],
+    "tools/itemkit/traced_long.py": [],
     "tools/itemkit/traced_pistols.py": [
-      "tools/itemkit/procgun.py"
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/traced_catalog.py",
+      "tools/itemkit/traced_long.py"
     ],
     "tools/itemkit/transfer.py": [
       "tools/headkit/common.py",
@@ -7575,8 +7610,12 @@
       "srn_2da",
       "srn_weapon"
     ],
-    "tools/itemkit/test_combat_clip_pilot.py": [
+    "tools/itemkit/pump_clips.py": [
       "srn_body"
+    ],
+    "tools/itemkit/test_combat_clip_pilot.py": [
+      "srn_body",
+      "srn_weapon"
     ],
     "tools/itemkit/test_firearm_clip_coverage.py": [
       "srn_body",
@@ -7590,6 +7629,10 @@
       "srn_body",
       "srn_weapon"
     ],
+    "tools/itemkit/test_long_guns.py": [
+      "srn_body",
+      "srn_weapon"
+    ],
     "tools/itemkit/test_native_stack.py": [
       "srn_body"
     ],
@@ -7598,7 +7641,11 @@
       "srn_weapon"
     ],
     "tools/itemkit/test_publish_firearms.py": [
+      "srn_2da",
       "srn_weapon"
+    ],
+    "tools/itemkit/test_pump_clips.py": [
+      "srn_body"
     ],
     "tools/itemkit/test_stock_slots.py": [
       "srn_weapon"
@@ -8202,6 +8249,7 @@
     "tools/itemkit/test_greatsword.py",
     "tools/itemkit/test_itemkit.py",
     "tools/itemkit/test_jointed.py",
+    "tools/itemkit/test_long_guns.py",
     "tools/itemkit/test_material_palette.py",
     "tools/itemkit/test_metal_treatment.py",
     "tools/itemkit/test_miss_patch.py",
@@ -8212,6 +8260,7 @@
     "tools/itemkit/test_profile_mesh.py",
     "tools/itemkit/test_publish.py",
     "tools/itemkit/test_publish_firearms.py",
+    "tools/itemkit/test_pump_clips.py",
     "tools/itemkit/test_recovery.py",
     "tools/itemkit/test_reduction.py",
     "tools/itemkit/test_reference_conditioning.py",

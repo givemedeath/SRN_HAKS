@@ -32,7 +32,7 @@ GRIP = [  # row, back edge, front edge, half thickness (mm): the picture's outli
 
 
 class Traced:
-    def __init__(self, d): self.d, self.k, (self.across, self.down) = d, d['scale'], d['origin']
+    def __init__(self, d): self.d, self.k, (self.across, self.down) = d, d['scale'], d['origin']; self.sheet = d.get('sheet', 1900)      # the texture's width in the picture's pixels
     def at(self, x, row): return ((x - self.across) * self.k, (self.down - row) * self.k)
     def plate(self, name, points, half, part, material='skin', low=None):
         return pb.extruded(name, [self.at(*p) for p in points], -half if low is None else low, half, 'x', part, material)
@@ -126,7 +126,8 @@ def recreated(t):
         (a, z), (b, bottom) = t.at(x[0], top), t.at(x[1], low); z -= wall + lower; inward = slide * .42; drop = .0095
         return pb.extruded(name, [(-half, bottom), (half, bottom), (half, z - drop), (half - inward, z), (inward - half, z), (-half, z - drop)], a, b, 'y', part, material)
     for one in loop_plate(t, 'slide', plates['slide'], slide, 'slide'):
-        t.sloped(one, slide, slide * .42, (top - 2, top + slope)); pb.cut(one, hollowed(hollow, 'c', (back, end), '', 'inside'))
+        t.sloped(one, slide, slide * .42, (top - 2, top + slope)); low_end = d.get('dip'); break_at = low_end[0] if low_end else end; pb.cut(one, hollowed(hollow, 'c', (back, break_at), '', 'inside'))
+        if low_end: pb.cut(one, hollowed(hollow, 'c', (break_at - 1, end), '', 'inside', (low_end[1] - top) * k))
         if end < 1900: pb.cut(one, t.tube('c', bore, radius * k + .0007, (end - 60, 1950), '', 'inside'))
         if 'port' in d: pb.cut(one, t.plate('c', d['port'], .05, '', 'inside'))
         made.append(pb.bevel(one, .0009))
@@ -191,16 +192,57 @@ def revolver(t):
     return made
 
 
+RIGHT = ('slide bolt', 'slide rod', 'slide handle')
+
+
+def solids(key, part, one, inner, outer, raised):
+    """The solids (low, high, part) of an area. A bolt opens on the right only, where the case comes out (user, 2026-12-24:
+    "moving parts may be on the wrong side"): its left half stands with the frame and keeps that side shut, and a raised
+    handle is on the right alone. `both` moves an area on both sides, as a handle on the left or over the top does."""
+    right = key in RIGHT and part == 'slide' and not one.get('both')
+    if raised: return [(inner, outer, part), *(() if right else ((-outer, -inner, part),))]
+    return [(0., outer, part), (-outer, 0., 'frame')] if right else [(inner, outer, part)]
+
+
+def housed(t):
+    """A gun of traced_pistols whose housing stands still: plates over its areas, hollowed where something moves in them, and
+    round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
+    d, k, plates = t.d, t.k, t.d['plates']; body, thick = (v / 1000 for v in d['half']); made = []; y = lambda x: t.at(x, 0)[0]; z = lambda row: t.at(0, row)[1]
+    specs = {key: (part, half, one) for key, part, half, one in d['areas']} | {'body': ('frame', d['half'][0], {'slope': d.get('slope'), 'bevel': 1.4}), 'guard': ('frame', 1000 * d.get('guardHalf', .0085), {'bevel': 1.4}), 'trigger': ('trigger', 1000 * d.get('triggerHalf', .0052), {'bevel': 1.0})}
+    def cavity(x, rows, half, off=.4):
+        h, c, low, top = half / 1000, off / 1000, z(rows[1]), z(rows[0]); return pb.extruded('c', [(-h, low), (h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c)], y(x[0]), y(x[1]), 'y', '', 'inside')
+    for key, (part, half, one) in specs.items():
+        inner, outer = (half[1] / 1000, half[0] / 1000) if isinstance(half, list) else (-half / 1000, half / 1000); wide = outer
+        for points in plates.get(key, {'outer': []})['outer']:
+            for low, high, part in solids(key, part, one, inner, outer, isinstance(half, list)):
+                solid = t.plate(key, points, high, part, low=low); holes = [*plates[key]['holes'], *one.get('holes', [])]
+                for hole in holes: pb.cut(solid, t.plate('c', hole, .05, '', 'inside'))
+                if one.get('slope'): t.sloped(solid, wide, wide * one['slope'][2], (one['slope'][0] - 2, one['slope'][1]))
+                if one.get('under'): t.sloped(solid, wide, wide * one['under'][2], (one['under'][0] + 2, one['under'][1]), -1)
+                for spec in d.get('hollows', {}).get(key, []): pb.cut(solid, cavity(*spec))
+                made.append(pb.bevel(solid, one.get('bevel', 1.0) / 1000))
+    for part, row, rings, bore, *more in d.get('tubes', []):
+        deep, material, sides = (*more, *(None, 'skin', 28)[len(more):]); grow = 1 / math.cos(math.pi / sides) if sides < 12 else 1.
+        solid = lathe('tube', z(row), [(y(x), r * k * grow) for x, r in rings], part, material, sides, start=180 / sides if sides < 12 else 0.)
+        if bore: pb.cut(solid, t.tube('c', row, bore / 1000, (deep or 1700, 1960), '', 'inside', sides=20))
+        made.append(pb.bevel(solid, .0007))
+    base = lambda on: (max(specs[on][1]) if isinstance(specs[on][1], list) else specs[on][1]) / 1000 if on in specs else thick - .0004
+    for x, row, r, height, on in d['knobs']: made += t.knob('knob', (x, row), r, base(on), height, specs.get(on, ('frame',))[0])
+    for x, rows, height, on in d['buttons']: made += t.button('button', x, rows, base(on), height, specs.get(on, ('frame',))[0])
+    made.append(grip(t, grip_rows(d, body, thick, 40)))
+    return made
+
+
 def ribs(d):
     """The chrome of a revolver: a round rib (columns, row, radius, metres to the right) under each land, which the turning cylinder's flutes uncover."""
     k = d['scale']; face, _, deep = flute(d); size = min(.0052, .92 * d['flutes'][1] * k); out = face - deep + .0027 - size; begin = d['flutes'][0] + 1.2 * d['flutes'][1]
     return [((begin, d['cylinder'][1] - .0075 / k), d['cylinder'][2] - out * math.sin(math.radians(a)) / k, size, out * math.cos(math.radians(a))) for a in range(30, 390, 60)]
 
 
-def grip_rows(d, body, thick):
+def grip_rows(d, body, thick, least=90):
     """The grip starts a little under the frame's plate, inside it, and reaches its own thickness and
-    roundness 150 rows further down."""
-    rows = [(row, back, front) for row, back, front in d['grip'] if front - back > 90]; first = rows[0]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
+    roundness 150 rows further down. `least` is how wide (px) the last row of a slanted butt may be."""
+    wide = min(90, .8 * max(row[2] - row[1] for row in d['grip'])); first = next(row for row in d['grip'] if row[2] - row[1] > wide); rows = [(row, back, front) for row, back, front in d['grip'] if row >= first[0] and front - back > least]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
     return [(row, back, front, 1000 * (start + (thick - start) * far(row)), .30 + (2 / 3 - .30) * far(row)) for row, back, front in rows]
 
 
@@ -222,7 +264,7 @@ def pose(t, back=0., pull=0.):
     else: hammer = Matrix()
     if 'cylinder' in t.d:
         c = Matrix.Translation((0, 0, t.at(0, t.d['cylinder'][2])[1])); return {'hammer': hammer, 'frame': Matrix(), 'trigger': turn, 'cylinder': c @ Matrix.Rotation(math.radians(-30. * back), 4, 'Y') @ c.inverted()}
-    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn}
+    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0))}
 
 
 def corners(t, one):
@@ -232,9 +274,9 @@ def corners(t, one):
     if one.name == 'cylinder':      # every sixth reads the picture as the one that faces the side does
         z = t.at(0, t.d['cylinder'][2])[1]; row, a, b, *half = t.d['face']; ca, cb = t.d['cylinder'][:2]; q, m = p.copy(), n.copy(); middle = p.mean(1); six = np.round(np.degrees(np.arctan2(middle[:, 2] - z, middle[:, 0])) / 60) * 60
         c, s = (f(np.radians(-six))[:, None] for f in (np.cos, np.sin)); rows = c * (p[..., 2] - z) + s * p[..., 0]; rows = -half[0] * np.abs(rows) if half else rows; y0, y1 = t.at(ca, 0)[0], t.at(cb, 0)[0]
-        u = np.stack([(a + (b - a) * np.clip((p[..., 1] - y0) / (y1 - y0), .004, .996)) / 1900, 1 - (row - rows / t.k) / 1900], -1); flat = np.abs(n[..., 1]).min(1) > .8
+        u = np.stack([(a + (b - a) * np.clip((p[..., 1] - y0) / (y1 - y0), .004, .996)) / t.sheet, 1 - (row - rows / t.k) / t.sheet], -1); flat = np.abs(n[..., 1]).min(1) > .8
     else: flat = np.zeros(len(p), bool)
-    inward = p[..., 1:] - INSET * n[..., 1:] * (1 - np.abs(n[..., :1])); u = u if one.name == 'cylinder' else np.stack([(inward[..., 0] / t.k + t.across) / 1900, 1 - (t.down - inward[..., 1] / t.k) / 1900], -1)      # the picture fills the width from the top
+    inward = p[..., 1:] - INSET * n[..., 1:] * (1 - np.abs(n[..., :1])); u = u if one.name == 'cylinder' else np.stack([(inward[..., 0] / t.k + t.across) / t.sheet, 1 - (t.down - inward[..., 1] / t.k) / t.sheet], -1)      # the picture fills the width from the top
     for i, x in enumerate(tris):
         name = names[x.material_index]
         if flat[i] and name == 'skin': name = 'steel'      # a cylinder's ends
@@ -267,6 +309,7 @@ def shadow(t):
     """Three closed boxes: the slide with the frame, the leaning grip, the guard."""
     d = t.d
     if 'cylinder' in d: return revolver_shadow(t)
+    if 'strips' in d: return [[.0080, [t.at(a, 0)[0], t.at(b, 0)[0]], [t.at(0, low)[1], t.at(0, top)[1]], 0] for a, b, top, low in d['strips']]
     slide, _, body, thick = (v / 1000 for v in d['half']); upper = d['plates']['slide']['outer'][0]; xs = [p[0] for p in upper]; deep = max(p[1] for p in upper); rows = d['grip']; a, b = rows[len(rows) // 5], rows[-len(rows) // 5]
     y = lambda x: t.at(x, 0)[0]; z = lambda row: t.at(0, row)[1]; lean = ((a[1] + a[2]) - (b[1] + b[2])) / 2 / (b[0] - a[0]); middle = [(r[1] + r[2]) / 2 - d['hand'][0] - lean * (d['hand'][1] - r[0]) for r in (a, b)]; off = sum(middle) / 2; wide = (a[2] - a[1] + b[2] - b[1]) / 4
     guard = [p for loop in d['plates']['guard']['outer'] for p in loop]
@@ -283,9 +326,9 @@ def revolver_shadow(t):
 def main():
     argv = [a for a in sys.argv[sys.argv.index('--') + 1:] if a != 'quick']; quick = 'quick' in sys.argv; out = Path(argv[0]); bpy.ops.wm.read_factory_settings(use_empty=True);
     if (out / 'trace.json').is_file():
-        d = json.loads((out / 'trace.json').read_text(encoding='utf-8')); k = d['length'] / 1900; wheel = 'cylinder' in d; rows = [0, 0] if wheel else [d['top'] + (d['wall'] + .0012) / k, max(p[1] for p in d['plates']['slide']['outer'][0]) - 4]
-        d = {**d, 'scale': k, 'origin': d['hand'], 'stroke': d['stroke'] / k, 'triggerPivot': d['pivot'], 'triggerPull': 12., 'barrelBack': .003, 'hammerDown': d.get('hammerBack', 38.) if wheel else 50., 'caliber': min(.0056, .62 * d['barrel'][0] * k), 'rows': d.get('gap', [0])[1:] or [d.get('chamber', rows[0]), d.get('floorRow', rows[1])]}
-        t = Traced(d); made = revolver(t) if wheel else recreated(t)
+        d = json.loads((out / 'trace.json').read_text(encoding='utf-8')); k = d['length'] / 1900; wheel, still = 'cylinder' in d, 'areas' in d; rows = [0, 0] if wheel or still else [d['top'] + (d['wall'] + .0012) / k, max(p[1] for p in d['plates']['slide']['outer'][0]) - 4]
+        d = {**d, 'scale': k, 'origin': d['hand'], 'stroke': d['stroke'] / k, 'triggerPivot': d['pivot'], 'triggerPull': d.get('pull', 12.), 'barrelBack': d.get('barrelBack', .003), 'hammerDown': d.get('hammerBack', 38.) if wheel else 50., 'caliber': .0056 if still else min(.0056, .62 * d['barrel'][0] * k), 'rows': d.get('gap', [0])[1:] or [d.get('chamber', rows[0]), d.get('floorRow', rows[1])]}
+        t = Traced(d); made = revolver(t) if wheel else housed(t) if still else recreated(t)
     else: t = Traced(HAMMERLI); made = hammerli(t)
     for one in made:
         for polygon in one.data.polygons: polygon.use_smooth = True
@@ -299,16 +342,18 @@ def main():
             for loop, at in zip(tri.loops, place): layer.data[loop].uv = at
         mesh.materials.clear(); mesh.materials.append(skin)
         for polygon in mesh.polygons: polygon.material_index = 0
-    np.savez(out / 'parts.npz', **rows); y, z = t.at(1898, t.d['bore']); pivot = t.at(*t.d['triggerPivot']); lift = lambda *p: [round(v, 6) for v in t.at(*p)]
+    np.savez(out / 'parts.npz', **rows); y, z = t.at(t.d.get('muzzle', 1898), t.d['bore']); pivot = t.at(*t.d['triggerPivot']); lift = lambda *p: [round(v, 6) for v in t.at(*p)]
     if 'cylinder' in t.d: bars, tubes = [], ribs(t.d)
+    elif 'areas' in t.d: bars, tubes = [(*one[:2], *(v / 1000 for v in one[2:])) for one in t.d['chrome'] if len(one) > 3], [(*one[:2], one[2] * t.k) for one in t.d['chrome'] if len(one) == 3]
     elif t.d.get('name'): bars, tubes = chamber(t.d, t.k)
     else: bars, tubes = t.d['chrome'], []
     chrome = [[[lift(a, 0)[0], lift(b, 0)[0]], [lift(0, low)[1], lift(0, top)[1]], half, cut] for (a, b), (top, low), half, cut in bars] + [[[lift(a, 0)[0], lift(b, 0)[0]], [lift(0, row)[1]] * 2, round(r, 6), None, *(round(v, 6) for v in aside)] for (a, b), row, r, *aside in tubes]
     if t.d.get('name'):
-        design = {'barrelPivot': (0., z), 'casePort': 0. if 'cylinder' in t.d else t.at(min(x for x, _ in t.d['port']) - .2 * t.d['stroke'] if 'port' in t.d else t.d['gap'][0] - .4 * t.d['stroke'], 0)[0], 'boreRadius': t.d['caliber'], 'shadow': shadow(t)}
+        design = {'barrelPivot': (0., z), 'casePort': 0. if 'cylinder' in t.d else t.at(t.d.get('eject', 950), 0)[0] if 'areas' in t.d else t.at(min(x for x, _ in t.d['port']) - .2 * t.d['stroke'] if 'port' in t.d else t.d['gap'][0] - .4 * t.d['stroke'], 0)[0], 'boreRadius': t.d['caliber'], 'shadow': shadow(t)}
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
-        if 'fires' in t.d: design['fires'] = t.d['fires']
+        design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke', 'pumpClip') if key in t.d})
+        if 'breech' in t.d: design['breech'] = t.at(t.d['breech'], 0)[0]
         (out / 'design.json').write_text(json.dumps({'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'boreZ': z, 'muzzle': y, 'chrome': chrome, **design}, indent=1), encoding='utf-8')
     else: (out / 'design.json').write_text(json.dumps({
         'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'barrelPivot': (0., z), 'boreZ': z, 'muzzle': y, 'boreRadius': .0056,

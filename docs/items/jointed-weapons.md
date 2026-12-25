@@ -25,3 +25,6 @@ Monofilament Whip, Kusarigama and Weighted Chain (whip row, parts 031, 041 and 0
   and the client draws a dark wedge there.
 - **Whip row.** Base item 111 asks for exotic proficiency (feat 44); a creature without it silently does not equip it.
 - **Publishing** takes the run folders `jointed_wave8 package` writes. It grants no approval.
+- **New body clips.** `srn_weapon/wwhip_m_031.mdl` must hold every clip of `srn_body` by name, or its line shows fully out in
+  the one it lacks (`test_jointed` checks). Decompile it, copy a clip in which the line is reeled in under the new name, compile
+  with `neverblender_mdl.compile_folder`, and compare the rest number by number. Done 2026-12-24 for `fire_psg`/`ready_psg`.

@@ -1,0 +1,215 @@
+"""Rifles and other two-handed guns built in code: their base item, clips, spent case, hold, package and test fixture."""
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+
+from tools.itemkit import firearm_fx_pilot as fx
+from tools.itemkit import moving_gun_fixture as fixture
+from tools.itemkit import procgun
+from tools.itemkit import traced_pistols as T
+from tools.itemkit import test_procgun
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+class Names(unittest.TestCase):
+    def test_a_top_part_is_a_long_guns(self):
+        self.assertEqual([procgun.resref(p) for p in (53, 'm_023', 't_017')], ['wbwsl_b_053', 'wbwsl_m_023', 'wbwxh_t_017'])
+        self.assertEqual([procgun.base_item(p) for p in (53, 'm_023', 't_017')], [61, 61, 6])
+
+    def test_its_blueprint_is_a_crossbow_with_the_other_two_parts_hidden(self):
+        found = fixture.blueprint('one', 't_046'); self.assertEqual([found[k]['value'] for k in ('BaseItem', 'ModelPart1', 'ModelPart2', 'ModelPart3')], [6, 15, 15, 46])
+        found = fixture.blueprint('one', 53); self.assertEqual([found[k]['value'] for k in ('BaseItem', 'ModelPart1', 'ModelPart2', 'ModelPart3')], [61, 53, 11, 11])
+
+
+class Case(unittest.TestCase):
+    def test_a_rifle_case_is_a_closed_bottleneck(self):
+        radius, length = procgun.SHELLS['rifle']; p, n, u = procgun.case_mesh(radius, length, neck=procgun.NECK); self.assertAlmostEqual(np.ptp(p[..., 2]), length, 6); self.assertAlmostEqual(np.abs(p[..., 0]).max(), radius, 6)
+        out = np.linalg.norm(p[..., :2], axis=-1); mouth, wall = out[p[..., 2] > .48 * length].max(), out[np.abs(p[..., 2]) < .2 * length].max(); self.assertTrue(.6 < mouth / wall < .85, (mouth, wall)); self.assertTrue(np.isfinite(n).all() and 0 <= u.min() and u.max() <= 1)
+        edges = {}
+        for tri in p.round(7).tolist():
+            for a, b in zip(tri, tri[1:] + tri[:1]): edges[tuple(a), tuple(b)] = edges.get((tuple(a), tuple(b)), 0) + 1
+        self.assertTrue(all(edges.get((b, a)) == count for (a, b), count in edges.items()), 'closed')
+
+    def test_a_straight_case_is_what_it_was(self):
+        np.testing.assert_array_equal(procgun.case_mesh(.0062, .029)[0], procgun.case_mesh(.0062, .029, neck=None)[0]); self.assertEqual(procgun.SHELLS['shotgun'], procgun.HULL)
+
+    def test_every_case_has_a_name_and_a_size(self): self.assertEqual({'pistol', *procgun.SHELLS}, {*procgun.CASES}); self.assertTrue(all(len(name) <= 16 for name in procgun.CASES.values()))
+
+
+class Rifle(unittest.TestCase):
+    def setUp(self): test_procgun.Model.setUp(self)
+
+    def rifle(self, **design): return procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_rfl', 'case': 'rifle', **design}, 't_017', 'srn_rifle', self.old)
+
+    def test_a_rifle_has_the_rifles_clips_and_case(self):
+        text = self.rifle(); self.assertIn('newmodel wbwxh_t_017\n', text); names = set(re.findall(r'(?m)^newanim (\S+?)_[a-z]+ ', text))
+        self.assertLessEqual({'fire_rfl', 'fire_rfla', 'fire_rflb', 'fire_rflt', 'ready_rfl'}, names); self.assertNotIn('fire_pst', names)
+        self.assertIn(f'chunkName {procgun.CASES["rifle"]}\n', text); self.assertNotIn(procgun.CASE, text)
+        clip = re.search(r'(?ms)^newanim fire_rflt_hm .*?^doneanim', text)[0]; self.assertEqual([float(t) for t in re.findall(r'event (\S+) detonate', clip)], list(fx.KICK_TIMES['fire_rflt']))
+
+    def test_every_key_track_of_every_rifle_clip_runs_forward(self):
+        for name, clip in re.findall(r'(?ms)^newanim (\S+) (.*?)^doneanim', self.rifle()):
+            for count, rows in re.findall(r'(?ms)^\s*(?:position|orientation)key (\d+)\n(.*?)^\s*endlist', clip):
+                times = [float(row.split()[0]) for row in rows.splitlines()]; self.assertEqual(len(times), int(count)); self.assertTrue(all(b > a for a, b in zip(times, times[1:])), name)
+
+
+class RightSide(unittest.TestCase):
+    """The case flies to the right, so a bolt opens there alone (user, 2026-12-24)."""
+    def setUp(self):
+        fakes = {name: mock.MagicMock() for name in ('bpy', 'mathutils', 'procgun_blender')}
+        with mock.patch.dict(sys.modules, fakes), mock.patch.object(sys, 'path', [*sys.path]):
+            sys.modules.pop('tools.itemkit.procgun_traced', None); from tools.itemkit import procgun_traced; self.sides = procgun_traced.solids
+
+    def test_the_left_half_of_a_bolt_stands_with_the_frame(self): self.assertEqual(self.sides('slide bolt', 'slide', {}, -.02, .02, False), [(0., .02, 'slide'), (-.02, 0., 'frame')])
+
+    def test_a_raised_handle_is_on_the_right_alone(self):
+        self.assertEqual(self.sides('slide handle', 'slide', {}, .017, .024, True), [(.017, .024, 'slide')]); self.assertEqual(len(self.sides('lever', 'frame', {}, .017, .024, True)), 2)
+
+    def test_pumps_barrels_and_marked_handles_move_on_both(self):
+        for key, one in (('pump', {}), ('slide barrel', {}), ('slide piston', {}), ('slide handle', {'both': True})): self.assertEqual(self.sides(key, 'slide', one, -.02, .02, False), [(-.02, .02, 'slide')], key)
+
+
+class Pump(unittest.TestCase):
+    """A pump gun's fore-end goes with the left hand of the shotgun clip, and the bolt and the spent hull with the fore-end."""
+    def setUp(self):
+        test_procgun.Model.setUp(self)
+        with np.load(self.root / 'parts.npz') as held: data = dict(held)
+        data.update({f'pump_{k}': data[f'slide_{k}'] for k in 'pnu'}); np.savez(self.root / 'parts.npz', **data)
+        self.text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_sg', 'case': 'shotgun', 'pumpStroke': .10}, 't_018', 'srn_pump', self.old)
+
+    def clip(self, name): return re.search(rf'(?ms)^newanim {name} .*?^doneanim', self.text)[0]
+
+    def track(self, name, part):
+        node = re.search(rf'(?ms)^  node dummy {part}\n.*?^  endnode', self.clip(name))[0]; rows = re.search(r'(?ms)positionkey \d+\n(.*?)endlist', node)[1]
+        return np.array([[float(v) for v in row.split()] for row in rows.splitlines() if row.strip()])
+
+    def test_the_pump_goes_with_the_left_hand(self):
+        from tools.itemkit import combat_clip_pilot as pilot
+        body = (REPO / 'srn_body/a_ba_custom.mdl').read_text(encoding='cp1252')
+        for model, slot in (('pmh0', 'hm'), ('pfh0', 'hf')):
+            rig = pilot.load_model(REPO / f'srn_body/{model}.mdl'); clip = pilot.read_clip(body, f'fire_sg_{slot}'); nodes = pilot.sampled_nodes(clip, {n: r['parent'] for n, r in rig['nodes'].items()}); hand = []
+            for t in np.linspace(0, 1, 41): pose = pilot.sample(rig['nodes'], nodes, t); hand.append((np.linalg.inv(pose['rhand']) @ pose['lhand'])[2, 3])
+            hand = np.array(hand); hand = (hand - hand.min()) / np.ptp(hand); times, back = np.array(procgun.PUMP).T; self.assertLess(np.abs(np.interp(np.linspace(0, 1, 41), times, back) - hand).max(), .11, slot)      # the recoil alone moves it by .10, 12 mm
+
+    def test_it_is_forward_at_the_shot_and_back_when_the_hull_flies(self):
+        keys = self.track('fire_sg_hm', 'pump'); rest = self.track('ready_sg_hm', 'pump')[0, 1:]; gone = np.linalg.norm(keys[:, 1:] - rest, axis=1); at = lambda t: float(np.interp(t, keys[:, 0], gone))
+        self.assertAlmostEqual(gone.max(), .10, 5); self.assertLess(at(.5), 1e-5); self.assertGreater(at(.937), .099); shots = [float(t) for t in re.findall(r'event (\S+) detonate', self.clip('fire_sg_hm'))]
+        self.assertEqual(len(shots), 2); self.assertEqual(shots[0], .5); self.assertGreater(at(shots[1]), .05); bolt = self.track('fire_sg_hm', 'slide'); np.testing.assert_allclose(bolt[:, 0], keys[:, 0]); self.assertTrue(np.ptp(self.track('ready_sg_hm', 'pump')[:, 1:], axis=0).max() < 1e-6)
+
+    def test_the_flash_burns_at_the_shot_only_and_the_hull_flies_at_the_rack_only(self):
+        clip = self.clip('fire_sg_hm'); shot, rack = (float(t) for t in re.findall(r'event (\S+) detonate', clip)); found = {}
+        for name, node in re.findall(r'(?ms)^  node emitter (\S+)\n(.*?)^  endnode', clip):
+            rows = re.search(r'(?ms)birthratekey \d+\n(.*?)endlist', node)[1]; t, v = np.array([[float(q) for q in row.split()] for row in rows.splitlines() if row.strip()]).T; found[name] = np.interp(shot, t, v) > 0, np.interp(rack, t, v) > 0
+        self.assertEqual(found.pop('srn_casing'), (False, True)); self.assertTrue(found); self.assertEqual({*found.values()}, {(True, False)})
+
+
+class SmallPump(unittest.TestCase):
+    """The Roomsweeper: a pump gun on a pistol part. Its pump goes with the left hand of its own clip, and kicks in the pistol's as before."""
+    clip, track = Pump.clip, Pump.track
+
+    def setUp(self):
+        test_procgun.Model.setUp(self); d = {**procgun.DESIGN, 'case': 'shotgun'}
+        self.text = procgun.model(self.root, {**d, 'pumpClip': 'fire_psg'}, 33, 'srn_small', self.old); self.plain = procgun.model(self.root, d, 33, 'srn_small', self.old)
+
+    def test_the_pump_is_pulled_in_its_own_clip(self):
+        from tools.itemkit import pump_clips
+        for slot, _ in pump_clips.slots():
+            keys = self.track(f'fire_psg_{slot}', 'slide'); gone = np.linalg.norm(keys[:, 1:] - keys[keys[:, 0] == .45][0, 1:], axis=1); times, back = np.array(procgun.PUMP).T
+            np.testing.assert_allclose(np.interp(times, keys[:, 0], gone), back * procgun.DESIGN['stroke'], atol=2e-5)
+        shots = [float(t) for t in re.findall(r'event (\S+) detonate', self.clip('fire_psg_hm'))]; self.assertEqual(shots, [.5, procgun.RACK])
+
+    def test_the_pistols_clips_stay_as_they_are(self):
+        own = lambda text: {m[1]: m[0] for m in re.finditer(r'(?ms)^newanim (\S+) .*?^doneanim', text) if not m[1].startswith('fire_psg')}; self.assertEqual(own(self.text), own(self.plain)); self.assertIn('fire_pst_hm', own(self.text))
+
+    def test_a_gun_without_a_pump_is_what_it_was(self):
+        with np.load(self.root / 'parts.npz') as held: data = {k: held[k] for k in held if not k.startswith('pump_')}
+        np.savez(self.root / 'parts.npz', **data); text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_sg', 'case': 'shotgun'}, 't_018', 'srn_pump', self.old); self.assertNotIn('birthratekey', text); self.assertNotIn('dummy pump', text)
+
+
+class Loop(unittest.TestCase):
+    def test_full_auto_runs_on_over_the_loops_seam(self):
+        shots = fx.KICK_TIMES['fire_rfla']; self.assertEqual(shots[0], 0); slide, barrel, hammer, trigger = procgun.strokes(shots)
+        for keys in (slide, barrel, hammer, trigger): self.assertEqual((keys[0][0], keys[-1][0]), (0., 1.)); self.assertEqual(keys[0][1], keys[-1][1]); self.assertTrue(all(b[0] > a[0] for a, b in zip(keys, keys[1:])))
+        self.assertTrue(0 < slide[0][1] < 1, 'caught on its way back'); times, places = zip(*slide)
+        for t in shots: self.assertAlmostEqual(np.interp(t + .018, times, places), 1, msg=f'open just after the shot at {t}'); self.assertAlmostEqual(np.interp(t + .07, times, places), 0, msg=f'closed again after {t}')
+
+
+class Package(unittest.TestCase):
+    def test_the_publisher_reads_a_rifles_package(self):
+        from tools.itemkit import publish
+        with tempfile.TemporaryDirectory() as folder:
+            held, run = Path(folder) / 'r', Path(folder) / 'run'; held.mkdir(); case = procgun.CASES['rifle']
+            for name, body in (('wbwxh_t_017.mdl', bytes(4) + b'sr32dc7d7e_017 ' + case.encode()), ('iwbwxh_t_017.tga', b'i'), ('sr32dc7d7e_017.tga', b't'), (f'{case}.mdl', bytes(4)), (f'{case}.tga', b's')): (held / name).write_bytes(body)
+            made = procgun.package(held, run, 't_017', 'sr4-ak-97-32dc7d7ec4', 'AK-97'); self.assertEqual((made['baseItem'], made['allocation']['itemClass'], made['allocation']['slot']), (6, 'wbwxh', 't'))
+            (run / 'fixture/userdir/modules').mkdir(parents=True); (run / 'fixture/userdir/modules/one.mod').write_bytes(b''); found = publish.survey('sr4-ak-97-32dc7d7ec4', run)
+            self.assertEqual((found.blueprint, found.base_item, found.appearance), ('sr32dc7d7e_7', 6, 17)); self.assertTrue(all(name.startswith(('wbwxh_b_', 'wbwxh_m_')) for name in found.shared))
+
+    def test_its_inventory_picture_is_twice_the_size(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            Image.new('RGBA', (300, 90), (90, 90, 90, 255)).save(Path(folder) / 'a.png'); self.assertEqual([procgun.icon(Path(folder) / 'a.png', folder, part).size for part in (53, 't_017')], [(32, 64), (64, 128)])
+
+
+class Published(unittest.TestCase):
+    def test_every_long_gun_takes_a_published_ones_place(self):
+        items = {i['id']: i for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}
+        for gun, d in T.LONG.items():
+            found = procgun.names(d['item'], d['part']); self.assertIn(found['blueprint'], items[d['item']]['blueprints'], gun)
+            self.assertIn(found['texture'].encode(), (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').read_bytes().lower(), gun)
+
+    def test_the_picture_is_cut_in_whole_areas(self):
+        for gun, d in T.LONG.items():
+            keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d['hollows']}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = d['stroke'] / k
+            moving = [[x for x, _ in points] for part, points in (*((a[1], a[3]) for a in d['areas']), *((t[0], t[2]) for t in d['tubes'])) if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
+            for (a, b), *_ in d['chrome']: self.assertTrue(any(min(xs) - 5 <= a and b <= max(xs) + 5 and max(xs) - travel < b for xs in moving), f'{gun}: the chrome at {a} to {b} shows at rest or never')
+
+    def test_no_hollow_comes_out_of_a_sloped_edge(self):
+        """The bolt's channel in the R990 once cut through its receiver's rounded top: a black hole behind the bolt."""
+        for gun, d in T.LONG.items():
+            areas = {key: (half, (more or [{}])[0]) for key, _, half, _, *more in d['areas']}
+            for key, cuts in d['hollows'].items():
+                half, more = (d['half'][0], d) if key == 'body' else areas[key]
+                for _, rows, hollow, *_ in cuts:
+                    for name, row in zip(('slope', 'under'), rows):
+                        if name in more: end, full, share = more[name]; wall = half * (share + (1 - share) * float(np.clip((row - end) / (full - end), 0, 1))); self.assertGreater(wall, hollow + .4, f'{gun}: {key} at row {row}')
+
+    def test_a_bored_tube_is_open_at_its_end(self):
+        for gun, d in T.LONG.items():
+            for _, row, rings, bore, *more in d['tubes']:
+                if bore: self.assertLess(more[0] if more else 1700, rings[-1][0] - 20, f'{gun}: the bore at row {row} would begin past the tube'); self.assertLess(bore, 1000 * d['length'] / 1900 * rings[-1][1], gun)
+
+
+class Hold(unittest.TestCase):
+    def test_every_long_gun_is_level_and_lies_in_the_support_hand(self):
+        self.assertTrue(T.LONG); self.assertFalse({*T.LONG} & {*T.PISTOLS}); parts = [d['part'] for d in T.LONG.values()]; self.assertEqual(len(parts), len(set(parts)))
+        for gun, d in T.LONG.items():
+            self.assertAlmostEqual(np.degrees(procgun.RAKE) - d['pitch'], T.LEVEL, delta=1., msg=f'{gun}: the clips hold the gun level at this rake'); self.assertTrue(d['part'].startswith('t_'), gun)
+            self.assertIn(d['clips'], ('fire_rfl', 'fire_sg', 'fire_smg'), gun); self.assertTrue(.4 < d['length'] < 1.5, gun)
+
+    def test_the_support_palm_is_measured_from_the_pictures_underside(self):
+        gun = {'length': .95, 'hand': (500, 400), 'pitch': 3.}; area = np.zeros((700, 1900), bool); column, row = T.palm(gun)      # .5 mm a pixel
+        self.assertTrue(850 < column < 1100 and 250 < row < 400, (column, row)); area[100:round(row), :] = True; self.assertAlmostEqual(T.hold(gun, area), 0, delta=.0006)
+        area[100:round(row) + 20, :] = True; self.assertAlmostEqual(T.hold(gun, area), .010, delta=.0006, msg='the palm lies in the fore-end')
+
+
+    def test_a_pumps_fore_end_lies_under_the_palm_and_has_room_behind_it(self):
+        pumps = {gun: d for gun, d in T.LONG.items() if 'pumpStroke' in d}; self.assertTrue(pumps); self.assertEqual({d['clips'] for d in pumps.values()}, {'fire_sg'})
+        for gun, d in pumps.items():
+            k = d['length'] / 1900; self.assertEqual(d['pumpStroke'], T.PUMP_HOLD[1], gun); areas = {key: (part, [x for x, _ in points]) for key, part, _, points, *_ in d['areas']}; self.assertEqual({key for key, (part, _) in areas.items() if part == 'pump'}, {'pump', 'pump bar'}, gun)
+            left, right = min(areas['pump'][1]), max(areas['pump'][1]); column, _ = T.palm(d); self.assertTrue(left + .02 / k < column < right - .02 / k, f'{gun}: the palm at column {column:.0f} is not on the fore-end, {left} to {right}')
+            receiver = min(x for _, row, rings, *_ in d['tubes'] for x, _ in rings if x > 950) + 6; self.assertGreater(left - d['pumpStroke'] / k, receiver - 6, f'{gun}: the fore-end would go into the receiver'); self.assertLess(min(areas['pump bar'][1]), receiver + 6, f'{gun}: the bar ends in the open')
+
+
+class Fixture(unittest.TestCase):
+    def test_the_shooter_has_bolts_and_plays_the_clip_on_the_crossbows_shot(self):
+        self.assertIn('nw_wambo001', fixture.ENTER); self.assertIn('INVENTORY_SLOT_BOLTS', fixture.ENTER); self.assertIn('Map(a,"xbowshot",clip)', fixture.ENTER); self.assertIn('Map(a,"xbowrdy",', fixture.ENTER)
+
+
+if __name__ == '__main__': unittest.main()

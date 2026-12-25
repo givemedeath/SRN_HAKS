@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-24",
-  "weaponDesigns": 101,
-  "blueprints": 103,
-  "weaponResources": 947,
-  "publicationPins": 718,
-  "modelsDecoded": 234,
-  "imagesChecked": 337,
+  "updated": "2026-12-25",
+  "weaponDesigns": 117,
+  "blueprints": 119,
+  "weaponResources": 974,
+  "publicationPins": 785,
+  "modelsDecoded": 252,
+  "imagesChecked": 371,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 947,
-      "sha256": "abb570973360d0bf1e12fde20a0673adfdc46bd999d9f323800a5d467a0a46cd",
+      "resources": 974,
+      "sha256": "dd137de84be3da918c503ddde918af5b7e7b0f5f9dfb1da00001696c7477d483",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "a4e4d89c70c1da689f519cfaa6310c3c27fda8bb76c2b1d7ecaf6853568c6a77",
+      "sha256": "6d1bb4b611e250f8499ed0ad003c17d04c963103ce42790bcbf5982c40631eed",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 238,
-      "sha256": "7d5de36679e4d06064e1be63671bb1cd769c79221e760f5433f9a03f5af30629",
+      "resources": 270,
+      "sha256": "72f04102d05d4133722953bdcd793a66de4da4a54b9ddd1c232d7eff8aa44e14",
       "exactPayload": true
     }
   ],
@@ -825,6 +825,167 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "ingram-smartgun-x",
+        "sr4-hk-mp-5-tx-ade01f2396",
+        "sr4-ceska-black-scorpion-9249190447",
+        "sr4-remington-roomsweeper-36dd607045",
+        "sr4-yamaha-pulsar-4ec98e3ab9",
+        "sr4-defiance-ex-shocker-8ba6673d51",
+        "sr4-raecor-sting-b11b14524b",
+        "sr4-walther-palm-pistol-f4b100c8c1",
+        "sr4-yamaha-sakura-fubuki-712dfc7818"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-ak-97-32dc7d7ec4",
+        "sr4-remington-990-be1ef22635",
+        "sr4-defiance-t-250-65882fcd83",
+        "sr4-ak-98-84e46602ea",
+        "sr4-ares-alpha-2dc3adcd7a",
+        "sr4-ranger-arms-sm-4-ed0a553276",
+        "sr4-fn-har-7eed1f3941",
+        "sr4-hk-227x-c4eb1bc311",
+        "sr4-ares-mp-lmg-bf31390eeb",
+        "sr4-armtech-mgl-12-157fd9e2f8",
+        "sr4-enfield-as-7-8ce70b3acc",
+        "sr4-ingram-white-knight-f18f52b31f",
+        "sr4-panther-xxl-ef531fa20a",
+        "sr4-ruger-100-4ac57a4593",
+        "sr4-uzi-iv-bba70b9875",
+        "sr4-aztechnology-striker-8b2058e3f9",
+        "colt-l36-pistol",
+        "sr4-sa-retiarius-net-gun-normal-c819d9bd25",
+        "sr4-ares-s-iii-super-squirt-47faa946f6",
+        "sr4-hk-mp-5-tx-ade01f2396",
+        "sr4-ceska-black-scorpion-9249190447",
+        "ingram-smartgun-x",
+        "sr4-remington-roomsweeper-36dd607045"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "colt-l36-pistol"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-cavalier-scout-adea4e22d6",
+        "sr4-beretta-200st-ffe5110de5",
+        "sr4-walther-secura-kompakt-92ab92f205",
+        "sr4-ceska-vz-120-92558c868d",
+        "sr4-walther-pb-120-1e19db0ac3",
+        "sr4-psk-3-collapsible-pistol-b460853e2b",
+        "sr4-morrissey-alta-b3030071ee",
+        "sr4-walther-secura-9da71225d6",
+        "sr4-morrissey-elite-46d63acc83",
+        "sr4-sa-puzzler-1c786aa2a9",
+        "sr4-ww-infiltrator-0d65eaef6e",
+        "sr4-fichetti-tiffani-self-defender-dbe156fffd",
+        "sr4-fn-aal-gyrojet-pistol-a842b0e084",
+        "sr4-colt-america-l36-95ba2f51b1",
+        "sr4-ppsk-4-collapsible-machine-pistol-623abc451b",
+        "sr4-eichiro-hatamoto-ii-daa7551c51"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw29_m0",
+        "sw29_f0",
+        "sw29_m1",
+        "sw29_f1",
+        "sw29_m2",
+        "sw29_f2",
+        "sw29_m3",
+        "sw29_f3",
+        "sw29_m4",
+        "sw29_f4",
+        "sw30_m0",
+        "sw30_f0",
+        "sw30_m1",
+        "sw30_f1",
+        "sw30_m2",
+        "sw30_f2",
+        "sw30_m3",
+        "sw30_f3",
+        "sw30_m4",
+        "sw30_f4",
+        "sw31_m0",
+        "sw31_f0",
+        "sw31_m1",
+        "sw31_f1",
+        "sw31_m2",
+        "sw31_f2",
+        "sw31_m3",
+        "sw31_f3",
+        "sw31_m4",
+        "sw31_f4",
+        "sw32_m0",
+        "sw32_f0"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "colt-l36-pistol"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-monofilament-whip-c44bfed9d4"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The 30 fire_psg and ready_psg clips of contract 1.12.0-rc.3 added, copied from its fire_sg and ready_sg clips (the line reeled in); shape and the 513 clips it had unchanged. Not filmed."
+    },
+    {
+      "date": "2026-12-25",
+      "items": [
+        "sr4-remington-roomsweeper-36dd607045"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "15 empty ready_psg clips added (code review of PR 319, 2026-12-25): without them the gun would go on playing its fire clip while its shooter stands ready. Shape, pictures and the 226 clips it had unchanged. Not filmed."
     }
   ],
   "ddsTwinsChecked": 41

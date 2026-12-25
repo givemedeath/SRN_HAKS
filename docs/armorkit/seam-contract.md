@@ -1,6 +1,6 @@
-# Seam contract and head envelopes (version 10)
+# Seam contract and head envelopes (version 11)
 
-Version 10 measures the [R23 Large body candidate](../phenomorpher/large-bodies-r23.md).
+Version 11 re-measures the bends on body contract 1.12.0-rc.3 (**Version 11** below). Version 10 measured the [R23 Large body candidate](../phenomorpher/large-bodies-r23.md).
 The waist, hip and ankle measurements changed on all ten Large bodies and the neck
 measurements changed on nine. Fit measurements, head envelopes and animation
 bends are unchanged. The Human Fit tables below still apply.
@@ -268,6 +268,29 @@ plane lies up to 8.8 cm from the Fit body's, and the mean radius of the waist ri
 every body's planes and rings to the models in `srn_body`, and its animation models to the ones the bends were
 sampled from, as they did for the Human pair: a changed body model of any of the 20 now asks for a new
 measurement.
+
+## Version 11 (2026-12-24)
+
+Re-measured on contract 1.12.0-rc.3 ([release notes](../phenomorpher/README.md#candidate-1120-rc3-pump-guns)): 30 refitted
+shotgun clips and 30 new ones for the Remington Roomsweeper (507 -> 537 sampled clips a body). No body model changes: every
+plane, ring and end is the version 10 number, and the stock models match its hashes. The bodies were measured in four processes
+and put together; the tool measures each body on its own in any case.
+
+Changes against version 10, as ranges over the 20 bodies (degrees; overlap in mm):
+
+| Joint | Median | p95 | p99 | Minimum overlap |
+|---|---|---|---|---|
+| neck | -0.1 to 0.0 | -0.9 to 0.0 | -1.3 to -0.7 | -2.3 to 0.0 |
+| shoulder | +1.9 to +8.3 | -0.8 to -0.2 | -1.9 to -1.0 | |
+| elbow | +3.1 to +3.7 | +0.4 to +0.9 | +1.1 to +2.3 | |
+| wrist | +2.1 to +2.5 | +2.2 to +3.5 | +15.9 to +21.7 | |
+| waist | +0.3 to +0.4 | -1.8 to -1.1 | -1.6 to -0.3 | -13.8 to -3.8 |
+| hip | | -1.7 to -1.2 | -3.3 to -0.6 | |
+| knee | +1.0 to +1.3 | -2.9 to -2.0 | -2.8 to -1.4 | |
+| ankle | | 0.0 to +0.1 | -1.9 to -0.7 | |
+
+Blank cells did not change. The left wrist bends most while the hand is on a pump: on two bodies its maximum rises, by less
+than a degree. Every overlap that moves gets smaller, so an outfit that meets version 10 meets this one.
 
 ## Version 9 (2026-12-04)
 
