@@ -3792,6 +3792,13 @@ male, whose belly hangs over his belt (user, 2026-12-24), and the ten Large bodi
 was generated and no third-party file added; the part numbers, blueprints and table rows are unchanged. The history record
 is the new build ledger (`office-buckle/ledger.json` in `docs/armorkit/parts-handoff.json`).
 
+Published once more on 2026-12-25 (user: "Republish"), the street vendor, the bartender and the office worker together,
+from the same 200 builds and with the same three ledgers: a map that is one image on several parts is now shared within
+one pack only (`publish.shared_maps`). Published in one run on 2026-12-24, the three outfits had shared such maps across
+`srn_vendor` and `srn_office`, so 202 material files of `srn_vendor` named a map in `srn_office` and 97 of `srn_office`
+maps in `srn_vendor`. Those 299 material files now name a map of their own pack, and six maps are added for them (five in
+`srn_office`, one in `srn_vendor`). No model, tint texture, icon, blueprint or table row changed.
+
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 
 Same origin and pipeline as the Ares Predator IV above: SR4 catalog references, then

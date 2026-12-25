@@ -87,8 +87,9 @@ TailorKit turns a concept sheet into a finished, procedurally built outfit regis
    all three outfits for the fitting corrections, 2026-12-24). Outfits whose materials share a map are taken out and
    published again together, those not rebuilt from their last builds (`unpublish` refuses to take out a map that a material
    of an outfit that stays still names, and says which outfits go together): a map the others still use stays in its pack
-   and `publish` refuses its name (the office worker alone, 2026-12-24, over a map it shares with the vendor and the
-   bartender). A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
+   and `publish` refuses its name (the office worker alone, 2026-12-24, over a map it shared with the vendor and the
+   bartender). Since 2026-12-25 a map is shared within one pack only (`[publish.py:shared_maps]`), so the office worker
+   stands alone again; the street vendor and the bartender, both of `srn_vendor`, go together. A variant (the dirty apron, the apron alone, the splash apron) is a bake of its own at its number, `OUTPUT/<number>/`
    (`[tailor.py:write_variant]`). Before a build is written, every end is held to the seam contract as armorkit's gate
    reads it (`[tailor.py:held_to_contract]`, `[tailor.py:reached]`), and faces the compiler would drop are left out
    (`[tailor.py:collapsed]`). *The street vendor (4020-4023) and its puffer jacket (robe 4020, 4021) are published on all twenty bodies
