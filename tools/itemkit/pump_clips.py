@@ -18,7 +18,7 @@ import numpy as np
 from . import combat_clip_pilot as pilot, procgun
 from .traced_pistols import LEVEL, PUMP_HOLD
 
-ROOMSWEEPER = (-.158, .102), .036      # m along the hand's frame (z, y): the underside of its pump at the middle, and its travel
+ROOMSWEEPER = (-.177, .110), .036     # m along the hand's frame (z, y): the underside of its pump at the middle, and its travel
 KEYS = sorted({t for t, _ in procgun.PUMP} | {round(.04 * i, 2) for i in range(26)})      # between the shipped clip's few keys a dwarf's palm, whose gun is pulled 12 cm in, left the pump by 27 mm
 STROKES = [(t, float(np.interp(t, *zip(*procgun.PUMP)))) for t in KEYS]
 SMALL_LEVEL = 17.                      # degrees: a pistol's bore over the hand's axis

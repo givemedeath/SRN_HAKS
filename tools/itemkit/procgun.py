@@ -488,8 +488,9 @@ def names(item, part):
     return {'blueprint': f'{prefix}_{part % 10}', 'texture': f'{prefix}_{part:03d}', 'hak': f'{prefix}h'}
 
 
-def package(resources, out, part, item, title):
-    """OUT/native: the compiled files and the item's blueprint in one HAK, and the record `publish.survey_firearm` reads."""
+def package(resources, out, part, item, title, replaces=()):
+    """OUT/native: the compiled files and the item's blueprint in one HAK, and the record `publish.survey_firearm` reads. `replaces`: the package's files
+    whose names the base game uses too (allowed by the user, 2026-11-15), which `publish` wants declared."""
     import hashlib, shutil, tempfile
     from .moving_gun_fixture import blueprint
     from .publish import REPO, Tools
@@ -504,7 +505,7 @@ def package(resources, out, part, item, title):
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
     for shared in (f'{case}.{kind}' for case in thrown for kind in ('mdl', 'tga')):       # every gun uses the published case; the compiler does not write the same bytes twice
         if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
-    item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title} pistol.' if base_item(part) == 61 else f'{title}.'}
+    item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title}.' if base_item(part) != 61 or title.lower().endswith('pistol') else f'{title} pistol.'}
     with tempfile.TemporaryDirectory() as work:
         shipped = REPO / 'srn_weapon' / f'{name["blueprint"]}.uti'       # a published gun is recreated under its own blueprint, byte for byte
         if shipped.is_file():
@@ -515,7 +516,7 @@ def package(resources, out, part, item, title):
         if tools.to_json(held / f'{name["blueprint"]}.uti', work) != item_blueprint: raise ValueError('The blueprint did not read back as written')
     hak = native_dir / f'{name["hak"]}.hak'; tools.run('erf', '-c', '-e', 'HAK', '-f', hak, held)
     record = {'schemaVersion': 1, 'route': 'procedural (tools/itemkit/procgun.py)', 'item': item, 'baseItem': base_item(part), 'hak': {'path': str(hak), 'sha256': hashlib.sha256(hak.read_bytes()).hexdigest()},
-              'identity': {'blueprint': name['blueprint'], 'displayName': title}, 'allocation': {'itemClass': model[:5], 'slot': model[6], 'placeholders': [], 'resources': sorted(p.name for p in held.iterdir())}}
+              'identity': {'blueprint': name['blueprint'], 'displayName': title}, 'allocation': {'itemClass': model[:5], 'slot': model[6], 'placeholders': [], 'resources': sorted(p.name for p in held.iterdir()), **({'replacesStock': sorted(replaces)} if replaces else {})}}
     (native_dir / 'native.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8'); return record
 
 
