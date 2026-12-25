@@ -1,0 +1,35 @@
+node trimesh ek_rt_switchl_wg
+  parent ek_rt_switchl_pwk
+  position 0 0 0
+  orientation 0 1 0 0
+  verts 8
+    -3.20000 -2.50000 0.00000
+    -1.55000 -2.50000 0.00000
+    -1.55000 -1.80000 0.00000
+    -3.20000 -1.80000 0.00000
+    -3.20000 -2.50000 1.30000
+    -1.55000 -2.50000 1.30000
+    -1.55000 -1.80000 1.30000
+    -3.20000 -1.80000 1.30000
+  faces 10
+    0 1 5 1 0 0 0 7
+    0 5 4 1 0 0 0 7
+    1 2 6 1 0 0 0 7
+    1 6 5 1 0 0 0 7
+    2 3 7 1 0 0 0 7
+    2 7 6 1 0 0 0 7
+    3 0 4 1 0 0 0 7
+    3 4 7 1 0 0 0 7
+    4 5 6 1 0 0 0 7
+    4 6 7 1 0 0 0 7
+endnode
+node dummy ek_rt_switchl_pwk_use01
+  parent ek_rt_switchl_pwk
+  position 0 4.47224 0
+  orientation 0 1 0 0
+endnode
+node dummy ek_rt_switchl_pwk_use02
+  parent ek_rt_switchl_pwk
+  position 0 -3.25000 0
+  orientation 0 1 0 0
+endnode

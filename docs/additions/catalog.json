@@ -10609,6 +10609,123 @@
    "added": "2026-12-24",
    "blueprint": "ek_bk_chcons",
    "category": 218
+  },
+  {
+   "row": 23479,
+   "model": "ek_rt_straight",
+   "label": "[envkit]Rail Freight Yard, Straight Track",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_straight",
+   "category": 212
+  },
+  {
+   "row": 23480,
+   "model": "ek_rt_parallel",
+   "label": "[envkit]Rail Freight Yard, Parallel Tracks",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_parallel",
+   "category": 212
+  },
+  {
+   "row": 23481,
+   "model": "ek_rt_switchl",
+   "label": "[envkit]Rail Freight Yard, Switch, Left",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_rt_switchl",
+    "out": "ek_rt_switchl_o",
+    "glow": "ek_rt_switchl_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_switchl",
+   "category": 212
+  },
+  {
+   "row": 23482,
+   "model": "ek_rt_switchr",
+   "label": "[envkit]Rail Freight Yard, Switch, Right",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_rt_switchr",
+    "out": "ek_rt_switchr_o",
+    "glow": "ek_rt_switchr_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_switchr",
+   "category": 212
+  },
+  {
+   "row": 23483,
+   "model": "ek_rt_cross",
+   "label": "[envkit]Rail Freight Yard, Track Crossing",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_cross",
+   "category": 212
+  },
+  {
+   "row": 23484,
+   "model": "ek_rt_curve",
+   "label": "[envkit]Rail Freight Yard, Curved Track",
+   "pack": "srn_envprop",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_curve",
+   "category": 212
+  },
+  {
+   "row": 23485,
+   "model": "ek_rt_buffer",
+   "label": "[envkit]Rail Freight Yard, Buffer Stop",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_rt_buffer",
+    "out": "ek_rt_buffer_o",
+    "glow": "ek_rt_buffer_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_buffer",
+   "category": 212
+  },
+  {
+   "row": 23486,
+   "model": "ek_rt_service",
+   "label": "[envkit]Rail Freight Yard, Service Track",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_rt_service",
+    "out": "ek_rt_service_o",
+    "glow": "ek_rt_service_i"
+   },
+   "cast": "ek_rt_service_l0",
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/rail-track-game.json",
+   "provenance": "Rail track pieces built in code (`srn_envprop`, `srn_2da`; 2026-12-24)",
+   "added": "2026-12-24",
+   "blueprint": "ek_rt_service",
+   "category": 212
   }
  ],
  "tileGroups": [
