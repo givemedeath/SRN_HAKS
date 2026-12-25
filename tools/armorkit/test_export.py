@@ -152,6 +152,9 @@ class TintTests(unittest.TestCase):
         self.assertEqual(len(set(export.LAYERS.values())), len(export.LAYERS))
         with self.assertRaisesRegex(ValueError, 'layers'):
             export.tint(np.full((2, 2), 100), np.full((2, 2), 1))  # hair is not an armor channel
+        self.assertEqual(export.read_tint(export.tint(np.full((2, 2), 100), np.array([[8, 9], [0, 4]])))[1].tolist(), [[8, 9], [0, 4]])  # the wearer's tattoo
+        # colours on bare skin (`BODY_LAYERS`) are held, though no armor channel
+        self.assertFalse(set(export.BODY_LAYERS.values()) & set(export.LAYERS.values()))
         with self.assertRaisesRegex(ValueError, 'layers'):
             export.tint(np.full((2, 2), 300), np.full((2, 2), 4))
         with self.assertRaisesRegex(ValueError, 'per pixel'):

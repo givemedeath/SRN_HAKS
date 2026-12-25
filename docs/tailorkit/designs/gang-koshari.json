@@ -1,0 +1,93 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-koshari",
+ "number": 7070,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "10 Koshari Street Muscle",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7070 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-koshari.json",
+ "wear": 0.7,
+ "glow": {
+  "colour": [
+   1.0,
+   0.62,
+   0.12
+  ],
+  "channels": {
+   "chest": "cloth2"
+  }
+ },
+ "notes": [
+  "Pilot of the gangers' sheet at its panel's detail (user, 2026-12-22: \"pilot one gang outfit to sheet fidelity\").",
+  "Top: a dark T-shirt, the gang's sun sign printed on its chest in gold, lit; two gold chains round the neck. Over it, on the robe slot (robe 7070, `jacket --kind 'street jacket' --open`), a black jacket worn open: a stand collar, snaps, a woven band down each front, two round each upper sleeve, the gang's sign in a ring on the right sleeve, a buttoned strap on each shoulder. Worn (user, 2026-12-22: \"looks too clean and crisp too\"): wear 0.7, the jacket built with --wear 0.7. The sheet's sleeves are pushed up the forearms; these end at the wrists.",
+  "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): three flapped pouches on a strap round the belly, a black cloth hung over the left thigh with a woven band along its foot and a woven sash down its front edge to the knee, fringed, and a holster strapped to the right thigh with its pistol.",
+  "Trousers: khaki work trousers with cargo pockets, a hard black shell strapped over each knee. Boots: brown lace-up work boots (the sheet's trousers are bloused into taller boots).",
+  "Hands: black fingerless gloves, a strap and snap across each. The sheet's forearm tattoos and wrist bands are under the jacket's sleeves.",
+  "Glow: the sun sign on the T-shirt glows gold (user, 2026-12-22: glow on outfits where it suits them).",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Koshari are the Pueblo's Amerindian crime syndicate, named after the clowns of the Kachina dances, run in circles that range from street crews to whole cities; Denver sits on their Outer Circle. Not a street gang: this is a street crew's muscle, as the sheet has it.",
+  "Worn: the trouser legs cut baggy and ripped, the left thigh as it was cut under the hip cloth, which lies on it."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "tee",
+   "sleeve": {
+    "to": 0.6,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "vest": "none",
+   "print": "sun sign",
+   "necklace": true,
+   "dark": true
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "fingerless gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": true,
+   "knee_shells": true,
+   "stripe": false,
+   "bandana": false,
+   "chain": false,
+   "baggy": true,
+   "torn": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "pouches",
+    "hip cloth",
+    "holster"
+   ]
+  },
+  "neck": null,
+  "robe": [
+   {
+    "number": 7070,
+    "kind": "street jacket",
+    "open": true
+   }
+  ]
+ },
+ "variants": []
+}

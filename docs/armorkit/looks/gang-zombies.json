@@ -1,0 +1,91 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "gang-zombies",
+ "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 08 Zombies Thrill Ganger (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt a faded purple (cloth row 42; on the dull purple, row 54, the face was lost in the client, and row 72 read a bright pink), its neck and sleeve hems a darker one (row 54), the face on it black (the chest's second leather, the neutral row 60 drawn low); the cut-off a dark olive (the second cloth, row 172, drawn low: row 111 read a yellow-green in the client, drawn low too), its sewn patch purple (row 54), its back patch and badge a toxic green (metal row 40, lit); the forearms' strips a yellow-green (row 16) and a purple (row 40) on black; the trousers a near black (row 23; row 170 read a bright purple in the client), their patches a yellow-green (row 16) and a purple (row 40), the marks purple, the word on the thigh white (the thigh's second leather, row 20); the vials' liquids a yellow-green (row 30) and a pink (row 144); gloves, belt, pouch and boots a near black, the laces yellow-green; studs, caps and the chain steel.",
+ "colours": {
+  "cloth1": 21,
+  "cloth2": 22,
+  "leather1": 22,
+  "leather2": 60,
+  "metal1": 4,
+  "metal2": 40
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 21,
+   "cloth2": 22,
+   "leather1": 126,
+   "leather2": 60,
+   "metal1": 4,
+   "metal2": 40
+  },
+  "bicep": {
+   "cloth1": 21,
+   "leather1": 22
+  },
+  "forearm": {
+   "cloth1": 23,
+   "leather1": 23,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "hand": {
+   "leather1": 23,
+   "metal1": 4
+  },
+  "pelvis": {
+   "cloth2": 22,
+   "cloth1": 21,
+   "leather1": 23,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 22,
+   "cloth1": 21,
+   "leather1": 20,
+   "leather2": 20,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 22,
+   "cloth1": 21,
+   "leather1": 20,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 30,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth1": 60,
+   "cloth2": 30,
+   "leather2": 144,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_gang_zombies",
+   "name": "Zombies Ganger's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 7030,
+    "belt": 7030,
+    "pelvis": 7030,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 7030,
+    "forearm": 7030,
+    "hand": 7030,
+    "thigh": 7030,
+    "shin": 7030,
+    "foot": 7030
+   }
+  }
+ ]
+}

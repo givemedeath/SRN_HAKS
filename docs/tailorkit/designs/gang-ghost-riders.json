@@ -1,0 +1,97 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-ghost-riders",
+ "number": 7050,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "05 Ghost Riders Courier",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7050 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-ghost-riders.json",
+ "wear": 0.75,
+ "glow": {
+  "colour": [
+   0.1,
+   0.95,
+   0.85
+  ],
+  "channels": {
+   "chest": "metal2"
+  }
+ },
+ "notes": [
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a black T-shirt, a thunderbird printed across its chest in a bone white; over it a cut-off, a sleeveless dark brown leather jacket hanging open over the bird, frayed at the armholes, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch, a diamond between two rockers, in turquoise, lit. On the shoulder slot, shoulder pads of their own (`pads`, style `fringed`; user, 2026-12-23: \"we are missing the shoulder pads\"): a cap of tooled brown hide over each shoulder and one plate under it, stitched, set with silver conchos and a turquoise stone in each, a leather fringe hung from its lower edge, a strap round the arm. The sheet's bead strings and bedroll are left out.",
+  "Forearms: strips of woven cloth wound round each from under the elbow to the wrist, every other one turquoise or orange on brown (the sheet's woven wraps). Hands: brown fingerless gloves, a strap and snap across each.",
+  "Belt slot: a brown leather belt and buckle and the gang's gear (`gear`): a dark brown cloth hung over the left thigh with a woven band along its foot and a woven sash down its front edge to the knee, fringed, in turquoise and orange, and a holster strapped to the right thigh with its pistol. The sheet's belt pouches are left out.",
+  "Trousers: black work trousers with cargo pockets, a hard brown shell strapped over each knee; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins), brown. The sheet's fringe down the legs is left out. Boots: brown work boots.",
+  "Glow: the patch on the cut-off's back and the badge on its front glow turquoise (user, 2026-12-22: glow on outfits where it suits them).",
+  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops, the legs ripped (user, 2026-12-22: \"they aren't baggy or tattered enough\").",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Ghost Riders are a mostly Amerindian go-gang on Routes 121 and 285 under Wanda, an elf of the Ute, who ride with magical effects and live on delivery jobs and talislegging, in business with the Koshari. The sheet's courier fits.",
+  "Forearms: bare, four buckled leather straps round each, ink on the skin between them in the wearer's own two tattoo colours (user, 2026-12-23: leather straps with tattoo colours showing between, not wound stripes). Cut-off: fringed along its hem. A studded strap slung from the left shoulder to the right hip."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "tee",
+   "sleeve": {
+    "to": 0.6,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "vest": "cut-off",
+   "dark": true,
+   "print": "eagle",
+   "dark_vest": true,
+   "vest_detail": true,
+   "vest_rags": "fringe"
+  },
+  "forearms": {
+   "kind": "arm straps"
+  },
+  "hands": {
+   "kind": "fingerless gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": true,
+   "knee_shells": true,
+   "stripe": false,
+   "bandana": false,
+   "chain": false,
+   "flames": false,
+   "patches": false,
+   "torn": true,
+   "boot_tops": true,
+   "baggy": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "hip cloth",
+    "holster",
+    "sling"
+   ]
+  },
+  "neck": null,
+  "robe": [],
+  "shoulders": {
+   "kind": "pads",
+   "style": "fringed"
+  }
+ },
+ "variants": []
+}

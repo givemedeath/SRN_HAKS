@@ -1,0 +1,80 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "citizen",
+ "reference": "FRFZ streetwear outfits concept sheet, panel 01 Street Casual (Everyday City Life), without its jacket and gear (SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt a faded blue (cloth row 78), its neck band and hems the same; the trousers a dark grey (row 22); the sneakers black canvas (leather row 23) on a white sole with white stripes and laces; the belt brown (row 131). Detail pass, 2026-12-24: a skull printed on the chest with BURNOUT under it, in white, cracked (the sheet's JACK IN BURN OUT); the trousers patched, ripped and soiled, a wallet chain at the hip; a pouch strapped to the left thigh; fingerless gloves; more worn.",
+ "colours": {
+  "cloth1": 78,
+  "cloth2": 22,
+  "leather1": 78,
+  "leather2": 20,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 78,
+   "leather1": 78,
+   "cloth2": 20
+  },
+  "bicep": {
+   "cloth1": 78,
+   "leather1": 78
+  },
+  "pelvis": {
+   "cloth2": 22,
+   "cloth1": 23,
+   "leather1": 22,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 22,
+   "metal1": 4,
+   "cloth1": 21,
+   "leather1": 131
+  },
+  "shin": {
+   "cloth2": 22,
+   "cloth1": 21,
+   "leather1": 131
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 20,
+   "cloth1": 20,
+   "cloth2": 23,
+   "metal1": 4
+  },
+  "belt": {
+   "leather1": 131,
+   "cloth2": 22,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
+  },
+  "hand": {
+   "leather1": 23,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_citizen",
+   "name": "Citizen's T-shirt Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 3030,
+    "belt": 3030,
+    "pelvis": 3030,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 3030,
+    "forearm": 1,
+    "hand": 3030,
+    "thigh": 3030,
+    "shin": 3030,
+    "foot": 3030
+   }
+  }
+ ]
+}

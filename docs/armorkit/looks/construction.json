@@ -1,0 +1,80 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "construction",
+ "reference": "FRFZ workwear outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a construction labourer) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt a slate grey (row 21); the vest a safety lime (the chest's second leather, row 30; the orange-red row 89 washed out to salmon at the vest's brightness in the client), its reflective bands a silver grey (the second cloth, row 20), as the shins' (their first leather); the trousers tan (row 130), the knee pads black; the gloves a gold yellow (row 33); the belt and boots brown (row 131). Detail pass, 2026-12-24: SAFETY FIRST across the vest's back, in its bands' colour; pouches, a tool holder and a rag on the belt; shirt and trousers soiled; more worn.",
+ "colours": {
+  "cloth1": 21,
+  "cloth2": 20,
+  "leather1": 21,
+  "leather2": 30,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 21,
+   "cloth2": 20,
+   "leather1": 21,
+   "leather2": 30,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 21,
+   "leather1": 21
+  },
+  "hand": {
+   "leather1": 33
+  },
+  "pelvis": {
+   "cloth2": 130,
+   "cloth1": 23,
+   "leather1": 130,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 130,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 130,
+   "leather1": 20,
+   "leather2": 23
+  },
+  "foot": {
+   "leather1": 131,
+   "leather2": 131,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "leather1": 131,
+   "cloth2": 89,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_construction",
+   "name": "Construction Worker's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 4130,
+    "belt": 4130,
+    "pelvis": 4130,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4130,
+    "forearm": 1,
+    "hand": 4130,
+    "thigh": 4130,
+    "shin": 4130,
+    "foot": 4130
+   }
+  }
+ ]
+}

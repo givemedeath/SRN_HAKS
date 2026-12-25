@@ -238,5 +238,49 @@ class DesignTest(unittest.TestCase):
             design.validate(aproned)
 
 
+class JacketCutTest(unittest.TestCase):
+    def _args(self, **given):
+        import argparse
+        return argparse.Namespace(**{'kind': None, 'open': False, 'model': None, 'over_number': None, 'trim': None, 'sign': None, 'design': None, 'number': 4020, 'wear': None, **given})
+
+    def test_a_jacket_is_worn_as_its_design_is(self):
+        from tools.tailorkit.__main__ import jacket_wear
+        for model in ('gang-koshari', 'gang-angels'):
+            designed = design.load(model)
+            self.assertNotEqual(designed['wear'], 0.5)
+            self.assertEqual(jacket_wear(self._args(design=model, number=designed['garments']['robe'][0]['number'])), designed['wear'])  # as `build` and `pads` take it
+            self.assertEqual(jacket_wear(self._args(design=model, number=designed['garments']['robe'][0]['number'], wear=0.2)), 0.2)
+        self.assertEqual(jacket_wear(self._args()), 0.5)  # without a design, as it has always been: the published coats' recipes
+        self.assertEqual(jacket_wear(self._args(kind='blazer', model='office', number=5010)), 0.5)
+        self.assertEqual(design.load('office')['wear'], 0.3)
+        self.assertEqual(jacket_wear(self._args(design='office', number=5010)), 0.5)  # the published blazer stays as it was published
+        self.assertEqual(jacket_wear(self._args(design='street-vendor', number=4020)), design.load('street-vendor')['wear'])
+
+    def test_a_jacket_is_built_as_its_designs_robe_says(self):
+        from tools.tailorkit.__main__ import jacket_cut
+        angels = design.load('gang-angels')
+        robe = angels['garments']['robe'][0]
+        self.assertEqual((robe['trim'], robe['sign']), ('piping', 'winged a'))  # not the Koshari's, which the flags' defaults build
+        self.assertEqual(jacket_cut(self._args(design='gang-angels', number=robe['number'])),
+                         ('street jacket', robe['open'], {'trim': 'piping', 'sign': 'winged a'}, 'gang-angels', angels['number']))
+        same = self._args(design='gang-angels', number=robe['number'], kind='street jacket', trim='piping', sign='winged a', open=robe['open'], model='gang-angels')
+        self.assertEqual(jacket_cut(same)[2], {'trim': 'piping', 'sign': 'winged a'})
+        for flag, value in (('trim', 'woven'), ('sign', 'sun sign'), ('kind', 'blazer'), ('model', 'gang-koshari'), ('over_number', 4020)):
+            with self.assertRaisesRegex(ValueError, 'not built as its design says'):
+                jacket_cut(self._args(design='gang-angels', number=robe['number'], **{flag: value}))
+        with self.assertRaisesRegex(ValueError, 'no robe 9999'):
+            jacket_cut(self._args(design='gang-angels', number=9999))
+        office = design.load('office')
+        self.assertEqual(jacket_cut(self._args(design='office', number=office['garments']['robe'][0]['number'])),
+                         ('blazer', office['garments']['robe'][0]['open'], {}, 'office', office['number']))
+
+    def test_without_a_design_the_flags_say_it_as_they_did(self):
+        from tools.tailorkit.__main__ import jacket_cut
+        self.assertEqual(jacket_cut(self._args()), ('puffer jacket', False, {}, 'street-vendor', 4020))
+        self.assertEqual(jacket_cut(self._args(open=True, number=4021)), ('puffer jacket', True, {}, 'street-vendor', 4020))
+        self.assertEqual(jacket_cut(self._args(kind='blazer', model='office', open=True, number=5010, over_number=5010)), ('blazer', True, {}, 'office', 5010))
+        self.assertEqual(jacket_cut(self._args(kind='street jacket', model='gang-koshari', trim='piping')), ('street jacket', False, {'trim': 'piping'}, 'gang-koshari', None))
+
+
 if __name__ == '__main__':
     unittest.main()

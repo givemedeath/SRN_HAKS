@@ -24,6 +24,8 @@ from .split import WELD
 
 # The layer a tint texture stores per pixel for each colour channel of the registry.
 LAYERS = {'skin': 0, 'metal1': 2, 'metal2': 3, 'cloth1': 4, 'cloth2': 5, 'leather1': 6, 'leather2': 7}
+BODY_LAYERS = {'tattoo1': 8, 'tattoo2': 9}  # the wearer's own tattoo colours: no armor channel, but a part may show them where its skin is bare (TailorKit's
+# strapped forearms: ink between the straps takes the character's tattoo colours). Hair (1) stays refused
 TINT_HEADER = b'PLT V1  ' + (10).to_bytes(4, 'little') + bytes(4)
 BATCH = 40  # models per compiler call: all their paths must fit the 32,767 characters of a Windows command line
 
@@ -123,7 +125,7 @@ def tint(shades, layers):
     record, section 21)."""
     shades, layers = np.asarray(shades), np.asarray(layers)
     require(shades.ndim == 2 and shades.shape == layers.shape and shades.size, 'A tint texture needs a shade and a layer per pixel')
-    require(set(np.unique(layers).tolist()) <= set(LAYERS.values()) and shades.min() >= 0 and shades.max() <= 255,
+    require(set(np.unique(layers).tolist()) <= set(LAYERS.values()) | set(BODY_LAYERS.values()) and shades.min() >= 0 and shades.max() <= 255,
             'Tint layers are those of the colour channels and shades are 0-255')
     height, width = shades.shape
     return TINT_HEADER + width.to_bytes(4, 'little') + height.to_bytes(4, 'little') + np.stack([shades, layers], axis=2).astype(np.uint8).tobytes()

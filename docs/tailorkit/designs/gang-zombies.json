@@ -1,0 +1,97 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-zombies",
+ "number": 7030,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "08 Zombies Thrill Ganger",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7030 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-zombies.json",
+ "wear": 0.9,
+ "glow": {
+  "colour": [
+   0.62,
+   0.72,
+   0.6
+  ],
+  "channels": {
+   "chest": "metal2"
+  }
+ },
+ "notes": [
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a faded purple T-shirt, a grinning face printed on its chest in black; over it a cut-off, a sleeveless dark olive jacket hanging open over the print, frayed at the armholes, studded, made as a jacket: a lapel turned back down each front, a zip's teeth along its edge, a flapped pocket on each chest and a hand pocket's welt under it, a sewn patch and pins on the left, a round badge on the right; on its back the gang's patch in a toxic green, lit. The sheet's hood is left out.",
+  "Forearms: strips of cloth wound round each from under the elbow to the wrist, every other one a yellow-green or a purple (the sheet's striped arm warmers). Hands: black fingerless gloves, a strap and snap across each.",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): three vials hung from the belt before the left hip, their liquids a yellow-green and a pink, and a flapped pouch strapped to the left thigh.",
+  "Trousers: dark work trousers, torn: ragged holes, a yellow-green patch and a purple one sewn on each leg with big stitches, THRILL painted across the right thigh by hand in white, the gang's marks daubed on the legs in purple; cargo pockets, a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots, yellow-green laces.",
+  "Glow: the patch on the cut-off's back and the badge on its front glow green (user, 2026-12-22: glow on outfits where it suits them).",
+  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops; the legs in rags, threads hung from every hole; the T-shirt holed, its ragged tails hung out over the trousers (user, 2026-12-22: \"they aren't baggy or tattered enough\").",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Zombies are a nomadic go-gang with 'a macabre / heroin chic look who wear drab grey clothes', led by Romero, an ork in harlequin make-up; they deal the Mafia's BTLs and hand out drugs. So the clothes are drab greys here, not the sheet's purple and green: the vials alone keep their colours.",
+  "Forearms: bare, four buckled leather straps round each, ink on the skin between them in the wearer's own two tattoo colours (user, 2026-12-23: leather straps with tattoo colours showing between, not wound stripes). Cut-off: its hem in tatters."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "tee",
+   "sleeve": {
+    "to": 0.6,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "vest": "cut-off",
+   "print": "grin",
+   "ink": "dark",
+   "dark_vest": true,
+   "vest_detail": true,
+   "torn": true,
+   "vest_rags": "tatters"
+  },
+  "forearms": {
+   "kind": "arm straps"
+  },
+  "hands": {
+   "kind": "fingerless gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": false,
+   "knee_shells": false,
+   "stripe": false,
+   "bandana": false,
+   "chain": true,
+   "flames": false,
+   "patches": true,
+   "torn": true,
+   "rags": true,
+   "boot_tops": true,
+   "marks": true,
+   "lettering": "THRILL",
+   "baggy": true,
+   "shirt_tails": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "vials",
+    "leg pouch"
+   ]
+  },
+  "neck": null,
+  "robe": []
+ },
+ "variants": []
+}

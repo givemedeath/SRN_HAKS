@@ -6208,8 +6208,10 @@
       "tools/armorkit/__main__.py",
       "tools/armorkit/registry.py",
       "tools/armorkit/robe.py",
+      "tools/tailorkit/cache.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/jacket.py",
+      "tools/tailorkit/pads.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
@@ -6245,6 +6247,7 @@
     "tools/tailorkit/boot.py": [
       "tools/tailorkit/tailor.py"
     ],
+    "tools/tailorkit/cache.py": [],
     "tools/tailorkit/cap.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
@@ -6280,6 +6283,32 @@
       "tools/tailorkit/drape_blender.py"
     ],
     "tools/tailorkit/drape_blender.py": [],
+    "tools/tailorkit/gear.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/texture.py",
+      "tools/tailorkit/bag.py",
+      "tools/tailorkit/bib.py",
+      "tools/tailorkit/motif.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
+    ],
+    "tools/tailorkit/gear_motion.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/armorkit/seams.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/utility.py"
+    ],
     "tools/tailorkit/jacket.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
@@ -6292,8 +6321,24 @@
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py",
       "tools/tailorkit/blazer.py",
+      "tools/tailorkit/motif.py",
       "tools/tailorkit/puffer.py",
       "tools/tailorkit/seated.py",
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/motif.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/texture.py"
+    ],
+    "tools/tailorkit/pads.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/brassard.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/armorkit/measure.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/seams.py",
+      "tools/armorkit/texture.py",
       "tools/tailorkit/tailor.py"
     ],
     "tools/tailorkit/puffer.py": [
@@ -6336,6 +6381,8 @@
       "tools/tailorkit/cap.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/drape.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/motif.py",
       "tools/tailorkit/register.py",
       "tools/tailorkit/utility.py",
       "tools/tailorkit/waist.py"
@@ -6358,6 +6405,11 @@
       "tools/tailorkit/boot.py",
       "tools/tailorkit/drape.py"
     ],
+    "tools/tailorkit/test_cache.py": [
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/cache.py",
+      "tools/tailorkit/tailor.py"
+    ],
     "tools/tailorkit/test_cap.py": [
       "tools/armorkit/__init__.py",
       "tools/armorkit/headgear.py",
@@ -6372,8 +6424,22 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
       "tools/tailorkit/__init__.py",
+      "tools/tailorkit/__main__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/test_gear.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/gear_motion.py",
+      "tools/tailorkit/jacket.py",
+      "tools/tailorkit/motif.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/test_bag.py",
+      "tools/tailorkit/test_uniform.py"
     ],
     "tools/tailorkit/test_jacket.py": [
       "tools/armorkit/__init__.py",
@@ -6386,6 +6452,16 @@
       "tools/tailorkit/jacket.py",
       "tools/tailorkit/puffer.py",
       "tools/tailorkit/trim.py"
+    ],
+    "tools/tailorkit/test_pads.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/lanyard.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/pads.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/test_bag.py"
     ],
     "tools/tailorkit/test_record.py": [
       "tools/armorkit/__init__.py",
@@ -6416,6 +6492,28 @@
       "tools/tailorkit/tailor.py",
       "tools/tailorkit/utility.py",
       "tools/tailorkit/waist.py"
+    ],
+    "tools/tailorkit/test_uniform.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/boot.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/tailor.py"
+    ],
+    "tools/tailorkit/test_workwear.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/seams.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/gear_motion.py",
+      "tools/tailorkit/motif.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/test_bag.py",
+      "tools/tailorkit/test_gear.py",
+      "tools/tailorkit/test_uniform.py"
     ],
     "tools/tailorkit/trim.py": [
       "tools/armorkit/__init__.py",
@@ -7611,6 +7709,9 @@
     "tools/tailorkit/coat_production.py": [
       "srn_body"
     ],
+    "tools/tailorkit/gear_motion.py": [
+      "srn_body"
+    ],
     "tools/tailorkit/test_jacket.py": [
       "srn_body"
     ],
@@ -7817,6 +7918,8 @@
     "tools/tilekit/test_joins_passage.py": [
       "srn_t_nac01",
       "srn_t_srx02",
+      "srn_t_sxc01",
+      "srn_t_sxs01",
       "srn_t_tbx78",
       "srn_t_tfb01",
       "srn_t_udp2"
@@ -8295,13 +8398,18 @@
     "tools/tailorkit/test_apron.py",
     "tools/tailorkit/test_bag.py",
     "tools/tailorkit/test_boot_drape.py",
+    "tools/tailorkit/test_cache.py",
     "tools/tailorkit/test_cap.py",
     "tools/tailorkit/test_coat_baseline.py",
     "tools/tailorkit/test_design.py",
+    "tools/tailorkit/test_gear.py",
     "tools/tailorkit/test_jacket.py",
+    "tools/tailorkit/test_pads.py",
     "tools/tailorkit/test_record.py",
     "tools/tailorkit/test_seated.py",
     "tools/tailorkit/test_shirt.py",
+    "tools/tailorkit/test_uniform.py",
+    "tools/tailorkit/test_workwear.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",

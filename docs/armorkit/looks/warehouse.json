@@ -1,0 +1,80 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "warehouse",
+ "reference": "FRFZ workwear outfits concept sheet, panel 02 Warehouse (Logistics / Industrial) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_workwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt and trousers a near black (cloth row 23); the vest a safety yellow (the chest's second leather, row 32; row 58 read an ochre in the client), its reflective bands and the shoulder patch a silver grey (the second cloth, row 20); the knee pads black; the gloves a yellow tan (leather row 33); the belt and boots black. Detail pass, 2026-12-24: AZTECH across the vest's back, as on the sheet; pouches and a handset on the belt (the sheet's scanner); the trousers soiled; more worn.",
+ "colours": {
+  "cloth1": 23,
+  "cloth2": 23,
+  "leather1": 23,
+  "leather2": 32,
+  "metal1": 4,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 23,
+   "cloth2": 20,
+   "leather1": 23,
+   "leather2": 32,
+   "metal1": 4
+  },
+  "bicep": {
+   "cloth1": 23,
+   "cloth2": 20,
+   "leather1": 23
+  },
+  "hand": {
+   "leather1": 33
+  },
+  "pelvis": {
+   "cloth2": 23,
+   "cloth1": 23,
+   "leather1": 23,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 23,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 23,
+   "leather2": 23
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 23,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_warehouse",
+   "name": "Warehouse Worker's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 4060,
+    "belt": 4060,
+    "pelvis": 4060,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 4060,
+    "forearm": 1,
+    "hand": 4060,
+    "thigh": 4060,
+    "shin": 4060,
+    "foot": 4060
+   }
+  }
+ ]
+}

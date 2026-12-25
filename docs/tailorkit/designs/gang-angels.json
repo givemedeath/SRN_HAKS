@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "kind": "srn-tailorkit-design",
+ "model": "gang-angels",
+ "number": 7020,
+ "sheet": {
+  "name": "FRFZ Denver ganger outfits concept sheet (lore accurate)",
+  "panel": "03 Aurora Angels Rider",
+  "file": "SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png",
+  "sha256": "4e633f1cbc715b2763b970fce854e86e983745a6cdae4832837c6e4ce5ba531e",
+  "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 7020 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
+ },
+ "look": "docs/armorkit/looks/gang-angels.json",
+ "wear": 0.6,
+ "glow": {
+  "colour": [
+   1.0,
+   0.18,
+   0.72
+  ],
+  "channels": {
+   "chest": "cloth2",
+   "pelvis": "leather2",
+   "leg": "leather1",
+   "shin": "leather1"
+  }
+ },
+ "notes": [
+  "Redone to its panel's detail after the Koshari pilot (user, 2026-12-22: \"Redo the gangs\", then \"Still so much detail missing\").",
+  "Top: a black T-shirt, the gang's winged A printed on its chest in pink, lit. Over it, on the robe slot (robe 7020, `jacket --kind 'street jacket' --open --trim piping --sign 'winged a'`), a black riding jacket cut off at the belt and worn open: a stand collar, snaps, pink piping down each front, a pink band and a narrower one round each upper sleeve, the winged A in a ring on the right sleeve and on its back, a buttoned strap on each shoulder. On the shoulder slot, shoulder pads of their own (`pads`, style `piped`; user, 2026-12-23: \"we are missing the shoulder pads\"), fitted over the jacket: a moulded black cap over each shoulder and two plates lapped down the sleeve under it, each edged in a pink cord and riveted; the blueprint without the jacket wears none. The sheet's forearm guards are left out (the jacket hides the arms).",
+  "Belt slot: a black leather belt and buckle and the gang's gear (`gear`): a holster strapped to the right thigh with its pistol and a flapped pouch strapped to the left.",
+  "Trousers: black work trousers with cargo pockets, a pink stripe down the outside of each leg, lit, the gang's marks daubed on the legs in pink, a hard black shell strapped over each knee and a moulded guard strapped to each shin under it, a pink diamond on it; a wallet chain on the left hip; the legs bloused over tall boots laced up the shins, a buckled strap round each (drawn on the shins). Boots: black work boots, pink laces.",
+  "Hands: black fingerless gloves, a strap and snap across each.",
+  "Glow: the winged A on the T-shirt, the stripes, the marks and the shin guards' diamonds glow pink (user, 2026-12-22: glow on outfits where it suits them). The jacket's piping is not lit: a jacket has no glow yet.",
+  "Worn: the trouser legs are cut baggy and bloused over the boots, their hems in rags hung over the boot tops, the legs ripped (user, 2026-12-22: \"they aren't baggy or tattered enough\").",
+  "Lore (Shadowrun, Denver in 2070; the Shadowrun wiki's pages citing Denver: The City of Shadows p. 60, Spy Games pp. 84-85 and Storm Front pp. 89-104): the Aurora Angels are a go-gang turned decker and go-gang under Base-13, second tier after standing up to the Fronts in the late 2060s; they join the Fronts some years later. No colours are given: the pink on black is the sheet's."
+ ],
+ "garments": {
+  "shirt": {
+   "kind": "tee",
+   "sleeve": {
+    "to": 0.6,
+    "end": "cuff"
+   },
+   "collar": true,
+   "placket": false,
+   "pocket": null,
+   "hood": false,
+   "neck": "buttoned",
+   "stripe": null,
+   "patch": null,
+   "vest": "none",
+   "dark": true,
+   "print": "winged a"
+  },
+  "forearms": {
+   "kind": "bare"
+  },
+  "hands": {
+   "kind": "fingerless gloves"
+  },
+  "trousers": {
+   "kind": "street trousers",
+   "cargo": true,
+   "knee_pads": true,
+   "knee_shells": true,
+   "stripe": true,
+   "bandana": false,
+   "chain": true,
+   "flames": false,
+   "patches": false,
+   "torn": true,
+   "shin_guards": true,
+   "boot_tops": true,
+   "marks": true,
+   "baggy": true
+  },
+  "feet": {
+   "kind": "work boots"
+  },
+  "apron": null,
+  "belt": {
+   "kind": "gear belt",
+   "pieces": [
+    "holster",
+    "leg pouch"
+   ]
+  },
+  "neck": null,
+  "robe": [
+   {
+    "number": 7020,
+    "kind": "street jacket",
+    "open": true,
+    "trim": "piping",
+    "sign": "winged a"
+   }
+  ],
+  "shoulders": {
+   "kind": "pads",
+   "style": "piped"
+  }
+ },
+ "variants": []
+}

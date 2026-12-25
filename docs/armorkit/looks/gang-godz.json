@@ -1,0 +1,96 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "gang-godz",
+ "reference": "FRFZ Denver ganger outfits concept sheet (lore accurate), panel 07 Godz Highway Raider (SRN_Concept_Art/Metahumans/Clothing/10_outfits_ganger_lore_accurate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the T-shirt black, drawn low on the neutral grey row (cloth 60); the cut-off black (the second cloth, row 23, drawn low: at the shirt's shade it read slate in the client), the trousers, shin guards, knee shells, gloves and boots a near black (row 23), the forearm guards a dark red-brown (row 173); the gang's red (row 89) on the skull and its word (the chest's second leather, lit), the cut-off's sewn patch (its first leather), the flames up the legs and the diamond on each shin guard (the legs' first leather, lit), the back patch and the badge (metal row 24) and the boots' laces; the cartridges and the belt's buckle brass (metal row 8), studs, rivets and chains steel, the pistol a dark steel.",
+ "colours": {
+  "cloth1": 60,
+  "cloth2": 23,
+  "leather1": 23,
+  "leather2": 89,
+  "metal1": 4,
+  "metal2": 24
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 60,
+   "cloth2": 23,
+   "leather1": 89,
+   "leather2": 89,
+   "metal1": 4,
+   "metal2": 24
+  },
+  "bicep": {
+   "cloth1": 60,
+   "leather1": 60
+  },
+  "forearm": {
+   "cloth1": 23,
+   "cloth2": 89,
+   "leather1": 23,
+   "leather2": 173,
+   "metal1": 4
+  },
+  "hand": {
+   "leather1": 23,
+   "metal1": 4
+  },
+  "pelvis": {
+   "cloth2": 23,
+   "cloth1": 23,
+   "leather1": 23,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 23,
+   "leather1": 89,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "shin": {
+   "cloth2": 23,
+   "leather1": 89,
+   "leather2": 23,
+   "metal1": 4
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 89,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth1": 60,
+   "metal1": 8,
+   "metal2": 2
+  },
+  "shoulder": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth2": 89,
+   "metal1": 4,
+   "metal2": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_gang_godz",
+   "name": "Godz Ganger's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 7010,
+    "belt": 7010,
+    "pelvis": 7010,
+    "robe": 0,
+    "shoulder": 7010,
+    "bicep": 7010,
+    "forearm": 7010,
+    "hand": 7010,
+    "thigh": 7010,
+    "shin": 7010,
+    "foot": 7010
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "kind": "srn-armorkit-look",
+ "model": "company-man",
+ "reference": "FRFZ corporate outfits concept sheet, panel 06 Company Man (Deniable Assets) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt a near black (cloth row 23), its buttons dark (metal row 2); the trousers charcoal on the neutral grey row 60, as the office worker's, so the office worker's blazer (robe 5010) makes one suit with them, here with a black lining; the belt and shoes black. Detail pass, 2026-12-24: black gloves, as on the sheet; a little more worn. It is shown in the suit blueprint (the office worker's blazer, robe 5010, in charcoal).",
+ "colours": {
+  "cloth1": 23,
+  "cloth2": 60,
+  "leather1": 23,
+  "leather2": 23,
+  "metal1": 2,
+  "metal2": 4
+ },
+ "partColours": {
+  "chest": {
+   "cloth1": 23,
+   "leather1": 23,
+   "metal1": 2
+  },
+  "bicep": {
+   "cloth1": 23,
+   "leather1": 23
+  },
+  "forearm": {
+   "cloth1": 23,
+   "leather1": 23,
+   "metal1": 2
+  },
+  "pelvis": {
+   "cloth2": 60,
+   "cloth1": 23,
+   "metal1": 4
+  },
+  "thigh": {
+   "cloth2": 60
+  },
+  "shin": {
+   "cloth2": 60
+  },
+  "foot": {
+   "leather1": 23,
+   "leather2": 23,
+   "cloth1": 23,
+   "cloth2": 23,
+   "metal1": 2
+  },
+  "belt": {
+   "leather1": 23,
+   "cloth2": 60,
+   "metal1": 4
+  },
+  "robe": {
+   "cloth1": 60,
+   "cloth2": 23,
+   "leather1": 23
+  },
+  "hand": {
+   "leather1": 23,
+   "metal1": 4
+  }
+ },
+ "blueprints": [
+  {
+   "resref": "srn_company",
+   "name": "Company Man's Outfit",
+   "parts": {
+    "neck": 1,
+    "chest": 5030,
+    "belt": 5030,
+    "pelvis": 5030,
+    "robe": 0,
+    "shoulder": 0,
+    "bicep": 5030,
+    "forearm": 5030,
+    "hand": 5030,
+    "thigh": 5030,
+    "shin": 5030,
+    "foot": 5030
+   }
+  },
+  {
+   "resref": "srn_company_suit",
+   "name": "Company Man's Outfit, Suit",
+   "parts": {
+    "neck": 1,
+    "chest": 5030,
+    "belt": 5030,
+    "pelvis": 5030,
+    "robe": 5010,
+    "shoulder": 0,
+    "bicep": 5030,
+    "forearm": 5030,
+    "hand": 5030,
+    "thigh": 5030,
+    "shin": 5030,
+    "foot": 5030
+   }
+  }
+ ]
+}

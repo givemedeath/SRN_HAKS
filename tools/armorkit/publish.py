@@ -338,14 +338,17 @@ def tint_copies(hashes):
 
 
 def tint_channels(path):
-    """The colour channels a tint texture's texels are on, by name (`export.LAYERS`; `layer N` for one that has none)."""
-    from .export import LAYERS
+    """The colour channels a tint texture's texels are on, by name (`export.LAYERS`; `layer N` for one that has none).
+    The wearer's own tattoo colours (`export.BODY_LAYERS`: ink on a part's bare skin, TailorKit's strapped forearms) are
+    no channel of the part's and are left out: named `layer 8` and `layer 9`, no registry part could list them and
+    such a part could not be published (review of PR 288, 2026-12-24)."""
+    from .export import BODY_LAYERS, LAYERS
     blob = Path(path).read_bytes()
     require(blob[:8] == b'PLT V1  ' and len(blob) >= 24, f'{Path(path).name} is no tint texture')
     count = int.from_bytes(blob[16:20], 'little') * int.from_bytes(blob[20:24], 'little')
     require(count and len(blob) >= 24 + 2 * count, f'{Path(path).name} is a tint texture cut short')
     names = {layer: name for name, layer in LAYERS.items()}
-    return {names.get(layer, f'layer {layer}') for layer in set(blob[25:24 + 2 * count:2])}
+    return {names.get(layer, f'layer {layer}') for layer in set(blob[25:24 + 2 * count:2]) - set(BODY_LAYERS.values())}
 
 
 def survey(folder):
