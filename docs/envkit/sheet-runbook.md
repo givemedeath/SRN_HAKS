@@ -704,10 +704,32 @@ a group's `_t` tiles and `p` parts): the set is refused, since one would write o
 `envkit view --models ... --model <site> --eye ...` draws the whole site with its parts before it is cut into tiles.
 
 ```
-envkit track --output <root>/track/<piece>-s<seed>  [--piece straight|merge|crane] [--seed <seed>]
+envkit track --output <root>/track/<piece>-s<seed>  [--piece straight|merge|crane|loose|parallel|switch-left|switch-right|crossing|curve|buffer|service] [--seed <seed>]
 envkit game  --models ... --root <root> --output <root>/game<n>  [--model <name>]
 envkit tiles --models ... --root <root> --output <root>/tiles<n> --model <building>
 ```
+
+#### Loose track a builder lays
+
+The eight track pieces are placeables too (`ek_rt_*`, `sets/rail-track-game.json`, built by `trackkit.py`; user, 2026-12-24),
+so a builder can lay track on any ground. They meet on a five-metre grid: each piece's place is the middle of its through
+track, and its ends are five metres from there (the buffer stop's 2.5). Degrees are turns counter-clockwise.
+
+| Piece | Lies from its place | Next to it |
+| --- | --- | --- |
+| Straight, Service | 5 m either way | every 10 m |
+| Parallel | 5 m either way, its tracks 2.5 m to each side | takes over from a passing loop when laid between its two tracks |
+| Switch, Left | the same, its track off to the left at 30 degrees | a Curved Track at (10, 5), turned 180: from (15, 5) on the second track runs beside the first |
+| Switch, Right | the same, off to the right | a Curved Track at (10, -5), turned 330 |
+| Curved | one end 5 m back, the other 5 m on at 30 degrees left | three make a quarter turn |
+| Crossing | 5 m along each track, 60 degrees apart | a straight at each end |
+| Buffer Stop | 2.5 m either way, its stop at the far end | 7.5 m from the last straight |
+
+A passing loop's other end is a Switch, Right turned 180 at (x, 0) with a Curved Track turned 150 at (x - 10, 5). Two pieces
+never lie on the same ground, or their beds flicker: a switch's own second track lies 1.5 centimetres lower for that.
+A piece is `underfoot`, and one with something on it states `blocks` as well: they hold all that stands above the knee, and
+the rest is walked across. A model whose place is not its middle is put there by a `move` of the whole of it (`track.json`
+says how far). Pieces on ballast show one model's pictures (`skin`). To see pieces joined, lay them as a yard in one check.
 
 ### A building in another company's livery
 

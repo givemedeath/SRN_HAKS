@@ -291,6 +291,13 @@ def merge_mesh(offset=MERGE_OFFSET, length=MERGE_LENGTH, radius=MERGE_RADIUS):
     clear = next((index for index, sample in enumerate(other) if sample[2] >= HEAD), None)
     require(clear is not None, f"A merge of {offset} metres never draws its rails clear of the through track's: it needs more than {HEAD} metres")
     _rails(made, other, clear)
+    _shared_sleepers(made, through, other, lower)
+    return made.arrays()
+
+
+def _shared_sleepers(made, through, other, lower):
+    """The sleepers of a through track on y = 0 and of one that leaves it to the left (`other`, its bed `lower` metres
+    up): the through track's drawn out under both while their middles are less than SHARED apart, the other's own past that."""
     beside = lambda x: float(np.interp(x, [sample[1] for sample in other], [sample[2] for sample in other], left=-np.inf, right=-np.inf))
     shared = []  # (x, reach) of the through track's drawn-out sleepers
     for index, sample in enumerate(_pitches(through)):
@@ -303,7 +310,6 @@ def merge_mesh(offset=MERGE_OFFSET, length=MERGE_LENGTH, radius=MERGE_RADIUS):
         under = any(abs(cx - at) < SLEEPER_WIDTH / 2 + 0.05 and cy < reach + 0.05 for cx, cy in corners for at, reach in shared)
         if y >= SHARED and not under:  # one sleeper never stands in another
             _sleeper(made, sample, index, foot=lower - 0.01)
-    return made.arrays()
 
 
 def _noise(rows, columns, rng, across, along=None):
@@ -420,19 +426,22 @@ def write_glb(path, vertices, normals, uvs, faces, *, generator='envkit track'):
 
 
 def build(output, seed=0, kind='straight'):
-    """Write a piece of `kind`, 'straight' (`mesh`), 'merge' (`merge_mesh`) or 'crane' (`crane_mesh`), into the fresh folder `output`:
+    """Write a piece of `kind`, 'straight' (`mesh`), 'merge' (`merge_mesh`), 'crane' (`crane_mesh`) or one of the loose
+    pieces a builder lays (`trackkit.PIECES`), into the fresh folder `output`:
     model.glb, its maps as `texture_0_<map>.png` (`local.MAPS`) and track.json, which records its measures, its seed
     and each file's hash. Returns that record."""
     from PIL import Image
+    from . import trackkit
     require(isinstance(seed, int) and seed >= 0, 'A seed is a whole number from 0')
-    require(kind in ('straight', 'merge', 'crane'), 'A piece of track is straight, a merge or a crane runway: ' + str(kind))
+    require(kind in ('straight', 'merge', 'crane', *trackkit.PIECES), 'A piece of track is straight, a merge, a crane runway or one of the loose pieces: ' + str(kind))
     with fresh(output) as folder:
-        write_glb(folder / 'model.glb', *{'straight': mesh, 'merge': merge_mesh, 'crane': crane_mesh}[kind]())
-        for name, picture in maps(seed).items():
+        loose = kind in trackkit.PIECES; shape = trackkit.PIECES[kind]() if loose else {'straight': mesh, 'merge': merge_mesh, 'crane': crane_mesh}[kind]()
+        write_glb(folder / 'model.glb', *shape)
+        for name, picture in (trackkit.maps(kind, seed) if loose else maps(seed)).items():
             require(name in local.MAPS, 'An unknown map: ' + name)
             Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{name}.png')
         laid = {'height': HEIGHT, 'gauge': GAUGE, 'pitch': PITCH, 'width': 2 * BED_BASE}
-        shape = {'straight': {'length': LENGTH, **laid},
+        shape = trackkit.record(shape[0]) if loose else {'straight': {'length': LENGTH, **laid},
                  'merge': {'length': MERGE_LENGTH, 'offset': MERGE_OFFSET, 'radius': MERGE_RADIUS, 'angle': round(float(np.degrees(merging()[1])), 3), **laid},
                  'crane': {'length': LENGTH, 'height': CRANE_HEIGHT, 'gauge': CRANE_GAUGE, 'width': CRANE_BEAM, 'clip': CRANE_CLIP}}[kind]
         record = {'schemaVersion': 1, 'kind': 'envkit-track', 'piece': kind, 'seed': seed, **shape,
