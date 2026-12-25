@@ -167,10 +167,9 @@ outline. `traced_pistols.hold` measures how far the fore-end misses the left pal
 entry says in `held` what the hand holds instead (the AS-7's drum, the Uzi IV's barrel, the Striker's tube).
 
 - **Pump guns** (`pumpStroke`: Remington 990, Defiance T-250). The fore-end, part `pump`, goes with the left hand of
-  `fire_sg`: forward at the shot, back at .90 of the clip, when the hull flies. **Open:** that clip was solved on the AK-98, so
-  the hand starts about 4.5 cm behind the middle of these fore-ends and pulls 12 cm instead of 4.8, under the receiver. Measured 2026-12-24: every body can hold the real fore-ends
-  (`PUMP_HOLD`), but the published clips in `srn_body` have to be made anew for it. The Roomsweeper is a pump gun too
-  (user, 2026-12-24); under its pistol clip both hands stay on the grip and its pump moves by itself.
+  `fire_sg`: forward at the shot, back at .90 of the clip, when the hull flies. That clip was solved on the AK-98 at first; since
+  body contract 1.12.0-rc.3 it is solved on these fore-ends (`PUMP_HOLD`, see "Pump clips"). The Roomsweeper is a pump gun too
+  (user, 2026-12-24) and has clips of its own.
 - **What a gun fires** (`fires`): flash and case, `flash only`, `gas`, `shock`, `jet` (Super Squirt: splashes and streams of
   droplets while it fires) or `rocket` (Striker: fire at the mouth and out of the back, smoke behind; `breech` is the
   column of its back end). The numbers are read from the published models.
@@ -301,14 +300,14 @@ were cut through the whole gun, so the port, the bolt and a raised handle showed
 the right. In `procgun_traced.housed` the left half of a `slide bolt`, `slide rod` or `slide handle` now stands with the
 frame and keeps that side shut, and a raised handle is on the right alone. `{'both': True}` keeps an area moving on both
 sides (the MP5's cocking handle). Pumps, sliding barrels and pistol slides move whole, as before. The one-hand guns
-replaced on 2026-12-24 were built before this rule.
+replaced on 2026-12-24 were built before this rule; the Roomsweeper, MP5 and Scorpion were replaced again with it.
 
 ### Pump clips
 
-`pump_clips.py` writes a copy of the body pack's animation file with the hand on a real fore-end: `fire_sg` and `ready_sg`
+`pump_clips.py` wrote the body pack's animation file with the hand on a real fore-end: `fire_sg` and `ready_sg`
 refitted for the Remington 990 and the T-250 (same names, so SR_NWN needs no change), and `fire_psg` and `ready_psg` for
-the Roomsweeper, which SR_NWN must map. The Roomsweeper's model pumps only in `fire_psg` (`pumpClip`). `srn_body` itself is
-unchanged until the user approves the clips.
+the Roomsweeper, which SR_NWN must map. The Roomsweeper's model pumps only in `fire_psg` (`pumpClip`). They are in
+`srn_body` since contract 1.12.0-rc.3 (`docs/phenomorpher/README.md`).
 
 ### Compiling
 
@@ -317,5 +316,7 @@ way, without the game client, and came out at the client compiler's file sizes.
 
 User on the AK-97 film and the pump guns' new clips, 2026-12-24: "Approve both". The other 13 long guns, the Colt L36, the
 SA Retiarius, the Ares S-III Super Squirt, the first 16 unpublished catalogue guns and the rebuilt MP5, Scorpion and Ingram
-were filmed the same evening and await the user's word. The Uzi IV and the HK-227X are held in the `fire_smg*` clips, as the
+were filmed the same evening. User: "Yes to all but i think the roomsweeper
+needs to be scaled up slightly in size". It is a tenth larger (.3381 m; pump travel kept at 36 mm), with its clips solved again. All
+are in `srn_weapon`; the Colt's second finish (`sr_cl36_2`, part 052) is the same model with a cooler picture. The Uzi IV and the HK-227X are held in the `fire_smg*` clips, as the
 published ones are: in the rifle clip the left hand would stand in front of the Uzi's muzzle.

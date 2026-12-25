@@ -7515,6 +7515,7 @@
       "srn_weapon"
     ],
     "tools/itemkit/test_publish_firearms.py": [
+      "srn_2da",
       "srn_weapon"
     ],
     "tools/itemkit/test_pump_clips.py": [

@@ -29,7 +29,7 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 
 | Pack | Resource | Change |
 |---|---|---|
-| `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 335 clips added, parent still `a_ba_casts` |
+| `srn_body` | `a_ba_custom.mdl` | Overrides the installed model: stock clips unchanged, 365 clips added, parent still `a_ba_casts` |
 | `srn_body` | `a_ba_non_combat.mdl` | New in 1.5.0. Overrides the installed model: `xbowr` keeps its nodes but has no keys; every other clip is stock |
 | `srn_weapon` | `wbwsl_b_051`, `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_m_023`, `wbwxh_t_015` | New in 1.5.0: muzzle flash and casing emitters with their clips (Colt L36 both colours, Ares Predator IV, Ingram, AK-98). 1.9.0 adds the burst clips. Since 2026-12-03 `wbwxh_t_015` also carries `fire_smgs`, `fire_smgb` and `fire_smgt`, for SR's SMGs on base 6. 1.11.0 adds `fire_pstt` to `wbwsl_b_051`; since 2026-12-07 `wbwsl_b_052`, `wbwsl_b_065`, `wbwsl_b_076` and `wbwsl_b_077` carry it too |
 | `srn_weapon` | `wbwsl_b_076`, `wbwsl_b_077`, `wbwsl_m_038`, `wbwxh_t_017`, `wbwxh_t_018` | Firearm wave 1 (Fichetti, Pulsar, MP-5 TX, AK-97, Defiance), published with effects. 1.9.0 adds the burst clips to all but the Defiance |
@@ -37,19 +37,19 @@ Nothing plays these resources yet. SRN_HAKS supplies them, and SR_NWN owns the f
 | `srn_weapon` | `srn_noprj.mdl`, an invisible projectile model (one dummy node) | Added 2026-12-01 for `ammunitiontypes.2da` firearm rows, see [No projectile models](#no-projectile-models) |
 | `srn_sound` | 17 WAVs, plus 15 burst WAVs, listed under Sounds | WAVs new in 1.4.0, burst WAVs added 2026-12-01, `fire_hvp_b10` 2026-12-04. No 2DA row references them |
 
-- SHA-256: `a_ba_custom.mdl` `8ef4f8c20cf2ea710d539bd8de9a0969aa9770b9aad391f614e42692befee767` (5,392,155 bytes ASCII,
-  1.11.0; 1.9.0 and 1.10.0 shipped `a0083e21…`, 5,071,558 bytes; 1.8.0 shipped `df485cc8…`, 4,240,516 bytes; 1.5.0 to 1.7.0
+- SHA-256: `a_ba_custom.mdl` `6804b9a9a608a54332979b1adeee5cb6b1ce2a9fac557fb71f0a396739ef62c6` (6,047,808 bytes ASCII,
+  1.12.0-rc.3; 1.11.0 shipped `8ef4f8c2…`, 5,392,155 bytes; 1.9.0 and 1.10.0 shipped `a0083e21…`, 5,071,558 bytes; 1.8.0 shipped `df485cc8…`, 4,240,516 bytes; 1.5.0 to 1.7.0
   `71e091a8…`, 4,541,847 bytes),
   `a_ba_non_combat.mdl` `708fd5b94f431e32e4991f960ddcfe16ea2bee9be07c1100f8f876be0cd9e632` (712,917 bytes ASCII). The gun
   parts' hashes are in `docs/items/approved-weapons-v1.json`, which keeps each part's pre-effects hash too.
-- Body contract is 1.11.0, in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
+- Body contract is 1.12.0-rc.3 (candidate), in `docs/phenomorpher/game-ready-assets.json`. No 2DA changed, so `ammunitiontypes.2da`,
   `weaponsounds.2da` and `visualeffects.2da` are SR_NWN's to supply.
 - A game patch to `a_ba_custom` or `a_ba_non_combat` would be shadowed by these files.
 - `srn_body` now changes every crossbow holder, stock crossbows included: no shoulder carry out of combat.
 
 ## Clips
 
-Names are `<action>_<weapon>_<slot>`. All 335 firearm clips (338 total clips including the 3 stock clips) are in `a_ba_custom`, which every playable body reaches.
+Names are `<action>_<weapon>_<slot>`. All 365 firearm clips (368 total clips including the 3 stock clips) are in `a_ba_custom`, which every playable body reaches.
 
 | Clip stem | Use | Clips | Length | `hit` event | Stock name to replace |
 |---|---|---:|---:|---|---|
@@ -58,8 +58,10 @@ Names are `<action>_<weapon>_<slot>`. All 335 firearm clips (338 total clips inc
 | `fire_rflb` | Rifle three-round burst (rebuilt in 1.9.0) | 15 | 1 s | None | `xbowshot` |
 | `fire_rflt` | Rifle ten-round burst, then a pause | 15 | 1 s | None | `xbowshot` |
 | `ready_rfl` | Rifle stance | 15 | 1 s | None | `xbowrdy` |
-| `fire_sg` | Shotgun fire | 15 | 1 s | 0 s | `xbowshot` |
+| `fire_sg` | Shotgun fire, the pump pulled after the shot (refitted in 1.12.0-rc.3) | 15 | 1 s | 0 s | `xbowshot` |
 | `ready_sg` | Shotgun stance | 15 | 1 s | None | `xbowrdy` |
+| `fire_psg` | Remington Roomsweeper fire: a pump gun on a pistol part (new in 1.12.0-rc.3) | 15 | 1 s | 0 s | `throwr` |
+| `ready_psg` | Roomsweeper stance, the left hand on the pump (new in 1.12.0-rc.3) | 15 | 1 s | None | Ready names, below |
 | `fire_pst` | Pistol fire | 15 | 1 s | 0 s | `throwr` |
 | `fire_pstb` | Pistol three-round burst | 15 | 1 s | None | `throwr` |
 | `fire_pstt` | Pistol full auto: ten rounds, 16 a second, then a pause (new in 1.11.0) | 15 | 1 s | None | `throwr` |
@@ -136,7 +138,7 @@ void MapClip(object oActor, string sStock, string sStem)
 - **Never map `xbowr`.** Mapping it folds the right forearm over the shoulder for the whole of combat and reverses the rifle.
   The 1.5.0 `a_ba_non_combat` override already handles the out-of-combat carry, and `ReplaceObjectAnimation` on `xbowr`
   doesn't reach that overlay anyway.
-- **Pistol and SMG stance:** map `ready_pst` or `ready_smg` onto `bowrdy`, `bow`, `1hreadyr`, `1hreadyl`, `nwreadyr` and `nwreadyl`.
+- **Pistol and SMG stance:** map `ready_pst` or `ready_smg` (Roomsweeper: `ready_psg`) onto `bowrdy`, `bow`, `1hreadyr`, `1hreadyl`, `nwreadyr` and `nwreadyl`.
   Never map the `fire_*` names onto stances: the effect guns fire on those names, so the stance would flash and eject
   casings (1.5.0 changed this from 1.4.0's advice). The names and this mapping are unchanged in 1.8.0; only the clips'
   motion changed, so `FirearmClipTable` needs no edit, only the new `srn_body` pack.
@@ -329,7 +331,7 @@ request 2026-11-07). Rifles and shotguns are heavy-crossbow class (base item 6),
 - **Upright rifle out of combat:** fixed in contract 1.5.0. `srn_body/a_ba_non_combat.mdl` keeps stock `xbowr`'s
   nodes but drops its keys, so crossbow-class rifles stay aimed outside combat. Stock crossbows lose their shoulder carry
   too. See `docs/items/firearm-fx-pilot.md`.
-- **Shotgun:** the Defiance T-250 shotgun (`srn_weapon/wbwxh_t_018.mdl`) is now shipped in `srn_weapon`, though its clips (`fire_sg`, `ready_sg`) were solved against the AK-98 rifle (`wbwxh_t_015.mdl` in `tools/itemkit/combat_clip_pilot.py`) before the shotgun model existed and weren't viewed on Elf or Orc after the rename.
+- **Shotgun:** the Defiance T-250 shotgun (`srn_weapon/wbwxh_t_018.mdl`) and the Remington 990 have clips of their own since 1.12.0-rc.3 (`fire_sg`, `ready_sg`), viewed on Human bodies only.
 - **Robes:** refit is deferred, and Trolls in robes break.
 - **Close-up review** covers Human male only. Other races were checked in group shots.
 - **The 1.5.0 client check** covers Trolls only, which the user accepted on 2026-11-07. Default camera and frame rate

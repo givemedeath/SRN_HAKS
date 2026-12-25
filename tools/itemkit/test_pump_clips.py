@@ -20,13 +20,14 @@ def palm(root, clip, time):
 class PumpClips(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.old = (BODIES / 'a_ba_custom.mdl').read_bytes().decode('cp1252'); cls.new, cls.pulls = P.spliced(cls.old, BODIES)
+        cls.new = (BODIES / 'a_ba_custom.mdl').read_bytes().decode('cp1252')      # shipped with these clips since contract 1.12.0-rc.3
+        cls.old = re.sub(r'(?ms)^newanim (?:fire|ready)_psg_\S+ a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', '', cls.new); cls.again, cls.pulls = P.spliced(cls.old, BODIES)
         cls.roots = {slot: pilot.load_model(BODIES / f'{body}.mdl') for slot, body in P.slots()}
 
     def test_only_the_shotgun_clips_change_and_two_come_new(self):
-        found = lambda text: {m[1]: m[0] for m in re.finditer(r'(?ms)^newanim (\S+) a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', text)}; old, new = found(self.old), found(self.new)
-        self.assertEqual({n for n in new if n not in old}, {f'{stem}_psg_{slot}' for stem in ('fire', 'ready') for slot in self.roots}); self.assertEqual({n for n in old if old[n] != new.get(n)}, {f'{stem}_sg_{slot}' for stem in ('fire', 'ready') for slot in self.roots})
-        kept = re.sub(r'(?ms)^newanim (?:fire|ready)_(?:sg|psg)_\S+ a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', '', self.new); self.assertEqual(kept, re.sub(r'(?ms)^newanim (?:fire|ready)_sg_\S+ a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', '', self.old))
+        found = lambda text: {m[1]: m[0] for m in re.finditer(r'(?ms)^newanim (\S+) a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', text)}; old, new = found(self.old), found(self.again)
+        self.assertEqual({n for n in new if n not in old}, {f'{stem}_psg_{slot}' for stem in ('fire', 'ready') for slot in self.roots}); self.assertLessEqual({n for n in old if old[n] != new.get(n)}, {f'{stem}_sg_{slot}' for stem in ('fire', 'ready') for slot in self.roots})
+        kept = re.sub(r'(?ms)^newanim (?:fire|ready)_(?:sg|psg)_\S+ a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', '', self.again); self.assertEqual(kept, re.sub(r'(?ms)^newanim (?:fire|ready)_sg_\S+ a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', '', self.old))
 
     def check(self, stem, hold, level, strokes):
         start, end = (np.array([0., y, z]) for z, y in P.line(hold, level))

@@ -44,11 +44,11 @@ class Guns(unittest.TestCase):
             parts = (d['part'], *d.get('also', ())); self.assertEqual(items[d['item']]['blueprints'], [procgun.names(d['item'], part)['blueprint'] for part in parts], gun)
             for part in parts: self.assertTrue((REPO / f'srn_weapon/{procgun.resref(part)}.mdl').is_file(), gun)
 
-    def test_a_catalogue_gun_is_unpublished_under_a_free_part_number(self):
+    def test_a_catalogue_gun_is_published_under_its_part_or_the_part_is_free(self):
         items = {i['id'] for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}; self.assertFalse({*T.CATALOG} & {*T.PISTOLS, *T.LONG})
         parts = [d['part'] for d in ALL.values()]; self.assertEqual(len(parts), len(set(parts)))
         for gun, d in T.CATALOG.items():
-            self.assertNotIn(d['item'], items, f'{gun} is published: its entry belongs in PISTOLS'); self.assertFalse((REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), gun)
+            self.assertEqual(d['item'] in items, (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), f'{gun}: its part is not free, or it is published under another')
             rows = sorted(y for _, y in d['grip']); row = (d['hand'][1] + rows[0]) / 2; cross = [xa + (xb - xa) * (row - ya) / (yb - ya) for (xa, ya), (xb, yb) in zip(d['grip'], d['grip'][1:] + d['grip'][:1]) if (ya > row) != (yb > row)]
             self.assertTrue(.050 < (max(cross) - min(cross)) * d['length'] / 1900 < .090, f'{gun}: the grip is not as deep as a published one')      # those are 54 to 90 mm
 

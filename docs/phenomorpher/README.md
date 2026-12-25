@@ -16,6 +16,7 @@ Version 1.10.0 takes in the coat overlays robes play their clips from (see [Rele
 Version 1.11.0 adds pistol full-auto clips (`fire_pstt`) to `srn_body/a_ba_custom.mdl` (see [Release 1.11.0](#release-1110-pistol-full-auto)).
 The [R23 Large body candidate](large-bodies-r23.md) updates the ten Large bodies for review as 1.12.0-rc.1. Production approval is pending.
 Candidate 1.12.0-rc.2 brings the neck skin to the chest's shade on all twenty bodies (see [neck-tone.md](neck-tone.md)).
+Candidate 1.12.0-rc.3 puts the left hand on the pump guns' fore-ends (see [Candidate 1.12.0-rc.3](#candidate-1120-rc3-pump-guns)).
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 
@@ -23,6 +24,23 @@ The user approved these shapes and requested publication on 2026-10-13 after
 the final client and clothing checks. That release changed resource routing and
 skin/material defaults; it did not reshape any approved body or change its rig.
 The selected female posture is **hips level + original upper lean/breathing**.
+
+## Candidate 1.12.0-rc.3: pump guns
+
+User, 2026-12-24, on two sets of clips for the pump guns: "both"; on their film: "Approve both"; on putting them in
+`srn_body`: "Yes to all but i think the roomsweeper needs to be scaled up slightly in size". The Roomsweeper was then made a
+tenth larger and its clips solved again on it.
+
+* **`srn_body/a_ba_custom.mdl`** (`tools/itemkit/pump_clips.py`): `fire_sg` and `ready_sg` of all 15 slots are refitted. They
+  were solved on the AK-98 before there was a shotgun: the left hand stood 4.5 cm behind the middle of the fore-ends and
+  pulled 12 cm. It now holds the fore-end of the Remington 990 and the Defiance T-250 and pulls it 4.8 cm after the shot.
+  The names are the same. `fire_psg` and `ready_psg` are new, 15 of each: the same shot with a pump gun of the pistol class,
+  the Remington Roomsweeper, pulled 3.6 cm. Every other clip is byte-identical to 1.11.0: 338 -> 368 clips, 5,392,155 -> 6,047,808 bytes.
+* **Desk check** (`test_pump_clips.py`): on all 15 bodies the palm stays within 12 mm of the pump through the whole clip.
+  Seen in the client on Human male and female only.
+* **Armorkit seam contract** re-measured on these clips (version 11, [seam contract](../armorkit/seam-contract.md)).
+* **SR_NWN:** the shotguns need no change. For the Roomsweeper (`wbwsl_b_033`) map `throwr` to `fire_psg` and the stance names
+  to `ready_psg`; under `fire_pst` its pump stays shut ([handoff](firearm-clips-handoff.md)).
 
 ## Release 1.11.0: pistol full auto
 
