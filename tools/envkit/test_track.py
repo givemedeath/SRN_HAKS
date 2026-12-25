@@ -160,14 +160,29 @@ class LooseTrackTest(unittest.TestCase):
         models = convert.load_models(Path(track.__file__).with_name('sets') / 'rail-track-game.json'); self.assertEqual({model['source'] for model in models.values()}, {f'{name}-s0' for name in trackkit.PIECES})
         for name, model in models.items():
             with self.subTest(name):
-                vertices = trackkit.PIECES[model['source'][:-3]]()[0]; by = np.array((model.get('move') or [{'by': [0, 0, 0]}])[0]['by'], float)
+                vertices, _, _, faces = trackkit.PIECES[model['source'][:-3]](); by = np.array((model.get('move') or [{'by': [0, 0, 0]}])[0]['by'], float)
                 np.testing.assert_allclose(by[:2], (vertices.min(0) + vertices.max(0))[:2] / 2, atol=2e-5)  # the converter's middle, put back on the grid
                 self.assertAlmostEqual(model['height'], vertices[:, 2].max(), places=5); self.assertIs(model['underfoot'], True)
-                stands = vertices[(vertices[:, 2] > convert.UNDERFOOT_MOST) & (vertices[:, 2] < convert.OVERHEAD)]; self.assertEqual('blocks' in model, bool(len(stands)))
+                stands = convert.standing_in(vertices, faces, convert.UNDERFOOT_MOST, convert.OVERHEAD); self.assertEqual('blocks' in model, bool(len(stands)))
                 if len(stands):
                     self.assertEqual(len(convert.outside(stands, [convert.hull(block) for block in model['blocks']], convert.BLOCK_SLACK)), 0)
                 for block in model.get('blocks', []):  # and none of it on the track of a piece that is not its end
                     self.assertTrue(name == 'ek_rt_buffer' or min(abs(y) for _, y in block) > track.BED_TOP)
+
+    def test_what_stands_clear_of_the_ground_is_closed_underneath(self):
+        # A signal's head and the buffer beam were see-through to a player who looks up (review of PR 318, 2026-12-24).
+        for name, build in trackkit.PIECES.items():
+            with self.subTest(name):
+                vertices, _, _, faces = build(); _, spot = np.unique(vertices.round(6), axis=0, return_inverse=True); spot = spot.reshape(-1); group = np.arange(spot.max() + 1)
+                while True:  # the parts: faces that share a corner's place
+                    least = group[spot[faces]].min(1); was = group.copy(); np.minimum.at(group, spot[faces].reshape(-1), np.repeat(least, 3))
+                    if (group == was).all():
+                        break
+                part = group[spot[faces[:, 0]]]; corner = vertices[faces]; up = np.cross(corner[:, 1] - corner[:, 0], corner[:, 2] - corner[:, 0])[:, 2] / 2; raised = 0
+                for one in np.unique(part[corner[:, :, 2].min(1) > trackkit.KNEE]):
+                    if corner[part == one][:, :, 2].min() > trackkit.KNEE:
+                        raised += 1; self.assertAlmostEqual(float(up[part == one].sum()), 0.0, places=6, msg=str(corner[part == one].mean((0, 1)).round(2)))  # as much looks down as up
+                self.assertEqual(raised > 0, name in ('switch-left', 'switch-right', 'buffer', 'service'))
 
     def test_a_car_clears_the_loading_gauge(self):
         vertices, _, _, faces = trackkit.service(); beside = 1.75; high = 4.91  # the yard's locomotive and boxcar are 4.6 metres high and stand on the rails

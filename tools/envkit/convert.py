@@ -1779,6 +1779,17 @@ def outside(points, polygons, slack=0.0):
     return flat[~held]
 
 
+def standing_in(vertices, faces, low, high):
+    """Where a model stands between the heights `low` and `high`: its corners there, and the points where an edge of its faces
+    passes either height. A plain post from its foot to above both has no corner between them (review of PR 318, 2026-12-24)."""
+    vertices, faces = np.asarray(vertices, float), np.asarray(faces, int).reshape(-1, 3); found = [vertices[(vertices[:, 2] > low) & (vertices[:, 2] < high)]]
+    ends = np.unique(np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1), axis=0); one, two = vertices[ends[:, 0]], vertices[ends[:, 1]]
+    for level in (low, high):
+        over = (one[:, 2] - level) * (two[:, 2] - level) < 0
+        share = ((level - one[over, 2]) / (two[over, 2] - one[over, 2]))[:, None]; found.append(one[over] + share * (two[over] - one[over]))
+    return np.concatenate(found)
+
+
 def dented(points):
     """Whether a polygon's stated corners are not all on its hull: one lies inside it, so the polygon as stated has a
     dent that its hull fills. A corner on a straight side is on the hull."""
@@ -3075,7 +3086,7 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     stated = [hull(one) for one in blocks] if blocks else None; blocks = standing(vertices, made['faces']) if walk_under else None
     if stated:  # they are the model's: blocks measured on another build of it would leave part of it to walk through
         # A piece of track with a buffer stop on it is walked across up to the stop: what stands above the knee lies in a block (user, 2026-12-24).
-        free = outside(vertices[(vertices[:, 2] < OVERHEAD) & (vertices[:, 2] > (UNDERFOOT_MOST if underfoot else -np.inf))], stated, BLOCK_SLACK)
+        free = outside(standing_in(vertices, made['faces'], UNDERFOOT_MOST, OVERHEAD) if underfoot else vertices[vertices[:, 2] < OVERHEAD], stated, BLOCK_SLACK)
         require(not len(free), f'The blocks of {name} leave {len(free)} of its corners under head height outside them (one at {[round(float(v), 2) for v in free[:1].ravel()]}): '
                 'state them on the finished model')
     # What is walked across is low enough to step over, as a part laid underfoot in a group is (`tile.group`).

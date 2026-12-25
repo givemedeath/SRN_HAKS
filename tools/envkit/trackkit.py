@@ -24,6 +24,7 @@ WEED = (1634, 1662)  # rows of the maps the weeds are drawn in, between two band
 SLOT = track.SIZE // len(PAINTS)
 PIT, KERB, FLOOR = 0.5, 1.05, 0.012  # the service pit's half width, its kerbs' outer edge and its floor
 PIT_ENDS = (-4.2, 4.2)
+KNEE = 0.45  # metres: a box that starts higher shows its underside
 
 
 def _slot(paint, u, v):
@@ -40,13 +41,16 @@ def _patch(paint, wide, high):
 
 
 def _box(made, low, high, paint, *, skip=(), turn=0.0, at=(0.0, 0.0), faces=None):
-    """A box from `low` to `high` in one paint, but for the sides in `skip` ('-z' always, as no camera sees a floor);
+    """A box from `low` to `high` in one paint, but for the sides in `skip`, and its underside
+    where that is no higher than the knee, as no camera sees it there: what is higher is looked up at;
     `turn` (radians) turns it about the vertical and `at` then moves it. `faces` gives a side another paint."""
     (x0, y0, z0), (x1, y1, z1) = low, high; c, s = np.cos(turn), np.sin(turn)
     place = lambda p: (at[0] + p[0] * c - p[1] * s, at[1] + p[0] * s + p[1] * c, p[2]); way = lambda n: (n[0] * c - n[1] * s, n[0] * s + n[1] * c, n[2])
     sides = {'+z': ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (0, 0, 1), x1 - x0, y1 - y0),
              '-y': ([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], (0, -1, 0), x1 - x0, z1 - z0), '+y': ([(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], (0, 1, 0), x1 - x0, z1 - z0),
              '+x': ([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], (1, 0, 0), y1 - y0, z1 - z0), '-x': ([(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], (-1, 0, 0), y1 - y0, z1 - z0)}
+    if z0 > KNEE:
+        sides['-z'] = ([(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)], (0, 0, -1), x1 - x0, y1 - y0)
     for side, (corners, facing, wide, high_) in sides.items():
         if side not in skip:
             made.quad([place(p) for p in corners], _patch((faces or {}).get(side, paint), wide, high_), way(facing))
@@ -73,8 +77,6 @@ def _rod(made, one, two, thick, paint, sides=8, cap=None):
     out = [np.cos(a) * side + np.sin(a) * other for a in np.linspace(0, 2 * np.pi, sides, endpoint=False)]; r = thick / 2
     for index in range(sides):
         a, b = out[index], out[(index + 1) % sides]
-        if long < 0.05 and (a + b)[2] < -0.1:
-            continue  # a lens's own underside, in the few centimetres before its lamp: no camera sees it
         made.quad([one + r * a, one + r * b, two + r * b, two + r * a], _patch(paint, r, long)[:2] + _patch(paint, r, long)[2:], a + b)
     for end, facing in ((one, -along), (two, along)):
         for index in range(0, sides - 2, 2):  # a fan of quads
@@ -176,7 +178,7 @@ def switch_left():
     _rod(made, (*post, 0.16), (*post, 1.10), 0.07, 'dark'); _box(made, (post[0] - 0.09, post[1] - 0.09, 1.10), (post[0] + 0.09, post[1] + 0.09, 1.30), 'dark')
     for facing, paint in (((1, 0), 'green'), ((-1, 0), 'green'), ((0, 1), 'signal'), ((0, -1), 'signal')):
         one = np.array([post[0] + 0.085 * facing[0], post[1] + 0.085 * facing[1], 1.20]); _rod(made, one, one + [0.035 * facing[0], 0.035 * facing[1], 0.0], 0.13, paint, 10)
-    _box(made, (post[0] - 0.015, post[1] - 0.24, 0.78), (post[0] + 0.015, post[1] + 0.24, 1.02), 'signal', faces={side: 'red' for side in ('+x', '-x', '+y', '-y', '+z')})
+    _box(made, (post[0] - 0.015, post[1] - 0.24, 0.78), (post[0] + 0.015, post[1] + 0.24, 1.02), 'signal', faces={side: 'red' for side in ('+x', '-x', '+y', '-y', '+z', '-z')})
     rng = np.random.default_rng(12); _weeds(made, [_beside(through, side * rng.uniform(1.36, 1.6), rng.uniform(0.3, 9.7), 0.05) for side in (-1, -1, -1, -1, -1, -1)] + [_beside(other, rng.uniform(1.36, 1.6), rng.uniform(2, 9.5), 0.04) for _ in range(6)], rng)
     return made.arrays()
 
@@ -305,9 +307,9 @@ def service():
     for side in (-1, 1):
         y = side * 2.2; _box(made, (x - 0.24, y - 0.24, 0.0), (x + 0.24, y + 0.24, 0.20), 'steel'); _box(made, (x - 0.09, y - 0.09, 0.20), (x + 0.09, y + 0.09, high), 'yellow', faces=None)
         _box(made, (x - 0.095, y - 0.095, 0.55), (x + 0.095, y + 0.095, 1.25), 'hazard'); _bar(made, (x, y, high - 0.38), (x, y - side * 0.38, high), 0.08, 0.08, 'yellow')
-    _box(made, (x - 0.10, -2.45, high), (x + 0.10, 2.45, high + 0.20), 'yellow'); made.quad([(x - 0.10, -2.45, high), (x + 0.10, -2.45, high), (x + 0.10, 2.45, high), (x - 0.10, 2.45, high)], _patch('yellow', 0.2, 0.5), (0, 0, -1))
+    _box(made, (x - 0.10, -2.45, high), (x + 0.10, 2.45, high + 0.20), 'yellow')
     for y in (-1.1, 1.1):
-        _box(made, (x - 0.30, y - 0.21, high + 0.02), (x - 0.10, y + 0.21, high + 0.18), 'dark', skip=('+x',))
+        _box(made, (x - 0.30, y - 0.21, high + 0.02), (x - 0.10, y + 0.21, high + 0.18), 'dark', skip=('+x', '-z'))
         made.quad([(x - 0.30, y - 0.21, high + 0.02), (x - 0.10, y - 0.21, high + 0.02), (x - 0.10, y + 0.21, high + 0.02), (x - 0.30, y + 0.21, high + 0.02)], [_slot('lamp', *p) for p in ((0.1, 0.1), (0.9, 0.1), (0.9, 0.9), (0.1, 0.9))], (0, 0, -1))
     return made.arrays()
 
