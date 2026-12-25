@@ -2271,7 +2271,7 @@
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 20
+    "blueprints": 28
    },
    {
     "name": "Rubble and Trash",
@@ -5905,6 +5905,46 @@
     "resref": "ek_bk_chcons",
     "name": "Council Hall, Translation Console",
     "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_rt_straight",
+    "name": "Rail Freight Yard, Straight Track",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_rt_parallel",
+    "name": "Rail Freight Yard, Parallel Tracks",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_rt_switchl",
+    "name": "Rail Freight Yard, Switch, Left",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_rt_switchr",
+    "name": "Rail Freight Yard, Switch, Right",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_rt_cross",
+    "name": "Rail Freight Yard, Track Crossing",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_rt_curve",
+    "name": "Rail Freight Yard, Curved Track",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_rt_buffer",
+    "name": "Rail Freight Yard, Buffer Stop",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_rt_service",
+    "name": "Rail Freight Yard, Service Track",
+    "to": "Shadowrun City > Vehicles and Rail"
    }
   ]
  },

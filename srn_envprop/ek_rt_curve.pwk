@@ -1,0 +1,10 @@
+node dummy ek_rt_curve_pwk_use01
+  parent ek_rt_curve_pwk
+  position 0 4.47224 0
+  orientation 0 1 0 0
+endnode
+node dummy ek_rt_curve_pwk_use02
+  parent ek_rt_curve_pwk
+  position 0 -2.20000 0
+  orientation 0 1 0 0
+endnode
