@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "scrubs",
- "reference": "FRFZ service outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a hospital orderly) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: top and trousers a surgical green (row 105), the belt the same; the sneakers white (row 20) with grey stripes and laces.",
+ "reference": "FRFZ service outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a hospital orderly) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: top and trousers a surgical green (row 105), the belt the same; the sneakers white (row 20) with grey stripes and laces. Detail pass, 2026-12-24: a badge on a lanyard and a pager on the belt; more worn. Belt, 2026-12-24 (user, of the client picture: \"fix the belt\"): black, as the other uniforms' belts; it took the scrubs' green.",
  "colours": {
   "cloth1": 105,
   "cloth2": 105,
@@ -39,9 +39,17 @@
    "metal1": 4
   },
   "belt": {
-   "leather1": 105,
-   "cloth2": 105,
-   "metal1": 4
+   "leather1": 23,
+   "cloth2": 23,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
+  },
+  "neck": {
+   "cloth1": 135,
+   "leather1": 131,
+   "metal2": 21
   }
  },
  "blueprints": [
@@ -49,7 +57,7 @@
    "resref": "srn_scrubs",
    "name": "Hospital Scrubs",
    "parts": {
-    "neck": 1,
+    "neck": 4150,
     "chest": 4150,
     "belt": 4150,
     "pelvis": 4150,

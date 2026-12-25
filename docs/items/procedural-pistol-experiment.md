@@ -126,8 +126,8 @@ What does not exist yet:
 
 - **Long guns.** `procgun.model` writes only the pistol part and the pistol's clips. The base-6 guns use other part
   names, a two-handed hold, other clips and another grip place.
-- **Parts other than a slide.** Revolvers need a turning cylinder and a hammer; submachine guns and rifles a bolt; pump
-  shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
+- **Parts other than a slide.** Revolvers have their turning cylinder and hammer since 2026-12-24 (see Revolvers);
+  submachine guns and rifles need a bolt; pump shotguns a fore-end. Tasers, needlers, the net gun and the launchers have to be looked at one by one.
 - **Cases for the other calibres.** `srn_shell_pst` is recorded as a shared effect, so other pistols can throw it, if
   they package the shipped files. Rifle and shotgun cases have to be made.
 - **Several guns of one kind.** Each design is still its own outline table and shape code. Straight slide pistols are
@@ -139,13 +139,23 @@ The casings that start up to 45 cm from the port go away with each recreated gun
 
 `publish.py --replace` puts a package in the place of a published gun. The model, icon and texture change under their
 old names. The blueprint stays byte for byte (`procgun package` copies the published one) and so do the hidden parts, so
-SR_NWN needs no change. DDS and TXI files of a replaced picture leave with it. The record keeps the old hashes under the
+SR_NWN needs no change. DDS and TXI files of a replaced picture leave with it, and so do its
+material (`.mtr`) and the maps only that reads: the game takes them before the new picture (Predator IV, Security 600). The record keeps the old hashes under the
 item's `replacements`. The Hammerli was the first, for its chamber. A shared file such as `srn_chrome.tga` changes only when
 every published gun that uses it is in the same run. Each package needs a fixture film of its own (`fixture/`).
 
 Replaced on 2026-12-23 ("approve the look, replace all eleven in srn_weapon"): Ares Viper Slivergun, Ares Light Fire 70,
 Beretta 101T, Colt Government 2066, Colt Manhunter, Fichetti Executive Action, HK Urban Fighter, Savalette Guardian,
 Steyr TMP, Streetline Special, and the Hammerli 620S with the redrawn chrome.
+
+Replaced later on 2026-12-23 ("approve the look, replace all twenty in srn_weapon"): Ares Predator IV, Fichetti
+Security 600, Browning Ultra-Power, Ruger Thunderbolt, FN 5-7C, Seco LD-120, Fichetti Tiffani Needler, Morrissey Elan
+and Ares Crusader; and nine of the first eleven again, seated higher in the hand (the Beretta 101T and the Savalette
+Guardian already sat right and stay). On 2026-12-24 the Needler got its gas puff back ("approve the look, replace the
+Needler and push to PR 310").
+
+Replaced on 2026-12-24 ("Approve and replace"): the revolvers Ruger Super Warhawk, Cavalier Deputy, Colt Asp, Taurus
+Multi-6 and Nitama NeMax. Left: 12 one-hand guns and 16 long guns, which `procgun.model` cannot make yet.
 
 ### The bright chamber
 
@@ -170,11 +180,42 @@ hand and the thicknesses are measured on the published gun, so the new one repla
     python -m tools.itemkit.traced_pistols GUN PICTURE MASK OUT [--left]     (diffuse.png and trace.json)
     blender -b --python-exit-code 1 --python tools/itemkit/procgun_traced.py -- OUT [POSE:VIEW ...]
 
+- `hand` is not simply the published gun's place. The first eleven kept it and several rode so low that the male thumb
+  covered the slide (user, 2026-12-23: "are they sitting too low in the male hands?"). One place serves both Human
+  bodies, and the male thumb web reaches 87 mm over the hand's origin, the female 64. `seat` measures the frame tail's
+  underside; it must lie 73 to 82 mm up (Beretta 101T, Savalette Guardian and Predator IV already did). To raise a gun,
+  move `hand` down along the grip's own axis, so the grip stays centred in the palm. The tracer refuses other seats.
 - A slide with an ejection port moves over a barrel hood that stays; one that ends at a fixed front opens a gap there.
   A gun whose picture shows no port (Light Fire 70) gets one along its own lines, closed at rest by the same picture.
 - Behind the port and under the slide's nose the barrel is bright. The worker prints `CHROME SEEN`: the share of the
   bright surface nothing covers, seen from all round, with the slide closed and open. Closed it must be near nothing.
+- A picture up to .80 times as high as it is long fits on the texture sheet over the plain squares. A gun drawn off the
+  level is turned first (Browning Ultra-Power, 2.6 degrees), picture and mask alike.
+- `extras` stay with the frame; one named `slide ...` moves with the slide (the Security 600's rod). A knob drawn on a
+  sight moves with that sight.
+- Where the slide reaches lower than its chamber, give `floorRow`, or the dark floor hangs into the trigger guard. Where
+  it uncovers a gap between two slanted edges, a chrome rail fills it (`under`, Morrissey Elan). `reach` lets the frame's
+  plates run further under a grip whose slanted top leaves pinholes.
+- Look at what the published gun fires before replacing it. `'fires': 'gas'` gives the pale puff of the Fichetti Tiffani
+  Needler, with no flash and no cases; without it a gun gets the flash and throws `srn_shell_pst`. The published
+  Morrissey Elan threw none because its picture shows no port; the recreated one has a port, and throws them.
+- `'fires': 'flash only'` gives the flash and throws no case, as the published revolvers do.
 - Trace the outer hammer as a part only where the picture shows one; the closing slide pushes it down and back.
+
+### Revolvers
+
+A gun with a `cylinder` in `traced_pistols.py` goes through `procgun_traced.revolver` instead: a frame with a window, in it a
+round (or six-sided, Nitama NeMax) cylinder with flutes, chambers, bullets and case heads. All six sixths of the cylinder
+read the same piece of the picture, so it looks the same after a sixth of a turn. That is what lets it jump back to 0
+after each shot instead of adding up turns over a clip.
+
+- The hammer goes back before a shot and falls on it. After the shot it comes back while the cylinder turns by one
+  chamber: over .22 s after a lone shot, so it can be seen, and between the shots of a burst.
+- The chrome is six ribs fixed under the lands. At rest the lands cover them (`CHROME SEEN` closed 0); the turning
+  cylinder carries its flutes over them and they shine through.
+- A revolver has no slide or frame tail. `tail` is the hump at the top of the grip's back; it goes 73 to 82 mm over the hand's origin.
+- `root` is the part of the hammer that the frame hides, down to its pin; without it a cocked hammer floats.
+- Where the picture lights one land more than the next, a `face` with a 1 or -1 mirrors half of it, or a line shows between the sixths.
 
 ## Moving slides on existing pistols
 

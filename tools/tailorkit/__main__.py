@@ -28,19 +28,45 @@ def command_build(args):
         raise SystemExit(1)
 
 
+def jacket_cut(args):
+    """(kind, open, style, model, over_number) of the jacket the `jacket` command builds: as its flags say, or with
+    `--design` as the design's robe of `--number` says: its kind, whether it is worn open, a street jacket's trim and
+    sign, and the outfit it is of. A flag that says otherwise than the design is refused. No code read a design's robe:
+    built from flags alone, a street jacket without `--trim` and `--sign` was the Koshari's woven one with their sun
+    sign whatever its design said, and passed every gate (review of PR 288, 2026-12-24)."""
+    from tools.armorkit.registry import require
+    kind, opened, model, over_number = args.kind, bool(args.open), args.model, args.over_number
+    style = {key: value for key, value in (('trim', args.trim), ('sign', args.sign)) if value}
+    if getattr(args, 'design', None) is not None:
+        from . import design
+        designed = design.load(args.design)
+        robes = [robe for robe in designed['garments']['robe'] if robe['number'] == args.number]
+        require(len(robes) == 1, f'{designed["model"]}: its design has no robe {args.number}')
+        robe = robes[0]
+        said = (('--kind', kind, robe['kind']), ('--trim', args.trim, robe.get('trim')), ('--sign', args.sign, robe.get('sign')),
+                ('--model', model, designed['model']), ('--over-number', over_number, designed['number']))
+        wrong = [f'{flag} {given!r} (the design: {theirs!r})' for flag, given, theirs in said if given is not None and given != theirs]
+        wrong += ['--open (the design: closed)'] if opened and not robe['open'] else []
+        require(not wrong, f'{designed["model"]}: robe {args.number} is not built as its design says: ' + ', '.join(wrong))
+        kind, opened, model, over_number = robe['kind'], bool(robe['open']), designed['model'], designed['number']
+        style = {key: robe[key] for key in ('trim', 'sign') if robe.get(key)}
+    kind = kind or 'puffer jacket'
+    if kind == 'puffer jacket':  # the street vendor's, as it has always been built
+        model, over_number = model or 'street-vendor', over_number or 4020
+    return kind, opened, style, model, over_number
+
+
 def command_jacket(args):
     from . import jacket
     from tools.armorkit.registry import require
-    model, over_number = args.model, args.over_number
-    if args.kind == 'puffer jacket':  # the street vendor's, as it has always been built
-        model, over_number = model or 'street-vendor', over_number or 4020
-    require(model is not None, f'A {args.kind} is of an outfit: name it (--model), or its records are the street vendor\'s')
-    require(args.over is None or over_number is not None, f'A {args.kind} is fitted over its own outfit\'s parts: give their number (--over-number)')
+    kind, opened, style, model, over_number = jacket_cut(args)
+    require(model is not None, f'A {kind} is of an outfit: name it (--model), or its records are the street vendor\'s')
+    require(args.over is None or over_number is not None, f'A {kind} is fitted over its own outfit\'s parts: give their number (--over-number)')
     outfit = None if args.over is None else (args.over, over_number)
     record = jacket.write(layout_library(args.xatlas), args.output, args.body_pack, args.body, args.number, args.donor,
-                          outfit=outfit, wear=args.wear, open_front=args.open,
-                          folders=args.animations, kind=args.kind, model=model, detail=args.detail, shoulders=args.shoulders,
-                          seated=args.seated, **({'style': {key: value for key, value in (('trim', args.trim), ('sign', args.sign)) if value}} if args.trim or args.sign else {}))
+                          outfit=outfit, wear=args.wear, open_front=opened,
+                          folders=args.animations, kind=kind, model=model, detail=args.detail, shoulders=args.shoulders,
+                          seated=args.seated, **({'style': style} if style else {}))
     result = {'body': args.body, 'models': record['models'], 'triangles': record['triangles'], 'gates': record['gates']}
     if args.sheet and record['gates']['passed']:
         from tools.armorkit import robe
@@ -101,7 +127,9 @@ def main(argv=None):
     p.add_argument('--over-number', type=int, help="their part number (the puffer jacket's default: 4020)")
     p.add_argument('--wear', type=float, default=0.5)
     p.add_argument('--open', action='store_true', help='worn open: its front cut away and lined (robe 4021), the shirt showing')
-    p.add_argument('--kind', default='puffer jacket', choices=('puffer jacket', 'blazer', 'street jacket'), help="its cut (default the puffer jacket; a blazer is the office worker's, robe 5010; a street jacket a ganger's, cut off at the waist)")
+    p.add_argument('--design', help="the outfit's design (a file, or a model's name in docs/tailorkit/designs): its robe of this number says the jacket's cut, whether it is worn open, "
+                                    "a street jacket's trim and sign, and the outfit it is of; a flag that says otherwise is refused")
+    p.add_argument('--kind', choices=('puffer jacket', 'blazer', 'street jacket'), help="its cut (default the design's, or the puffer jacket; a blazer is the office worker's, robe 5010; a street jacket a ganger's, cut off at the waist)")
     p.add_argument('--model', help="the outfit it is of, in its records (the puffer jacket's default: street-vendor)")
     p.add_argument('--animations', action='append', required=True, help="folder of the base game's animation models (the jacket is rested standing); repeat for each")
     p.add_argument('--trim', choices=('woven', 'piping'), help="a street jacket's trim: woven bands (the default) or plain piping")

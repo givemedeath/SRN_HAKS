@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_chplant
+texture1 ek_bk_chplant_n
+texture2 ek_bk_chplant_s
+texture3 ek_bk_chplant_r
+texture4 null
+texture5 ek_bk_chplant_i

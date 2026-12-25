@@ -147,12 +147,14 @@ LETTERS = {
     'G': ([(4, 5), (3, 6), (1, 6), (0, 5), (0, 1), (1, 0), (3, 0), (4, 1), (4, 3), (2.2, 3)],),
     'H': ([(0, 0), (0, 6)], [(4, 0), (4, 6)], [(0, 3), (4, 3)]),
     'I': ([(2, 0), (2, 6)],),
+    'J': ([(4, 6), (4, 1), (3, 0), (1, 0), (0, 1)],),
     'K': ([(0, 0), (0, 6)], [(4, 6), (0, 3), (4, 0)]),
     'L': ([(0, 6), (0, 0), (4, 0)],),
     'M': ([(0, 0), (0, 6), (2, 3), (4, 6), (4, 0)],),
     'N': ([(0, 0), (0, 6), (4, 0), (4, 6)],),
     'O': ([(1, 0), (0, 1), (0, 5), (1, 6), (3, 6), (4, 5), (4, 1), (3, 0), (1, 0)],),
     'P': (_P,),
+    'Q': ([(1, 0), (0, 1), (0, 5), (1, 6), (3, 6), (4, 5), (4, 1), (3, 0), (1, 0)], [(2.4, 1.6), (4, 0)]),
     'R': (_P, [(2, 3), (4, 0)]),
     'S': ([(4, 5), (3, 6), (1, 6), (0, 5), (0, 4), (1, 3), (3, 3), (4, 2), (4, 1), (3, 0), (1, 0), (0, 1)],),
     'T': ([(0, 6), (4, 6)], [(2, 6), (2, 0)]),
@@ -166,9 +168,10 @@ LETTERS = {
 LETTERED = (5.6, 0.085, 0.12)  # a letter's advance in grid squares; a stroke's half width and how far a letter is thrown off its line, as shares of its height
 
 
-def lettered(text, u, v, tall):
+def lettered(text, u, v, tall, neat=False):
     """Where the word `text` (capitals, `LETTERS`) is painted by hand about its middle, `u` across and `v` up from it,
-    its letters `tall`: each thrown a little off the line and leant its own way, its strokes thinning to their ends."""
+    its letters `tall`: each thrown a little off the line and leant its own way, its strokes thinning to their ends.
+    `neat`: stencilled or printed, not painted by hand: every letter on the line, upright, its strokes even."""
     text = str(text).upper()
     unknown = sorted(set(text) - set(LETTERS) - {' '})
     if unknown:
@@ -181,13 +184,13 @@ def lettered(text, u, v, tall):
     for k, letter in enumerate(text):
         if letter == ' ':
             continue
-        wobble = np.sin(12.9898 * (k + 1) * (ord(letter) % 7 + 1)), np.sin(78.233 * (k + 1) + ord(letter))  # the same for a word every time it is drawn
+        wobble = (0.0, 0.0) if neat else (np.sin(12.9898 * (k + 1) * (ord(letter) % 7 + 1)), np.sin(78.233 * (k + 1) + ord(letter)))  # the same for a word every time it is drawn
         lean = 0.10 * wobble[1]
         lu = u - start - k * advance
         lv = v + tall / 2 - thrown * wobble[0]
         lu = lu - lean * lv  # leant about its foot
         for path in LETTERS[letter]:
-            drawn |= _stroke(lu / square, lv / square, path, half / square, taper=0.7)
+            drawn |= _stroke(lu / square, lv / square, path, half / square, taper=1.0 if neat else 0.7)
     return drawn
 
 

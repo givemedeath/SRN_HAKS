@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 3020 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/athleisure.json",
- "wear": 0.3,
+ "wear": 0.35,
  "notes": [
   "Top: a black zipped hoodie, its hood bunched round the neck and down the back, long sleeves in ribbed cuffs, a pouch pocket, drawstrings; a white band round the chest, the top of each sleeve and each forearm. The sheet's cropped printed shirt under it, the headphones and the bare midriff are left out.",
   "Trousers: black track trousers cut as work trousers without cargo pockets, a white stripe down the outside of each leg. The sheet's thigh straps and corporate mark are left out. Shoes: grey sneakers on a white sole, black stripes and laces.",
-  "Hands bare (the sheet's gloves are fingerless). Belt: a black leather belt, a piece of its own on the belt slot; the blueprint `srn_athleisure` wears it."
+  "Hands bare (the sheet's gloves are fingerless). Belt: a black leather belt, a piece of its own on the belt slot; the blueprint `srn_athleisure` wears it.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): the reflective bands round the chest and arms are gone (it read as a second transit worker); FASTER across the chest and RENRAKU on the right thigh, in white, as on the sheet; the legs cut baggy; a pouch strapped to the left thigh; fingerless gloves."
  ],
  "garments": {
   "shirt": {
@@ -30,22 +31,19 @@
    "pocket": null,
    "hood": true,
    "neck": "buttoned",
-   "stripe": {
-    "below_neck": 0.215,
-    "width": 0.05,
-    "sleeve_from": 0.035
-   },
+   "stripe": null,
    "patch": null,
    "pouch": true,
-   "vest": "none"
+   "vest": "none",
+   "lettering": "FASTER"
   },
   "forearms": {
    "kind": "shirt sleeves",
    "cuff": "elastic",
-   "band": true
+   "band": false
   },
   "hands": {
-   "kind": "bare"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "street trousers",
@@ -53,15 +51,20 @@
    "knee_pads": false,
    "stripe": true,
    "bandana": false,
-   "chain": false
+   "chain": false,
+   "baggy": true,
+   "lettering": "RENRAKU",
+   "soiled": true
   },
   "feet": {
    "kind": "sneakers"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "leg pouch"
+   ]
   },
   "neck": null,
   "robe": []

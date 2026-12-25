@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "bouncer",
- "reference": "FRFZ streetwear outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a club bouncer) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: everything a near black (row 23); the buckle steel.",
+ "reference": "FRFZ streetwear outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a club bouncer) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_streetwear_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: everything a near black (row 23); the buckle steel. Detail pass, 2026-12-24: SECURITY across the back in white; a handset on the belt; fingerless gloves; a little more worn.",
  "colours": {
   "cloth1": 23,
   "cloth2": 23,
@@ -13,7 +13,8 @@
  "partColours": {
   "chest": {
    "cloth1": 23,
-   "leather1": 23
+   "leather1": 23,
+   "cloth2": 20
   },
   "bicep": {
    "cloth1": 23,
@@ -40,6 +41,13 @@
   "belt": {
    "leather1": 23,
    "cloth2": 23,
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
+  },
+  "hand": {
+   "leather1": 23,
    "metal1": 4
   }
  },
@@ -56,7 +64,7 @@
     "shoulder": 0,
     "bicep": 3050,
     "forearm": 1,
-    "hand": 1,
+    "hand": 3050,
     "thigh": 3050,
     "shin": 3050,
     "foot": 3050

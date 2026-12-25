@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "paramedic",
- "reference": "FRFZ service outfits concept sheet, panel 07 Paramedic (Emergency Response) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the jacket a red (cloth row 89), its trim the same and its elastic cuffs black; its reflective bands, patches and name tape white (the second cloth, row 20); the trousers, knee pads, gloves, belt and boots black (row 23), the trousers' bands silver (the second metal, row 4).",
+ "reference": "FRFZ service outfits concept sheet, panel 07 Paramedic (Emergency Response) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the jacket a red (cloth row 89), its trim the same and its elastic cuffs black; its reflective bands, patches and name tape white (the second cloth, row 20); the trousers, knee pads, gloves, belt and boots black (row 23), the trousers' bands silver (the second metal, row 4). Detail pass, 2026-12-24: DOCWAGON MEDIC across the back (the setting's armed ambulance service); pouches and a handset on the belt, a pouch strapped to the left thigh; more worn.",
  "colours": {
   "cloth1": 89,
   "cloth2": 20,
@@ -57,7 +57,10 @@
   "belt": {
    "leather1": 23,
    "cloth2": 23,
-   "metal1": 4
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
   }
  },
  "blueprints": [

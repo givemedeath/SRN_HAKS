@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "executive",
- "reference": "FRFZ corporate outfits concept sheet, panel 02 Junior Executive (Middle Management) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt white on the neutral row 20 (row 166 read lavender in the client), its collar, button strip and cuffs the same (the first leather, a spare channel), its buttons pearl (metal row 4); the tie a dark red (the chest's second cloth, row 90; row 120 read brown); the trousers charcoal on the neutral grey row 60, as the office worker's, so the office worker's blazer (robe 5010, row 60) makes one suit with them; the belt and shoes black (leather row 23), the buckle steel (metal row 4). `srn_exec_suit` wears the office worker's blazer over it.",
+ "reference": "FRFZ corporate outfits concept sheet, panel 02 Junior Executive (Middle Management) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_corporate_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt white on the neutral row 20 (row 166 read lavender in the client), its collar, button strip and cuffs the same (the first leather, a spare channel), its buttons pearl (metal row 4); the tie a dark red (the chest's second cloth, row 90; row 120 read brown); the trousers charcoal on the neutral grey row 60, as the office worker's, so the office worker's blazer (robe 5010, row 60) makes one suit with them; the belt and shoes black (leather row 23), the buckle steel (metal row 4). `srn_exec_suit` wears the office worker's blazer over it. Detail pass, 2026-12-24: a badge on a lanyard, as on the sheet; a little more worn. It is shown in the suit blueprint (the office worker's blazer, robe 5010).",
  "colours": {
   "cloth1": 20,
   "cloth2": 60,
@@ -53,6 +53,11 @@
    "cloth1": 60,
    "cloth2": 132,
    "leather1": 23
+  },
+  "neck": {
+   "cloth1": 135,
+   "leather1": 131,
+   "metal2": 21
   }
  },
  "blueprints": [
@@ -60,7 +65,7 @@
    "resref": "srn_exec",
    "name": "Junior Executive's Outfit",
    "parts": {
-    "neck": 1,
+    "neck": 5020,
     "chest": 5020,
     "belt": 5020,
     "pelvis": 5020,
@@ -78,7 +83,7 @@
    "resref": "srn_exec_suit",
    "name": "Junior Executive's Outfit, Suit",
    "parts": {
-    "neck": 1,
+    "neck": 5020,
     "chest": 5020,
     "belt": 5020,
     "pelvis": 5020,

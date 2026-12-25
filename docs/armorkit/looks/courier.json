@@ -1,7 +1,7 @@
 {
  "kind": "srn-armorkit-look",
  "model": "courier",
- "reference": "FRFZ service outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a parcel courier) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt, trousers and cap brown (row 131), the shirt's trim the same; the name tape and the shoulder patch cream (the second cloth, row 120); the sneakers black canvas on a white sole; the belt black.",
+ "reference": "FRFZ service outfits concept sheet, panel no panel: a role of Claude's own, in the sheet's style (a parcel courier) (SRN_Concept_Art/Metahumans/Clothing/10_outfits_service_01.png). The rows are picks by eye against the sheet (Claude, 2026-12-22), revised in the client on the Human bodies: the shirt, trousers and cap brown (row 131), the shirt's trim the same; the name tape and the shoulder patch cream (the second cloth, row 120); the sneakers black canvas on a white sole; the belt black. Detail pass, 2026-12-24: the firm's name across the back; reflective bands round the shins; pouches on the belt and one strapped to the left thigh; fingerless gloves; more worn.",
  "colours": {
   "cloth1": 131,
   "cloth2": 120,
@@ -45,13 +45,20 @@
   "belt": {
    "leather1": 23,
    "cloth2": 131,
-   "metal1": 4
+   "metal1": 4,
+   "cloth1": 60,
+   "leather2": 30,
+   "metal2": 4
   },
   "neck": {
    "cloth1": 131,
    "cloth2": 120,
    "leather1": 131,
    "leather2": 23,
+   "metal1": 4
+  },
+  "hand": {
+   "leather1": 23,
    "metal1": 4
   }
  },
@@ -68,7 +75,7 @@
     "shoulder": 0,
     "bicep": 4140,
     "forearm": 1,
-    "hand": 1,
+    "hand": 4140,
     "thigh": 4140,
     "shin": 4140,
     "foot": 4140
@@ -86,7 +93,7 @@
     "shoulder": 0,
     "bicep": 4140,
     "forearm": 1,
-    "hand": 1,
+    "hand": 4140,
     "thigh": 4140,
     "shin": 4140,
     "foot": 4140

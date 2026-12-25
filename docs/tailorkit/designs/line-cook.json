@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4120 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/line-cook.json",
- "wear": 0.6,
+ "wear": 0.75,
  "notes": [
   "Jacket: a white cook's jacket cut as a work shirt, tucked in, its sleeves rolled up to just above the elbows, a collar buttoned at the throat, a buttoned front; no pocket. The sheet's double-breasted front and its thermometer pocket are left out.",
   "Apron: a black canvas bib apron to the knees on a strap round the neck, tied behind in a bow, stained; the sheet's apron hangs from the waist alone (TailorKit's has a bib).",
-  "Belt: a black leather belt over the apron with a checked side towel tucked in at the left (drawn as the bar towel). Trousers: a cook's small black and white check, no cargo pockets. Boots: black work boots."
+  "Belt: a black leather belt over the apron with a checked side towel tucked in at the left (drawn as the bar towel). Trousers: a cook's small black and white check, no cargo pockets. Boots: black work boots.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): the jacket and the trousers soiled, the apron dirtier; more worn."
  ],
  "garments": {
   "shirt": {
@@ -34,7 +35,8 @@
    "patch": null,
    "name": false,
    "badge": false,
-   "vest": "none"
+   "vest": "none",
+   "soiled": true
   },
   "forearms": {
    "kind": "bare"
@@ -47,7 +49,8 @@
    "cargo": false,
    "bands": false,
    "knee_pads": false,
-   "check": true
+   "check": true,
+   "soiled": true
   },
   "feet": {
    "kind": "work boots"
@@ -60,7 +63,7 @@
    "stripe": false,
    "badge": false,
    "bow": true,
-   "dirt": 0.7
+   "dirt": 0.85
   },
   "belt": {
    "kind": "leather belt",

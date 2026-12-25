@@ -41,18 +41,6 @@
       "roughness": 0.38,
       "metal": 0.75
     },
-    "sr186f9abc_076": {
-      "route": "upscale",
-      "size": [
-        2048,
-        2048
-      ],
-      "delight": 0.4,
-      "baked": true,
-      "bakedDetail": 0.35,
-      "roughness": 0.38,
-      "metal": 0.75
-    },
     "sr1d8f6e60_09": {
       "route": "upscale",
       "size": [
@@ -112,18 +100,6 @@
       "bakedDetail": 0.35,
       "roughness": 0.38,
       "metal": 0.75
-    },
-    "sr3ab64906_065": {
-      "route": "upscale",
-      "size": [
-        1024,
-        1024
-      ],
-      "delight": 0.4,
-      "baked": true,
-      "bakedDetail": 0.35,
-      "roughness": 0.25,
-      "metal": 0.9
     },
     "sr421b34c6_12": {
       "route": "upscale",

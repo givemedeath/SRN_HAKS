@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 3050 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/bouncer.json",
- "wear": 0.15,
+ "wear": 0.25,
  "notes": [
   "Top: a black T-shirt, a jersey with a ribbed neck and short hemmed sleeves, tucked in; plain, for a chest print of armorkit's (SECURITY, a club's mark).",
   "Trousers: black dress trousers with a pressed crease. Shoes: black leather derby shoes.",
-  "Forearms and hands bare. Belt: a black leather belt with a steel buckle, a piece of its own on the belt slot."
+  "Forearms and hands bare. Belt: a black leather belt with a steel buckle, a piece of its own on the belt slot.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): SECURITY across the back in white; a handset on the belt; fingerless gloves; a little more worn."
  ],
  "garments": {
   "shirt": {
@@ -31,13 +32,14 @@
    "neck": "buttoned",
    "stripe": null,
    "patch": null,
-   "vest": "none"
+   "vest": "none",
+   "back": "SECURITY"
   },
   "forearms": {
    "kind": "bare"
   },
   "hands": {
-   "kind": "bare"
+   "kind": "fingerless gloves"
   },
   "trousers": {
    "kind": "dress trousers",
@@ -48,8 +50,10 @@
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "radio"
+   ]
   },
   "neck": null,
   "robe": []

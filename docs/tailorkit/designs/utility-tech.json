@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4100 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/utility-tech.json",
- "wear": 0.7,
+ "wear": 0.8,
  "notes": [
   "Shirt: a navy work shirt, tucked in, long sleeves closed in buttoned cuffs, a collar, a zip down the front, a flapped pocket on each side of the chest and a name tape over the wearer's right one; a yellow-green reflective band round the chest and the top of each sleeve and another round each forearm. The sheet's harness, its utility mark and the coil of cable are left out.",
   "Trousers: navy uniform trousers with cargo pockets, a strapped pad over each knee and two reflective bands round each shin. Boots: brown work boots.",
-  "Gloves: brown leather work gloves. Belt: a brown leather belt, a piece of its own on the belt slot; the sheet's tool pouches are left out."
+  "Gloves: brown leather work gloves. Belt: a brown leather belt, a piece of its own on the belt slot; the sheet's tool pouches are left out.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): DENVER UTILITY across the back and UTILITY over the left breast, in the bands' colour; pouches and a tool holder on the belt, a pouch strapped to the left thigh; the coverall soiled; more worn."
  ],
  "garments": {
   "shirt": {
@@ -38,7 +39,10 @@
    "patch": null,
    "name": true,
    "badge": false,
-   "vest": "none"
+   "vest": "none",
+   "back": "DENVER/UTILITY",
+   "breast": "UTILITY",
+   "soiled": true
   },
   "forearms": {
    "kind": "shirt sleeves",
@@ -53,15 +57,20 @@
    "cargo": true,
    "bands": true,
    "knee_pads": true,
-   "check": false
+   "check": false,
+   "soiled": true
   },
   "feet": {
    "kind": "work boots"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "tools",
+    "leg pouch"
+   ]
   },
   "neck": null,
   "robe": []

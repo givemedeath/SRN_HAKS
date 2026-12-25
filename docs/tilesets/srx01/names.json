@@ -2255,23 +2255,23 @@
   "categories": [
    {
     "name": "Signs and Screens",
-    "blueprints": 109
+    "blueprints": 130
    },
    {
     "name": "Lights",
-    "blueprints": 13
+    "blueprints": 17
    },
    {
     "name": "Security",
-    "blueprints": 38
+    "blueprints": 39
    },
    {
     "name": "Barriers, Fences and Gates",
-    "blueprints": 36
+    "blueprints": 37
    },
    {
     "name": "Vehicles and Rail",
-    "blueprints": 15
+    "blueprints": 20
    },
    {
     "name": "Rubble and Trash",
@@ -2279,11 +2279,11 @@
    },
    {
     "name": "Machines and Vending",
-    "blueprints": 28
+    "blueprints": 30
    },
    {
     "name": "Utilities and Power",
-    "blueprints": 50
+    "blueprints": 54
    },
    {
     "name": "Storage and Cargo",
@@ -2291,11 +2291,11 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 79
+    "blueprints": 87
    },
    {
     "name": "Shop and Workshop Fittings",
-    "blueprints": 202
+    "blueprints": 216
    }
   ],
   "blueprints": [
@@ -5604,6 +5604,306 @@
    {
     "resref": "ek_bk_sdvitals",
     "name": "Street Doc, Vitals Machine",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_fcnegot",
+    "name": "Focused Consulting, Negotiation Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_fcworks",
+    "name": "Focused Consulting, Workstations",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_plreadt",
+    "name": "Penrose Library, Reading Table",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdbed",
+    "name": "Street Doc, Hospital Bed",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_sdivst",
+    "name": "Street Doc, IV Stand",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_hscamera",
+    "name": "Horizon Studio, Studio Camera",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_hslights",
+    "name": "Horizon Studio, Lamp Rig",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_tblight",
+    "name": "T-Bird Hangar, Landing Light Mast",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_wcmast",
+    "name": "Warpdrive Campus, Comms Mast",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_cvmoney",
+    "name": "Chavez Casino, Money Counter",
+    "to": "Shadowrun City > Machines and Vending"
+   },
+   {
+    "resref": "ek_bk_cwweld",
+    "name": "Chop Shop, Welder Cart",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_mfweld",
+    "name": "MesaMetric Facility, Welding Bench",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_sproof",
+    "name": "Spiritech, Rooftop Unit with Orb",
+    "to": "Shadowrun City > Utilities and Power"
+   },
+   {
+    "resref": "ek_bk_ocplatf",
+    "name": "Olympics Complex, Broadcast Platform",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_cagpu",
+    "name": "Centennial Airport, Ground Power Unit",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_cacarts",
+    "name": "Centennial Airport, Baggage Carts",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_usscan",
+    "name": "Union Station, Baggage Scanner",
+    "to": "Shadowrun City > Security"
+   },
+   {
+    "resref": "ek_bk_dfstatue",
+    "name": "Draco Foundation, Dragon Statuette",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_cacargoj",
+    "name": "Centennial Airport, Cargo Jet",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_cajet",
+    "name": "Centennial Airport, Executive Jet",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_catilt",
+    "name": "Centennial Airport, Cargo Tiltwing",
+    "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_bk_appod",
+    "name": "Apex Plasmids, Containment Pod",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_dfbamboo",
+    "name": "Draco Foundation, Bamboo Plant",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_gwplant",
+    "name": "Ghostwalker Compound, Planter with Conifer",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_ktagave",
+    "name": "Koshari Trading House, Planter with Agave",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_chcanopy",
+    "name": "Council Hall, Entry Canopy",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_chsign",
+    "name": "Council Hall, Facade Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chcrest",
+    "name": "Council Hall, Crest Plaque",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chseal",
+    "name": "Council Hall, Round Seal",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chbancas",
+    "name": "Council Hall, CAS Hanging Banner",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chstdcas",
+    "name": "Council Hall, CAS Banner Stand",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chbanuc",
+    "name": "Council Hall, UCAS Hanging Banner",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chstduc",
+    "name": "Council Hall, UCAS Banner Stand",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chbanpcc",
+    "name": "Council Hall, PCC Hanging Banner",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chstdpcc",
+    "name": "Council Hall, PCC Banner Stand",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chbansi",
+    "name": "Council Hall, Sioux Nation Hanging Banner",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chstdsi",
+    "name": "Council Hall, Sioux Nation Banner Stand",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chbrack",
+    "name": "Council Hall, Banner Bracket",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chlight",
+    "name": "Council Hall, Facade Light",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_chplant",
+    "name": "Council Hall, Lit Planter",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_chflagcn",
+    "name": "Council Hall, Council Flagpole",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chflagus",
+    "name": "Council Hall, US Flagpole",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chflagco",
+    "name": "Council Hall, Colorado Flagpole",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chmarker",
+    "name": "Council Hall, Drop-Off Marker",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chfence",
+    "name": "Council Hall, Folding Barricade",
+    "to": "Shadowrun City > Barriers, Fences and Gates"
+   },
+   {
+    "resref": "ek_bk_chlamp",
+    "name": "Council Hall, Civic Lamp Post",
+    "to": "Shadowrun City > Lights"
+   },
+   {
+    "resref": "ek_bk_chfloor",
+    "name": "Council Hall, Pavement Seal",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_chdirect",
+    "name": "Council Hall, Direction Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chhang",
+    "name": "Council Hall, Overhead Sign",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chlist",
+    "name": "Council Hall, Lobby Directory",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chmap",
+    "name": "Council Hall, Site Map Board",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chcall",
+    "name": "Council Hall, Emergency Call Box",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_bk_chrecept",
+    "name": "Council Hall, Reception Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_chcmbr",
+    "name": "Council Hall, Chamber Desk",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_chpodium",
+    "name": "Council Hall, Speaker Podium",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_chscreen",
+    "name": "Council Hall, Wall Screen",
+    "to": "Shadowrun City > Signs and Screens"
+   },
+   {
+    "resref": "ek_bk_chtable",
+    "name": "Council Hall, Side Table with Lamp",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_chshelf",
+    "name": "Council Hall, Records Shelving",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_chboxes",
+    "name": "Council Hall, Records Boxes",
+    "to": "Shadowrun City > Shop and Workshop Fittings"
+   },
+   {
+    "resref": "ek_bk_chcons",
+    "name": "Council Hall, Translation Console",
     "to": "Shadowrun City > Shop and Workshop Fittings"
    }
   ]

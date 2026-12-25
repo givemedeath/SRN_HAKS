@@ -11,12 +11,13 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4110 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/cafe.json",
- "wear": 0.25,
+ "wear": 0.45,
  "notes": [
   "Role R5 of docs/armorkit/starter-outfits.md (Cafe Giovanni's staff): on no sheet of its own; the bartender's panel in a light shirt and a dark canvas apron.",
   "Shirt: a white work shirt, tucked in, its sleeves rolled up to just above the elbows, a collar buttoned at the throat, a buttoned front; no pocket, stripe or patch.",
   "Apron: a dark green canvas bib apron to the knees on a strap round the neck, two patch pockets on the hips; no stripe or badge; tied behind in a bow.",
-  "Belt: a brown leather belt over the apron with a cream towel tucked in at the left. Trousers: black work trousers. Boots: black work boots."
+  "Belt: a brown leather belt over the apron with a cream towel tucked in at the left. Trousers: black work trousers. Boots: black work boots.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): a chest pocket on the apron, a bottle opener on the belt beside the towel, the apron more stained; more worn. Its shirt and trousers are the published kinds, cut and painted as they are."
  ],
  "garments": {
   "shirt": {
@@ -50,17 +51,19 @@
    "material": "canvas",
    "straps": "neck",
    "pockets": [
+    "chest",
     "hip"
    ],
    "stripe": false,
    "badge": false,
    "bow": true,
-   "dirt": 0.15
+   "dirt": 0.3
   },
   "belt": {
    "kind": "leather belt",
    "pieces": [
-    "towel"
+    "towel",
+    "opener"
    ]
   },
   "neck": null,

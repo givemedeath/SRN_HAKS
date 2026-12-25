@@ -114,6 +114,16 @@ class LongSleeveTest(unittest.TestCase):
         shade, layer, _ = tailor.paint_sleeve('forer', points, np.full(len(points), SHELL), ring, self.LINE, marks, wear=0.0)
         return points, layer
 
+    def test_a_knit_shirts_forearm_is_of_its_own_cloth(self):
+        turn, z = np.meshgrid(np.linspace(-np.pi, np.pi, 240, endpoint=False), np.arange(1.03, 1.17, 0.003), indexing='ij')  # between the elbow's creases and the cuff's
+        ring = np.stack([np.cos(turn.ravel()), np.sin(turn.ravel()), 0 * turn.ravel()], axis=1)
+        points = np.array([0.3, 0.0, 0.0]) + 0.04 * ring + np.outer(z.ravel(), [0.0, 0.0, 1.0])
+        sleeves = {'kind': 'shirt sleeves', **design.DEFAULTS['forearms']['shirt sleeves'], 'cuff': 'elastic'}
+        relief = lambda kind: tailor.paint_sleeve('forer', points, np.full(len(points), SHELL), ring, self.LINE, {'shirt': _shirt(kind), 'forearms': sleeves}, wear=0.0)[2]
+        weave = lambda kind: float(np.std(relief(kind) - relief('dress shirt')))  # what is left of it over a poplin's
+        self.assertLess(weave('hoodie'), 0.5 * weave('uniform shirt'))  # a fleece, as its chest and upper sleeve are drawn: not a work shirt's twill
+        self.assertEqual(weave('hoodie'), weave('tee'))
+
     def test_a_buttoned_cuff_is_trim_closed_by_one_button(self):
         points, layer = self._forearm()
         to_wrist = points[:, 2] - 0.95

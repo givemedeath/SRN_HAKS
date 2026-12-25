@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 5030 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/company-man.json",
- "wear": 0.1,
+ "wear": 0.2,
  "notes": [
   "Shirt: a black dress shirt, tucked in, its sleeves long to the wrists in buttoned cuffs, a pointed collar buttoned to the throat, a buttoned front; no tie, no pocket. The sheet's vest of ballistic cloth under the jacket is left out.",
   "Trousers: charcoal wool dress trousers with a pressed crease. Belt: black leather with a steel buckle, a piece of its own on the belt slot. Shoes: black leather derby shoes. Hands bare.",
-  "The suit jacket is the office worker's blazer (robe 5010, published), worn over it by the blueprint `srn_company_suit`."
+  "The suit jacket is the office worker's blazer (robe 5010, published), worn over it by the blueprint `srn_company_suit`.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): black gloves, as on the sheet; a little more worn. It is shown in the suit blueprint (the office worker's blazer, robe 5010, in charcoal)."
  ],
  "garments": {
   "shirt": {
@@ -36,7 +37,7 @@
    "band": false
   },
   "hands": {
-   "kind": "bare"
+   "kind": "gloves"
   },
   "trousers": {
    "kind": "dress trousers",

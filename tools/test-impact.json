@@ -750,8 +750,10 @@
       "tools/envkit/__main__.py",
       "tools/envkit/blocks.py",
       "tools/envkit/convert.py",
+      "tools/envkit/reference.py",
       "tools/envkit/sets/blocks-built.json",
-      "tools/envkit/sets/blocks-game.json"
+      "tools/envkit/sets/blocks-game.json",
+      "tools/envkit/shapes.py"
     ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",
@@ -6418,6 +6420,7 @@
       "tools/armorkit/__init__.py",
       "tools/armorkit/export.py",
       "tools/tailorkit/__init__.py",
+      "tools/tailorkit/__main__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/tailor.py"
     ],
@@ -6500,6 +6503,19 @@
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/outfits/office.parts.json",
       "tools/tailorkit/unpublish.py"
+    ],
+    "tools/tailorkit/test_workwear.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/export.py",
+      "tools/armorkit/seams.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/design.py",
+      "tools/tailorkit/gear.py",
+      "tools/tailorkit/motif.py",
+      "tools/tailorkit/tailor.py",
+      "tools/tailorkit/test_bag.py",
+      "tools/tailorkit/test_gear.py",
+      "tools/tailorkit/test_uniform.py"
     ],
     "tools/tailorkit/trim.py": [
       "tools/armorkit/__init__.py",
@@ -8405,6 +8421,7 @@
     "tools/tailorkit/test_shirt.py",
     "tools/tailorkit/test_uniform.py",
     "tools/tailorkit/test_unpublish.py",
+    "tools/tailorkit/test_workwear.py",
     "tools/test_ci_result.py",
     "tools/test_ci_scope.py",
     "tools/test_clean_checkout.py",

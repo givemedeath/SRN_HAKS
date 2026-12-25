@@ -276,6 +276,11 @@ def dds_problems(files):
     return out
 
 
+def material_textures(path):
+    """The DDS names, in small letters, that a material (.mtr) reads."""
+    return {re.sub(r'\.(dds|tga)$', '', m[1].lower()) + '.dds' for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', Path(path).read_text(encoding='latin-1'))}
+
+
 def folder_dds_problems(folder):
     """(DDS names, dds_problems) for every DDS in a pack folder: each DDS read in full (its length is checked), only
     the 18-byte header of its TGA, both matched by name in any case. A DDS that a material (.mtr) in the folder names
@@ -283,9 +288,7 @@ def folder_dds_problems(folder):
     files = {p.name.lower(): p for p in Path(folder).iterdir() if p.is_file()}
     materials = set()
     for n, path in files.items():
-        if n.endswith('.mtr'):
-            materials |= {re.sub(r'\.(dds|tga)$', '', m[1].lower()) + '.dds'
-                          for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', path.read_text(encoding='latin-1'))}
+        if n.endswith('.mtr'): materials |= material_textures(path)
     dds = {n: p.read_bytes() for n, p in files.items() if n.endswith('.dds') and n not in materials}
     def header(path):
         with open(path, 'rb') as f: return f.read(18)
@@ -686,7 +689,20 @@ def replaced_files(repo, pub, p):
     return owned & set(p.files), left
 
 
-def replace_publication(repo, packages, statements, review, today):
+def picture_maps(repo, p):
+    """The PBR upfit's files ({name: hash}) of the pictures a replacement brings again: the material of the same name and
+    the maps that only it reads. The record does not list them. Left behind, the game would put the old picture and
+    relief on the new model (seen in the client, 2026-12-23: Predator IV, Security 600)."""
+    folder = Path(repo)/WEAPONS; found = {}; old = [folder/f'{n[:-4]}.mtr' for n in p.files if n.endswith('.tga') and n[:-4] + '.mtr' not in p.files and (folder/f'{n[:-4]}.mtr').is_file()]
+    if not old: return {}
+    names = {f.name.lower() for f in old}; others = set().union(*(material_textures(f) for f in folder.glob('*.mtr') if f.name.lower() not in names))
+    for path in old:
+        for f in (path, *(folder/n for n in sorted(material_textures(path) - others) if n not in p.files)):
+            if f.is_file(): found[f.name] = sha(f.read_bytes())
+    return found
+
+
+def replace_publication(repo, packages, statements, review, today, maps=None):
     """The record after a replacement: the same items under the same names, new hashes, the old ones kept with the item."""
     path = repo/PUBLICATION; pub, ascii_only = load_exact(path)
     for p in packages:
@@ -694,7 +710,7 @@ def replace_publication(repo, packages, statements, review, today):
         rows = {Path(r['path']).name: r for r in pub['resources'] if r['item'] in (p.item, SHARED_EFFECTS)}
         same = same | {n for n in p.files if SHARED_CASE.match(n) and n in rows}        # a shared file that changes for all its guns at once
         item.setdefault('replacements', []).append({'date': today, 'sourceArchive': item['sourceArchive'], 'sourceArchiveSha256': pub['sources'].get(item['sourceArchive']),
-                                                    'replaced': {n: rows[n]['sha256'] for n in sorted(same | left) if n in left or rows[n]['sha256'] != sha(p.files[n][0])}})
+                                                    'replaced': {n: rows[n]['sha256'] for n in sorted(same | left) if n in left or rows[n]['sha256'] != sha(p.files[n][0])} | (maps or {}).get(p.item, {})})
         item['sourceArchive'] = p.hak.name
         pub['resources'] = [r for r in pub['resources'] if not (r['item'] == p.item and Path(r['path']).name in left)]
         for name, (body, archive) in sorted(p.files.items(), key=lambda f: (f[0].endswith('.uti'), f[0])):
@@ -770,9 +786,9 @@ def publish(repo, items, statements, review, nwn_root, today=None, dry_run=False
                'stockCheck': 'checked against the installed KEY indexes' if stock is not None else 'skipped: no --nwn-root'}
     # Room for the reviewers is checked before anything is written (a dry run without the module skips it), and this
     # checked layout is the one add_reviewers writes.
-    left = {}
+    left, maps = {}, {}
     if replace:
-        pub, _ = load_exact(repo/PUBLICATION); left = {p.item: sorted(replaced_files(repo, pub, p)[1]) for p in packages}; summary['replaces'] = {'removed': left}
+        pub, _ = load_exact(repo/PUBLICATION); maps = {p.item: picture_maps(repo, p) for p in packages}; left = {p.item: sorted(replaced_files(repo, pub, p)[1] | set(maps[p.item])) for p in packages}; summary['replaces'] = {'removed': left}
     planned = reviewer_plan(repo, [] if replace else packages) if not dry_run or (repo/MODULE).is_dir() else None
     if planned:
         summary['plannedReviewers'] = [f'{p["prefix"]}{s}{p["index"]}' for p in planned[1] for s in 'mf']
@@ -790,7 +806,7 @@ def publish(repo, items, statements, review, nwn_root, today=None, dry_run=False
                   + (f' ({", ".join(fired)}: the shown model ships as its firing-effect build, the package model kept as preEffectsSha256)' if fired else '')
                   + (''.join(f'; row {r} MaxRange {c}->{n}' for r, (c, n) in sorted(needs.items())) if needs else '; no table change')
                   + ''.join(f'; {p.name} replaces base-game {", ".join(overrides[p.item])}' for p in packages if p.item in overrides) + '.')
-        if replace: replace_publication(repo, packages, statements, review, today); tags, total = [], sum(size for _, size in planned[0])      # the reviewers hold the same blueprints
+        if replace: replace_publication(repo, packages, statements, review, today, maps); tags, total = [], sum(size for _, size in planned[0])      # the reviewers hold the same blueprints
         else:
             update_publication(repo, packages, needs, statements, review, policy, overrides)
             with tempfile.TemporaryDirectory() as work: tags, total = add_reviewers(repo, planned, tools, work)

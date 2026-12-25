@@ -11,11 +11,12 @@
   "note": "Read by Claude on 2026-12-22 and built ahead of the user's review of the draft, at the user's word the same day (\"generate as many outfits for human male and female as you can\"). The number 4130 is Claude's proposal. Built on the two Human bodies only; its look awaits the user."
  },
  "look": "docs/armorkit/looks/construction.json",
- "wear": 0.7,
+ "wear": 0.8,
  "notes": [
   "Top: a grey T-shirt, tucked in, under a high-visibility vest drawn on its chest: a lime mesh, bound, closed down the front, two reflective bands over the shoulders and one round the chest.",
   "Trousers: tan work trousers with cargo pockets, a strapped pad over each knee and two reflective bands round each shin. Boots: brown work boots.",
-  "Gloves: yellow leather work gloves, on bare forearms. Belt: a brown leather belt, a piece of its own on the belt slot. A hard hat is no piece TailorKit builds yet."
+  "Gloves: yellow leather work gloves, on bare forearms. Belt: a brown leather belt, a piece of its own on the belt slot. A hard hat is no piece TailorKit builds yet.",
+  "Detail pass (user, 2026-12-24: \"Detail pass\", after the drafts' review sheets read plain beside the gangs'): SAFETY FIRST across the vest's back, in its bands' colour; pouches, a tool holder and a rag on the belt; shirt and trousers soiled; more worn."
  ],
  "garments": {
   "shirt": {
@@ -31,7 +32,9 @@
    "neck": "buttoned",
    "stripe": null,
    "patch": null,
-   "vest": "hi-vis"
+   "vest": "hi-vis",
+   "back": "SAFETY/FIRST",
+   "soiled": true
   },
   "forearms": {
    "kind": "bare"
@@ -44,15 +47,20 @@
    "cargo": true,
    "bands": true,
    "knee_pads": true,
-   "check": false
+   "check": false,
+   "soiled": true
   },
   "feet": {
    "kind": "work boots"
   },
   "apron": null,
   "belt": {
-   "kind": "leather belt",
-   "pieces": []
+   "kind": "gear belt",
+   "pieces": [
+    "belt pouches",
+    "tools",
+    "rag"
+   ]
   },
   "neck": null,
   "robe": []

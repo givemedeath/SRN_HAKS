@@ -421,7 +421,10 @@ class Store:
             except (OSError, pickle.UnpicklingError, EOFError):
                 kept = None  # half written by a build that was stopped: made again
             else:
-                os.utime(kept)  # read now: pruned last
+                try:
+                    os.utime(kept)  # read now: pruned last
+                except OSError:
+                    pass  # pruned by another build since it was read: what was read stands
                 count['read'] += 1
                 return result
         result = function(**given, **wrapped, **tools)
@@ -445,22 +448,33 @@ class Store:
 
 
 def prune(folder, keep=KEEP):
-    """Remove a store's results least lately read until it holds `keep` bytes at the most: (removed, bytes left)."""
+    """Remove a store's results least lately read until it holds `keep` bytes at the most: (removed, bytes left).
+    Other builds may be using the store: a file that is gone when it is reached was pruned by one of them, and one that
+    cannot be removed is being read by one (Windows) and is left for the next prune. Neither stops this one: a build
+    that had finished ended in a traceback, its result unsaid (review of PR 288, 2026-12-24)."""
     entries = []
     for packed in Path(folder).rglob('*.pickle'):
         manifest = packed.with_suffix('.json')
-        entries.append((manifest.stat().st_mtime if manifest.is_file() else 0.0, packed.stat().st_size, packed, manifest))
+        try:
+            entries.append((manifest.stat().st_mtime if manifest.is_file() else 0.0, packed.stat().st_size, packed, manifest))
+        except OSError:
+            continue
     total, removed = sum(entry[1] for entry in entries), 0
     for _, size, packed, manifest in sorted(entries, key=lambda entry: entry[0]):
         if total <= keep:
             break
-        for path in (manifest, packed):  # the manifest first: no result is named that is gone
-            if path.is_file():
-                path.unlink()
+        try:
+            for path in (manifest, packed):  # the manifest first: no result is named that is gone
+                path.unlink(missing_ok=True)
+        except OSError:
+            continue
         total, removed = total - size, removed + 1
     for partial in Path(folder).rglob('*.part'):
-        if time.time() - partial.stat().st_mtime > 86400:
-            partial.unlink()
+        try:
+            if time.time() - partial.stat().st_mtime > 86400:
+                partial.unlink()
+        except OSError:
+            continue  # a build's own, finished since it was listed
     return removed, total
 
 
