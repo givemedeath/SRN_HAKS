@@ -231,18 +231,22 @@ def shared_maps(surveyed, incoming, hashed=None):
     decision 2026-11-15: fixed before the names are frozen). An outfit
     carried to the other bodies of a gender (`refit`) keeps its normal maps, so 10 of Facility Security's
     12 are the same image on ten bodies; a tint texture is never shared, the game colours a part only
-    under its model's own name (user decision 2026-11-15)."""
+    under its model's own name (user decision 2026-11-15). A map is shared among the files of one pack (`pack_of`)
+    only: three outfits of two packs published in one run shared theirs across both, the shared name fell in the
+    pack of its first part, and 202 materials of `srn_vendor` named a map in `srn_office`, 97 the other way; neither
+    pack was whole without the other (review of PR 312, 2026-12-25)."""
     hashed = sha if hashed is None else hashed
     same = {}
     for name in sorted(incoming):
         if name.endswith('.tga'):
-            same.setdefault(hashed(incoming[name]), []).append(name[:-4])
+            same.setdefault((hashed(incoming[name]), pack_of(name)), []).append(name[:-4])  # one image, in the files of one pack
     # the first of each is the copy whose bake the shared map is recorded with: the Human Fit body's where it is among them
     same = {digest: sorted(names, key=lambda name: (name[2:4] != 'h0', name)) for digest, names in sorted(same.items()) if len(names) > 1}
     named = {}
-    for digest, names in same.items():  # two maps of one part whose hashes begin alike: the later takes digits further along its hash
-        named[digest] = next((name for name in (shared_name(names, digest[at:]) for at in range(0, len(digest) - 3, 4)) if name not in named.values()), None)
-        require(named[digest] is not None, f'{names[0]} and the maps it is shared with have no name left: every part of their hash is taken')
+    for (digest, pack), names in same.items():  # two maps of one part whose hashes begin alike: the later takes digits further along its hash
+        named[digest, pack] = next((name for name in (shared_name(names, digest[at:]) for at in range(0, len(digest) - 3, 4)) if name not in named.values()), None)
+        require(named[digest, pack] is not None, f'{names[0]} and the maps it is shared with have no name left: every part of their hash is taken')
+        require(pack_of(named[digest, pack] + '.tga') == pack, f'{named[digest, pack]}, the name of a map shared in {pack}, belongs in {pack_of(named[digest, pack] + ".tga")}')
     kept = {named[digest]: names[0] for digest, names in same.items()}
     stands = {name: named[digest] for digest, names in same.items() for name in names}
     texts = {}
