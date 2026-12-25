@@ -2503,6 +2503,77 @@ height. The cargo scanner's green strips stand still and its blue screen alone m
 the desk were seen again by night (c7rva); walking through them was not tried. A second look lit the arch's two corner
 tubes and its control panel's screen and lamp, which had stayed dark, and it was seen so by night (c7rvc).
 
+## Floating parts of eight props joined (`srn_envprop`; 2026-12-24)
+
+The check for parts that hang in the air, new with the baggage carts' correction, was run over every prop built in code
+(operator, 2026-12-24: "Check them") and named fourteen. Eight had parts joined to nothing and were built again from the
+same drawings, under their own rows: the arms of the three barriers (`ek_bk_cas_arm`, `ek_bk_gg_arm`, `ek_bk_pcc_arm`)
+stood 5 to 9 cm off their cabinets, the stone bench's seat (`ek_bk_kt_bench`) 2.5 cm over its legs, the solar canopy's
+lamps (`ek_bk_pccsolar`) and the stage light rig's (`ek_bk_welights`) under what holds them, the pipe bundle's two large
+pipes (`ek_bk_stpipebu`) behind their brackets, and the lift's sign (`ek_bk_rtlift`) before its glass, now on a bar.
+Five hang on purpose and say so (reader panels, sponsor banners, a hologram, an orb, cyberware in glass tubes), and the
+road sign gantry was named wrongly. Seen in the client the same day from the front, behind and one side, all eight
+(fixtures c12b and c12c); the lift stood in the way of the canopy's side view.
+
+## Dragon statuette through Meshy, from a description (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+One more prop of the operator's concept sheets joins `srn_envprop` as a placeable, with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp`. No existing row changes.
+It is made by Meshy from words, not from a picture (operator, 2026-12-24: "raise the cap and submit the 2 that need
+meshy", then "use text to model for these two instead of image to model"): text to 3D, smart topology
+(`meshy-t3-preview`), textured, 20 credits, on the operator's paid plan. The concept sheet
+`46_draco_foundation_denver_hub_office.png` told what to describe and was not sent.
+
+- `ek_bk_dfstatue` (row 23436; Draco Foundation, Dragon Statuette; `draco-foundation/dragon-statuette`; 0.6 m high; key
+  `draco-dragon-statuette-t1`, 10000 triangles asked for; dark), described as:
+
+  > A small desk statuette of an eastern dragon in aged gold bronze, sitting upright on its haunches with straight
+  > front legs on a stepped gold plinth, on a plain dark wood block base with a small blank brass plate. Scaled
+  > body, head turned forward with a half open mouth, short thick swept back horns and mane tufts held close to the
+  > head, a thick tail that curls up behind it in an S shape. No wings. Every part is thick and joined solidly, no
+  > thin whiskers, no long thin horns. Worn polished metal with dark patina in the scales, realistic game asset, no
+  > text.
+
+The other of the two, the Centennial Airport's cargo tiltwing (`centennial-cargo-tiltwing-t1`, 20 credits), came back as
+a propeller aeroplane with its engines halfway along the wings, and is not used.
+
+Seen in the client the same day by day beside a figure, from the front, behind and one side (fixture c12d). Not checked:
+the statuette standing on a desk.
+
+## Offices, stage gear and airport carts built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+Seventeen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
+`srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models `ek_bk_*`;
+operator, 2026-12-23: "Start next batch"). No existing row changes. They are the last of the seventy props kept for Meshy
+that code builds as well; each was compared with the props the packs hold first.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`). The paint of eight comes in part out of flat square-on pictures drawn on
+2026-12-23 on this computer by the local Qwen-Image 2.1 model on the shared ComfyUI, from each prop's crop of its concept
+sheet, at the 1024 pixels they were drawn at: the money counter's casing, the welder cart, the welding bench's cabinet and
+case, the rooftop unit's housing, the ground power unit, the baggage carts' loads, the baggage scanner's housing and the
+studio camera's body. The rest, and every screen, banknote, cloth, wood and metal, is painted in code. The banknotes are
+invented ones: the drawing's showed a real note and is not used. Nothing was sent to Meshy. Maps are 1024 pixels.
+
+- **Focused Consulting, Negotiation Table**: eight chairs, a wall screen that glows and moves, a lit ring in the table.
+- **Focused Consulting, Workstations**: four desks back to back; screens glow and move, strip lamps cast a light.
+- **Penrose Library, Reading Table**: eight chairs and three lamps, which cast a light.
+- **Horizon Studio, Lamp Rig** and **Studio Camera**; **T-Bird Hangar, Landing Light Mast** (6.4 m); the lamps cast light.
+- **Olympics Complex, Broadcast Platform**: bears no Olympic mark, but a plain peak and a transmitter's arcs. Its
+  floodlights cast a light; its ladder cannot be climbed.
+- **Spiritech, Rooftop Unit with Orb**: the caged orb and the chimneys' rims glow, and it casts a violet light.
+- **Warpdrive Campus, Comms Mast** (8.1 m): its beacon glows.
+- **Union Station, Baggage Scanner**: a belt through a real tunnel hung with strips; its desk's screens glow and move.
+- **Centennial Airport, Ground Power Unit** and **Baggage Carts**; **Chop Shop, Welder Cart**; **MesaMetric Facility,
+  Welding Bench**; **Chavez Casino, Money Counter**, which stands on a table; **Street Doc, Hospital Bed** and **IV Stand**.
+
+Seen in the client on 2026-12-24 from the front, behind and one side by day, all seventeen (fixtures c10a2 to c10e), and by
+night the thirteen lit ones (c10na to c10nd). Not checked: the comms mast's top with its beacon and the broadcast
+platform's lamps from the front, which stood above the picture; the screens seen moving; and use in an area.
+A review the same day found parts of four that hung in the air: the studio camera's handle, the broadcast platform's
+floodlights, the baggage carts' decks and the comms mast's beacon and antennas. They were joined to what holds them and
+looked at again in the client by day (fixture c11b); the mast's top stood above the picture and was seen in renders only.
+
 ## Casino games, towers and yard machines built in code (`srn_envprop`, `srn_2da`; 2026-12-23)
 
 Sixteen more props of the operator's concept sheets join `srn_envprop` as placeables, each with a row appended to
@@ -4122,3 +4193,47 @@ their model and node names changed; two published Troll textures are also kept u
 `pfg2_head001`. They draw the published textures and keep the provenance of those heads. In a module that
 loads the pack they replace the base game's Large heads of those names, and none of the base game's data is used. See
 [docs/heads/large-body-heads-v1.md](docs/heads/large-body-heads-v1.md).
+
+## Aircraft, a containment pod and plants built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+The last seven props of the operator's concept sheets that no pack held join `srn_envprop` as placeables, each with a row
+appended to `srn_2da/placeables.2da` and a blueprint offered through `srn_placeable`'s `placeablepalstd.itp` (models
+`ek_bk_*`; operator, 2026-12-24: "try to build the rest in code"). No existing row changes.
+
+Origin: the shapes are original work, built in code as the batch of 2026-12-21 is (`envkit built`,
+`tools/envkit/sets/blocks-built.json`), and their paint is drawn in code after the sheets, without a picture model or a
+Meshy task. One part is not new: the pod's sleeper (`tools/envkit/sets/figures/sleeper`) is made in code out of models this
+repository publishes already, the Human male body (`srn_body/pmh0_*001`, the c8 bodies) and the head `srn_head/pmh0_head090`,
+whose origins are recorded with them; they are fused, posed, reduced and dressed anew. Maps are 2048 pixels on the aircraft
+and the pod and 1024 on the rest.
+
+- **Centennial Airport, Cargo Jet** (28 m long, 26.5 m across), **Executive Jet** (17 by 15.3 m) and **Cargo Tiltwing**
+  (15.4 by 17.6 m): parked, their doors shut; they cannot be entered and do not move. They bear no airline's name. Each
+  blocks at its body and at what of its wings and engines hangs under head height, so one walks under the rest.
+- **Apex Plasmids, Containment Pod** (2.74 m): a sleeper in a medical suit, with a breathing mask,
+  hangs in a glass tube between two lit plates. Plates and panels glow and it casts a green light.
+- **Draco Foundation, Bamboo Plant** (2.44 m), **Ghostwalker Compound, Planter with Conifer** (2.74 m) and **Koshari
+  Trading House, Planter with Agave**: solid leaves and branches, not crossed pictures of a plant; they do not sway.
+
+## Council Hall props built in code (`srn_envprop`, `srn_2da`; 2026-12-24)
+
+Thirty-five props of the Council of Denver's administration hall (`tools/envkit/sets/council-hall.json`, sheet 62), rows
+23444-23478, appended to `srn_2da/placeables.2da` and a blueprint each offered through `srn_placeable` (`ek_bk_ch*`; the user
+lifted the kit's hold on 2026-12-24: "Start Council Hall"). No existing row changes.
+
+Origin: the shapes are original work, built in code (`envkit built`, `tools/envkit/sets/blocks-built.json`), and all their
+paint is drawn in code after the sheet: no picture model, no Meshy task and no outside source had a part in them. The
+Council's emblem, a mountain in a laurel, is drawn in code too; the lettering is set in Bahnschrift, a font of Windows, and only
+its picture is shipped. The flags of the United States and of Colorado are drawn from their public patterns. The ready-made
+models once offered for this sheet were not used. Maps are 1024 pixels.
+
+- **Outdoors:** Entry Canopy (7.4 m, walked under, its ceiling and posts lit, casts a warm light), Facade Sign, Crest
+  Plaque, Round Seal, Facade Light and Civic Lamp Post (both cast a warm light), Lit Planter, Council, US and Colorado
+  Flagpoles (6.6 m; the flags do not move), Drop-Off Marker, Folding Barricade, Pavement Seal (laid underfoot), Direction
+  Sign, Site Map Board, Emergency Call Box, Banner Bracket.
+- **Banners:** CAS, UCAS, PCC and Sioux Nation, each as a Hanging Banner for a wall and as a Banner Stand.
+- **Indoors:** Reception Desk, Chamber Desk, Speaker Podium, Wall Screen, Lobby Directory, Overhead Sign, Side Table with
+  Lamp (casts a warm light), Records Shelving, Records Boxes, Translation Console.
+
+Twelve more props of the sheet repeat ones the packs hold and name those instead: a guard booth, a kiosk, an awning, a
+loading door, a speaker, a roof beacon, a wall floodlight, a second bracket and four desks.

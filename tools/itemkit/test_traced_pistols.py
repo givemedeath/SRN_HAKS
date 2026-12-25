@@ -10,6 +10,7 @@ from tools.itemkit import procgun
 from tools.itemkit import traced_pistols as T
 
 REPO = Path(__file__).resolve().parents[2]
+SLIDES = {gun: d for gun, d in T.PISTOLS.items() if 'slide' in d}; WHEELS = {gun: d for gun, d in T.PISTOLS.items() if 'cylinder' in d}
 
 
 def inside(points, x, y):
@@ -44,12 +45,49 @@ class Guns(unittest.TestCase):
             self.assertTrue((REPO / f'srn_weapon/wbwsl_b_{d["part"]:03d}.mdl').is_file(), gun)
 
     def test_the_moving_parts_fit_in_each_other(self):
-        for gun, d in T.PISTOLS.items():
+        self.assertEqual({*SLIDES, *WHEELS}, {*T.PISTOLS}); self.assertFalse({*SLIDES} & {*WHEELS})
+        for gun, d in SLIDES.items():
             k = d['length'] / 1900; slide, housing, body, grip = d['half']; travel = d.get('stroke', T.STROKE) / k; xs = [x for x, _ in d['slide']]
             self.assertGreater(slide, body, gun); self.assertTrue(12 <= grip <= 18, gun); self.assertEqual(bool(housing), 'housing' in d, gun)
             self.assertTrue(('port' in d) != ('gap' in d), gun); behind = min(x for x, _ in d['port']) if 'port' in d else d['gap'][0]
             self.assertGreater(behind - travel, min(xs), f'{gun}: the bright chamber would stick out of the closed slide')
             self.assertTrue(.20 < d['length'] < .40 and .03 <= travel * k <= .04, gun)
+
+    def test_the_chamber_floor_stays_above_the_trigger(self):
+        for gun, d in SLIDES.items():
+            low = d['gap'][2] if 'gap' in d else d.get('floorRow', max(y for _, y in d['slide']) - 4); opening = min(y for _, y in d['trigger'])
+            self.assertLess(low, opening + 12, f'{gun}: the dark floor under the chamber would hang into the trigger guard')
+
+    def test_a_cylinder_fits_its_window_and_a_chamber_lies_behind_the_barrel(self):
+        for gun, d in WHEELS.items():
+            k = d['length'] / 1900; a, b, row, radius, *_ = d['cylinder']; columns, rows = zip(*d['window']); barrel, body, grip = d['half']
+            self.assertTrue(min(columns) < a < b < max(columns) and min(rows) <= row - radius and row + radius <= max(rows), gun); self.assertTrue(.020 < radius * k < .031, gun); self.assertGreater(radius * k, body / 1000, f'{gun}: the cylinder stands out of the frame')
+            self.assertAlmostEqual((row - d['bore']) / radius, .55, delta=.21, msg=f'{gun}: the upper chamber and the barrel'); self.assertTrue(a < d['flutes'][0] < b and d['flutes'][1] < radius / 3, gun); self.assertTrue(12 <= grip <= 18 and 12 <= body <= 18, gun)
+            self.assertLess(min(columns), d['housing'][0][0], gun); face = d['face']; self.assertTrue(min(rows) < face[0] - radius / 2 and face[0] + radius / 2 < max(rows) and a - 1 <= face[1] < face[2] <= b, f'{gun}: a sixth reads the picture beside the cylinder')
+
+    def test_every_gun_fires_what_the_published_one_did(self):
+        self.assertEqual({gun: d['fires'] for gun, d in SLIDES.items() if 'fires' in d}, {'tiffani': 'gas'})      # weapon wave 13
+        self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertTrue(all(d.get('fires', 'flash') in procgun.FIRES for d in T.PISTOLS.values()))
+
+    def test_a_revolvers_seat_is_its_grips_hump(self):
+        for gun, d in WHEELS.items(): self.assertTrue(T.SEAT[0] <= T.seat(d, None) <= T.SEAT[1], gun)
+
+    def test_a_drawn_revolver_is_cut_into_all_its_parts(self):
+        d = T.PISTOLS['asp']; area = np.zeros((1443, 1900), bool); area[40:560, 300:1870] = True; area[480:1440, 10:640] = True; area[560:900, 700:1330] = True; area[600:880, 780:1210] = False; area[600:860, 860:940] = True
+        found, taken = T.trace('asp', area); self.assertLessEqual({'body', 'guard', 'trigger', 'hammer', 'housing', 'tang'}, set(found['plates'])); self.assertNotIn('window', found['plates'])
+        body = found['plates']['body']; self.assertEqual(sum(inside(p, 1000, 300) for p in body['outer']), sum(inside(p, 1000, 300) for p in body['holes']), 'the frame has a window for the cylinder'); self.assertFalse((taken['window'] & taken['body']).any()); self.assertEqual(found['cylinder'], d['cylinder'])
+        self.assertTrue(any(inside(p, 540, 400) for p in found['plates']['hammer']['outer']), 'the hammer reaches to its pin inside the frame')
+
+    def test_the_seat_is_the_frame_tails_height_over_the_hand(self):
+        gun = {'length': .19, 'slide': [(20, 100), (900, 200)], 'grip': [(120, 300), (400, 900)], 'hand': (250, 700)}; area = np.zeros((1000, 1900), bool)      # .1 mm a pixel
+        area[100:300, 20:1500] = True; area[300:900, 240:500] = True; self.assertAlmostEqual(T.seat(gun, area), (700 - 299) * 1e-4, delta=.0002)
+        self.assertAlmostEqual(T.seat({**gun, 'hand': (250, 800)}, area), (800 - 299) * 1e-4, delta=.0002, msg='a lower origin lifts the gun in the hand')
+
+    def test_a_knob_on_a_sight_and_a_named_slide_piece_belong_to_the_slide(self):
+        area = np.ones((1338, 1900), bool); area[530:690, 820:1000] = False      # the trigger's opening
+        found, _ = T.trace('fn57', area); drum = next(k for k in found['knobs'] if k[:2] == (308, 74)); self.assertEqual(found['sights'][int(drum[-1][6:])][0], 'slide')
+        area = np.ones((1207, 1900), bool); area[500:660, 890:1070] = False
+        found, _ = T.trace('security', area); self.assertIn('slide rod', found['plates'])
 
     def test_a_drawn_gun_is_cut_into_all_its_parts(self):
         from PIL import Image, ImageDraw

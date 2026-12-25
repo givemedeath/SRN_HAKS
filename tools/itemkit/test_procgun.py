@@ -36,6 +36,22 @@ class Motion(unittest.TestCase):
                 self.assertEqual(near[:4], [0., 1., 1., 0.])
             self.assertEqual(sum(v for _, v in slide), 2 * len(shots))
 
+    WHEEL = {**procgun.DESIGN, 'cylinderPivot': (.05, .10), 'hammerCocked': 0., 'hammerDown': 38.}
+
+    def test_a_cylinder_turns_by_one_chamber_after_every_shot(self):
+        for clip, shots in FIRES.items():
+            cylinder, hammer = procgun.turns(shots)
+            for keys in (cylinder, hammer):
+                times = [t for t, _ in keys]; self.assertEqual((times[0], times[-1]), (0., 1.), clip); self.assertTrue(all(b > a for a, b in zip(times, times[1:])), (clip, times)); self.assertEqual(keys[0][1], keys[-1][1], clip)
+            self.assertEqual(sum(v for _, v in cylinder), len(shots)); fallen = [t for t, v in hammer if v == 'fallen']
+            for t in shots:
+                self.assertTrue(any(abs(at - (t - .0065)) < 1e-9 for at in fallen), 'the hammer falls on the shot'); self.assertEqual(np.interp(t, *zip(*cylinder)), 0., 'a chamber stands behind the barrel')
+        self.assertGreater(procgun.turns([.5])[0][2][0] - .5, .2, 'slow enough to be seen')
+
+    def test_the_cylinder_turns_about_the_bore_and_looks_the_same_after_it(self):
+        nodes = procgun.key_nodes(self.WHEEL, [.5], 'r', ['cylinder']); rows = re.search(r'orientationkey \d+\n((?:      .*\n)+)', nodes)[1]; keys = np.array([[float(v) for v in line.split()] for line in rows.splitlines()])
+        np.testing.assert_allclose(keys[:, 1:4], np.tile(procgun.direction((0, 1, 0)), (len(keys), 1)), atol=1e-5); self.assertAlmostEqual(np.abs(keys[:, 4]).max(), np.pi / 3, 5); self.assertEqual(np.abs(keys[-1, 4]), 0)
+
     def test_a_quiet_clip_holds_every_part_at_rest(self):
         nodes = procgun.key_nodes(procgun.DESIGN, [], 'wbwsl_b_053')
         for part in procgun.MOVING:
@@ -85,6 +101,10 @@ class Shapes(unittest.TestCase):
         light = np.asarray(procgun.chrome_picture()).mean((1, 2)); self.assertGreater(light.max(), 240); self.assertLess(light.min(), 60)
         self.assertLess((light * (1 + procgun.SHINE) > 235).mean(), .2, 'mostly light: daylight and its own glow turn it white')
 
+    def test_a_bright_rib_lies_beside_the_middle(self):
+        p, _, u = procgun.chrome_mesh([[[0., .02], [.1, .1], .003, None, .02], [[0., .02], [.1, .1], .003, None, -.02]]); self.assertGreater(self.closed(p), 0); self.assertEqual(len(p), 72)
+        np.testing.assert_allclose([p[..., 0].min(), p[..., 0].max()], (-.023, .023), atol=2e-4); np.testing.assert_allclose([p[..., 2].min(), p[..., 2].max()], (.097, .103), atol=2e-4); self.assertTrue((u >= 0).all() and (u <= 1).all())
+
     def test_the_shadow_boxes_are_closed(self): self.assertGreater(self.closed(procgun.boxes(procgun.DESIGN)), 0)
 
     def test_an_emitter_is_aimed_by_its_axis_and_angle(self):
@@ -100,7 +120,7 @@ class Model(unittest.TestCase):
         np.savez(root / 'parts.npz', **rows); old = root / 'old'
         for source, names in ((fx.OLD_FLASH, ('muzzle_flash01', 'muzzle_flash02')), (fx.OLD_CASING, ('Casings',))):
             path = old / source[0]; path.parent.mkdir(parents=True); path.write_text(''.join(EMITTER.format(name=name, y=index) for index, name in enumerate(names)))
-        self.text = procgun.model(root, procgun.DESIGN, 53, 'srn_shrike', old)
+        self.root, self.old = root, old; self.text = procgun.model(root, procgun.DESIGN, 53, 'srn_shrike', old)
 
     def test_one_node_per_moving_part_and_a_key_track_in_every_clip(self):
         geometry, clips = self.text.split('endmodelgeom')[0], re.findall(r'(?ms)^newanim (\S+) .*?^doneanim', self.text)
@@ -120,15 +140,29 @@ class Model(unittest.TestCase):
         self.assertEqual(re.findall(r'(?m)^\s*chunkName (\S+)', block), [procgun.CASE]); self.assertIn('update Explosion', block)
         self.assertIn(f'newmodel {procgun.CASE}\n', procgun.case_model(.0062, .029)); self.assertLessEqual(len(procgun.CASE), 16)
 
+    def test_a_needler_puffs_gas_and_throws_no_case(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'gas'}, 29, 'srn_needler', self.old); puffs = re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)
+        self.assertEqual([name for name, _ in puffs], [f'srn_flash{i:02}' for i in range(1, 6)]); self.assertNotIn(procgun.CASE, text); self.assertNotIn('srn_casing', text)
+        for _, block in puffs: self.assertEqual(re.findall(r'(?mi)^\s*(?:texture|xgrid|ygrid) (\S+)', block), ['fxpa_smoke01', '4', '4'])
+        spots = [np.array([float(v) for v in re.search(r'(?m)^\s*position (.*)$', block)[1].split()]) for _, block in puffs]; first = re.search(r'(?ms)^node emitter srn_flash01\n.*?^\s*position ([^\n]*)', self.text)[1]
+        np.testing.assert_allclose(spots[0], [float(v) for v in first.split()], atol=5e-4); along = spots[4] - spots[0]      # from the muzzle on, along the bore
+        np.testing.assert_allclose(along / np.linalg.norm(along), procgun.direction((0, 1, 0)), atol=1e-3)
+        with self.assertRaises(ValueError): procgun.model(self.root, {**procgun.DESIGN, 'fires': 'steam'}, 29, 'srn_needler', self.old)
+
+    def test_a_revolver_flashes_and_throws_no_case(self):
+        rng = np.random.default_rng(2); parts = dict(np.load(self.root / 'parts.npz')); parts = {k: v for k, v in parts.items() if k[:-2] not in ('slide', 'barrel')} | {f'cylinder_{k}': rng.random((4, 3, w)) for k, w in (('p', 3), ('n', 3), ('u', 2))}
+        folder = self.root / 'wheel'; folder.mkdir(); np.savez(folder / 'parts.npz', **parts); text = procgun.model(folder, {**Motion.WHEEL, 'fires': 'flash only'}, 21, 'srn_wheel', self.old)
+        self.assertEqual(re.findall(r'(?m)^node trimesh (\S+)', text), ['gun', 'hammer', 'trigger', 'cylinder', 'cast']); self.assertNotIn(procgun.CASE, text); self.assertNotIn('srn_casing', text); self.assertIn('node emitter srn_flash01', text)
+
     def test_the_pilots_muzzle_is_put_back(self): self.assertEqual(fx.muzzle.__name__, 'muzzle')
 
 
 class Package(unittest.TestCase):
     ITEM = 'sr4-hammerli-620s-bc108e405c'
 
-    def files(self, folder, texture='srbc108e40_053', head=bytes(4)):
+    def files(self, folder, texture='srbc108e40_053', head=bytes(4), case=b' srn_shell_pst'):
         folder.mkdir()
-        for name, body in (('wbwsl_b_053.mdl', head + texture.encode()), ('iwbwsl_b_053.tga', b'i'), ('srbc108e40_053.tga', b't'), ('srn_shell_pst.mdl', head), ('srn_shell_pst.tga', b's')): (folder / name).write_bytes(body)
+        for name, body in (('wbwsl_b_053.mdl', head + texture.encode() + case), ('iwbwsl_b_053.tga', b'i'), ('srbc108e40_053.tga', b't'), ('srn_shell_pst.mdl', head), ('srn_shell_pst.tga', b's')): (folder / name).write_bytes(body)
         return folder
 
     def test_names_follow_the_catalogue_item(self):
@@ -148,7 +182,7 @@ class Package(unittest.TestCase):
     def test_a_private_texture_an_uncompiled_model_or_a_stray_file_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             stray = self.files(Path(folder) / 'c'); (stray / 'more.tga').write_bytes(b'')
-            for bad in (self.files(Path(folder) / 'a', texture='srn_hammerli'), self.files(Path(folder) / 'b', head=b'newm'), stray):
+            for bad in (self.files(Path(folder) / 'a', texture='srn_hammerli'), self.files(Path(folder) / 'b', head=b'newm'), stray, self.files(Path(folder) / 'd', case=b'')):      # the last: cases beside a gun that throws none
                 with self.assertRaises(ValueError): procgun.package(bad, Path(folder) / 'out', 53, self.ITEM, 'Hammerli 620S')
             self.assertFalse((Path(folder) / 'out').exists())
 

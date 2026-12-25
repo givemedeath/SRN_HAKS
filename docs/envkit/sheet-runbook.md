@@ -155,8 +155,23 @@ envkit sheet submit  --plan ... --root <root>
 envkit sheet collect --plan ... --root <root>
 ```
 
-Low-level single-call ledger actions are also available via `envkit meshy <action>` (`init`, `status`, `cap`, `prop`,
+Low-level single-call ledger actions are also available via `envkit meshy <action>` (`init`, `status`, `cap`, `prop`, `text`,
 `building`, `remesh`, `wait`, `download`, `master`), though full sheets normally go through `envkit sheet`.
+
+A prop can be made from words instead of a picture (user, 2026-12-24: "use text to model for these two instead of image
+to model"), at a prop's price and with a triangle target it keeps close to (10,598 for 10,000):
+
+```
+envkit meshy text --key <sheet>-<asset>-t1 --asset <asset> --prompt <file of at most 800 characters> --triangles <n> --work <root>/meshy/work
+```
+
+then `wait` and `download` as for any call. A thing Meshy knows well comes out better than from a small sheet crop (the
+Draco dragon statuette). One it does not know turns into the nearest it does: a cargo tiltwing, described part by part,
+came back as a propeller aeroplane. Send that from a picture.
+
+A call whose answer the ledger cannot read is entered as `uncertain`, and its key is not sent again. Read the answer kept in
+`<work>/<key>/create/stdout.json` and Meshy's own task list first: both text calls of 2026-12-24 had been taken and paid
+for, with the task's id one level deeper than the tool looked (`test_meshy` holds that form now).
 
 `status` says what the sheet's unsent calls cost (`unsentCredits`) against what the cap has left. Raise the cap only on the
 user's word, and say so in the reason. `submit` finds every chosen reference's picture in `<root>/references/sent` and checks the whole of what is unsent
@@ -479,6 +494,14 @@ a placeable (`…x`). What they taught:
   where its lintel is under head height, or it shuts the way through it; a prop with `lift` states `"hung": true`.
   So does a tower whose balcony stands out over its shaft (review, 2026-12-23: 0.7 m of open ground was shut round one;
   `test_blocks` refuses an overhang of half a metre that says neither).
+  An elevation shows one thing at a place, so a chair before a desk or a lamp before a wall states its `paint`, a stretch
+  of its material drawn elsewhere on the front elevation (batch of 2026-12-24). The converter centres a model on what it
+  holds, not on its stated `size`: `lit` boxes and the light's place are stated on the centred model, or a cable that
+  hangs out behind moves the lamps out of their boxes. `built` names the parts that touch nothing which stands on the
+  ground (review, 2026-12-24: a camera's handle stood 4 cm off its head and carts rode 6 cm over their wheels, both seen
+  in the client and passed): carry each to what holds it. One that hangs on
+  purpose (a hologram, one of a row of wall panels) has one of its blocks named in the prop's `apart`: `[2]`. `test_blocks`
+  holds the whole set to it.
   A curtain is walked through and stands over a Troll (user, 2026-12-17: "curtain props need to be able to be walked
   through", "at least 0.9 x troll height", then "make them 1.1 x male troll height", then "drop them down to
   2.7"): state its posts alone as `blocks`, each no wider than 0.1 m, and build it 2.7 m high: over 0.9 of the
@@ -509,6 +532,20 @@ a placeable (`…x`). What they taught:
     `"rear": "same"`, and lettering on a pipe goes on a box in front of it.
   - A pipe the drawing hides or leaves out takes its paint from another stretch with `paint`, or its own middle
     colour with `"plain": true`.
+  - **A body that bends or droops is one turned solid** whose rings lie off its axis (user, 2026-12-24: "try to build the
+    rest in code"): an aircraft's fuselage, a swept wing with its dihedral, a fin, an arm or a leg from shoulder to hand.
+    Its cuts all have one shape, so state the box in the proportions of a cut. A windscreen or a stripe is painted by
+    where it lies on the skin, on the front and the top drawing alike, or it breaks where the one goes over into the other.
+    A wing's underside takes the top drawing's paint, since the front shows the body there: look at an aircraft from below too
+    (review, 2026-12-24: the cargo jet's stripe lay across its wings).
+  - **Plants are `leaves`**: flat blades along middle lines, seen from both sides. Long plain leaves (bamboo, agave) are
+    shaped by `widths`; a fir's branch or a flowering stem is a picture cut out of the front drawing. Lay each branch twice,
+    the second rolled by `turn`, or it is a line when seen from its edge. The cut must lie on its picture to the pixel: the
+    drawing has a margin round it that the cut has too.
+  - **People are a `figure`, never turned solids** (user, 2026-12-24, on the containment pod's sleeper: "doesn't look very
+    realistic"). A figure is a finished body in `tools/envkit/sets/figures` (`shapes.figure_file` writes one). The sleeper is the
+    pack's own Human body and a library head fused into one skin, bent at the joints and dressed in paint. A person the kit
+    holds already is used again: state another `at` and `tall`. Judge a figure by its face from near, not by the prop from afar.
   - `envkit lengthen` draws out plain boxes only.
   - The converter turns a model to its smallest footprint. An outline whose smallest box is not square to the prop (a
     triangle, five sides) states `"square": false` in the game set, and in `measuredAt` where it has one.

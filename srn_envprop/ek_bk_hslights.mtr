@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_hslights
+texture1 ek_bk_hslights_n
+texture2 ek_bk_hslights_s
+texture3 ek_bk_hslights_r
+texture4 null
+texture5 ek_bk_hslights_i

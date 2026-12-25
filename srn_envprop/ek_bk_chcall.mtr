@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_chcall
+texture1 ek_bk_chcall_n
+texture2 ek_bk_chcall_s
+texture3 ek_bk_chcall_r
+texture4 null
+texture5 ek_bk_chcall_i

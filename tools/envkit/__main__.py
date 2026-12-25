@@ -30,7 +30,7 @@ if __package__ in (None, ''):
 from . import additions, fresh, local, reference, relight, require
 
 CATALOG = 'docs/additions/catalog.json'  # catalog.PATH, said here so that asking for help imports nothing
-MESHY_NEEDS = {'init': ('cap',), 'cap': ('cap', 'reason'), 'prop': ('key', 'image', 'triangles', 'work'), 'building': ('key', 'image', 'work'),
+MESHY_NEEDS = {'init': ('cap',), 'cap': ('cap', 'reason'), 'prop': ('key', 'image', 'triangles', 'work'), 'text': ('key', 'prompt', 'triangles', 'work'), 'building': ('key', 'image', 'work'),
                'remesh': ('key', 'source', 'triangles', 'work'), 'wait': ('key', 'work'), 'download': ('key', 'work', 'bank'),
                'master': ('key', 'work', 'bank')}
 
@@ -370,6 +370,8 @@ def command_built(args):
         if boxes and record.get('white'):
             print(f'note: {name} is plain white over much of the front of ' + ', '.join(f'box {index} ({share:.0%})' for index, share in record['white'].items()) + ': white inside a prop is painted as drawn. '
                   'Where it is the gap between bars, braces or mesh, cut it out of the drawing (an alpha channel) with dark colour under it', file=sys.stderr, flush=True)
+        if boxes and record.get('loose'):
+            print(f'note: {name} has parts that hang in the air: ' + ', '.join(f'block {"+".join(map(str, one))} ({gap * 100:.0f} cm off)' for one, gap in record['loose']) + '. Carry each to what holds it, or name one block of it in `apart` where it hangs on purpose', file=sys.stderr, flush=True)
         if boxes and 'front' in record.get('open', []) and 'rear' in props[name] and 'rear' not in record['open']:
             print(f'note: {name} is cut open in its front drawing and not in its rear one: it is seen through from the front and shows a panel from behind. '
                   'Cut the same gaps out of the rear drawing', file=sys.stderr, flush=True)
@@ -395,8 +397,9 @@ def command_meshy(args):
     ledger = meshy.Ledger(path)
     if args.action == 'cap':
         ledger.raise_cap(args.cap, args.reason)
-    elif args.action in ('prop', 'building', 'remesh'):
+    elif args.action in ('prop', 'text', 'building', 'remesh'):
         arguments = (meshy.prop_arguments(args.image[0], args.triangles) if args.action == 'prop' else
+                     meshy.text_arguments(Path(args.prompt).read_text(encoding='utf-8'), args.triangles) if args.action == 'text' else
                      meshy.building_arguments(args.image) if args.action == 'building' else
                      meshy.remesh_arguments(ledger.entry(args.source)['taskId'], args.triangles))
         print(json.dumps({'key': args.key, 'task': meshy.submit(ledger, args.key, args.asset, args.action, arguments, args.work)}))
@@ -596,12 +599,13 @@ def main(argv=None):
     LEDGER = "another ledger than the shared one, <shared tool root>/envkit/meshy-ledger.json"
     commands = parser.add_subparsers(dest='command', required=True)
     sub = commands.add_parser('meshy', help='paid Meshy calls under the ledger cap')
-    sub.add_argument('action', choices=['init', 'status', 'cap', 'prop', 'building', 'remesh', 'wait', 'download', 'master'])
+    sub.add_argument('action', choices=['init', 'status', 'cap', 'prop', 'text', 'building', 'remesh', 'wait', 'download', 'master'])
     sub.add_argument('--ledger', help=LEDGER)
     sub.add_argument('--cap', type=int); sub.add_argument('--reason', help='cap: the approval a raise rests on, in a few words')
     sub.add_argument('--key', help='ledger key of this call')
     sub.add_argument('--asset')
     sub.add_argument('--image', action='append', default=[], help='reference image (repeat for building views)')
+    sub.add_argument('--prompt', help='text: file holding the description a prop is made from')
     sub.add_argument('--triangles', type=int, help='prop target, or remesh ceiling')
     sub.add_argument('--source', help='remesh: ledger key of the generation to remesh')
     sub.add_argument('--work', help='folder for CLI transcripts and task records')

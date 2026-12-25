@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_bk_chbanuc
+texture1 ek_bk_chbanuc_n
+texture2 ek_bk_chbanuc_s
+texture3 ek_bk_chbanuc_r
+texture4 null
+texture5 null

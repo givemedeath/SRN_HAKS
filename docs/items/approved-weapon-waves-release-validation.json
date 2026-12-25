@@ -3,10 +3,10 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "weaponDesigns": 101,
   "blueprints": 103,
-  "weaponResources": 957,
+  "weaponResources": 947,
   "publicationPins": 718,
   "modelsDecoded": 234,
   "imagesChecked": 337,
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 957,
-      "sha256": "546962394477870fd0812e61906e1987698b9a0482d5da5bd32f2431940fd7cb",
+      "resources": 947,
+      "sha256": "abb570973360d0bf1e12fde20a0673adfdc46bd999d9f323800a5d467a0a46cd",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "9e823f913804d4f108873eb76b3515080a0fd52ffe3e54e54d39fbe2f5f34327",
+      "sha256": "a4e4d89c70c1da689f519cfaa6310c3c27fda8bb76c2b1d7ecaf6853568c6a77",
       "exactPayload": true
     },
     {
@@ -761,6 +761,63 @@
         "sr4-steyr-tmp-351213c494",
         "sr4-streetline-special-69890a170c",
         "sr4-hammerli-620s-bc108e405c"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-23",
+      "items": [
+        "sr4-ares-viper-slivergun-2e8f57ae67",
+        "sr4-ares-light-fire-70-3aa24bdc54",
+        "sr4-colt-government-2066-6ced0ebb54",
+        "sr4-colt-manhunter-c3eaecaa8e",
+        "sr4-fichetti-executive-action-493692114e",
+        "sr4-hk-urban-fighter-e224caf1ac",
+        "sr4-steyr-tmp-351213c494",
+        "sr4-streetline-special-69890a170c",
+        "sr4-ares-predator-iv-3ab64906ed",
+        "sr4-fichetti-security-600-186f9abc33",
+        "sr4-browning-ultra-power-95d4d723da",
+        "sr4-ruger-thunderbolt-4cea7d2590",
+        "sr4-fn-5-7c-e6e100e574",
+        "sr4-seco-ld-120-bd40833e54",
+        "sr4-fichetti-tiffani-needler-9558738af0",
+        "sr4-morrissey-elan-924f0b7c19",
+        "sr4-ares-crusader-1b337dec14",
+        "sr4-hammerli-620s-bc108e405c"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-fichetti-tiffani-needler-9558738af0"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-ruger-super-warhawk-cd335c435c",
+        "sr4-cavalier-deputy-738a980837",
+        "sr4-colt-asp-7ec96e514a",
+        "sr4-taurus-multi-6-63d3060422",
+        "sr4-nitama-nemax-8e6bcf1fc8"
       ],
       "payloadsByteIdenticalToNativePackages": true,
       "rebuiltArchivesPayloadExact": true,

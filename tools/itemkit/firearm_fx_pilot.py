@@ -24,10 +24,10 @@ if str(REPO) not in sys.path:
     sys.path.append(str(REPO))
 from tools.itemkit import combat_clip_pilot as pilot
 
-# Each shipped firearm's barrel part, and the fire clip it plays. Both Colt colours share one shape.
+# Each shipped firearm's barrel part, and the fire clip it plays. Both Colt colours share one shape. A gun built in
+# code (`procgun.py`) brings its own flash, case and clips, so it leaves this table when it replaces the old one.
 GUNS = {'colt': ('wbwsl_b_051.mdl', 'fire_pst'), 'colt_gunmetal': ('wbwsl_b_052.mdl', 'fire_pst'),
-        'ingram': ('wbwsl_m_023.mdl', 'fire_smg'), 'ak98': ('wbwxh_t_015.mdl', 'fire_rfl'),
-        'predator': ('wbwsl_b_065.mdl', 'fire_pst')}
+        'ingram': ('wbwsl_m_023.mdl', 'fire_smg'), 'ak98': ('wbwxh_t_015.mdl', 'fire_rfl')}
 STOCK_CLIPS = ('throwr', 'xbowshot')
 BURST_TIME = .1
 # Gate 2: recoil onsets from hand speed in the clip keys, shared by every slot. Moving `hit` to these doesn't move
@@ -78,14 +78,13 @@ DUAL = {'fire_pst': (('fire_dpst', (.5,), (.73,)), ('fire_dpstb', *pilot.BURSTS[
 STANDIN_PARTS = {'colt': {'left': 'wswss_b_201', 'right': 'wswss_b_204'},
                  'ingram': {'left': 'wswss_m_202', 'right': 'wswss_m_205'}}
 # Ejection ports on each gun's right side (+x), placed by hand from its cross-sections.
-# The Predator's is on its right face (x max 0.022) just below the slide top (0.14) where the grip starts (z -0.06).
 PORTS = {'colt': (.025, .10, -.05), 'colt_gunmetal': (.025, .10, -.05), 'ingram': (.015, .10, -.06),
-         'ak98': (.031, .165, -.06), 'predator': (.022, .125, -.05)}
-# Guns published before fits measured their sideways lean (firearm_lean.py): Predator 3.8, Colt 2.6, Ingram 2.1
+         'ak98': (.031, .165, -.06)}
+# Guns published before fits measured their sideways lean (firearm_lean.py): Colt 2.6, Ingram 2.1
 # degrees. Their fits cannot all be rerun, so the build turns each shape rigidly about the hand's grip point until its
 # middle plane stands upright: same size, proportions and texture mapping. The AK-98 (1.2) is inside the limit.
 # User, 2026-11-17: "Refit published".
-STRAIGHTEN = ('colt', 'colt_gunmetal', 'ingram', 'predator')
+STRAIGHTEN = ('colt', 'colt_gunmetal', 'ingram')
 # What `--ship` copies from a build into the packs. Stand-ins, test clips and the test module stay in output/.
 SHIP_BODY = ('a_ba_custom.mdl', 'a_ba_non_combat.mdl')
 TEST_CLIP = re.compile(r'(?ms)^newanim (srp_\S+) a_ba_custom\n.*?^doneanim \1 a_ba_custom\n')

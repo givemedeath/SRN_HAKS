@@ -34,6 +34,7 @@ DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull':
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
 CASE = 'srn_shell_pst'                                          # the thrown model; its picture has the same name
 CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
+FIRES = ('flash', 'flash only', 'gas')                          # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
@@ -58,23 +59,37 @@ def strokes(shots, length=1.):
     return [keys + [(length, keys[-1][1])] for keys in (slide, barrel, hammer, trigger)]
 
 
-def turned(degrees): return f'1 0 0 {math.radians(degrees):.6f}'
+def turns(shots, length=1.):
+    """(cylinder keys in chambers 0..1, hammer keys) of a revolver. The hammer goes back before each shot and falls on it;
+    after a shot it comes back again while the cylinder turns by one chamber, slowly enough to be seen after a lone shot.
+    The turned cylinder looks as it did, so it jumps back to 0 and every shot turns it anew."""
+    cylinder, hammer = [(0., 0.)], [(0., 'cocked')]
+    for index, t in enumerate(shots):
+        following = shots[index + 1] if index + 1 < len(shots) else None; quick = following is not None and following - t < .40
+        if not index or t - shots[index - 1] >= .40: hammer += [(max(.001, t - .110), 'cocked'), (t - .030, 'down')]
+        hammer += [(t - .0135, 'down'), (t - .0065, 'fallen')]; start, end = (t + .004, following - .018) if quick else (t + .030, t + .250)
+        cylinder += [(start, 0.), (end, 1.), (end + .0005, 0.)]; hammer += [(start, 'fallen'), (end - .003, 'down')] + ([] if quick else [(end + .030, 'down'), (min(length - .001, end + .130), 'cocked')])
+    return [keys + [(length, keys[-1][1])] for keys in (cylinder, hammer)]
+
+
+def turned(degrees, axis=(1, 0, 0)): return ' '.join(f'{v:.6g}' for v in axis) + f' {math.radians(degrees):.6f}'
 
 
 def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
-    slide, barrel, hammer, trigger = strokes(shots); rest = places(d); moving = MOVING if parts is None else parts
+    slide, barrel, hammer, trigger = strokes(shots); cylinder, hammer = turns(shots) if 'cylinderPivot' in d else ([], hammer); rest = places(d); moving = MOVING if parts is None else parts
     row = lambda kind, keys: f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
     at = lambda part, back: ' '.join(f'{v:.6f}' for v in rest[part] + direction((0, -back, 0)))
     turn = {'cocked': d['hammerCocked'], 'fallen': 0., 'down': d['hammerDown']}
     tracks = {'slide': row('position', [(t, at('slide', d['stroke'] * v)) for t, v in slide]),
               'barrel': row('position', [(t, at('barrel', d['barrelBack'] * v)) for t, v in barrel]) + row('orientation', [(t, turned(d['barrelDrop'] * v)) for t, v in barrel]),
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
-              'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger])}
+              'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger]),
+              'cylinder': row('orientation', [(t, turned(-60. * v, direction((0, 1, 0)))) for t, v in cylinder])}
     return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in moving)
 
 
-def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger')}}
+def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder') if f'{part}Pivot' in d}}
 def places(d): return {part: native(at) for part, at in pivots(d).items()}
 
 
@@ -110,17 +125,19 @@ def boxes(d):
 
 def chrome_mesh(bars):
     """The bright chamber: bars along the bore, ((y from, to), (z from, to), half width, cut of the upper edges), that the
-    closed slide covers and the open one shows; with no cut, a round one: ((y from, to), (z, z), radius, None). A side reads the picture by its height, the top reads its upper half from edge to edge."""
+    closed slide covers and the open one shows; with no cut, a round one: ((y from, to), (z, z), radius, None, and how far
+    it lies to the right of the middle). A side reads the picture by its height, the top reads its upper half from edge to edge."""
     out = []
-    for (y0, y1), (low, top), h, c in bars:
-        ring = [(h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c), (-h, low)] if c is not None else [(h * math.cos(a), low + h * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 29)[:-1]]
+    for (y0, y1), (low, top), h, c, *aside in bars:
+        ring = [(h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c), (-h, low)] if c is not None else [(h * math.cos(a), low + h * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 11 if aside else 29)[:-1]]
         if c is None: low, top = low - h, low + h
         high = lambda z: (z - low) / (top - low); faces = []
         for (xa, za), (xb, zb) in zip(ring, ring[1:] + ring[:1]):
             va, vb = (.60, 1.) if za == zb and za == top else (high(za), high(zb)); corner = [((xa, y0, za), (0, va)), ((xb, y0, zb), (0, vb)), ((xb, y1, zb), (1, vb)), ((xa, y1, za), (1, va))]
             faces += [[corner[k] for k in tri] for tri in ((0, 1, 2), (0, 2, 3))]
         for y in (y0, y1): faces += [[((x, y, z), (.5, high(z))) for x, z in (ring[0], ring[i], ring[i + 1])] for i in range(1, len(ring) - 1)]
-        p, u = (np.array([[corner[k] for corner in face] for face in faces], float) for k in (0, 1)); inward = ((p.mean(1) - (0, (y0 + y1) / 2, (low + top) / 2)) * flat(p)[:, 0]).sum(1) < 0
+        if aside: faces = [[((x + aside[0], y, z), uv) for (x, y, z), uv in face] for face in faces]
+        p, u = (np.array([[corner[k] for corner in face] for face in faces], float) for k in (0, 1)); inward = ((p.mean(1) - (aside[0] if aside else 0, (y0 + y1) / 2, (low + top) / 2)) * flat(p)[:, 0]).sum(1) < 0
         p[inward], u[inward] = p[inward][:, ::-1], u[inward][:, ::-1]; out.append((p, flat(p), u))
     return [np.concatenate(one) for one in zip(*out)]
 
@@ -184,6 +201,11 @@ CASE_FIELDS = {'chunkName': CASE, 'sizeStart': 1.0, 'sizeEnd': 1.0, 'velocity': 
 def case_emitter(block, d, **changes):
     """The old casing emitter throwing the case model instead of a sprite, out of the open port: right, up, a little back."""
     fields = {**CASE_FIELDS, 'position': ' '.join(f'{v:.5f}' for v in native((.002, d.get('casePort', -.004), d['boreZ'] + .003))), 'orientation': aimed(direction((1., -.30, .75))), **changes}
+    return dressed(block, fields)
+
+
+def dressed(block, fields):
+    """An emitter with these fields set, in any case of letters; one it does not have is added."""
     for name, value in fields.items():
         block, count = re.subn(r'(?mi)^(\s*' + name + r')\s.*$', lambda m: f'{m[1]} {value}', block)
         if not count: block = block.replace('endnode\n', f'  {name} {value}\nendnode\n')
@@ -191,23 +213,41 @@ def case_emitter(block, d, **changes):
     return block
 
 
+def gas(flash, tip):
+    """A puff of compressed gas from the mouth in place of the flash: pale smoke that swells and fades. The numbers are
+    those of the needler published in weapon wave 13; the stock smoke sheet holds 4 x 4 pictures."""
+    made = {}
+    for i in range(5):
+        size = .07 + .025 * i; name = f'srn_flash{i + 1:02}'
+        fields = {'position': ' '.join(f'{v:.5f}' for v in tip + (0, .004 * (i % 2), -.025 * i)), 'texture': 'fxpa_smoke01', 'xgrid': 4, 'ygrid': 4, 'fps': 0, 'random': 1, 'frameStart': 0, 'frameEnd': 15,
+                  'colorStart': '0.92 0.93 0.95', 'colorEnd': '0.8 0.82 0.85', 'alphaStart': .6, 'alphaEnd': 0, 'lifeExp': round(.5 + .06 * i, 2),
+                  **{key: round(size * grow, 4) for key, grow in (('sizeStart', .5), ('sizeEnd', 2.2), ('sizeStart_y', .5), ('sizeEnd_y', 2.2))}}
+        made[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), fields)
+    return made
+
+
 def effects(d, root, old, **case):
     from . import firearm_fx_pilot as fx
     read = lambda source: fx.emitter_blocks((Path(old) / source[0]).read_text(encoding='cp1252'), source[1])
     tip = native((0, d['muzzle'], d['boreZ'])); spot = lambda b: np.array([float(v) for v in re.search(r'(?m)^\s*position (.*)$', b)[1].split()])
     probe = '  verts 1\n    ' + ' '.join(str(v) for v in tip) + '\n'
-    made = fx.old_effects(root, probe, read(fx.OLD_FLASH), read(fx.OLD_CASING), (0, 0, 0)); lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
+    made = fx.old_effects(root, probe, read(fx.OLD_FLASH), read(fx.OLD_CASING), (0, 0, 0))
+    fires = d.get('fires', 'flash')
+    if fires not in FIRES: raise ValueError(f'A gun fires one of {FIRES}, not {fires}')
+    if fires == 'gas': made = gas(made['srn_flash01'], tip)
+    if fires != 'flash': made.pop('srn_casing', None)
+    lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
     for name, block in made.items():      # the old flash is strung along -z; the bore sits nose-up
         if name != 'srn_casing': made[name] = fx.set_field(block, 'position', ' '.join(f'{v:.5f}' for v in lift @ (spot(block) - tip) + tip))
-    made['srn_casing'] = case_emitter(made['srn_casing'], d, **case)
+    if 'srn_casing' in made: made['srn_casing'] = case_emitter(made['srn_casing'], d, **case)
     return made
 
 
 def model(baked, d, part, bitmap, old, **case):
-    """The whole gun as ASCII: static frame, four moving nodes, bright chamber, shadow, emitters, and a clip for every name it may be asked."""
+    """The whole gun as ASCII: static frame, moving nodes, bright chamber, shadow, emitters, and a clip for every name it may be asked."""
     from . import firearm_fx_pilot as fx
     root = f'wbwsl_b_{part:03d}'; data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
-    moving = [name for name in MOVING if f'{name}_p' in data]                         # a striker-fired design has no hammer
+    moving = [name for name in (*MOVING, 'cylinder') if f'{name}_p' in data]                         # a striker-fired design has no hammer
     for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
         nodes += mesh_node('gun' if name == 'frame' else name, root, p, n, data[f'{name}_u'], bitmap, at[name], turned(d['hammerCocked']) if name == 'hammer' else '0 0 0 0')
@@ -277,7 +317,7 @@ def skin(picture, mask, out, size=2048):
     picture = np.asarray(Image.open(picture).convert('RGB')); inside = np.asarray(Image.open(mask).convert('L')) > 127
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
     tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
-    if tall > .77: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .77 its picture would cover the plain squares')
+    if tall > .80: raise ValueError(f'The gun is {tall:.2f} times as high as it is long; past .80 its picture would cover the plain squares')
     solid = ndimage.binary_erosion(inside, iterations=5)                              # the outermost pixels are the picture's bright or black rim
     nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
@@ -309,12 +349,13 @@ def package(resources, out, part, item, title):
     from .moving_gun_fixture import blueprint
     from .publish import REPO, Tools
     name = names(item, part); model = f'wbwsl_b_{part:03d}'; native_dir = Path(out).resolve() / 'native'
-    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga', f'{CASE}.mdl', f'{CASE}.tga'}; shown = Path(resources) / f'{model}.mdl'
-    if shown.is_file() and CHROME.encode() in shown.read_bytes(): expected.add(f'{CHROME}.tga')
+    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga'}; shown = Path(resources) / f'{model}.mdl'; body = shown.read_bytes() if shown.is_file() else b''
+    if CHROME.encode() in body: expected.add(f'{CHROME}.tga')
+    if CASE.encode() in body: expected |= {f'{CASE}.mdl', f'{CASE}.tga'}      # not every gun throws cases
     found = {p.name for p in Path(resources).iterdir()}
     if found != expected: raise ValueError(f'The package holds exactly {sorted(expected)}, not {sorted(found)}')
     if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')
-    if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE)): raise ValueError('The models are not compiled')
+    if any((Path(resources) / f'{one}.mdl').read_bytes()[:4] != bytes(4) for one in (model, CASE) if f'{one}.mdl' in expected): raise ValueError('The models are not compiled')
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
     for shared in (f'{CASE}.mdl', f'{CASE}.tga'):       # every gun uses the published case; the compiler does not write the same bytes twice
         if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
@@ -350,7 +391,7 @@ def main(argv=None):
         from PIL import Image
         d = {**DESIGN, **(json.loads(a.design.read_text(encoding='utf-8')) if a.design else {})}; a.out.mkdir(parents=True, exist_ok=True)
         text = model(a.baked, d, a.part, a.name, a.old, **a.case); (a.out / f'wbwsl_b_{a.part:03d}.mdl').write_bytes(text.encode('ascii'))
-        (a.out / f'{CASE}.mdl').write_bytes(case_model(d['boreRadius'], .029).encode('ascii')); case_picture().save(a.out / f'{CASE}.tga')
+        if CASE in text: (a.out / f'{CASE}.mdl').write_bytes(case_model(d['boreRadius'], .029).encode('ascii')); case_picture().save(a.out / f'{CASE}.tga')
         if d.get('chrome'): chrome_picture().save(a.out / f'{CHROME}.tga')
         Image.open(a.baked / 'diffuse.png').convert('RGB').save(a.out / f'{a.name}.tga')
         data = np.load(a.baked / 'parts.npz')
