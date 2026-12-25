@@ -2463,7 +2463,8 @@
       "tools/Invoke-NwnMdlComp.ps1",
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py",
-      "tools/itemkit/firearm_lean.py"
+      "tools/itemkit/firearm_lean.py",
+      "tools/itemkit/pump_clips.py"
     ],
     "tools/itemkit/firearm_grip.py": [
       "tools/headkit/common.py",
@@ -2795,6 +2796,7 @@
       "tools/itemkit/chain_motion.py"
     ],
     "tools/itemkit/test_combat_clip_pilot.py": [
+      "docs/items/approved-weapons-v1.json",
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py"
     ],
@@ -2836,7 +2838,10 @@
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py",
       "tools/itemkit/firearm_fx_pilot.py",
-      "tools/itemkit/test_firearm_lean.py"
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/pump_clips.py",
+      "tools/itemkit/test_firearm_lean.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/test_firearm_lean.py": [
       "tools/itemkit/firearm_lean.py"

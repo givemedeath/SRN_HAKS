@@ -173,9 +173,9 @@ with no clip for the name the body plays keeps looping its last clip, effects an
   rifle clips (`firearm_fx_pilot.EXTRA_CLIPS`). Before that it had only the rifle clips, so SMG shots fired no flash
   or casing (EA23 sitting r1). The `b` and `m` 015 parts have no emitters and no clips. No name changed.
   `python tools/itemkit/firearm_clip_coverage.py` checks every SR firearm's mapped fire names against its parts.
-- Only the ten effect guns in the Packs table have effects. A new firearm needs them added with
-  `tools/itemkit/firearm_fx_pilot.py` (its `GUNS` and `PORTS`), then `--ship`; `refreshed_gun` brings a gun built
-  elsewhere up to the current clip plan.
+- A gun built in code (`tools/itemkit/procgun.py`) brings its own effects and clips. `tools/itemkit/firearm_fx_pilot.py`
+  adds them only to a gun listed in its `GUNS` and `PORTS`, both empty since 2026-12-24; its `--ship` also puts the pump
+  guns' clips (`pump_clips.py`) into the body file. `refreshed_gun` brings a gun built elsewhere up to the current clip plan.
 - The gun plays its copy only when the body plays exactly that name, so the effects stay off under stock clip names.
 - The flash and casing emitters are credited to hairybrain (`PROVENANCE.md`).
 - Seen in the client on Trolls only, from the shipped packs: casings eject from the AK and the Predator in and out of

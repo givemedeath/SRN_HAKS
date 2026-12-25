@@ -1,4 +1,5 @@
 import hashlib
+import json
 import re
 import unittest
 from types import SimpleNamespace
@@ -244,6 +245,17 @@ class GunSource(unittest.TestCase):
             with mock.patch.dict(pilot.BEFORE_CODE, {part: hashlib.sha256(old).hexdigest()}):
                 self.assertEqual(pilot.gun_source(part), old)
         self.assertIn(f'{pilot.PRE_EFFECTS_COMMIT}:srn_weapon/{part}', run.call_args[0][0])
+
+    def test_every_gun_a_build_reads_has_a_known_source(self):
+        """The Colt and the AK-98 had none after their replacement, and every build stopped (review, 2026-12-24)."""
+        parts = {part for spec in pilot.WEAPONS.values() for part in spec['parts']}
+        parts |= {f'wbwsl_{slot}_{number:03}.mdl' for _, _, shown in pilot.STANDINS.values() for slot, number in zip('bmt', shown)}
+        parts |= {f'wbwxh_{slot}_{part:03}.mdl' for *_, part in (pilot.SLING_RIFLE, pilot.BOW_RIFLE) for slot in 'bmt'}
+        record = json.loads((pilot.REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))
+        rows = {r['path']: r for r in record['resources']}; self.assertLessEqual(set(pilot.BEFORE_CODE) - {'wbwsl_b_052.mdl'}, parts)
+        for part in sorted(parts):
+            shipped = (pilot.REPO / 'srn_weapon' / part).read_bytes()
+            self.assertTrue(part in pilot.BEFORE_CODE or b'srn_casing' not in shipped or 'preEffectsSha256' in rows[f'srn_weapon/{part}'], part)
 
 
 class Support(unittest.TestCase):

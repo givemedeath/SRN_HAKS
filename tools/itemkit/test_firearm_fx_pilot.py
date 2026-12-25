@@ -1,6 +1,8 @@
 from pathlib import Path
 import re
+import tempfile
 import unittest
+from unittest import mock
 
 from tools.itemkit import combat_clip_pilot as pilot
 from tools.itemkit import firearm_fx_pilot as fx
@@ -166,7 +168,7 @@ class TaggedGun(unittest.TestCase):
     def test_a_straightened_gun_takes_its_port_with_it(self):
         import numpy as np
         from tools.itemkit.test_firearm_lean import StraightenTests, gun, rolled
-        self.assertLessEqual(set(fx.STRAIGHTEN), set(fx.GUNS)); self.assertNotIn('ak98', fx.STRAIGHTEN)
+        self.assertLessEqual({*fx.STRAIGHTEN, *fx.STANDIN_PARTS}, set(fx.GUNS))
         vertices, faces = gun(); text = StraightenTests().model(rolled(vertices, 3.8), faces)
         done, port, turned = fx.straightened(text, (.022, .125, -.05))
         self.assertLess(turned['after']['leanDegrees'], .3); self.assertNotEqual(done, text)
@@ -178,6 +180,25 @@ class TaggedGun(unittest.TestCase):
         for part, stem in fx.GUNS.values():
             self.assertTrue((fx.REPO / 'srn_weapon' / part).is_file(), part)
             self.assertIn(stem, fx.HIT_TIMES)
+
+    def test_no_gun_built_in_code_gets_its_old_mesh_back(self):
+        """The Colt and the AK-98 were still listed after their replacement; `--ship` writes every listed gun (review, 2026-12-24)."""
+        from tools.itemkit import procgun, traced_pistols
+        built = {f'{procgun.resref(part)}.mdl' for d in traced_pistols.GUNS.values() for part in (d['part'], *d.get('also', ()))}
+        self.assertIn('wbwsl_b_052.mdl', built); self.assertFalse(built & {part for part, _ in fx.GUNS.values()})
+
+    def test_shipping_puts_the_pump_guns_clips_back(self):
+        """A build's own shotgun clips are the AK-98's; shipped as they are, they would undo `pump_clips` (review, 2026-12-24)."""
+        from tools.itemkit import pump_clips
+        shipped = (fx.REPO / 'srn_body/a_ba_custom.mdl').read_bytes().decode('cp1252'); test = 'newanim srp_still a_ba_custom\n  length 1\ndoneanim srp_still a_ba_custom\n'
+        built = re.sub(r'(?ms)^newanim (?:fire|ready)_psg_\S+ a_ba_custom\n.*?^doneanim \S+ a_ba_custom\n', '', shipped).replace('donemodel a_ba_custom', test + 'donemodel a_ba_custom')
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); hak, repo = folder / 'build/stage-hak', folder / 'repo'; hak.mkdir(parents=True); (repo / 'srn_body').mkdir(parents=True); (repo / 'srn_weapon').mkdir()
+            (hak / 'a_ba_custom.mdl').write_bytes(built.encode('cp1252')); (hak / 'a_ba_non_combat.mdl').write_bytes(b'overlay'); (hak / f'{fx.CASING_SHEET}.tga').write_bytes(b'sheet')
+            slot, body = next(pump_clips.slots()); (repo / f'srn_body/{body}.mdl').write_bytes((fx.REPO / f'srn_body/{body}.mdl').read_bytes())
+            with mock.patch.object(pump_clips, 'slots', lambda: [(slot, body)]): fx.ship(folder / 'build', repo)      # one body: all fifteen are in test_pump_clips
+            names = re.findall(r'(?m)^newanim (\S+)', (repo / 'srn_body/a_ba_custom.mdl').read_text(encoding='cp1252'))
+        self.assertIn(f'fire_psg_{slot}', names); self.assertIn(f'ready_psg_{slot}', names); self.assertNotIn('srp_still', names)
 
     def test_shipping_drops_only_the_pilot_clips(self):
         clip = 'newanim {0} a_ba_custom\n  length 1\ndoneanim {0} a_ba_custom\n'

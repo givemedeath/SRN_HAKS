@@ -955,9 +955,13 @@ def carry_overlays(hak, non_combat, chain=CARRY_CHAIN, stock=CARRY_STOCK):
 PRE_EFFECTS_COMMIT = '2805a5ecb7d2c2fcbd7ee71bc79ae605e0ed5eab'
 
 
-# The Ingram the SMG clips were measured on, by its hash at that commit. `procgun.py` rebuilt the published one, whose
-# model has clips of its own and hangs lower at the muzzle; the hands stay where these clips put them.
-BEFORE_CODE = {'wbwsl_m_023.mdl': '0fc8a6e1ba8a03d329907c9ad25904419c4df54a9a560ddd310552f91926d251'}
+# The guns the clips were measured on, by their hashes at that commit. `procgun.py` rebuilt the published ones, whose
+# models have clips of their own; the hands stay where these clips put them. A replaced gun's record no longer holds
+# `preEffectsSha256`, so a gun that `WEAPONS` or a stand-in names is added here when it is rebuilt.
+BEFORE_CODE = {'wbwsl_m_023.mdl': '0fc8a6e1ba8a03d329907c9ad25904419c4df54a9a560ddd310552f91926d251',
+               'wbwsl_b_051.mdl': '8d4b57302a6494375b170cda0914f9a4485648d77cbd0c9ccea3362dc8e2622e',
+               'wbwsl_b_052.mdl': 'f290809216aa379e361e97024ed91f1ed22c06f5922a57fef0d9ece754c63df4',
+               'wbwxh_t_015.mdl': 'e063d37959ee12d7a6ec20314f4c8f28a079835b0e8a3e12ea0eddd6bfa2bbdb'}
 
 
 def gun_source(part):
