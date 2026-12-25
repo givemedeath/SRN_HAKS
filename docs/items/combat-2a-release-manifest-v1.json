@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "3a345c58facbf59dc023959c5e2bfb061ad69ef65aace5a68e49fe5bd6a88459",
-    "docs/items/approved-weapon-waves-release-validation.json": "f19a1f474847d01cd3145410472438132aa451cdfdfcc32a7c5250710184f74a",
+    "docs/items/approved-weapons-v1.json": "7f33dcaf5332a09236f44d277b425b946ee87de1640789c8361f93db3bd61ad8",
+    "docs/items/approved-weapon-waves-release-validation.json": "fcdcb27a7a4f9247e92e7b8e05622b99ae4b7a60e2e0fb5dd18e1b832c3b463b",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -23320,8 +23320,8 @@
       "resRef": "wwhip_m_031",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1919908,
-      "sha256": "3d2593c0d09f523a9f9866bc111a5c00b46380bb40c01a7f546d3c674e2cfa03",
+      "bytes": 1986508,
+      "sha256": "4d9f0181bf121a194b7637ad33f545412a34de51447f9f3724727f3408a4aa12",
       "pack": "srn_weapon",
       "item": "sr4-monofilament-whip-c44bfed9d4",
       "publicationSha256Match": true,
@@ -24056,7 +24056,8 @@
         "Fichetti Tiffani Needler recreated in code, with the gas puff of the published one back and no cases, 2026-12-24, after the film of it firing: \"approve the look, replace the Needler and push to PR 310\"",
         "Five published revolvers recreated in code with a turning cylinder and a working hammer (Ruger Super Warhawk, Cavalier Deputy, Colt Asp, Taurus Multi-6, Nitama NeMax), 2026-12-24, after the film of them firing. Asked whether they approve the look of these five and whether the published ones in srn_weapon should be replaced with them, the user answered: \"Approve and replace\"",
         "Nine published one-hand guns recreated in code (Ingram Smartgun X, HK MP-5 TX, Ceska Black Scorpion, Remington Roomsweeper, Yamaha Pulsar, Defiance EX Shocker, Raecor Sting, Walther Palm Pistol, Yamaha Sakura Fubuki), 2026-12-24, after the film of them firing. Asked whether they approve the look of these nine and whether the published ones in srn_weapon should be replaced with them, the user answered: \"The nine one-hand guns are approved: \"Approve, test overnight\". Replace all nine published ones in srn_weapon with the new ones, and run the full suite overnight.\"",
-        "All 16 published long guns, the Colt L36, the SA Retiarius and the Ares S-III Super Squirt recreated in code, the first 16 unpublished catalogue guns built the same way, and the rebuilt Roomsweeper, MP-5 TX, Black Scorpion and Ingram, 2026-12-24, after the films of them firing. Asked \"Do you approve the look of all these guns, and may I put them in srn_weapon and the pump animations in srn_body: yes to all, or which ones need changes?\", the user answered: \"Yes to all but i think the roomsweeper needs to be scaled up slightly in size\"."
+        "All 16 published long guns, the Colt L36, the SA Retiarius and the Ares S-III Super Squirt recreated in code, the first 16 unpublished catalogue guns built the same way, and the rebuilt Roomsweeper, MP-5 TX, Black Scorpion and Ingram, 2026-12-24, after the films of them firing. Asked \"Do you approve the look of all these guns, and may I put them in srn_weapon and the pump animations in srn_body: yes to all, or which ones need changes?\", the user answered: \"Yes to all but i think the roomsweeper needs to be scaled up slightly in size\".",
+        "Yes to both (2026-12-24, asked: \"May I replace the Monofilament Whip in srn_weapon with the fixed one, then push the branch claude/recreate-one-hand-guns and open a pull request once the full suite passes: yes to both, or the whip only?\")"
       ]
     },
     "productionDeploymentPerformed": false,

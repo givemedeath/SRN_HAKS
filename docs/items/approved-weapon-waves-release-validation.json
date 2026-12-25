@@ -19,7 +19,7 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 974,
-      "sha256": "af6cffb760c34e4e905d41b0cfc42858c494dd89f6046f171b8b4a24f21ae568",
+      "sha256": "812e77db96ba14a0099b96b2150fed41f6f9edd4c8831ad40e42807e3ccedd92",
       "exactPayload": true
     },
     {
@@ -962,6 +962,18 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-24",
+      "items": [
+        "sr4-monofilament-whip-c44bfed9d4"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The 30 fire_psg and ready_psg clips of contract 1.12.0-rc.3 added, copied from its fire_sg and ready_sg clips (the line reeled in); shape and the 513 clips it had unchanged. Not filmed."
     }
   ],
   "ddsTwinsChecked": 41

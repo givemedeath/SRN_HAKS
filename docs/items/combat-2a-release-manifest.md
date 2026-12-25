@@ -1107,7 +1107,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wwhip_b_041.mdl` | sr4-kusarigama-8f71120a2d | 1186 | `f444f44173bec3b49f65acbcbc07dd3a63bb23747b7bc558d6d2bf0cb96ab327` | (invisible part) | yes |
 | `srn_weapon/wwhip_b_051.mdl` | sr4-weighted-chain-6f538ad7fb | 1186 | `787b49aa29191e47b733dae95d7d999ab33df122bc002db7de68e4463ea21441` | (invisible part) | yes |
 | `srn_weapon/wwhip_m_021.mdl` | sr4-whip-eab35fc25c | 1064980 | `29f2d803dc8898938c46b3237841983c317af8df7385cb49936ee2e0f1ea2780` | sreab35fc_02 | yes |
-| `srn_weapon/wwhip_m_031.mdl` | sr4-monofilament-whip-c44bfed9d4 | 1919908 | `3d2593c0d09f523a9f9866bc111a5c00b46380bb40c01a7f546d3c674e2cfa03` | sr2cfd9956_03, sr2cfd9956_03g | yes |
+| `srn_weapon/wwhip_m_031.mdl` | sr4-monofilament-whip-c44bfed9d4 | 1986508 | `4d9f0181bf121a194b7637ad33f545412a34de51447f9f3724727f3408a4aa12` | sr2cfd9956_03, sr2cfd9956_03g | yes |
 | `srn_weapon/wwhip_m_041.mdl` | sr4-kusarigama-8f71120a2d | 1707132 | `c3d7a03670355de7eaea2d19a87f573e8d84042096b5c96863b7d8a63cf6e4f3` | sr7bbd1c7d_04 | yes |
 | `srn_weapon/wwhip_m_051.mdl` | sr4-weighted-chain-6f538ad7fb | 1583148 | `d563fca97a3bccfc213eac2cea4779febc4314201cf242e291dde201b7a282a6` | srb82b6da2_05 | yes |
 | `srn_weapon/wwhip_t_021.mdl` | sr4-whip-eab35fc25c | 1588 | `eafd6ebfe82183cf3190191d74abbecf8810e3bf82ab324628e391f015f54a94` | (invisible part) | yes |
