@@ -24,10 +24,10 @@ if str(REPO) not in sys.path:
     sys.path.append(str(REPO))
 from tools.itemkit import combat_clip_pilot as pilot
 
-# Each shipped firearm's barrel part, and the fire clip it plays. Both Colt colours share one shape. A gun built in
-# code (`procgun.py`) brings its own flash, case and clips, so it leaves this table when it replaces the old one.
-GUNS = {'colt': ('wbwsl_b_051.mdl', 'fire_pst'), 'colt_gunmetal': ('wbwsl_b_052.mdl', 'fire_pst'),
-        'ingram': ('wbwsl_m_023.mdl', 'fire_smg'), 'ak98': ('wbwxh_t_015.mdl', 'fire_rfl')}
+# Label: (barrel part, fire clip) of each shipped firearm that gets its effects here. A gun built in code (`procgun.py`)
+# brings its own flash, case and clips, so it left this table when it replaced the old one: `--ship` would write the old
+# mesh over it. The last ones, the Colt L36 and the AK-98, left on 2026-12-24.
+GUNS = {}
 STOCK_CLIPS = ('throwr', 'xbowshot')
 BURST_TIME = .1
 # Gate 2: recoil onsets from hand speed in the clip keys, shared by every slot. Moving `hit` to these doesn't move
@@ -38,7 +38,7 @@ FIRE_CLIP = re.compile(r'(?ms)^(newanim (fire_(?:pst|rfl|sg|smg))_\S+ a_ba_custo
 QUIET_CLIPS = ('pause1', 'pause2', 'walk', 'run', 'xbowrdy', 'bowrdy', 'bow', '1hreadyr', '1hreadyl', 'nwreadyr', 'nwreadyl')
 # The replacement names a body plays between shots (stances, reloads, the grenade), for every slot. Each gets an empty
 # clip too, or the gun keeps looping its fire clip through them.
-QUIET_STEMS = (*pilot.READY.values(), *pilot.RELOAD_VARIANTS, 'reload_dual', 'throw_gren')
+QUIET_STEMS = (*pilot.READY.values(), 'ready_psg', *pilot.RELOAD_VARIANTS, 'reload_dual', 'throw_gren')      # ready_psg: the Roomsweeper's stance (pump_clips.py)
 BURST_LIFE = 1.5
 BURST_SIZE = .5
 # Old mod effects (`--old-fx`), relative to the `!Combat Override System` folder. The flash is 9 sprites on stock
@@ -68,23 +68,21 @@ AUTO_STEMS = {stem: tuple([*(pilot.AUTO if stem == 'fire_rfl' else ()),
 # the AK-98's parts 15/15/15, so the AK top part also carries the SMG single, burst and ten-round clips SR maps for
 # them (EA23 sitting r1, 2026-12-03). Checked by `firearm_clip_coverage.py`. Their own published parts, the Uzi IV's
 # 019 (wave 7) and the HK-227X's 027 (wave 9), carry the same clips.
-EXTRA_CLIPS = dict.fromkeys(('wbwxh_t_015', 'wbwxh_t_019', 'wbwxh_t_027'), ('fire_smgs', 'fire_smgb', 'fire_smgt'))
+# The Roomsweeper, a pump gun on a pistol part, also has the shotgun's clip on its own pump (`pump_clips.py`).
+EXTRA_CLIPS = {**dict.fromkeys(('wbwxh_t_015', 'wbwxh_t_019', 'wbwxh_t_027'), ('fire_smgs', 'fire_smgb', 'fire_smgt')), 'wbwsl_b_033': ('fire_psg',)}
 # Dual fire: (clip stem, right-hand kicks, left-hand kicks) per dual clip. Each gun is its own model, so each fires on
 # its own hand's kicks. Dual clips are shared by Fit and Large, so they have no `l` slots.
 DUAL = {'fire_pst': (('fire_dpst', (.5,), (.73,)), ('fire_dpstb', *pilot.BURSTS['fire_dpstb']['kicks'])),
         'fire_smg': (('fire_dsmg', (.14, .34, .5, .68, .85), (.14, .34, .5, .68, .85)),)}
 # The stand-in parts that carry each gun's mesh (`pilot.STANDINS`), by hand. Dual fire shows only on stand-ins: the
 # engine refuses a left-hand item beside a ranged weapon.
-STANDIN_PARTS = {'colt': {'left': 'wswss_b_201', 'right': 'wswss_b_204'},
-                 'ingram': {'left': 'wswss_m_202', 'right': 'wswss_m_205'}}
+STANDIN_PARTS = {}
 # Ejection ports on each gun's right side (+x), placed by hand from its cross-sections.
-PORTS = {'colt': (.025, .10, -.05), 'colt_gunmetal': (.025, .10, -.05), 'ingram': (.015, .10, -.06),
-         'ak98': (.031, .165, -.06)}
-# Guns published before fits measured their sideways lean (firearm_lean.py): Colt 2.6, Ingram 2.1
-# degrees. Their fits cannot all be rerun, so the build turns each shape rigidly about the hand's grip point until its
-# middle plane stands upright: same size, proportions and texture mapping. The AK-98 (1.2) is inside the limit.
-# User, 2026-11-17: "Refit published".
-STRAIGHTEN = ('colt', 'colt_gunmetal', 'ingram')
+PORTS = {}
+# Guns of the table published before fits measured their sideways lean (firearm_lean.py). Their fits cannot all be
+# rerun, so the build turns each shape rigidly about the hand's grip point until its middle plane stands upright: same
+# size, proportions and texture mapping. User, 2026-11-17: "Refit published".
+STRAIGHTEN = ()
 # What `--ship` copies from a build into the packs. Stand-ins, test clips and the test module stay in output/.
 SHIP_BODY = ('a_ba_custom.mdl', 'a_ba_non_combat.mdl')
 TEST_CLIP = re.compile(r'(?ms)^newanim (srp_\S+) a_ba_custom\n.*?^doneanim \1 a_ba_custom\n')
@@ -460,7 +458,10 @@ def extend(names, quiet, corrected, hit_at, old_fx, hak, stock_dir, scripts):
 
 
 def ship(output, repo=REPO):
-    """Copy a finished `--old-fx` build into srn_weapon and srn_body; returns {pack path: bytes}."""
+    """Copy a finished `--old-fx` build into srn_weapon and srn_body; returns {pack path: bytes}.
+
+    The build solves the shotgun's clips on the AK-98, so the pump guns' own (`pump_clips.py`) go in on the way."""
+    from tools.itemkit import pump_clips
     hak, compiled = Path(output) / 'stage-hak', Path(output) / 'compiled'
     files = {}
     # srn_weapon models are binary. The legacy compiler needs a chitin.key it can find (tools/vendor/nwnmdlcomp).
@@ -473,7 +474,7 @@ def ship(output, repo=REPO):
         files[f'srn_weapon/{part}'] = data
     files[f'srn_weapon/{CASING_SHEET}.tga'] = (hak / (CASING_SHEET + '.tga')).read_bytes()
     custom = (hak / SHIP_BODY[0]).read_text(encoding='cp1252')
-    files['srn_body/' + SHIP_BODY[0]] = TEST_CLIP.sub('', custom).encode('cp1252')
+    files['srn_body/' + SHIP_BODY[0]] = pump_clips.spliced(TEST_CLIP.sub('', custom), Path(repo) / 'srn_body')[0].encode('cp1252')
     files['srn_body/' + SHIP_BODY[1]] = (hak / SHIP_BODY[1]).read_bytes()
     if b'srp_' in b''.join(files.values()):
         raise ValueError('A pilot-only name would ship')

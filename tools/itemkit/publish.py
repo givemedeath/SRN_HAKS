@@ -29,7 +29,9 @@ chamber (srn_chrome).
 
 --replace puts firearm packages in the place of published guns (user, 2026-12-23: "recreate all our existing published
 guns"). The item keeps its names, its blueprint byte for byte and its hidden parts, so nothing outside srn_weapon has to
-change; the record keeps the hashes of what was replaced under the item's `replacements`. No reviewer is added. A shared
+change; the record keeps the hashes of what was replaced under the item's `replacements`. No reviewer is added. An item
+with several blueprints (the Colt L36's two finishes, the AK-98 with its launcher) is replaced one shown part at a time:
+what its other blueprints show stays, so each finish needs its own package and run. A shared
 file (srn_chrome) may change too, when every published gun that uses it is replaced in the same run.
 
 Publishing grants no production acceptance. The user's own words go in --statement; the client-review sentence in --review.
@@ -242,7 +244,7 @@ def survey_firearm(item, run):
     require(not missing or (shared and set(missing) <= hidden),
             f'{item}: the blueprint shows models the package does not carry: {missing}')
     package = Package(item, run, native['identity']['displayName'], blueprint, native['baseItem'], max(parts), hak, module,
-                      archives={hak.name: sha(hak_bytes)}, firearm=True, shared=shared)
+                      archives={hak.name: sha(hak_bytes)}, firearm=True, shared=shared, replaces_stock=list(native['allocation'].get('replacesStock', [])))
     for (resref, kind), body in resources.items():
         if kind == 2017 and resref == 'baseitems': continue         # the package's private table; the release has its own
         require(kind in EXT, f'{item}: unexpected resource type {kind} in {hak.name}')
@@ -674,16 +676,26 @@ def share_cases(repo, packages, replace=False):
     return changed
 
 
+PLACEHOLDER = 4096      # bytes: an invisible part's compiled model has 1,588
+
+
 def replaced_files(repo, pub, p):
     """Which published files of its item a replacement takes the place of, and which leave with them. The blueprint and the
-    hidden parts stay; anything else of the item's must be carried again, or be the DDS or TXI of a picture that is."""
+    hidden parts stay, and so does what the item's other blueprints show; anything else of the item's must be carried again,
+    or be the DDS or TXI of a picture that is."""
     item = next((i for i in pub['items'] if i['id'] == p.item), None)
     require(item and p.firearm, f'{p.item}: only a published firearm is replaced, by a firearm package')
-    require(item['blueprints'] == [p.blueprint] and p.files[f'{p.blueprint}.uti'][0] == (Path(repo)/WEAPONS/f'{p.blueprint}.uti').read_bytes(),
-            f'{p.item}: a replacement carries the published blueprint unchanged, and only that one: {item["blueprints"]}')
+    require(p.blueprint in item['blueprints'] and p.files[f'{p.blueprint}.uti'][0] == (Path(repo)/WEAPONS/f'{p.blueprint}.uti').read_bytes(),
+            f'{p.item}: a replacement carries a published blueprint unchanged, and only that one: {item["blueprints"]}')
     fields = crm.parse_gff(p.files[f'{p.blueprint}.uti'][0]); parts = [fields[f'ModelPart{i}'] for i in (1, 2, 3)]
-    hidden = re.compile(r'i?\w+_[bmt]_(' + '|'.join(f'{n:03}' for n in set(parts) - {max(parts)}) + r')\.(mdl|tga|dds)')
-    owned = {Path(r['path']).name for r in pub['resources'] if r['item'] == p.item}; left = {n for n in owned - set(p.files) if not hidden.fullmatch(n)}
+    shown_part = re.compile(r'i?(\w+_[bmt]_\d+)\.\w+'); carried = {m[1] for n in p.files if (m := shown_part.fullmatch(n))}; prefix = next(iter(carried))[:5] if carried else ''
+    hidden = {f'{prefix}_{slot}_{n:03}' for slot in 'bmt' for n in parts} - carried       # an older long gun's hidden parts have the shown part's number
+    seen = sorted(n for n in {f'{prefix}_{slot}_{n:03}' for slot, n in zip('bmt', parts)} & hidden if (f := Path(repo)/WEAPONS/f'{n}.mdl').is_file() and f.stat().st_size > PLACEHOLDER)
+    require(not seen, f'{p.item}: parts of the old gun that are not placeholders would still show: {seen}')
+    others = [b for b in item['blueprints'] if b != p.blueprint]; shown = [crm.parse_gff((Path(repo)/WEAPONS/f'{b}.uti').read_bytes()) for b in others]
+    numbers = {f[f'ModelPart{i}'] for f in shown for i in (1, 2, 3)} - {max(parts)}; stays = re.compile(r'\w+_(' + '|'.join(f'{n:03}' for n in numbers) + r')\.(mdl|tga|dds|txi)') if numbers else None
+    owned = {Path(r['path']).name for r in pub['resources'] if r['item'] == p.item and Path(r['path']).parent == WEAPONS}      # the Colt's record holds the base-item table too
+    left = {n for n in owned - set(p.files) if not ((m := shown_part.fullmatch(n)) and m[1] in hidden) and n not in {f'{b}.uti' for b in others} and not (stays and stays.fullmatch(n))}
     kept = sorted(n for n in left if not (n.endswith(('.dds', '.txi')) and n[:-4] + '.tga' in p.files))
     require(not kept, f'{p.item}: the package leaves published files behind that nothing would use: {kept}')
     return owned & set(p.files), left

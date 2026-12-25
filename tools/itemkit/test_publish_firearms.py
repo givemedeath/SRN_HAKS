@@ -159,6 +159,24 @@ class ReplacementTests(unittest.TestCase):
         self.assertEqual(record['items'][0]['replacements'][0]['replaced']['srgun_076_n.dds'], P.sha(b'srgun_076_n.dds'))
         with mock.patch.object(P, 'survey', lambda *_: self.gun()): self.assertLessEqual(set(maps), set(P.publish(self.repo, [('pistol', 'run')], ['yes'], 'Seen.', None, dry_run=True, replace=True)['replaces']['removed']['pistol']))
 
+    def test_an_older_guns_hidden_parts_have_the_shown_parts_number(self):
+        same = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, 76), ('ModelPart2', 0, 76), ('ModelPart3', 0, 76)]); (self.repo/P.WEAPONS/'srgun_6.uti').write_bytes(same)
+        pub, _ = P.load_exact(self.repo/P.PUBLICATION); pub['resources'] = [r for r in pub['resources'] if '_016' not in r['path']]
+        for name in ('wbwsl_m_076.mdl', 'iwbwsl_m_076.tga', 'wbwsl_t_076.mdl'): (self.repo/P.WEAPONS/name).write_bytes(b'hidden'); pub['resources'].append({'item': 'pistol', 'path': f'srn_weapon/{name}'})
+        pub['resources'].append({'item': 'pistol', 'path': 'srn_2da/baseitems.2da'}); gun = self.gun(**{'srgun_6.uti': same}); self.assertEqual(P.replaced_files(self.repo, pub, gun)[1], {'srgun_076.dds'})
+        (self.repo/P.WEAPONS/'wbwsl_t_076.mdl').write_bytes(bytes(P.PLACEHOLDER + 1))
+        with self.assertRaisesRegex(P.PublishError, "would still show: .'wbwsl_t_076'"): P.replaced_files(self.repo, pub, gun)
+
+    def test_a_second_finish_and_a_second_blueprint_stay(self):
+        pub, ascii_only = P.load_exact(self.repo/P.PUBLICATION); pub['items'][0]['blueprints'] += ['srgun_7', 'srgungl']
+        finish = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, 77), ('ModelPart2', 0, 17), ('ModelPart3', 0, 17)])
+        more = {'srgun_7.uti': finish, 'srgungl.uti': self.UTI, 'wbwsl_b_077.mdl': b'other finish', 'srgun_077.tga': b'its picture', 'wbwsl_m_017.mdl': b'its hidden part'}
+        for name, body in more.items():
+            (self.repo/P.WEAPONS/name).write_bytes(body); pub['resources'].append({'item': 'pistol', 'sourceArchive': 'srgunh.hak', 'sourceResource': name, 'path': f'srn_weapon/{name}', 'sha256': P.sha(body)})
+        P.dump(self.repo/P.PUBLICATION, pub, ascii_only); gun = self.gun(); self.plan(gun, replace=True)
+        same, left = P.replaced_files(self.repo, pub, gun); self.assertEqual(left, {'srgun_076.dds'}); self.assertEqual(same, {'wbwsl_b_076.mdl', 'iwbwsl_b_076.tga', 'srgun_076.tga', 'srgun_6.uti'})
+        rows = {r['sourceResource'] for r in P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-23')['resources']}; self.assertLessEqual(set(more), rows)
+
     def test_a_published_gun_is_replaced_only_when_asked_and_only_whole(self):
         with self.assertRaisesRegex(P.PublishError, 'Already in srn_weapon'): self.plan(self.gun())
         other = gff(b'UTI ', [('BaseItem', 4, 61), ('ModelPart1', 0, 76), ('ModelPart2', 0, 11), ('ModelPart3', 0, 11)])

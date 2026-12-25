@@ -27,8 +27,8 @@ DECLARED_POSTURE_LAYERS = {
 }
 # Approved overrides of installed-chain models, by name, role and pinned bytes. A clip change updates this pin.
 DECLARED_STOCK_OVERRIDES = {
-    'a_ba_custom': {'sha256': '8ef4f8c20cf2ea710d539bd8de9a0969aa9770b9aad391f614e42692befee767', 'role': 'combat-animation',
-                    'evidence': 'docs/phenomorpher/README.md (Release 1.11.0, SR_NWN EA23 request 2026-12-04)'},
+    'a_ba_custom': {'sha256': '6804b9a9a608a54332979b1adeee5cb6b1ce2a9fac557fb71f0a396739ef62c6', 'role': 'combat-animation',
+                    'evidence': 'docs/phenomorpher/README.md (Candidate 1.12.0-rc.3, user request 2026-12-24)'},
     'a_ba_non_combat': {'sha256': '708fd5b94f431e32e4991f960ddcfe16ea2bee9be07c1100f8f876be0cd9e632', 'role': 'carry-overlay',
                         'evidence': 'docs/phenomorpher/README.md (Release 1.5.0, user request 2026-11-07)'},
 }

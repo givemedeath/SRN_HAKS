@@ -229,6 +229,9 @@ def support_point(marks, z):
     """Palm contact under the fore-end at one distance along the weapon, or the weapon's fixed contact."""
     if marks.get('fixed') is not None:
         return np.array(marks['fixed'])
+    if marks.get('line') is not None:
+        (front, y), (rear, other) = marks['line']
+        return np.array([0., y + (other - y) * (z - front) / (rear - front), z])
     fore = marks['verts'][np.abs(marks['verts'][:, 2] - z) < .03]
     return np.array([0., np.percentile(fore[:, 1], 3) - PALM_CLEARANCE, z])
 
@@ -283,11 +286,14 @@ def contact_weight(time):
     return amount * amount * (3 - 2 * amount)
 
 
-def solve_support(clip, root, marks, magazine=None):
+def solve_support(clip, root, marks, magazine=None, least=0.):
     """Key the arms for one body so the left palm stays on the fore-end, and follows the pump if there is one.
 
     The palm first slides back along its range. If that isn't enough the weapon is pulled toward the left shoulder.
     With a magazine point the palm goes there instead, leaving for the belt when the old clip's hand does.
+    `marks` may name the palm's `line` along the weapon instead of its mesh, and `strokes`, rows of
+    time and share that say where the pump is; the arms get a key at each. `elbow` is a
+    direction in the torso's frame for the left elbow to keep to. `least` is the smallest pull to try.
     """
     rig = root['nodes']
     parents = {name: row['parent'] for name, row in rig.items()}
@@ -296,18 +302,20 @@ def solve_support(clip, root, marks, magazine=None):
     level = level_rifle(clip, marks['correction'])
     posed = sampled_nodes(level, parents)
     times = sorted({float(t) for node in CHAIN for rows in level['nodes'].get(node, {}).values() for t in rows[:, 0]}
-                   | {0., clip['length']})
+                   | {0., clip['length']} | {float(t) for t, _ in marks.get('strokes', ())})
     poses = [(time, sample(rig, source, time), sample(rig, posed, time)) for time in times]
     reach = REACH * arm_length(rig, ARM)
     right_reach = REACH * arm_length(rig, RIGHT_ARM)
     gaps = np.array([(np.linalg.inv(before['rhand']) @ before['lhand'])[2, 3] for _, before, _ in poses])
     phases = (gaps - gaps.min()) / (gaps.max() - gaps.min()) if marks['pump'] is not None else np.zeros(len(poses))
+    if marks.get('strokes'):
+        phases = np.interp(times, *zip(*marks['strokes']))
     weights = np.ones(len(poses))
     if magazine is not None:
         marks = {**marks, 'fixed': magazine}
         weights = contact_weight(np.array(times))
     towards = [after['lbicep_g'][:3, 3] - after['rhand'][:3, 3] for _, _, after in poses]
-    trials = ((pull, z) for pull in np.arange(0., (MAX_PULL if magazine is None else RELOAD_PULL) + .001, .01)
+    trials = ((pull, z) for pull in np.arange(least, (MAX_PULL if magazine is None else RELOAD_PULL) + .001, .01)
               for z in np.arange(marks['front'], marks['rear'] + .001, .01))
     for pull, z in trials:
         start = support_point(marks, z)
@@ -327,7 +335,7 @@ def solve_support(clip, root, marks, magazine=None):
     else:
         raise ValueError(f'{root["name"]}: fore-end out of reach')
     # A two-handed pistol grip has no source elbow to follow: the old clip's left arm hangs free.
-    pole = GRIP_ELBOW if marks.get('fixed') is not None and magazine is None else None
+    pole = GRIP_ELBOW if marks.get('fixed') is not None and magazine is None else marks.get('elbow')
     keys = {node: [] for node in (*ARM, *RIGHT_ARM)}
     for (time, before, after), (wrist, hand), shift in zip(poses, wrists, shifts):
         for node, local in zip(ARM, limb_rotations(rig, ARM, before, after, wrist, hand, pole=pole)):
@@ -947,16 +955,27 @@ def carry_overlays(hak, non_combat, chain=CARRY_CHAIN, stock=CARRY_STOCK):
 PRE_EFFECTS_COMMIT = '2805a5ecb7d2c2fcbd7ee71bc79ae605e0ed5eab'
 
 
+# The guns the clips were measured on, by their hashes at that commit. `procgun.py` rebuilt the published ones, whose
+# models have clips of their own; the hands stay where these clips put them. A replaced gun's record no longer holds
+# `preEffectsSha256`, so a gun that `WEAPONS` or a stand-in names is added here when it is rebuilt.
+BEFORE_CODE = {'wbwsl_m_023.mdl': '0fc8a6e1ba8a03d329907c9ad25904419c4df54a9a560ddd310552f91926d251',
+               'wbwsl_b_051.mdl': '8d4b57302a6494375b170cda0914f9a4485648d77cbd0c9ccea3362dc8e2622e',
+               'wbwsl_b_052.mdl': 'f290809216aa379e361e97024ed91f1ed22c06f5922a57fef0d9ece754c63df4',
+               'wbwxh_t_015.mdl': 'e063d37959ee12d7a6ec20314f4c8f28a079835b0e8a3e12ea0eddd6bfa2bbdb'}
+
+
 def gun_source(part):
     """A srn_weapon part's bytes without firearm effects."""
     data = (REPO / 'srn_weapon' / part).read_bytes()
-    if b'srn_casing' not in data:
+    if part not in BEFORE_CODE and b'srn_casing' not in data:
         return data
     data = subprocess.run(['git', 'show', f'{PRE_EFFECTS_COMMIT}:srn_weapon/{part}'], cwd=REPO, check=True,
                           capture_output=True, timeout=120).stdout
-    record = json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))
-    row = next(r for r in record['resources'] if r['path'] == 'srn_weapon/' + part)
-    if hashlib.sha256(data).hexdigest() != row['preEffectsSha256']:
+    expected = BEFORE_CODE.get(part)
+    if expected is None:
+        record = json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))
+        expected = next(r for r in record['resources'] if r['path'] == 'srn_weapon/' + part)['preEffectsSha256']
+    if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError('Pre-effects source differs from the record: ' + part)
     return data
 

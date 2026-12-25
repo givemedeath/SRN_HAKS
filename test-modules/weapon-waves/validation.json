@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 238,
-      "sha256": "7d5de36679e4d06064e1be63671bb1cd769c79221e760f5433f9a03f5af30629",
+      "resources": 270,
+      "sha256": "72f04102d05d4133722953bdcd793a66de4da4a54b9ddd1c232d7eff8aa44e14",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 102,
-    "NPCs": 204,
+    "pairs": 118,
+    "NPCs": 236,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -247,6 +247,16 @@
       ],
       "moduleSha256": "47ba2c83b3c3c57c883fc862ff5e8d3ce905b736f60b7561ec3c217fd72f2606",
       "note": "Hammerli 620S reviewer pairs were added (sw28_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension20": {
+      "date": "2026-12-24",
+      "addedPairs": 16,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "All 16 published long guns, the Colt L36, the SA Retiarius and the Ares S-III Super Squirt recreated in code, the first 16 unpublished catalogue guns built the same way, and the rebuilt Roomsweeper, MP-5 TX, Black Scorpion and Ingram, 2026-12-24, after the films of them firing. Asked \"Do you approve the look of all these guns, and may I put them in srn_weapon and the pump animations in srn_body: yes to all, or which ones need changes?\", the user answered: \"Yes to all but i think the roomsweeper needs to be scaled up slightly in size\"."
+      ],
+      "moduleSha256": "72f04102d05d4133722953bdcd793a66de4da4a54b9ddd1c232d7eff8aa44e14",
+      "note": "Cavalier Scout, Beretta 200ST, Walther Secura Kompakt, Ceska vz/120, Walther PB-120, PSK-3 Collapsible Pistol, Morrissey Alta, Walther Secura, Morrissey Elite, SA Puzzler, WW Infiltrator, Fichetti Tiffani Self-Defender, FN-AAL Gyrojet pistol, Colt America L36, PPSK-4 Collapsible Machine Pistol, Eichiro Hatamoto II reviewer pairs were added (sw29_, sw30_, sw31_, sw32_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
