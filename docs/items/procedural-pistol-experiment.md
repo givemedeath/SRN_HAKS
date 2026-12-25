@@ -314,3 +314,8 @@ unchanged until the user approves the clips.
 
 User: "models can be bulk compiled/decompiled with blender 5.2 and neverblender". Fourteen gun models took 22 seconds that
 way, without the game client, and came out at the client compiler's file sizes.
+
+User on the AK-97 film and the pump guns' new clips, 2026-12-24: "Approve both". The other 13 long guns, the Colt L36, the
+SA Retiarius, the Ares S-III Super Squirt, the first 16 unpublished catalogue guns and the rebuilt MP5, Scorpion and Ingram
+were filmed the same evening and await the user's word. The Uzi IV and the HK-227X are held in the `fire_smg*` clips, as the
+published ones are: in the rifle clip the left hand would stand in front of the Uzi's muzzle.
