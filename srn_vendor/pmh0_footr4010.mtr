@@ -1,5 +1,5 @@
 renderhint NormalTangents
-texture1 pmh0_footr4010n
+texture1 footr4010n_adc2
 parameter float Roughness 0
 parameter float Specularity 0.04
 parameter float Metallicness 0.001

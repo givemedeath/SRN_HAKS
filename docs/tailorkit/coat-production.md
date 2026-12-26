@@ -8,6 +8,12 @@ The [baseline](coat-baseline.md) still describes the earlier painted coats used 
 timing. The production reference pins that lock for the underlying outfits, donor,
 rigs, stock animations and runtime.
 
+Since 2026-12-24 the street vendor and the office worker are republished with other
+shapes (the fitting corrections, a longer short sleeve, a deeper tuck: [baseline
+v2](coat-baseline.md)). The nine coats here still stand on v1's outfits, which the kit
+no longer builds; `--reuse-outfits` needs those saved builds. Stage the coats again
+over the republished outfits before they are published.
+
 ## Build and check
 
 Use the bundled Python and local Blender binding from the baseline setup. Run from

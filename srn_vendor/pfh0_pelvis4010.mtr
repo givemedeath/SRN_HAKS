@@ -1,6 +1,6 @@
 renderhint NormalTangents
-texture1 pfh0_pelvis4010n
+texture1 pelvis4010n_39f8
 parameter float Roughness 0
 parameter float Specularity 0.04
 parameter float Metallicness 0.001
-texture3 belt4010r_d2ed
+texture3 chest4010r_ce68
