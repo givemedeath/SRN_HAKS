@@ -4,12 +4,12 @@
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
   "updated": "2026-12-29",
-  "weaponDesigns": 138,
-  "blueprints": 140,
-  "weaponResources": 1058,
-  "publicationPins": 869,
-  "modelsDecoded": 273,
-  "imagesChecked": 413,
+  "weaponDesigns": 152,
+  "blueprints": 154,
+  "weaponResources": 1114,
+  "publicationPins": 925,
+  "modelsDecoded": 287,
+  "imagesChecked": 441,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,8 +18,8 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1058,
-      "sha256": "6b83a84451fadeeff50a9c4ca0c59185fb7b1481594fed78a2e50eec5e3b0186",
+      "resources": 1114,
+      "sha256": "9f1ca52125bf7a14633fc2ee637a6beacfdfa5472b0d6c4d00a9c9179a36daa3",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 312,
-      "sha256": "1660f223861f61ab1e1a42445ea1173e1e06bbc6537bbbc02e733f998c39779f",
+      "resources": 340,
+      "sha256": "a83d4eb2828d95f0a642a6233a71abf7db245d8a84e63d5b2595b0954ca5ff4e",
       "exactPayload": true
     }
   ],
@@ -1069,6 +1069,74 @@
         "sw37_f0",
         "sw37_m1",
         "sw37_f1"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        "sr4-cavalier-safeguard-71636d963c",
+        "sr4-defiance-protector-26c22cb82e",
+        "sr4-fichetti-pain-inducer-e5fb96f748",
+        "sr4-ares-redline-06985334a5"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The descriptions of these four items were corrected; nothing else of theirs changed."
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        "sr4-colt-m22a3-78f67d7717",
+        "sr4-colt-m23-fc5579fdba",
+        "sr4-hk-g12a3z-2f18f55ad3",
+        "sr4-sernopal-vz-88v-0507d28557",
+        "sr4-ares-hvar-e16b79bb77",
+        "sr4-nitama-optimum-ii-5e624aad81",
+        "sr4-hk-xm30-245cde80b0",
+        "sr4-hk-xm30-carbine-883ca11bfc",
+        "sr4-hk-xm30-light-machine-gun-68cec892c3",
+        "sr4-hk-xm30-shotgun-5587abedfb",
+        "sr4-hk-xm30-sniper-0e120cfd41",
+        "sr4-steyr-aug-csl-assault-rifle-bcb1067b0f",
+        "sr4-steyr-aug-csl-light-machine-gun-f045ca760e",
+        "sr4-steyr-aug-csl-rifle-ce3fd91fa6"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw38_m0",
+        "sw38_f0",
+        "sw38_m1",
+        "sw38_f1",
+        "sw38_m2",
+        "sw38_f2",
+        "sw38_m3",
+        "sw38_f3",
+        "sw38_m4",
+        "sw38_f4",
+        "sw39_m0",
+        "sw39_f0",
+        "sw39_m1",
+        "sw39_f1",
+        "sw39_m2",
+        "sw39_f2",
+        "sw39_m3",
+        "sw39_f3",
+        "sw39_m4",
+        "sw39_f4",
+        "sw40_m0",
+        "sw40_f0",
+        "sw40_m1",
+        "sw40_f1",
+        "sw40_m2",
+        "sw40_f2",
+        "sw40_m3",
+        "sw40_f3"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }

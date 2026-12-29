@@ -6,6 +6,7 @@ import re
 import struct
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -240,14 +241,15 @@ class Package(unittest.TestCase):
         from tools.itemkit import traced_pistols as T
         text = lambda gun, title: procgun.described(T.GUNS[gun]['item'], T.GUNS[gun]['part'], title)
         self.assertEqual([text('blazer', 'Shiawase Blazer'), text('grapple', 'Grapple Gun'), text('scout', 'Cavalier Scout'), text('ak97c', 'AK-97 Carbine')], ['Shiawase Blazer flamethrower.', 'Grapple Gun.', 'Cavalier Scout pistol.', 'AK-97 Carbine.'])
-        with self.assertRaises(ValueError): text('redline', 'Ares Redline')      # a laser whose design says no kind
+        plain = {**T.GUNS['redline']}; del plain['kind']
+        with mock.patch.dict(T.GUNS, redline=plain), self.assertRaises(ValueError): text('redline', 'Ares Redline')      # a laser whose design says no kind
         repo = Path(procgun.__file__).resolve().parents[2]; names = {i['id']: i['name'] for i in json.loads((repo / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}; kinds = {}
         def read(x):
             if isinstance(x, dict) and 'entryId' in x and 'catalogSubcategory' in x: kinds.setdefault(str(x['entryId']).lower()[2:], x['catalogSubcategory'])
             for one in x.values() if isinstance(x, dict) else x if isinstance(x, list) else (): read(one)
         read(json.loads((repo / 'docs/items/sr4-catalog/catalog.json').read_text(encoding='utf-8')))
         for gun, d in T.CATALOG.items():
-            if gun in ('gyrojet', 'america', 'safeguard', 'protector', 'inducer', 'redline'): continue      # published with the word before `kind`; the first two are pistols
+            if gun in ('gyrojet', 'america'): continue      # pistols that the catalogue files elsewhere
             self.assertTrue('kind' in d or any(word in kinds.get(d['item'][-10:], '') for word in ('Pistols', 'Hold-Outs')), f'{gun}: say what kind of weapon it is')
             if 'kind' in d and d['item'] in names: self.assertIn(text(gun, names[d['item']]).encode(), (repo / f"srn_weapon/{procgun.names(d['item'], d['part'])['blueprint']}.uti").read_bytes(), gun)
 
