@@ -44,7 +44,7 @@ HULL = .0095, .054                                              # that hull's ra
 SHELLS = {'shotgun': HULL, 'rifle': (.0060, .043)}              # the published guns are about .85 of life size, their cases as large as life or a little more, to be seen
 NECK = .60, .72, .74                                            # a rifle case: where the shoulder begins and ends along it, and the neck's share of the radius
 CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
-FIRES = ('flash', 'flash only', 'gas', 'shock', 'jet', 'rocket', 'laser', 'wave')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning, a jet of droplets, a rocket's blast at both ends, a red beam, rings of a microwave pulse
+FIRES = ('flash', 'flash only', 'gas', 'shock', 'jet', 'rocket', 'laser', 'wave', 'flame', 'flare')      # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning, a jet of droplets, a rocket's blast at both ends, a red beam, rings of a microwave pulse, a stream of fire, a burning star with its smoke
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
@@ -135,11 +135,12 @@ def key_nodes(d, shots, root, parts=None):
               'barrel': row('position', [(t, at('barrel', d['barrelBack'] * v)) for t, v in barrel]) + row('orientation', [(t, turned(d['barrelDrop'] * v)) for t, v in barrel]),
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
               'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger]),
-              'cylinder': row('orientation', [(t, turned(-60. * v, direction((0, 1, 0)))) for t, v in cylinder])}
+              'cylinder': row('orientation', [(t, turned(-60. * v, direction((0, 1, 0)))) for t, v in cylinder]),
+              'reel': row('orientation', [(t, turned(-REEL * v)) for t, v in slide])}
     return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in moving)
 
 
-def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder') if f'{part}Pivot' in d}, **({'pump': (0, 0, d['boreZ'])} if 'pumpStroke' in d else {})}
+def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder', 'reel') if f'{part}Pivot' in d}, **({'pump': (0, 0, d['boreZ'])} if 'pumpStroke' in d else {})}
 def places(d): return {part: native(at) for part, at in pivots(d).items()}
 
 
@@ -272,6 +273,10 @@ JET = (*((800, speed, 1.5, .003, .024, .04, 1., .1, GREEN) for speed in (4.5, 4.
 
 BEAM = 8, 40., .035, .16                                          # a laser's streaks: how many, the speed (m/s) of the fastest, the thickness of the red ones, how long they live
 GLOW = .12                                                       # s: a glow stays where it was lit, so it is gone before the gun kicks up
+FLAME = (70, 4.2, .8, .10, .05, .34, .50, ('1 0.95 0.8', '1 0.45 0.1')), (55, 5.4, .8, .06, .04, .20, .42, ('1 1 0.9', '1 0.7 0.25')), (12, 3.2, .8, .16, .12, .55, .80, ('0.3 0.28 0.26', '0.16 0.15 0.14'))      # a flamethrower's fire, its hot middle and its smoke: a second's birth rate, speed and its spread (m/s), the cone (rad), sizes at birth and death, life, colours
+BURN = .32                                                       # s: how long it burns after the last shot of a clip
+STAR = 11., .55                                                  # a flare: its speed (m/s) and how long it is seen
+REEL = 150.                                                      # degrees a grapple's reel turns while its hook is out
 PULSE = 2., 4., 6., 8.                                            # m/s: the rings of a microwave pulse
 
 
@@ -353,13 +358,36 @@ def rocket(flash, tip, breech):
     return out
 
 
-def sprayed(clip):
-    """The jet runs from just before the first shot of a clip to just after its last."""
-    shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; rates = {f'srn_flash{i + 3:02}': one[0] for i, one in enumerate(JET)}
+def flame(flash, tip):
+    """The flash as a flamethrower's: a ball of fire at the mouth and a stream that widens and darkens as it runs on, whose birth rate
+    `sprayed` keys in the clips. The stock sheet's sixteen pictures are a fire that swells and dies."""
+    out = {}; place = ' '.join(f'{v:.5f}' for v in tip); along = aimed(direction((0, 1., 0)))
+    def fire(name, fields): out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': place, 'texture': 'fxpa_explode1', 'xgrid': 4, 'ygrid': 4, 'fps': 30, 'frameStart': 2, 'frameEnd': 13, 'random': 0, 'alphaStart': 1, 'alphaEnd': 0, **fields})
+    for i, size in enumerate((.10, .06)): fire(f'srn_flash{i + 1:02}', {'colorStart': '1 0.95 0.8', 'colorEnd': '1 0.5 0.1', 'lifeExp': .3, 'sizeStart': size, 'sizeEnd': 2 * size, 'sizeStart_y': size, 'sizeEnd_y': 2 * size})
+    for i, (_, speed, wander, spread, small, big, life, (start, end)) in enumerate(FLAME):
+        smoke = {'texture': 'fxpa_smoke01', 'fps': 0, 'random': 1, 'frameStart': 0, 'frameEnd': 15, 'alphaStart': .35} if i == 2 else {}
+        fire(f'srn_flash{i + 3:02}', {'orientation': along, 'update_sel': 1, 'update': 'Fountain', 'birthrate': 0, 'velocity': speed, 'randvel': wander, 'spread': spread, 'mass': -.15, 'particleRot': 1.5, 'lifeExp': life, 'colorStart': start, 'colorEnd': end, 'sizeStart': small, 'sizeEnd': big, 'sizeStart_y': small, 'sizeEnd_y': big, **smoke})
+    return out
+
+
+def flare(flash, tip):
+    """The flash as a signal flare: a red glow at the mouth, a burning star that flies off along the bore, and the red smoke it leaves."""
+    out = {}; place = ' '.join(f'{v:.5f}' for v in tip); along = aimed(direction((0, 1., 0)))
+    def light(name, fields): out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': place, 'orientation': along, 'texture': 'fxpa_flare', 'xgrid': 1, 'ygrid': 1, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0, 'alphaStart': 1, 'alphaEnd': 0, 'spread': 0, 'randvel': 0, 'mass': 0, 'velocity': 0, 'particleRot': 0, **fields})
+    size = lambda a, b: {'sizeStart': a, 'sizeEnd': b, 'sizeStart_y': a, 'sizeEnd_y': b}
+    light('srn_flash01', {'colorStart': '1 0.4 0.2', 'colorEnd': '1 0.1 0.05', 'lifeExp': GLOW, **size(.34, .16)})
+    for i, (big, start, end) in enumerate(((.42, '1 0.18 0.1', '1 0.08 0.04'), (.20, '1 0.9 0.75', '1 0.5 0.3'))): light(f'srn_flash{i + 2:02}', {'colorStart': start, 'colorEnd': end, 'alphaEnd': .6, 'lifeExp': STAR[1], 'velocity': STAR[0], **size(big, .8 * big)})
+    for i in range(5): light(f'srn_flash{i + 4:02}', {'texture': 'fxpa_smoke01', 'xgrid': 4, 'ygrid': 4, 'random': 1, 'frameEnd': 15, 'colorStart': '0.95 0.42 0.34', 'colorEnd': '0.6 0.42 0.4', 'alphaStart': .55, 'lifeExp': round(.6 + .1 * i, 2), 'velocity': round(.5 + .9 * i, 2), **size(.06 + .015 * i, .24 + .05 * i)})
+    return out
+
+
+def sprayed(clip, emitters=JET, after=.025):
+    """The jet runs from just before the first shot of a clip to just after its last; a stream of fire burns on for a while."""
+    shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; rates = {f'srn_flash{i + 3:02}': one[0] for i, one in enumerate(emitters)}
     if not shots: return clip
     def keyed(m):
         if m[1] not in rates: return m[0]
-        rows = ((0, 0), (shots[0] - .04, 0), (shots[0] - .03, rates[m[1]]), (shots[-1] + .025, rates[m[1]]), (shots[-1] + .035, 0), (1, 0)); return m[0].replace('  endnode', f'    birthratekey {len(rows)}\n' + ''.join(f'      {t:.4f} {v:g}\n' for t, v in rows) + '    endlist\n  endnode')
+        rows = ((0, 0), (shots[0] - .04, 0), (shots[0] - .03, rates[m[1]]), (min(shots[-1] + after, .97), rates[m[1]]), (min(shots[-1] + after, .97) + .01, 0), (1, 0)); return m[0].replace('  endnode', f'    birthratekey {len(rows)}\n' + ''.join(f'      {t:.4f} {v:g}\n' for t, v in rows) + '    endlist\n  endnode')
     return re.sub(r'(?ms)^  node emitter (\S+)\n.*?^  endnode', keyed, clip)
 
 
@@ -376,6 +404,8 @@ def effects(d, root, old, **case):
     if fires == 'jet': made = jet(made['srn_flash01'], tip)
     if fires == 'laser': made = laser(made['srn_flash01'], tip)
     if fires == 'wave': made = wave(made['srn_flash01'], tip)
+    if fires == 'flame': made = flame(made['srn_flash01'], tip)
+    if fires == 'flare': made = flare(made['srn_flash01'], tip)
     if fires == 'rocket': made = rocket(made['srn_flash01'], tip, d['muzzle'] - d['breech'])
     if fires != 'flash': made.pop('srn_casing', None)
     lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
@@ -404,7 +434,7 @@ def model(baked, d, part, bitmap, old, **case):
 def _model(baked, d, part, bitmap, old, **case):
     from . import firearm_fx_pilot as fx
     root = resref(part); data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
-    moving = [name for name in (*MOVING, 'cylinder', 'pump') if f'{name}_p' in data]                         # a striker-fired design has no hammer
+    moving = [name for name in (*MOVING, 'cylinder', 'pump', 'reel') if f'{name}_p' in data]                         # a striker-fired design has no hammer
     for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
         nodes += mesh_node('gun' if name == 'frame' else name, root, p, n, data[f'{name}_u'], bitmap, at[name], turned(d['hammerCocked']) if name == 'hammer' else '0 0 0 0')
@@ -416,7 +446,7 @@ def _model(baked, d, part, bitmap, old, **case):
     finally: fx.muzzle = muzzle
     pumps = lambda clip: 'pumpStroke' in d or 'pumpClip' in d and clip.startswith(f"newanim {d['pumpClip']}_")      # a pistol's pump gun is pumped in a clip of its own and only kicks in the pistol's
     def keyed(m): one = d if 'pumpStroke' in d or not pumps(m[0]) else {**d, 'pumpStroke': d['stroke']}; return m[0].replace('doneanim', key_nodes(one, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
-    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text) if pumps(m[0]) else keyed(m)) if 'pumpStroke' in d or 'pumpClip' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else keyed, text)
+    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text) if pumps(m[0]) else keyed(m)) if 'pumpStroke' in d or 'pumpClip' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else (lambda m: sprayed(keyed(m), FLAME, BURN)) if d.get('fires') == 'flame' else keyed, text)
     return text if text.rstrip().endswith(f'donemodel {root}') else text.rstrip('\n') + f'\ndonemodel {root}\n'
 
 

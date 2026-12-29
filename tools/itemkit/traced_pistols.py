@@ -25,6 +25,7 @@ import numpy as np
 
 from . import procgun
 from .traced_catalog import CATALOG
+from .traced_catalog_long import CATALOG_LONG
 from .traced_long import LONG
 
 STROKE, WALL = .036, .0020                                                   # metres the slides travel, as the approved Hammerli's; the slides' wall
@@ -372,7 +373,8 @@ PISTOLS = {
         'trigger': [(720, 380), (855, 368), (812, 450), (828, 548), (780, 548), (735, 480)], 'pivot': (780, 375), 'guard': [(690, 360), (850, 340), (1100, 335), (1062, 420), (980, 562), (920, 588), (690, 588)],
         'grip': [(335, 322), (700, 322), (690, 430), (700, 560), (570, 590), (575, 690), (560, 842), (420, 847), (150, 725), (170, 700), (390, 480), (400, 390)], 'knobs': [(607, 392, 42, .0012), (88, 828, 58, .0030), (842, 860, 36, .0010), (1477, 860, 36, .0010)]},
 }
-GUNS = {**PISTOLS, **CATALOG, **LONG}
+SHOULDERED = {**LONG, **CATALOG_LONG}
+GUNS = {**PISTOLS, **CATALOG, **SHOULDERED}
 
 
 def loops(area):
@@ -468,9 +470,9 @@ def standing(name, mask):
     order = [*(key for key, *_, one in ((a if len(a) > 4 else (*a, {})) for a in d['areas']) if one.get('over')), *(key for key in taken if key in known), 'grip', 'guard', 'body']      # the plate on top
     on = lambda x, y: next((key for key in order if key in taken and taken[key][int(y), int(x)]), 'body')
     out = {'name': name, **{k: v for k, v in d.items() if k not in ('grip', 'guard', 'trigger')}, 'areas': [[key, part, half, (more[0] if more else {})] for key, part, half, _, *more in d['areas']],
-           'knobs': [(*k, on(*k[:2])) for k in d.get('knobs', [])], 'buttons': [(*b, on(sum(b[0]) / 2, sum(b[1]) / 2)) for b in d.get('buttons', [])], 'high': mask.shape[0], 'grip': spans(grown['grip']), 'plates': {}, 'strips': strips(mask)}
+           'knobs': [(*k, on(*k[:2])) for k in d.get('knobs', [])], 'buttons': [(*b, on(sum(b[0]) / 2, sum(b[1]) / 2)) for b in d.get('buttons', [])], 'high': mask.shape[0], 'grip': spans(grown['grip']), 'plates': {}, 'strips': strips(mask), 'rounds': {key: spans(taken[key]) for key, *_, one in ((a if len(a) > 4 else (*a, {})) for a in d['areas']) if one.get('round')}}
     for key, area in grown.items():
-        if key == 'grip' or not area.any(): continue
+        if key == 'grip' or key in out['rounds'] or not area.any(): continue
         outer, holes = outline(area); out['plates'][key] = {'outer': [max(outer, key=lambda p: signed(np.array(p)))] if key == 'guard' else outer, 'holes': holes}
     return out, taken
 
@@ -566,9 +568,9 @@ def main(argv=None):
     if a.left: picture, mask = ImageOps.mirror(picture), ImageOps.mirror(mask)
     picture.save(a.out / 'picture.png'); mask.save(a.out / 'picture-mask.png'); procgun.skin(a.out / 'picture.png', a.out / 'picture-mask.png', a.out)
     box = mask.getbbox(); flat = mask.crop(box); flat = flat.resize((1900, round(1900 * flat.height / flat.width)), Image.LANCZOS)
-    if a.gun in LONG: gap = hold(GUNS[a.gun], np.asarray(flat) > 127); print(f'{a.gun}: the fore-end lies {1000 * gap:.0f} mm below the support palm'); tail = SEAT[0]
+    if a.gun in SHOULDERED: gap = hold(GUNS[a.gun], np.asarray(flat) > 127); print(f'{a.gun}: the fore-end lies {1000 * gap:.0f} mm below the support palm'); tail = SEAT[0]
     else: tail = seat(GUNS[a.gun], np.asarray(flat) > 127)
-    if a.gun in LONG and abs(gap) > HOLD and 'held' not in GUNS[a.gun]: raise SystemExit(f'{a.gun}: the fore-end misses the support palm by {1000 * gap:.0f} mm, more than {1000 * HOLD:.0f}: move `hand`, or say in `held` what the hand holds instead')
+    if a.gun in SHOULDERED and abs(gap) > HOLD and 'held' not in GUNS[a.gun]: raise SystemExit(f'{a.gun}: the fore-end misses the support palm by {1000 * gap:.0f} mm, more than {1000 * HOLD:.0f}: move `hand`, or say in `held` what the hand holds instead')
     if not SEAT[0] <= tail <= SEAT[1]: raise SystemExit(f'{a.gun}: the frame\'s tail lies {1000 * tail:.0f} mm over the hand\'s origin, not {1000 * SEAT[0]:.0f} to {1000 * SEAT[1]:.0f}: move `hand` along the grip, or the thumbs cover the slide')
     found, _ = trace(a.gun, np.asarray(flat) > 127); found['sheet'] = 1900 * procgun.sheet_width(flat.height / 1900)
     (a.out / 'trace.json').write_text(json.dumps(found), encoding='utf-8'); print(a.gun, {k: [len(o) for o in v['outer']] for k, v in found['plates'].items()})

@@ -155,6 +155,25 @@ class Model(unittest.TestCase):
                 rows = re.search(rf'(?ms)^  node emitter {name}\n.*?birthratekey (\d+)\n(.*?)endlist', body); t, v = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]).T
                 self.assertEqual(len(t), int(rows[1])); self.assertTrue((np.diff(t) > 0).all()); at = lambda x: np.interp(x, t, v); self.assertTrue(at(first) > 0 and at(last) > 0 and at(0) == at(.3) == at(.7) == at(1) == 0, (clip, name))
 
+    def test_a_flamethrower_burns_from_its_first_shot_until_after_its_last(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'flame'}, 82, 'srn_torch', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text)
+        fire = {name for name, block in made.items() if 'update Fountain\n' in block}; self.assertEqual(len(fire), len(procgun.FLAME)); self.assertEqual(len(made), 2 + len(fire))
+        for clip in ('fire_pst_hm', 'fire_pstb_hm', 'fire_pstt_hm'):
+            body = re.search(rf'(?ms)^newanim {clip} .*?^doneanim', text)[0]; shots = [float(s) for s in re.findall(r'event (\S+) detonate', body)]
+            for name in fire:
+                rows = re.search(rf'(?ms)^  node emitter {name}\n.*?birthratekey (\d+)\n(.*?)endlist', body); t, v = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]).T
+                self.assertEqual(len(t), int(rows[1])); self.assertTrue((np.diff(t) > 0).all() and t[-1] <= 1, clip); self.assertTrue(all(np.interp(s, t, v) > 0 for s in shots) and np.interp(min(shots[-1] + .2, .96), t, v) > 0 and v[0] == v[-1] == 0, clip)
+
+    def test_a_flare_flies_off_along_the_bore_and_leaves_smoke(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'flare'}, 83, 'srn_flare', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text); value = lambda block, name: re.search(rf'(?mi)^\s*{name} (.*)$', block)[1].strip()
+        star = [block for block in made.values() if float(value(block, 'velocity')) == procgun.STAR[0]]; smoke = [block for block in made.values() if value(block, 'texture') == 'fxpa_smoke01']; self.assertEqual((len(star), len(smoke), len(made)), (2, 5, 8)); self.assertEqual(len({value(block, 'orientation') for block in star + smoke}), 1)
+
+    def test_a_reel_turns_while_the_hook_is_out_and_back_to_where_it_was(self):
+        with np.load(self.root / 'parts.npz') as z: parts = {**z, **{f'reel_{c}': z[f'slide_{c}'] for c in 'pnu'}}
+        folder = self.root / 'grapple'; folder.mkdir(); np.savez(folder / 'parts.npz', **parts); text = procgun.model(folder, {**procgun.DESIGN, 'fires': 'gas', 'reelPivot': (.1, .08)}, 79, 'srn_grapple', self.old); self.assertEqual(text.split('endmodelgeom')[0].count('node trimesh reel\n'), 1)
+        clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; rows = re.search(r'(?ms)node dummy reel\n.*?orientationkey (\d+)\n(.*?)endlist', clip); turns = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]); self.assertEqual(len(turns), int(rows[1]))
+        self.assertAlmostEqual(np.degrees(np.abs(turns[:, 4]).max()), procgun.REEL, delta=.5); self.assertAlmostEqual(turns[0, 4], turns[-1, 4], places=4)
+
     def test_a_launcher_blows_out_of_its_back_too_and_throws_no_case(self):
         design = {**procgun.DESIGN, 'fires': 'rocket', 'breech': procgun.DESIGN['muzzle'] - .9}; text = procgun.model(self.root, design, 't_047', 'srn_rocket', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text)
         self.assertEqual({name[:-2]: sum(n[:-2] == name[:-2] for n in made) for name in made}, {'srn_flash': 9, 'srn_blast': 9, 'srn_smoke': 5}); tip = np.array(procgun.native((0, design['muzzle'], design['boreZ']))); along = procgun.direction((0, 1., 0))

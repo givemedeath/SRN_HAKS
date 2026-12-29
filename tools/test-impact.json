@@ -3141,10 +3141,14 @@
       "tools/headkit/textures.py"
     ],
     "tools/itemkit/traced_catalog.py": [],
+    "tools/itemkit/traced_catalog_long.py": [
+      "tools/itemkit/traced_catalog.py"
+    ],
     "tools/itemkit/traced_long.py": [],
     "tools/itemkit/traced_pistols.py": [
       "tools/itemkit/procgun.py",
       "tools/itemkit/traced_catalog.py",
+      "tools/itemkit/traced_catalog_long.py",
       "tools/itemkit/traced_long.py"
     ],
     "tools/itemkit/transfer.py": [
