@@ -10726,6 +10726,101 @@
    "added": "2026-12-24",
    "blueprint": "ek_rt_service",
    "category": 212
+  },
+  {
+   "row": 23487,
+   "model": "ek_sf_talisx",
+   "label": "[envkit]Building, Talismonger Shop",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_talisx",
+    "out": "ek_sf_talisx_o",
+    "glow": "ek_sf_talisx_i",
+    "halo": "ek_sf_talisx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_talisx",
+   "category": 217
+  },
+  {
+   "row": 23488,
+   "model": "ek_sf_casqx",
+   "label": "[envkit]Building, Casquilho Imports",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_casqx",
+    "out": "ek_sf_casqx_o",
+    "glow": "ek_sf_casqx_i",
+    "halo": "ek_sf_casqx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_casqx",
+   "category": 217
+  },
+  {
+   "row": 23489,
+   "model": "ek_sf_focusx",
+   "label": "[envkit]Building, Corner Office",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_focusx",
+    "out": "ek_sf_focusx_o",
+    "glow": "ek_sf_focusx_i",
+    "halo": "ek_sf_focusx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_focusx",
+   "category": 217
+  },
+  {
+   "row": 23490,
+   "model": "ek_sf_lonex",
+   "label": "[envkit]Building, Lone Star Precinct",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_lonex",
+    "out": "ek_sf_lonex_o",
+    "glow": "ek_sf_lonex_i",
+    "halo": "ek_sf_lonex_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_lonex",
+   "category": 217
+  },
+  {
+   "row": 23491,
+   "model": "ek_sf_happx",
+   "label": "[envkit]Building, Happenstance Nightclub",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_happx",
+    "out": "ek_sf_happx_o",
+    "glow": "ek_sf_happx_i",
+    "halo": "ek_sf_happx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_happx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -11685,6 +11780,209 @@
    }
   },
   {
+   "tileset": "dgt04",
+   "group": 78,
+   "name": "SF_Talismonger",
+   "label": "Talismonger Shop 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    636,
+    637,
+    638,
+    639
+   ],
+   "models": [
+    "ek_sf_talis_t00",
+    "ek_sf_talis_t01",
+    "ek_sf_talis_t10",
+    "ek_sf_talis_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_talis",
+    "out": "ek_sf_talis_o",
+    "glow": "ek_sf_talis_i",
+    "halo": "ek_sf_talis_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5bf09bc205727bc4",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 79,
+   "name": "SF_Casquilho",
+   "label": "Casquilho Imports 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    640,
+    641,
+    642,
+    643
+   ],
+   "models": [
+    "ek_sf_casq_t00",
+    "ek_sf_casq_t01",
+    "ek_sf_casq_t10",
+    "ek_sf_casq_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_casq",
+    "out": "ek_sf_casq_o",
+    "glow": "ek_sf_casq_i",
+    "halo": "ek_sf_casq_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5b984b79ceed6488",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 80,
+   "name": "SF_Focused",
+   "label": "Corner Office 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    644,
+    645,
+    646,
+    647
+   ],
+   "models": [
+    "ek_sf_focus_t00",
+    "ek_sf_focus_t01",
+    "ek_sf_focus_t10",
+    "ek_sf_focus_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_focus",
+    "out": "ek_sf_focus_o",
+    "glow": "ek_sf_focus_i",
+    "halo": "ek_sf_focus_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "89d6dc3283c25cff",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 81,
+   "name": "SF_LoneStar",
+   "label": "Lone Star Precinct 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    648,
+    649,
+    650,
+    651
+   ],
+   "models": [
+    "ek_sf_lone_t00",
+    "ek_sf_lone_t01",
+    "ek_sf_lone_t10",
+    "ek_sf_lone_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_lone",
+    "out": "ek_sf_lone_o",
+    "glow": "ek_sf_lone_i",
+    "halo": "ek_sf_lone_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5354e87c077d6a3d",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 82,
+   "name": "SF_Happenstance",
+   "label": "Happenstance Nightclub 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    652,
+    653,
+    654,
+    655
+   ],
+   "models": [
+    "ek_sf_happ_t00",
+    "ek_sf_happ_t01",
+    "ek_sf_happ_t10",
+    "ek_sf_happ_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": [
+    {
+     "lit": "ek_sf_happ",
+     "out": "ek_sf_happ_o",
+     "glow": "ek_sf_happ_i",
+     "halo": "ek_sf_happ_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_sf_happp1",
+     "out": "ek_sf_happp1_o",
+     "glow": "ek_sf_happp1_i",
+     "halo": "ek_sf_happp1_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_sf_happp2",
+     "out": "ek_sf_happp2_o",
+     "glow": "ek_sf_happp2_i",
+     "halo": "ek_sf_happp2_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_sf_happp3",
+     "out": "ek_sf_happp3_o",
+     "glow": "ek_sf_happp3_i",
+     "halo": "ek_sf_happp3_h",
+     "dark": "ek_off"
+    }
+   ],
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "ecdb12b6cb622b78",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -12529,6 +12827,209 @@
    "built": {
     "set": "de6d72054438385a",
     "converter": "2f292d232669e3a3"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 126,
+   "name": "SF_Talismonger",
+   "label": "Talismonger Shop 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    859,
+    860,
+    861,
+    862
+   ],
+   "models": [
+    "ek_sf_talis_t00",
+    "ek_sf_talis_t01",
+    "ek_sf_talis_t10",
+    "ek_sf_talis_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_talis",
+    "out": "ek_sf_talis_o",
+    "glow": "ek_sf_talis_i",
+    "halo": "ek_sf_talis_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5bf09bc205727bc4",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 127,
+   "name": "SF_Casquilho",
+   "label": "Casquilho Imports 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    863,
+    864,
+    865,
+    866
+   ],
+   "models": [
+    "ek_sf_casq_t00",
+    "ek_sf_casq_t01",
+    "ek_sf_casq_t10",
+    "ek_sf_casq_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_casq",
+    "out": "ek_sf_casq_o",
+    "glow": "ek_sf_casq_i",
+    "halo": "ek_sf_casq_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5b984b79ceed6488",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 128,
+   "name": "SF_Focused",
+   "label": "Corner Office 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    867,
+    868,
+    869,
+    870
+   ],
+   "models": [
+    "ek_sf_focus_t00",
+    "ek_sf_focus_t01",
+    "ek_sf_focus_t10",
+    "ek_sf_focus_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_focus",
+    "out": "ek_sf_focus_o",
+    "glow": "ek_sf_focus_i",
+    "halo": "ek_sf_focus_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "89d6dc3283c25cff",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 129,
+   "name": "SF_LoneStar",
+   "label": "Lone Star Precinct 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    871,
+    872,
+    873,
+    874
+   ],
+   "models": [
+    "ek_sf_lone_t00",
+    "ek_sf_lone_t01",
+    "ek_sf_lone_t10",
+    "ek_sf_lone_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_lone",
+    "out": "ek_sf_lone_o",
+    "glow": "ek_sf_lone_i",
+    "halo": "ek_sf_lone_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5354e87c077d6a3d",
+    "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 130,
+   "name": "SF_Happenstance",
+   "label": "Happenstance Nightclub 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    875,
+    876,
+    877,
+    878
+   ],
+   "models": [
+    "ek_sf_happ_t00",
+    "ek_sf_happ_t01",
+    "ek_sf_happ_t10",
+    "ek_sf_happ_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": [
+    {
+     "lit": "ek_sf_happ",
+     "out": "ek_sf_happ_o",
+     "glow": "ek_sf_happ_i",
+     "halo": "ek_sf_happ_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_sf_happp1",
+     "out": "ek_sf_happp1_o",
+     "glow": "ek_sf_happp1_i",
+     "halo": "ek_sf_happp1_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_sf_happp2",
+     "out": "ek_sf_happp2_o",
+     "glow": "ek_sf_happp2_i",
+     "halo": "ek_sf_happp2_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_sf_happp3",
+     "out": "ek_sf_happp3_o",
+     "glow": "ek_sf_happp3_i",
+     "halo": "ek_sf_happp3_h",
+     "dark": "ek_off"
+    }
+   ],
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-game.json",
+   "provenance": "Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "ecdb12b6cb622b78",
+    "converter": "d5347e80ec02f41d"
    }
   }
  ],

@@ -42,12 +42,13 @@ bays to fit four tiles.
 | UCAS checkpoint | Hub sector crossing (L-024): officers and commuters are placed there already; RUN-02 | code | 29 x 15 | 3x2 | open lanes |
 | PCC customs | the shell the Sioux post is painted from; later the way into Pueblo | code | 22 x 14 | 3x2 | open lanes |
 | Sioux checkpoint | the stricter side of the same Hub crossing; Sgt. Two Rivers' post (C-049) | reskin of PCC | 22 x 14 | 3x2 | same shell, own paint, as decided |
-| Talismonger | the Broadway Strip (L-031) has a talismonger placed and no shop; Chinatown and the Hub want one too | code | 9 x 9 | 2x2 | bay windows modelled |
-| Focused Consulting | two job sites: the Lawrence Row drop office (L-029) and Mercer's shopfront (L-032) | code | 12 x 11 | 2x2 | reusable office |
+| Talismonger | the Broadway Strip (L-031) has a talismonger placed and no shop; Chinatown and the Hub want one too | code | 9 x 9 | 2x2 | |
+| Focused Consulting | two job sites: the Lawrence Row drop office (L-029) and Mercer's shopfront (L-032) | code | 12 x 10.5 | 2x2 | reusable office, built with no name on it |
 | Sports Medical | job site: the rival clinic at Sable Crossing (L-037); also the clinic by Union Station (C-006) | code | 22 x 15 | 3x2 | |
 | Weekday Eclipse | stands in for Klub Karma (L-030), where Wheezer gives out jobs | code | 15 x 13 | 2x2 | half-round front |
-| Lone Star precinct | polices UCAS in the lore and has no building | code | 13 x 11 | 2x2 | |
-| Casquilho Imports | canon front of the family that holds much of CAS (F-002) | code | 12 x 11 | 2x2 | |
+| Lone Star precinct | polices UCAS in the lore and has no building | code | 13 x 10.5 | 2x2 | |
+| Casquilho Imports | canon front of the family that holds much of CAS (F-002) | code | 10.5 x 9 | 2x2 | |
+| Happenstance | the nightclub its published props belong to; not one of the 48 (user, 2026-12-29) | code | 15 x 13.8 | 2x2 | wears its own sign, martini and canopy |
 
 ### Group 2: The rest of the Hub and its edge
 

@@ -408,7 +408,14 @@ describes a spec. In short:
   touches nothing is refused.
 - **Name.** Where a painted name is on the front, give the roof an `inside` picture, or it reads backwards inside the parapet.
 - **Game set.** Copy `height`, `door` (add `type` 58 and the measured `leaf`) and the `lit` boxes from `built.json`. They are on
-  the finished model as the game centres it, parts included: build again and copy them again after moving a part.
+  the finished model as the game centres it, parts included: build again and copy them again after moving a part. State
+  `"square": false` and `"measuredAt": {"height": <height>, "square": false}`: the walls are square already, and squaring them again
+  moves the model off its lit boxes. A building under ten metres a side states `"least": [2, 2]` so that its walls keep off the
+  edge of its tiles.
+- **Light.** Each glowing part has a patch of the maps to itself, so each can be lit apart. A picture's own lamps and coloured
+  goods light at a `saturation` of 0.3 and a `value` of 0.55; a pale office behind glass shows only its monitors at that and
+  takes 0 and 0.4. Look at each with `view --lit`. State a tile `lamps` entry at the lamps over the front and by the back door,
+  or the ground before a lit shop stays dark.
 
 ### A gabled shed, built
 

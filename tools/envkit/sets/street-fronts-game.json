@@ -1362,8 +1362,8 @@
        3.26
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "glass door",
@@ -1379,8 +1379,8 @@
        2.45
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "over the door",
@@ -1396,8 +1396,8 @@
        3.26
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "glazed front, right",
@@ -1413,8 +1413,8 @@
        3.26
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "slit window",
@@ -1636,6 +1636,23 @@
      ],
      "saturation": 0.3,
      "value": 0.55
+    },
+    {
+     "part": "sign lettering",
+     "box": [
+      [
+       -4.95,
+       5.75,
+       3.42
+      ],
+      [
+       4.97,
+       5.81,
+       5.14
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.7
     }
    ],
    "halo": {
@@ -1735,8 +1752,8 @@
        3.26
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "glass door",
@@ -1752,8 +1769,8 @@
        2.45
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "over the door",
@@ -1769,8 +1786,8 @@
        3.26
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "glazed front, right",
@@ -1786,8 +1803,8 @@
        3.26
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.4
     },
     {
      "part": "slit window",
@@ -2009,6 +2026,23 @@
      ],
      "saturation": 0.3,
      "value": 0.55
+    },
+    {
+     "part": "sign lettering",
+     "box": [
+      [
+       -4.95,
+       5.75,
+       3.42
+      ],
+      [
+       4.97,
+       5.81,
+       5.14
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.7
     }
    ],
    "halo": {
