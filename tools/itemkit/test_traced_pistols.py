@@ -92,8 +92,9 @@ class Guns(unittest.TestCase):
     def test_a_bolts_way_back_stays_inside_the_housing(self):
         for gun, d in {**STILL, **T.CATALOG_LONG}.items():
             if 'slide bolt' not in d.get('hollows', {}): continue
-            (a, b), rows, half = d['hollows']['body'][0][:3]; points = next(p for key, _, _, p, *_ in d['areas'] if key == 'slide bolt'); travel = d['stroke'] / (d['length'] / 1900); left, right = min(x for x, _ in points), max(x for x, _ in points)
-            self.assertTrue(a < left - travel and right < b and rows[0] < min(y for _, y in points) and max(y for _, y in points) < rows[1] and half < d['half'][0], gun)
+            housing = 'body' if 'body' in d['hollows'] else 'receiver'; wall = d['half'][0] if housing == 'body' else next(half for key, _, half, *_ in d['areas'] if key == housing)      # a wooden stock's receiver is a part of its own
+            (a, b), rows, half = d['hollows'][housing][0][:3]; points = next(p for key, _, _, p, *_ in d['areas'] if key == 'slide bolt'); travel = d['stroke'] / (d['length'] / 1900); left, right = min(x for x, _ in points), max(x for x, _ in points)
+            self.assertTrue(a < left - travel and right < b and rows[0] < min(y for _, y in points) and max(y for _, y in points) < rows[1] and half < wall, gun)
 
     def test_a_strip_left_beside_a_magazine_is_named(self):
         body = np.zeros((900, 1900), bool); body[100:400, 100:1800] = True; self.assertEqual(T.slivers(body), []); body[400:800, 700:712] = True; (x0, y0, x1, y1), = T.slivers(body); self.assertEqual((x0, x1), (700, 712)); self.assertTrue(395 < y0 < 405 and y1 == 800)

@@ -133,6 +133,64 @@ class SmallPump(unittest.TestCase):
         np.savez(self.root / 'parts.npz', **data); text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_sg', 'case': 'shotgun'}, 't_018', 'srn_pump', self.old); self.assertNotIn('birthratekey', text); self.assertNotIn('dummy pump', text)
 
 
+class ByHand(unittest.TestCase):
+    """A bolt, a lever and barrels that break open are worked after a single shot; a burst leaves no time for it."""
+    clip = Pump.clip; MOVES = {'bolt': {'boltTurn': 62.}, 'lever': {'leverDrop': 38.}, 'break': {'barrelDrop': -8., 'barrelBack': -.024, 'barrelPivot': (.1, .08)}}
+
+    def setUp(self):
+        test_procgun.Model.setUp(self)
+        with np.load(self.root / 'parts.npz') as held: data = dict(held)
+        data.update({f'{part}_{k}': data[f'slide_{k}'] for part in ('lever', 'reel') for k in 'pnu'}); np.savez(self.root / 'parts.npz', **data)
+
+    def build(self, **design): self.text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_rfl', 'case': 'rifle', 'leverPivot': (.05, .07), 'reelPivot': (.1, .06), **design}, 't_017', 'srn_rifle', self.old); return self
+
+    def keys(self, name, part, kind):
+        node = re.search(rf'(?ms)^  node dummy {part}\n.*?^  endnode', self.clip(name))[0]; found = re.search(rf'(?ms){kind}key \d+\n(.*?)endlist', node)
+        return np.array([[float(v) for v in row.split()] for row in found[1].splitlines() if row.strip()])
+
+    def gone(self, name, part, kind):
+        keys = self.keys(name, part, kind); far = np.linalg.norm(keys[:, 1:] - keys[0, 1:], axis=1) if kind == 'position' else np.degrees(keys[:, 4]); return lambda t: float(np.interp(t, keys[:, 0], far))
+
+    def test_the_keys_run_forward_from_shut_to_shut_and_stay_shut_until_after_the_shot(self):
+        for how in procgun.BY_HAND:
+            opened, up, hammer = procgun.worked(.5, how)
+            for keys in (opened, up, hammer): self.assertEqual((keys[0][0], keys[-1][0]), (0., 1.)); self.assertEqual(keys[0][1], keys[-1][1]); self.assertTrue(all(b[0] > a[0] for a, b in zip(keys, keys[1:])), how)
+            self.assertGreater(min(t for t, v in opened if v == 1.), .6); self.assertEqual(np.interp(.55, *zip(*opened)), 0.)
+
+    def test_a_bolts_handle_is_up_before_it_opens_and_until_it_is_home(self):
+        self.build(worked='bolt', **self.MOVES['bolt']); back, up = self.gone('fire_rfl_hm', 'slide', 'position'), self.gone('fire_rfl_hm', 'slide', 'orientation'); self.assertAlmostEqual(back(.75), procgun.DESIGN['stroke'], 5)
+        for t in np.linspace(0, 1, 201):
+            if back(t) > 1e-5: self.assertAlmostEqual(up(t), -62., 2)
+        self.assertEqual((up(.5), up(1.)), (0., 0.)); axis = self.keys('fire_rfl_hm', 'slide', 'orientation')[2, 1:4]; np.testing.assert_allclose(axis, procgun.direction((0, 1, 0)), atol=1e-5)
+
+    def test_a_lever_swings_while_the_bolt_opens(self):
+        self.build(worked='lever', **self.MOVES['lever']); back, drop = self.gone('fire_rfl_hm', 'slide', 'position'), self.gone('fire_rfl_hm', 'lever', 'orientation')
+        for t in np.linspace(0, 1, 101): self.assertAlmostEqual(drop(t) / 38., back(t) / procgun.DESIGN['stroke'], 3)
+
+    def test_barrels_slide_forward_and_drop_and_the_burst_leaves_them_shut(self):
+        self.build(worked='break', **self.MOVES['break']); at, drop = self.keys('fire_rfl_hm', 'barrel', 'position'), self.gone('fire_rfl_hm', 'barrel', 'orientation'); moved = at[at[:, 0] == .69][0, 1:] - at[0, 1:]
+        np.testing.assert_allclose(moved, procgun.direction((0, .024, 0)), atol=2e-6); self.assertAlmostEqual(drop(.75), -8., 2); self.assertAlmostEqual(self.gone('fire_rflb_hm', 'barrel', 'position')(.7), 0.); self.assertAlmostEqual(self.gone('fire_rflb_hm', 'barrel', 'orientation')(.7), 0.)
+
+    def test_the_case_flies_when_the_breech_is_open_and_the_flash_burns_at_the_shot(self):
+        for how, more in self.MOVES.items():
+            clip = self.build(worked=how, **more).clip('fire_rfl_hm'); shot, out = (float(t) for t in re.findall(r'event (\S+) detonate', clip)); self.assertEqual((shot, out), (.5, procgun.BY_HAND[how][2])); found = {}
+            for name, node in re.findall(r'(?ms)^  node emitter (\S+)\n(.*?)^  endnode', clip):
+                rows = re.search(r'(?ms)birthratekey \d+\n(.*?)endlist', node)[1]; t, v = np.array([[float(q) for q in row.split()] for row in rows.splitlines() if row.strip()]).T; found[name] = np.interp(shot, t, v) > 0, np.interp(out, t, v) > 0
+            self.assertEqual(found.pop('srn_casing'), (False, True), how); self.assertEqual({*found.values()}, {(True, False)}, how); self.assertNotIn('birthratekey', self.clip('fire_rflb_hm'))
+
+    def test_a_drum_turns_on_by_one_shell_a_shot(self):
+        self.build(reelTurn=60.)
+        for clip in ('fire_rfl', 'fire_rflb', 'fire_rflt'):      # its face looks the same after a sixth of a turn, so it jumps back, as a revolver's cylinder does
+            turn = np.degrees(self.keys(f'{clip}_hm', 'reel', 'orientation')[:, 4]); self.assertEqual(np.isclose(turn, -60., atol=.01).sum(), self.clip(f'{clip}_hm').count(' detonate\n'), clip); self.assertEqual((turn[0], turn[-1]), (0., 0.))
+
+    def test_every_design_that_is_worked_by_hand_has_what_moves(self):
+        worked = {gun: d for gun, d in T.SHOULDERED.items() if 'worked' in d}; self.assertEqual({d['worked'] for d in worked.values()}, {*procgun.BY_HAND})
+        for gun, d in worked.items():
+            parts = {part for _, part, *_ in d['areas']} | {part for part, *_ in d['tubes']}; self.assertLessEqual({'bolt': {'boltTurn', 'balls'}, 'lever': {'leverDrop', 'lever'}, 'break': {'hinge', 'barrelDrop', 'barrelBack'}}[d['worked']], {*d}, gun)
+            self.assertIn({'bolt': 'slide', 'lever': 'lever', 'break': 'barrel'}[d['worked']], parts, gun)
+            if d['worked'] == 'break': self.assertLess(d['barrelDrop'], 0, f'{gun}: the muzzle drops'); self.assertLess(d['barrelBack'], 0, f'{gun}: the barrels go forward'); self.assertGreater(d['bore'] + 200, d['hinge'][1]); self.assertGreater(d['hinge'][1], d['bore'], f'{gun}: the hinge is under the bore')
+
+
 class Loop(unittest.TestCase):
     def test_full_auto_runs_on_over_the_loops_seam(self):
         shots = fx.KICK_TIMES['fire_rfla']; self.assertEqual(shots[0], 0); slide, barrel, hammer, trigger = procgun.strokes(shots)
@@ -172,15 +230,15 @@ class Published(unittest.TestCase):
 
     def test_the_picture_is_cut_in_whole_areas(self):
         for gun, d in T.SHOULDERED.items():
-            keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d['hollows']}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = d['stroke'] / k
+            keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d.get('hollows', {})}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = (d['barrelBack'] if d.get('worked') == 'break' else d['stroke']) / k      # barrels that break open go forward
             moving = [[x for x, _ in points] for part, points in (*((a[1], a[3]) for a in d['areas']), *((t[0], t[2]) for t in d['tubes'])) if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
-            for (a, b), *_ in d['chrome']: self.assertTrue(any(min(xs) - 5 <= a and b <= max(xs) + 5 and max(xs) - travel < b for xs in moving), f'{gun}: the chrome at {a} to {b} shows at rest or never')
+            for (a, b), *_ in d['chrome']: self.assertTrue(any(min(xs) - 5 <= a and b <= max(xs) + 5 and (max(xs) - travel < b if travel > 0 else min(xs) - travel > a) for xs in moving), f'{gun}: the chrome at {a} to {b} shows at rest or never')
 
     def test_no_hollow_comes_out_of_a_sloped_edge(self):
         """The bolt's channel in the R990 once cut through its receiver's rounded top: a black hole behind the bolt."""
         for gun, d in {**T.SHOULDERED, **{gun: {**d, 'hollows': {key: cuts for key, cuts in d['hollows'].items() if key != 'slide barrel'}} for gun, d in T.CATALOG.items() if 'areas' in d and 'hollows' in d}}.items():
             areas = {key: (half, (more or [{}])[0]) for key, _, half, _, *more in d['areas']}
-            for key, cuts in d['hollows'].items():
+            for key, cuts in d.get('hollows', {}).items():
                 half, more = (d['half'][0], d) if key == 'body' else areas[key]
                 for _, rows, hollow, *_ in cuts:
                     for name, row in zip(('slope', 'under'), rows):
