@@ -271,6 +271,7 @@ JET = (*((800, speed, 1.5, .003, .024, .04, 1., .1, GREEN) for speed in (4.5, 4.
        *((350, speed, 1.5, .003, .018, .012, .9, .1, PALE) for speed in (5.4, 5.6)))      # droplets a second, speed, its spread, angle, size at the start and the end, life, weight, colours
 
 BEAM = 8, 40., .035, .16                                          # a laser's streaks: how many, the speed (m/s) of the fastest, the thickness of the red ones, how long they live
+GLOW = .12                                                       # s: a glow stays where it was lit, so it is gone before the gun kicks up
 PULSE = 2., 4., 6., 8.                                            # m/s: the rings of a microwave pulse
 
 
@@ -318,7 +319,7 @@ def laser(flash, tip):
     they are seen as one beam along the bore."""
     out = {}; red, hot = ('1 0.16 0.08', '1 0.02 0.02'), ('1 0.85 0.75', '1 0.25 0.15'); along = aimed(direction((0, 1., 0)))
     def light(name, fields): out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': ' '.join(f'{v:.5f}' for v in tip), 'xgrid': 1, 'ygrid': 1, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0, 'alphaStart': 1, 'alphaEnd': 0, **fields})
-    for i, (size, colours) in enumerate(((.20, red), (.09, hot))): light(f'srn_flash{i + 1:02}', {'texture': 'fxpa_flare', 'colorStart': colours[0], 'colorEnd': colours[1], 'lifeExp': .22, 'sizeStart': size, 'sizeEnd': round(.4 * size, 3), 'sizeStart_y': size, 'sizeEnd_y': round(.4 * size, 3)})
+    for i, (size, colours) in enumerate(((.20, red), (.09, hot))): light(f'srn_flash{i + 1:02}', {'texture': 'fxpa_flare', 'colorStart': colours[0], 'colorEnd': colours[1], 'lifeExp': GLOW, 'sizeStart': size, 'sizeEnd': round(.4 * size, 3), 'sizeStart_y': size, 'sizeEnd_y': round(.4 * size, 3)})
     for i in range(BEAM[0]):
         size = BEAM[2] * (1 if i % 2 else .5); colours = red if i % 2 else hot
         light(f'srn_flash{i + 3:02}', {'orientation': along, 'render_sel': 7, 'render': 'Motion_Blur', 'texture': 'fxpa_dot01', 'colorStart': colours[0], 'colorEnd': colours[1], 'lifeExp': BEAM[3], 'velocity': round(BEAM[1] * (i + 1) / BEAM[0], 2), 'randvel': 0, 'spread': 0, 'mass': 0,
@@ -328,14 +329,14 @@ def laser(flash, tip):
 
 def wave(flash, tip):
     """The flash as a microwave pulse, which has no light of its own in the open air: pale rings square to the bore that run
-    ahead of the mouth and widen, and a faint glow on it."""
+    ahead of the mouth and widen, and a faint glow on it. The rings' picture is a sheet of two by two: a grid of one draws all four."""
     out = {}; along = aimed(direction((0, 1., 0))); place = ' '.join(f'{v:.5f}' for v in tip)
     for i, speed in enumerate(PULSE):
         name = f'srn_flash{i + 1:02}'
-        out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': place, 'orientation': along, 'render_sel': 3, 'render': 'Billboard_to_Local_Z', 'texture': 'fxpa_ringwave', 'xgrid': 1, 'ygrid': 1, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0,
+        out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': place, 'orientation': along, 'render_sel': 3, 'render': 'Billboard_to_Local_Z', 'texture': 'fxpa_ringwave', 'xgrid': 2, 'ygrid': 2, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0,
                                     'colorStart': '0.85 0.95 1', 'colorEnd': '0.45 0.7 1', 'alphaStart': .8, 'alphaEnd': 0, 'lifeExp': .45, 'velocity': speed, 'randvel': 0, 'spread': 0, 'mass': 0, 'particleRot': 0, 'sizeStart': .06, 'sizeEnd': round(.18 + .05 * speed, 3), 'sizeStart_y': .06, 'sizeEnd_y': round(.18 + .05 * speed, 3)})
     name = f'srn_flash{len(PULSE) + 1:02}'; out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': place, 'texture': 'fxpa_flare', 'xgrid': 1, 'ygrid': 1, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0, 'colorStart': '0.7 0.88 1', 'colorEnd': '0.4 0.65 1',
-                                    'alphaStart': .7, 'alphaEnd': 0, 'lifeExp': .25, 'sizeStart': .14, 'sizeEnd': .05, 'sizeStart_y': .14, 'sizeEnd_y': .05})
+                                    'alphaStart': .7, 'alphaEnd': 0, 'lifeExp': GLOW, 'sizeStart': .14, 'sizeEnd': .05, 'sizeStart_y': .14, 'sizeEnd_y': .05})
     return out
 
 

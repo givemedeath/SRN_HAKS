@@ -186,6 +186,8 @@ class Model(unittest.TestCase):
         for fires, texture, count in (('laser', 'fxpa_dot01', procgun.BEAM[0]), ('wave', 'fxpa_ringwave', len(procgun.PULSE))):
             text = procgun.model(self.root, {**procgun.DESIGN, 'fires': fires}, 75, 'srn_beam', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text); self.assertTrue(all(name.startswith('srn_flash') for name in made))
             light = [block for block in made.values() if value(block, 'texture') == texture]; self.assertEqual(len(light), count, fires); self.assertGreater(len(made), count, 'a glow at the mouth as well'); speeds = [float(value(block, 'velocity')) for block in light]; self.assertEqual(len(set(speeds)), count); self.assertGreater(min(speeds), 0)
+            sheet = '2' if fires == 'wave' else '1'; self.assertTrue(all(value(block, 'xgrid') == value(block, 'ygrid') == sheet for block in light), 'one ring of the four on the sheet')
+            self.assertTrue(all(float(value(block, 'lifeExp')) <= .15 for block in made.values() if value(block, 'texture') == 'fxpa_flare'), 'the glow is gone before the gun kicks up')
             for block in light: self.assertEqual(value(block, 'orientation'), procgun.aimed(procgun.direction((0, 1., 0)))); np.testing.assert_allclose([float(v) for v in value(block, 'position').split()], tip, atol=1e-3)
             clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; self.assertTrue(all(f'node emitter {name}\n' in clip for name in made), fires)
 
