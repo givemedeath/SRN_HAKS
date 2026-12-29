@@ -381,4 +381,8 @@ as one group, and "show me the video of group 5 firing when it's ready". Fourtee
   `gripWide` gives the width its first row must have.
 - A picture with a white rim gets its mask cut 4 px smaller, or the rim lights up along the gun's edges.
 - SafeGuard, Protector and Redline of group 3 were called pistols in their item texts, and the Pain Inducer too. Their designs
-  now have a `kind`.
+  now have a `kind`., and their texts are written again.
+- The foregrips of the AUG-CSL Assault Rifle and Rifle lay behind the left fist at 86 cm. They are built 94 cm long.
+
+The user saw the film of all fourteen on 2026-12-29. Asked "do you approve the look of all 14 guns and want me to add them to `srn_weapon`, or
+should I change some first (tell me which)?": "Approve all 14". All fourteen are in `srn_weapon`.

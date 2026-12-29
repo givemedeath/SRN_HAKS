@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "f2a8e13c323b950f32bdd5cc41f08415a064f5a609fbcf07db3dd07b99729e5f",
-    "docs/items/approved-weapon-waves-release-validation.json": "433a276e9e3a00de45dd19660f60e83151e94cd9529ea0a5cae2c21a206012f2",
+    "docs/items/approved-weapons-v1.json": "95dcc7966dbc1d872d08fb2a94d9f4d15afea7061e3a5df72489015b3a1e27d3",
+    "docs/items/approved-weapon-waves-release-validation.json": "8042d4f04fa10eeb7fe827c975794b375eb365ebec30afce5180bc79611b98d5",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -12386,6 +12386,1266 @@
         "srn_weapon"
       ],
       "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-colt-m22a3-78f67d7717",
+      "name": "Colt M22A3",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr78f67d77h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr78f67d77_9.uti",
+          "resRef": "sr78f67d77_9",
+          "sha256": "e540ce8ed8c48a69a002063d903ddb2269d0eb13c4b8cdaab8745353274d49ee",
+          "bytes": 718,
+          "pack": "srn_weapon",
+          "tag": "sr78f67d77_9",
+          "templateResRef": "sr78f67d77_9",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 49
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Colt M22A3"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Colt M22A3."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_049.tga",
+        "sr78f67d77_049.tga",
+        "sr78f67d77_9.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_049.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-colt-m23-fc5579fdba",
+      "name": "Colt M23",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "srfc5579fdh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srfc5579fd_5.uti",
+          "resRef": "srfc5579fd_5",
+          "sha256": "c6e114087dc20ae630d734a90e56fcf92c8559559bff64618609c229f440a6a3",
+          "bytes": 714,
+          "pack": "srn_weapon",
+          "tag": "srfc5579fd_5",
+          "templateResRef": "srfc5579fd_5",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 75
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Colt M23"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Colt M23."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_075.tga",
+        "srfc5579fd_075.tga",
+        "srfc5579fd_5.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_075.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-hk-g12a3z-2f18f55ad3",
+      "name": "HK G12A3z",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr2f18f55ah.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr2f18f55a_6.uti",
+          "resRef": "sr2f18f55a_6",
+          "sha256": "c4596a543aac04da7b955566905304af8e60c16b001d5d98304eb38e58abdd64",
+          "bytes": 716,
+          "pack": "srn_weapon",
+          "tag": "sr2f18f55a_6",
+          "templateResRef": "sr2f18f55a_6",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 76
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK G12A3z"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK G12A3z."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_076.tga",
+        "sr2f18f55a_076.tga",
+        "sr2f18f55a_6.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_076.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-sernopal-vz-88v-0507d28557",
+      "name": "Sernopal vz/88V",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr0507d285h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr0507d285_7.uti",
+          "resRef": "sr0507d285_7",
+          "sha256": "7008d1571f98025b39246ab8da1cc3b8bb45d374f8fd7d8b5ee4a2ec7d7d9aa0",
+          "bytes": 728,
+          "pack": "srn_weapon",
+          "tag": "sr0507d285_7",
+          "templateResRef": "sr0507d285_7",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 77
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Sernopal vz/88V"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Sernopal vz/88V."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_077.tga",
+        "sr0507d285_077.tga",
+        "sr0507d285_7.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_077.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-ares-hvar-e16b79bb77",
+      "name": "Ares HVAR",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sre16b79bbh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sre16b79bb_8.uti",
+          "resRef": "sre16b79bb_8",
+          "sha256": "84d9b568771f0be0f3f8340f8d5b0c7977792ffcc1e9e6b355519cb849ab4821",
+          "bytes": 716,
+          "pack": "srn_weapon",
+          "tag": "sre16b79bb_8",
+          "templateResRef": "sre16b79bb_8",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 78
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ares HVAR"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ares HVAR."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_078.tga",
+        "sre16b79bb_078.tga",
+        "sre16b79bb_8.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_078.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-nitama-optimum-ii-5e624aad81",
+      "name": "Nitama Optimum II",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr5e624aadh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr5e624aad_9.uti",
+          "resRef": "sr5e624aad_9",
+          "sha256": "97c0e1033d38bef5cad967d64ca61a67f496029250ba9bf5eaf0249305d3d358",
+          "bytes": 732,
+          "pack": "srn_weapon",
+          "tag": "sr5e624aad_9",
+          "templateResRef": "sr5e624aad_9",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 79
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Nitama Optimum II"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Nitama Optimum II."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_079.tga",
+        "sr5e624aad_079.tga",
+        "sr5e624aad_9.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_079.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-hk-xm30-245cde80b0",
+      "name": "HK XM30",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr245cde80h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr245cde80_5.uti",
+          "resRef": "sr245cde80_5",
+          "sha256": "49aafb903876128c0aa2550000db61ccb1bb9bf6c85ca09b4fc7743d09b989e1",
+          "bytes": 712,
+          "pack": "srn_weapon",
+          "tag": "sr245cde80_5",
+          "templateResRef": "sr245cde80_5",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 85
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_085.tga",
+        "sr245cde80_085.tga",
+        "sr245cde80_5.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_085.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-hk-xm30-carbine-883ca11bfc",
+      "name": "HK XM30 Carbine",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr883ca11bh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr883ca11b_6.uti",
+          "resRef": "sr883ca11b_6",
+          "sha256": "7bf7969ef8a1564e07d90b7a463e71a7a95f8690e8f1f74c166f87b1f79dc3a2",
+          "bytes": 728,
+          "pack": "srn_weapon",
+          "tag": "sr883ca11b_6",
+          "templateResRef": "sr883ca11b_6",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 86
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Carbine"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Carbine."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_086.tga",
+        "sr883ca11b_086.tga",
+        "sr883ca11b_6.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_086.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-hk-xm30-light-machine-gun-68cec892c3",
+      "name": "HK XM30 Light Machine Gun",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr68cec892h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr68cec892_7.uti",
+          "resRef": "sr68cec892_7",
+          "sha256": "229219564e9c4a5868f52be8c043edb1e5da5af1c20e7c7e28bb6b6f6a55ad76",
+          "bytes": 748,
+          "pack": "srn_weapon",
+          "tag": "sr68cec892_7",
+          "templateResRef": "sr68cec892_7",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 87
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Light Machine Gun"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Light Machine Gun."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_087.tga",
+        "sr68cec892_087.tga",
+        "sr68cec892_7.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_087.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-hk-xm30-shotgun-5587abedfb",
+      "name": "HK XM30 Shotgun",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr5587abedh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr5587abed_8.uti",
+          "resRef": "sr5587abed_8",
+          "sha256": "46b247dcd14ffa1505549a771577c3c936a9cb0d5a879790834e71c9359dfa57",
+          "bytes": 728,
+          "pack": "srn_weapon",
+          "tag": "sr5587abed_8",
+          "templateResRef": "sr5587abed_8",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 88
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Shotgun"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Shotgun."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_088.tga",
+        "sr5587abed_088.tga",
+        "sr5587abed_8.uti",
+        "srn_chrome.tga",
+        "srn_shell_sg.mdl",
+        "srn_shell_sg.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_088.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-hk-xm30-sniper-0e120cfd41",
+      "name": "HK XM30 Sniper",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr0e120cfdh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr0e120cfd_9.uti",
+          "resRef": "sr0e120cfd_9",
+          "sha256": "91e6867d2639ed14e280cc08053e38da03b9408eb11eda083cce4ee5e05d8e3a",
+          "bytes": 726,
+          "pack": "srn_weapon",
+          "tag": "sr0e120cfd_9",
+          "templateResRef": "sr0e120cfd_9",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 89
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Sniper"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "HK XM30 Sniper."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_089.tga",
+        "sr0e120cfd_089.tga",
+        "sr0e120cfd_9.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_089.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-steyr-aug-csl-assault-rifle-bcb1067b0f",
+      "name": "Steyr AUG-CSL Assault Rifle",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "srbcb1067bh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srbcb1067b_5.uti",
+          "resRef": "srbcb1067b_5",
+          "sha256": "59105e3542e318958b8308892ccff33de81a7c25cc3e6007df057b798c900201",
+          "bytes": 752,
+          "pack": "srn_weapon",
+          "tag": "srbcb1067b_5",
+          "templateResRef": "srbcb1067b_5",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 95
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Assault Rifle"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Assault Rifle."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_095.tga",
+        "srbcb1067b_095.tga",
+        "srbcb1067b_5.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_095.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-steyr-aug-csl-light-machine-gun-f045ca760e",
+      "name": "Steyr AUG-CSL Light Machine Gun",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "srf045ca76h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srf045ca76_6.uti",
+          "resRef": "srf045ca76_6",
+          "sha256": "3fb5cdbe83db76eed0b0d0148f5a0d3caae7a9ec203d74c0219859241ac9dd4c",
+          "bytes": 760,
+          "pack": "srn_weapon",
+          "tag": "srf045ca76_6",
+          "templateResRef": "srf045ca76_6",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 96
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Light Machine Gun"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Light Machine Gun."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_096.tga",
+        "srf045ca76_096.tga",
+        "srf045ca76_6.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_096.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
+    },
+    {
+      "id": "sr4-steyr-aug-csl-rifle-ce3fd91fa6",
+      "name": "Steyr AUG-CSL Rifle",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "srce3fd91fh.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srce3fd91f_7.uti",
+          "resRef": "srce3fd91f_7",
+          "sha256": "d16d95a64a9b1765479de18a70fd57a96af92e3105c7725d5076761685be5ebc",
+          "bytes": 736,
+          "pack": "srn_weapon",
+          "tag": "srce3fd91f_7",
+          "templateResRef": "srce3fd91f_7",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 97
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            100
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Rifle"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Rifle."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_097.tga",
+        "srce3fd91f_097.tga",
+        "srce3fd91f_7.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_097.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_weapon"
+      ],
+      "stockTableDependency": "Uses the shipped baseitems.2da row; srn_2da carries it unchanged"
     }
   ],
   "resources": [
@@ -13882,6 +15142,18 @@
       "sourceArchive": "srf24e2b56h.hak"
     },
     {
+      "path": "srn_weapon/iwbwxh_t_049.tga",
+      "resRef": "iwbwxh_t_049",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "c36ccbca741fba7170b7a4250871571e398a2412317799d59b3ac0c6f7bac095",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m22a3-78f67d7717",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr78f67d77h.hak"
+    },
+    {
       "path": "srn_weapon/iwbwxh_t_055.tga",
       "resRef": "iwbwxh_t_055",
       "type": "tga",
@@ -14000,6 +15272,162 @@
       "item": "sr4-ares-executive-protector-d2d42cd5ac",
       "publicationSha256Match": true,
       "sourceArchive": "srd2d42cd5h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_075.tga",
+      "resRef": "iwbwxh_t_075",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "743d0c70c1c38030081c42bd8f26c863fe71d19c4bb22aafb12bb6d576a7cc2a",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m23-fc5579fdba",
+      "publicationSha256Match": true,
+      "sourceArchive": "srfc5579fdh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_076.tga",
+      "resRef": "iwbwxh_t_076",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "026bcdc2c04f7c9cee7c90c42f69d35f5b4e7afd14b1bfa7203e3cf7b5c66b1b",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-g12a3z-2f18f55ad3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2f18f55ah.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_077.tga",
+      "resRef": "iwbwxh_t_077",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "d390ab45e279e5b940da64626358383efd86eaada9c2b16f8c9ccc231721275c",
+      "pack": "srn_weapon",
+      "item": "sr4-sernopal-vz-88v-0507d28557",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0507d285h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_078.tga",
+      "resRef": "iwbwxh_t_078",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "5563d984ca2df35cf7035b0e1df055db954a0bc5febdd6988df318d9eda840ed",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-hvar-e16b79bb77",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre16b79bbh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_079.tga",
+      "resRef": "iwbwxh_t_079",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "2943d0d99df54f509e8d9a19fe6247ed52769555f227a477bc66ff3a7de76197",
+      "pack": "srn_weapon",
+      "item": "sr4-nitama-optimum-ii-5e624aad81",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5e624aadh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_085.tga",
+      "resRef": "iwbwxh_t_085",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "4d842b9a1269f555071a475c718a8f2ca4188a01e7ab537047e042d05c846f25",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-245cde80b0",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr245cde80h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_086.tga",
+      "resRef": "iwbwxh_t_086",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "09137a972edb1450227ce7b495ced0e15b5aa87771ae4b7decb535e58afded00",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-carbine-883ca11bfc",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr883ca11bh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_087.tga",
+      "resRef": "iwbwxh_t_087",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "924a857887fcd92fd93356d72e41ea30dec875f374fcc296095d9938587a3709",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-light-machine-gun-68cec892c3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr68cec892h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_088.tga",
+      "resRef": "iwbwxh_t_088",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "e2741b80fd1a191d03d56493b8b83f3e9cd917ad2f416639c682450de2b38833",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-shotgun-5587abedfb",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5587abedh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_089.tga",
+      "resRef": "iwbwxh_t_089",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "829c134c577e6315eef3bd6ebfbb1d06c2b2daf8361501a6dc948817836950b3",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-sniper-0e120cfd41",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0e120cfdh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_095.tga",
+      "resRef": "iwbwxh_t_095",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "907fb10a5c044561ddf75a8e93060b39021aa71555e143d1a327aa7abdeaee98",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-assault-rifle-bcb1067b0f",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbcb1067bh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_096.tga",
+      "resRef": "iwbwxh_t_096",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "85fef2c756ecde0cbddc75efa8c2a5f2db9ef67d9e1f6dd8a77e643e9a8434d0",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-light-machine-gun-f045ca760e",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf045ca76h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_097.tga",
+      "resRef": "iwbwxh_t_097",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "0a8ab41326c1bea1184df23cc0b008bba7c22d0f203629d125de397d1c24e773",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-rifle-ce3fd91fa6",
+      "publicationSha256Match": true,
+      "sourceArchive": "srce3fd91fh.hak"
     },
     {
       "path": "srn_weapon/iwdbqs_b_061.tga",
@@ -16018,6 +17446,30 @@
       "sourceArchive": "sr01fdfcd3h.hak"
     },
     {
+      "path": "srn_weapon/sr0507d285_077.tga",
+      "resRef": "sr0507d285_077",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "7c4a4c7074ea3554b542ddb2e4756df8701ded28acddf3754da7388b37f6ca0f",
+      "pack": "srn_weapon",
+      "item": "sr4-sernopal-vz-88v-0507d28557",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0507d285h.hak"
+    },
+    {
+      "path": "srn_weapon/sr0507d285_7.uti",
+      "resRef": "sr0507d285_7",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 728,
+      "sha256": "7008d1571f98025b39246ab8da1cc3b8bb45d374f8fd7d8b5ee4a2ec7d7d9aa0",
+      "pack": "srn_weapon",
+      "item": "sr4-sernopal-vz-88v-0507d28557",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0507d285h.hak"
+    },
+    {
       "path": "srn_weapon/sr05afd23e.uti",
       "resRef": "sr05afd23e",
       "type": "uti",
@@ -16153,6 +17605,30 @@
       "item": "sr4-ww-infiltrator-0d65eaef6e",
       "publicationSha256Match": true,
       "sourceArchive": "sr0d65eaefh.hak"
+    },
+    {
+      "path": "srn_weapon/sr0e120cfd_089.tga",
+      "resRef": "sr0e120cfd_089",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "a652bd3e8c77ddabd73b422f921eb5990e5f7e10b45fe2d1c5dc64bac322b017",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-sniper-0e120cfd41",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0e120cfdh.hak"
+    },
+    {
+      "path": "srn_weapon/sr0e120cfd_9.uti",
+      "resRef": "sr0e120cfd_9",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 726,
+      "sha256": "91e6867d2639ed14e280cc08053e38da03b9408eb11eda083cce4ee5e05d8e3a",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-sniper-0e120cfd41",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0e120cfdh.hak"
     },
     {
       "path": "srn_weapon/sr0eabace5.uti",
@@ -16703,6 +18179,30 @@
       "pbrMaterial": true
     },
     {
+      "path": "srn_weapon/sr245cde80_085.tga",
+      "resRef": "sr245cde80_085",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "5cc2a23374b43279a14f334a0e82d3061d6d02b4ee95989f8b627e3bfaa44077",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-245cde80b0",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr245cde80h.hak"
+    },
+    {
+      "path": "srn_weapon/sr245cde80_5.uti",
+      "resRef": "sr245cde80_5",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 712,
+      "sha256": "49aafb903876128c0aa2550000db61ccb1bb9bf6c85ca09b4fc7743d09b989e1",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-245cde80b0",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr245cde80h.hak"
+    },
+    {
       "path": "srn_weapon/sr25b18eba_081.tga",
       "resRef": "sr25b18eba_081",
       "type": "tga",
@@ -16869,6 +18369,30 @@
       "item": "sr4-ares-viper-slivergun-2e8f57ae67",
       "publicationSha256Match": true,
       "sourceArchive": "sr2e8f57aeh.hak"
+    },
+    {
+      "path": "srn_weapon/sr2f18f55a_076.tga",
+      "resRef": "sr2f18f55a_076",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "c2c144f7bf05691719296e8c03b611006a270ffa82ef133d7b80581c53573922",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-g12a3z-2f18f55ad3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2f18f55ah.hak"
+    },
+    {
+      "path": "srn_weapon/sr2f18f55a_6.uti",
+      "resRef": "sr2f18f55a_6",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 716,
+      "sha256": "c4596a543aac04da7b955566905304af8e60c16b001d5d98304eb38e58abdd64",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-g12a3z-2f18f55ad3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2f18f55ah.hak"
     },
     {
       "path": "srn_weapon/sr2febc2a8.uti",
@@ -17782,6 +19306,30 @@
       "sourceArchive": "sr4ec98e3ah.hak"
     },
     {
+      "path": "srn_weapon/sr5587abed_088.tga",
+      "resRef": "sr5587abed_088",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "5c1e06d78f013393feb54722f8aebe55f4884a724a446bd0a51a351470af5522",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-shotgun-5587abedfb",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5587abedh.hak"
+    },
+    {
+      "path": "srn_weapon/sr5587abed_8.uti",
+      "resRef": "sr5587abed_8",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 728,
+      "sha256": "46b247dcd14ffa1505549a771577c3c936a9cb0d5a879790834e71c9359dfa57",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-shotgun-5587abedfb",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5587abedh.hak"
+    },
+    {
       "path": "srn_weapon/sr58731cc4_043.tga",
       "resRef": "sr58731cc4_043",
       "type": "tga",
@@ -17828,6 +19376,30 @@
       "item": "sr4-aztechnology-f3a-5a7f53d3a8",
       "publicationSha256Match": true,
       "sourceArchive": "sr5a7f53d3h.hak"
+    },
+    {
+      "path": "srn_weapon/sr5e624aad_079.tga",
+      "resRef": "sr5e624aad_079",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "055baffac976cd0e4a640d08985d3f9513ec9a12f40e0b31852adb248791f0a8",
+      "pack": "srn_weapon",
+      "item": "sr4-nitama-optimum-ii-5e624aad81",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5e624aadh.hak"
+    },
+    {
+      "path": "srn_weapon/sr5e624aad_9.uti",
+      "resRef": "sr5e624aad_9",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 732,
+      "sha256": "97c0e1033d38bef5cad967d64ca61a67f496029250ba9bf5eaf0249305d3d358",
+      "pack": "srn_weapon",
+      "item": "sr4-nitama-optimum-ii-5e624aad81",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5e624aadh.hak"
     },
     {
       "path": "srn_weapon/sr623abc45_024.tga",
@@ -17948,6 +19520,30 @@
       "item": "sr4-colt-cobra-tz-115-67b64d72bc",
       "publicationSha256Match": true,
       "sourceArchive": "sr67b64d72h.hak"
+    },
+    {
+      "path": "srn_weapon/sr68cec892_087.tga",
+      "resRef": "sr68cec892_087",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "23cd8d6149d66b41675168c7227ccf89fb03f8451e9005774e424c9719a9f2c7",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-light-machine-gun-68cec892c3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr68cec892h.hak"
+    },
+    {
+      "path": "srn_weapon/sr68cec892_7.uti",
+      "resRef": "sr68cec892_7",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 748,
+      "sha256": "229219564e9c4a5868f52be8c043edb1e5da5af1c20e7c7e28bb6b6f6a55ad76",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-light-machine-gun-68cec892c3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr68cec892h.hak"
     },
     {
       "path": "srn_weapon/sr69890a17_022.tga",
@@ -18282,6 +19878,30 @@
       "item": "sr4-shuriken-d066df7e74",
       "publicationSha256Match": true,
       "sourceArchive": "sr76c47acfh.hak"
+    },
+    {
+      "path": "srn_weapon/sr78f67d77_049.tga",
+      "resRef": "sr78f67d77_049",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "e5e17071666f227dc3db5ffb821da5d7e2dd688a39de20653eae7e0b1c149121",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m22a3-78f67d7717",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr78f67d77h.hak"
+    },
+    {
+      "path": "srn_weapon/sr78f67d77_9.uti",
+      "resRef": "sr78f67d77_9",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 718,
+      "sha256": "e540ce8ed8c48a69a002063d903ddb2269d0eb13c4b8cdaab8745353274d49ee",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m22a3-78f67d7717",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr78f67d77h.hak"
     },
     {
       "path": "srn_weapon/sr79104ee8.uti",
@@ -18794,6 +20414,30 @@
       "item": "sr4-harpoon-javelin-8568b11a61",
       "publicationSha256Match": true,
       "sourceArchive": "sr8568b11ah.hak"
+    },
+    {
+      "path": "srn_weapon/sr883ca11b_086.tga",
+      "resRef": "sr883ca11b_086",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "ba587f8e0fc45033064769d9c2211b3d7c22da6208fdecdecbf412d36c98494d",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-carbine-883ca11bfc",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr883ca11bh.hak"
+    },
+    {
+      "path": "srn_weapon/sr883ca11b_6.uti",
+      "resRef": "sr883ca11b_6",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 728,
+      "sha256": "7bf7969ef8a1564e07d90b7a463e71a7a95f8690e8f1f74c166f87b1f79dc3a2",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-carbine-883ca11bfc",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr883ca11bh.hak"
     },
     {
       "path": "srn_weapon/sr893e13e4.uti",
@@ -20240,6 +21884,30 @@
       "sourceArchive": "srbc108e40h.hak"
     },
     {
+      "path": "srn_weapon/srbcb1067b_095.tga",
+      "resRef": "srbcb1067b_095",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "12b2f6620d5e3b29149d90831d3fc486e47cc7dbf372ee43ddfd675fcfebeb68",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-assault-rifle-bcb1067b0f",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbcb1067bh.hak"
+    },
+    {
+      "path": "srn_weapon/srbcb1067b_5.uti",
+      "resRef": "srbcb1067b_5",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 752,
+      "sha256": "59105e3542e318958b8308892ccff33de81a7c25cc3e6007df057b798c900201",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-assault-rifle-bcb1067b0f",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbcb1067bh.hak"
+    },
+    {
       "path": "srn_weapon/srbd40833e_074.tga",
       "resRef": "srbd40833e_074",
       "type": "tga",
@@ -20495,6 +22163,30 @@
       "item": "sr4-ruger-super-warhawk-cd335c435c",
       "publicationSha256Match": true,
       "sourceArchive": "srcd335c43h.hak"
+    },
+    {
+      "path": "srn_weapon/srce3fd91f_097.tga",
+      "resRef": "srce3fd91f_097",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "b0595fb5ac61f4e6be1b4eea3b14ccebcac2604836b1bed8ef687e70f65fd6c7",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-rifle-ce3fd91fa6",
+      "publicationSha256Match": true,
+      "sourceArchive": "srce3fd91fh.hak"
+    },
+    {
+      "path": "srn_weapon/srce3fd91f_7.uti",
+      "resRef": "srce3fd91f_7",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 736,
+      "sha256": "d16d95a64a9b1765479de18a70fd57a96af92e3105c7725d5076761685be5ebc",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-rifle-ce3fd91fa6",
+      "publicationSha256Match": true,
+      "sourceArchive": "srce3fd91fh.hak"
     },
     {
       "path": "srn_weapon/srd1aaa8cd.uti",
@@ -21175,6 +22867,30 @@
       "sourceArchive": "srddf9a66bh.hak"
     },
     {
+      "path": "srn_weapon/sre16b79bb_078.tga",
+      "resRef": "sre16b79bb_078",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "64f4ecd0c3b39993124bf5a8dc36e37b63bc44e89f2cdf5b3f1d3a9653d0463a",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-hvar-e16b79bb77",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre16b79bbh.hak"
+    },
+    {
+      "path": "srn_weapon/sre16b79bb_8.uti",
+      "resRef": "sre16b79bb_8",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 716,
+      "sha256": "84d9b568771f0be0f3f8340f8d5b0c7977792ffcc1e9e6b355519cb849ab4821",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-hvar-e16b79bb77",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre16b79bbh.hak"
+    },
+    {
       "path": "srn_weapon/sre224caf1_038.tga",
       "resRef": "sre224caf1_038",
       "type": "tga",
@@ -21593,6 +23309,30 @@
       "sourceArchive": "sref531fa2h.hak"
     },
     {
+      "path": "srn_weapon/srf045ca76_096.tga",
+      "resRef": "srf045ca76_096",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "6dc184c0e4ddecb0092d5e901cfb70dbec5e39378938923a64c93ca75d2c1058",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-light-machine-gun-f045ca760e",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf045ca76h.hak"
+    },
+    {
+      "path": "srn_weapon/srf045ca76_6.uti",
+      "resRef": "srf045ca76_6",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 760,
+      "sha256": "3fb5cdbe83db76eed0b0d0148f5a0d3caae7a9ec203d74c0219859241ac9dd4c",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-light-machine-gun-f045ca760e",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf045ca76h.hak"
+    },
+    {
       "path": "srn_weapon/srf18f52b3_035.tga",
       "resRef": "srf18f52b3_035",
       "type": "tga",
@@ -21841,6 +23581,30 @@
       "publicationSha256Match": false,
       "sourceArchive": null,
       "pbrMaterial": true
+    },
+    {
+      "path": "srn_weapon/srfc5579fd_075.tga",
+      "resRef": "srfc5579fd_075",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "365c63c93e98df39620caae32f779a77de1d05b828357ea58eb53130ca5721b2",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m23-fc5579fdba",
+      "publicationSha256Match": true,
+      "sourceArchive": "srfc5579fdh.hak"
+    },
+    {
+      "path": "srn_weapon/srfc5579fd_5.uti",
+      "resRef": "srfc5579fd_5",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 714,
+      "sha256": "c6e114087dc20ae630d734a90e56fcf92c8559559bff64618609c229f440a6a3",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m23-fc5579fdba",
+      "publicationSha256Match": true,
+      "sourceArchive": "srfc5579fdh.hak"
     },
     {
       "path": "srn_weapon/srfcb8a736_059.tga",
@@ -24091,6 +25855,24 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wbwxh_t_049.mdl",
+      "resRef": "wbwxh_t_049",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1025604,
+      "sha256": "407f0588383a71f1cec8a7a3f9303d53bb72ffa86dd107f3f846bdfba436af18",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m22a3-78f67d7717",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr78f67d77h.hak",
+      "textureRefs": [
+        "sr78f67d77_049",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wbwxh_t_055.mdl",
       "resRef": "wbwxh_t_055",
       "type": "mdl",
@@ -24267,6 +26049,240 @@
         "srd2d42cd5_069",
         "srn_chrome",
         "srn_shell_pst"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_075.mdl",
+      "resRef": "wbwxh_t_075",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1143536,
+      "sha256": "3bdd580f65b35af9de583e1e42741c54d0e324dc4a4321ed4595f20aa637da82",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-m23-fc5579fdba",
+      "publicationSha256Match": true,
+      "sourceArchive": "srfc5579fdh.hak",
+      "textureRefs": [
+        "srfc5579fd_075",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_076.mdl",
+      "resRef": "wbwxh_t_076",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1174328,
+      "sha256": "70fbd25de91762e5836f31a2d77a65b9dc30052005317eff7bc5e8a2706ece02",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-g12a3z-2f18f55ad3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr2f18f55ah.hak",
+      "textureRefs": [
+        "sr2f18f55a_076",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_077.mdl",
+      "resRef": "wbwxh_t_077",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1413444,
+      "sha256": "f5cd3c54dc420e0950e86ef13dc64b7543e6fd6b71dac3b077742a35595c10a3",
+      "pack": "srn_weapon",
+      "item": "sr4-sernopal-vz-88v-0507d28557",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0507d285h.hak",
+      "textureRefs": [
+        "sr0507d285_077",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_078.mdl",
+      "resRef": "wbwxh_t_078",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 960262,
+      "sha256": "4559bece7a7b4211346a71e3db9f52ead341a49fffd05e04a0ad7617f1e03e9c",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-hvar-e16b79bb77",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre16b79bbh.hak",
+      "textureRefs": [
+        "sre16b79bb_078",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_079.mdl",
+      "resRef": "wbwxh_t_079",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1132200,
+      "sha256": "a7b4f3f19b47636abeb99c775f24207d8f99ea0dc18cbdb57163dbde2dba93c2",
+      "pack": "srn_weapon",
+      "item": "sr4-nitama-optimum-ii-5e624aad81",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5e624aadh.hak",
+      "textureRefs": [
+        "sr5e624aad_079",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_085.mdl",
+      "resRef": "wbwxh_t_085",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1355972,
+      "sha256": "84b1e0e80250fb3c5b4b1cb1307149f12af4e16e3defc9473e525dc65c16f366",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-245cde80b0",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr245cde80h.hak",
+      "textureRefs": [
+        "sr245cde80_085",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_086.mdl",
+      "resRef": "wbwxh_t_086",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1290188,
+      "sha256": "f864fe820d1e6e37361d423355aaaf5a63ea4cc8f57e20ec6c440961e9eee17e",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-carbine-883ca11bfc",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr883ca11bh.hak",
+      "textureRefs": [
+        "sr883ca11b_086",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_087.mdl",
+      "resRef": "wbwxh_t_087",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1390274,
+      "sha256": "c55c69eaa13a3f616b54be8e2a5498bd548bfadfb15b3c28c822f5dd8ba7a7a3",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-light-machine-gun-68cec892c3",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr68cec892h.hak",
+      "textureRefs": [
+        "sr68cec892_087",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_088.mdl",
+      "resRef": "wbwxh_t_088",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1287550,
+      "sha256": "496eba1b7cb34994551d006d8b5a29b577cd97dae0942869708058123182594e",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-shotgun-5587abedfb",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr5587abedh.hak",
+      "textureRefs": [
+        "sr5587abed_088",
+        "srn_chrome",
+        "srn_shell_sg"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_089.mdl",
+      "resRef": "wbwxh_t_089",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1328722,
+      "sha256": "0204ee867feb315d78295b60e2dbc97070dcf9a372c8d0ffd09d5470125107eb",
+      "pack": "srn_weapon",
+      "item": "sr4-hk-xm30-sniper-0e120cfd41",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr0e120cfdh.hak",
+      "textureRefs": [
+        "sr0e120cfd_089",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_095.mdl",
+      "resRef": "wbwxh_t_095",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 976052,
+      "sha256": "0322518a3397be7b70efd2fc7c3119bbcfd166e79c34f832fe30f9baa0823d20",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-assault-rifle-bcb1067b0f",
+      "publicationSha256Match": true,
+      "sourceArchive": "srbcb1067bh.hak",
+      "textureRefs": [
+        "srbcb1067b_095",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_096.mdl",
+      "resRef": "wbwxh_t_096",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1081732,
+      "sha256": "c8ffd66937420dbb81bf024bb91974e131cddcf19044636b54c16d88e8f0b44e",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-light-machine-gun-f045ca760e",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf045ca76h.hak",
+      "textureRefs": [
+        "srf045ca76_096",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_097.mdl",
+      "resRef": "wbwxh_t_097",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1026674,
+      "sha256": "d9105ad1b1d81d36da792b9c249c0333011e34271c3651f7df95ad8c6b9c493d",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-rifle-ce3fd91fa6",
+      "publicationSha256Match": true,
+      "sourceArchive": "srce3fd91fh.hak",
+      "textureRefs": [
+        "srce3fd91f_097",
+        "srn_chrome",
+        "srn_shell_rfl"
       ],
       "invisiblePart": false
     },
@@ -27066,7 +29082,8 @@
         "All 16 published long guns, the Colt L36, the SA Retiarius and the Ares S-III Super Squirt recreated in code, the first 16 unpublished catalogue guns built the same way, and the rebuilt Roomsweeper, MP-5 TX, Black Scorpion and Ingram, 2026-12-24, after the films of them firing. Asked \"Do you approve the look of all these guns, and may I put them in srn_weapon and the pump animations in srn_body: yes to all, or which ones need changes?\", the user answered: \"Yes to all but i think the roomsweeper needs to be scaled up slightly in size\".",
         "Yes to both (2026-12-24, asked: \"May I replace the Monofilament Whip in srn_weapon with the fixed one, then push the branch claude/recreate-one-hand-guns and open a pull request once the full suite passes: yes to both, or the whip only?\")",
         "Cavalier SafeGuard, Defiance Protector, Fichetti Pain Inducer and Ares Redline built in code, 2026-12-28, after the film of them firing. Asked \"Do you approve the look of these four guns, and should I add them to `srn_weapon`?\", the user answered: \"approve the look, add all four to srn_weapon\".",
-        "Seventeen catalogue guns built in code, 2026-12-29 (ArmTech MGL-6, Grapple Gun, Shiawase Blazer, Aztechnology F3a, Micro Flare Launcher, Ingram Warrior-10, AK-97 Carbine, FN P93 Praetor, Ingram SuperMach 100, Colt Cobra TZ-110, Colt Cobra TZ-115, Colt M24A3 Water Carbine, Beretta Model 70, HK Urban Combat, SCK Model 100, Sandler TMP, Ares Executive Protector), after the film of them firing. Asked \"Do you approve the look of all 17 group 4 guns and want me to add them to `srn_weapon`, or should I change some first (tell me which)?\", the user answered: \"Approved\"."
+        "Seventeen catalogue guns built in code, 2026-12-29 (ArmTech MGL-6, Grapple Gun, Shiawase Blazer, Aztechnology F3a, Micro Flare Launcher, Ingram Warrior-10, AK-97 Carbine, FN P93 Praetor, Ingram SuperMach 100, Colt Cobra TZ-110, Colt Cobra TZ-115, Colt M24A3 Water Carbine, Beretta Model 70, HK Urban Combat, SCK Model 100, Sandler TMP, Ares Executive Protector), after the film of them firing. Asked \"Do you approve the look of all 17 group 4 guns and want me to add them to `srn_weapon`, or should I change some first (tell me which)?\", the user answered: \"Approved\".",
+        "Fourteen catalogue guns (group 5) built in code, 2026-12-29, after the film of them firing: Colt M22A3, Colt M23, HK G12A3z, Sernopal vz 88V, Ares HVAR, Nitama Optimum II, HK XM30, its Carbine, Light Machine Gun, Shotgun and Sniper, and Steyr AUG-CSL Assault Rifle, Light Machine Gun and Rifle. Asked \"do you approve the look of all 14 guns and want me to add them to `srn_weapon`, or should I change some first (tell me which)?\", the user answered: \"Approve all 14\"."
       ]
     },
     "productionDeploymentPerformed": false,
@@ -27666,6 +29683,7 @@
       "srn_weapon/iwbwxh_t_046.tga",
       "srn_weapon/iwbwxh_t_047.tga",
       "srn_weapon/iwbwxh_t_048.tga",
+      "srn_weapon/iwbwxh_t_049.tga",
       "srn_weapon/iwbwxh_t_055.tga",
       "srn_weapon/iwbwxh_t_056.tga",
       "srn_weapon/iwbwxh_t_057.tga",
@@ -27676,6 +29694,19 @@
       "srn_weapon/iwbwxh_t_067.tga",
       "srn_weapon/iwbwxh_t_068.tga",
       "srn_weapon/iwbwxh_t_069.tga",
+      "srn_weapon/iwbwxh_t_075.tga",
+      "srn_weapon/iwbwxh_t_076.tga",
+      "srn_weapon/iwbwxh_t_077.tga",
+      "srn_weapon/iwbwxh_t_078.tga",
+      "srn_weapon/iwbwxh_t_079.tga",
+      "srn_weapon/iwbwxh_t_085.tga",
+      "srn_weapon/iwbwxh_t_086.tga",
+      "srn_weapon/iwbwxh_t_087.tga",
+      "srn_weapon/iwbwxh_t_088.tga",
+      "srn_weapon/iwbwxh_t_089.tga",
+      "srn_weapon/iwbwxh_t_095.tga",
+      "srn_weapon/iwbwxh_t_096.tga",
+      "srn_weapon/iwbwxh_t_097.tga",
       "srn_weapon/iwdbqs_b_061.tga",
       "srn_weapon/iwdbqs_b_071.tga",
       "srn_weapon/iwdbqs_b_081.tga",
@@ -27844,6 +29875,8 @@
       "srn_weapon/sr01fdfcd3.uti",
       "srn_weapon/sr01fdfcd3_09.dds",
       "srn_weapon/sr01fdfcd3_09.tga",
+      "srn_weapon/sr0507d285_077.tga",
+      "srn_weapon/sr0507d285_7.uti",
       "srn_weapon/sr05afd23e.uti",
       "srn_weapon/sr05afd23e_08.dds",
       "srn_weapon/sr05afd23e_08.mtr",
@@ -27855,6 +29888,8 @@
       "srn_weapon/sr06985334_5.uti",
       "srn_weapon/sr0d65eaef_063.tga",
       "srn_weapon/sr0d65eaef_3.uti",
+      "srn_weapon/sr0e120cfd_089.tga",
+      "srn_weapon/sr0e120cfd_9.uti",
       "srn_weapon/sr0eabace5.uti",
       "srn_weapon/sr0eabace5_14.dds",
       "srn_weapon/sr0eabace5_14.mtr",
@@ -27899,6 +29934,8 @@
       "srn_weapon/sr2273b8c_06_n.dds",
       "srn_weapon/sr2273b8c_06_r.dds",
       "srn_weapon/sr2273b8c_06_s.dds",
+      "srn_weapon/sr245cde80_085.tga",
+      "srn_weapon/sr245cde80_5.uti",
       "srn_weapon/sr25b18eba_081.tga",
       "srn_weapon/sr25b18eba_1.uti",
       "srn_weapon/sr26c22cb8_072.tga",
@@ -27913,6 +29950,8 @@
       "srn_weapon/sr2dc3adcd_5.uti",
       "srn_weapon/sr2e8f57ae_025.tga",
       "srn_weapon/sr2e8f57ae_5.uti",
+      "srn_weapon/sr2f18f55a_076.tga",
+      "srn_weapon/sr2f18f55a_6.uti",
       "srn_weapon/sr2febc2a8.uti",
       "srn_weapon/sr2febc2a8_07.dds",
       "srn_weapon/sr2febc2a8_07.mtr",
@@ -27986,10 +30025,14 @@
       "srn_weapon/sr4cea7d25_5.uti",
       "srn_weapon/sr4ec98e3a_077.tga",
       "srn_weapon/sr4ec98e3a_7.uti",
+      "srn_weapon/sr5587abed_088.tga",
+      "srn_weapon/sr5587abed_8.uti",
       "srn_weapon/sr58731cc4_043.tga",
       "srn_weapon/sr58731cc4_3.uti",
       "srn_weapon/sr5a7f53d3_082.tga",
       "srn_weapon/sr5a7f53d3_2.uti",
+      "srn_weapon/sr5e624aad_079.tga",
+      "srn_weapon/sr5e624aad_9.uti",
       "srn_weapon/sr623abc45_024.tga",
       "srn_weapon/sr623abc45_4.uti",
       "srn_weapon/sr63d30604_047.tga",
@@ -28000,6 +30043,8 @@
       "srn_weapon/sr65882fcd_8.uti",
       "srn_weapon/sr67b64d72_058.tga",
       "srn_weapon/sr67b64d72_8.uti",
+      "srn_weapon/sr68cec892_087.tga",
+      "srn_weapon/sr68cec892_7.uti",
       "srn_weapon/sr69890a17_022.tga",
       "srn_weapon/sr69890a17_2.uti",
       "srn_weapon/sr6a19234a.uti",
@@ -28027,6 +30072,8 @@
       "srn_weapon/sr76c47acf.uti",
       "srn_weapon/sr76c47acf_05.dds",
       "srn_weapon/sr76c47acf_05.tga",
+      "srn_weapon/sr78f67d77_049.tga",
+      "srn_weapon/sr78f67d77_9.uti",
       "srn_weapon/sr79104ee8.uti",
       "srn_weapon/sr79104ee8_15.dds",
       "srn_weapon/sr79104ee8_15.mtr",
@@ -28068,6 +30115,8 @@
       "srn_weapon/sr8568b11a.uti",
       "srn_weapon/sr8568b11a_08.dds",
       "srn_weapon/sr8568b11a_08.tga",
+      "srn_weapon/sr883ca11b_086.tga",
+      "srn_weapon/sr883ca11b_6.uti",
       "srn_weapon/sr893e13e4.uti",
       "srn_weapon/sr893e13e4_10.dds",
       "srn_weapon/sr893e13e4_10.mtr",
@@ -28185,6 +30234,8 @@
       "srn_weapon/srbba70b98_9.uti",
       "srn_weapon/srbc108e40_053.tga",
       "srn_weapon/srbc108e40_3.uti",
+      "srn_weapon/srbcb1067b_095.tga",
+      "srn_weapon/srbcb1067b_5.uti",
       "srn_weapon/srbd40833e_074.tga",
       "srn_weapon/srbd40833e_4.uti",
       "srn_weapon/srbe1ef226_028.tga",
@@ -28206,6 +30257,8 @@
       "srn_weapon/src819d9bd_7.uti",
       "srn_weapon/srcd335c43_021.tga",
       "srn_weapon/srcd335c43_1.uti",
+      "srn_weapon/srce3fd91f_097.tga",
+      "srn_weapon/srce3fd91f_7.uti",
       "srn_weapon/srd1aaa8cd.uti",
       "srn_weapon/srd1aaa8cd_17.dds",
       "srn_weapon/srd1aaa8cd_17.mtr",
@@ -28260,6 +30313,8 @@
       "srn_weapon/srdd7dc09_09_s.dds",
       "srn_weapon/srddf9a66b_055.tga",
       "srn_weapon/srddf9a66b_5.uti",
+      "srn_weapon/sre16b79bb_078.tga",
+      "srn_weapon/sre16b79bb_8.uti",
       "srn_weapon/sre224caf1_038.tga",
       "srn_weapon/sre224caf1_8.uti",
       "srn_weapon/sre5fb96f7_073.tga",
@@ -28294,6 +30349,8 @@
       "srn_weapon/sred0a5532_6.uti",
       "srn_weapon/sref531fa2_036.tga",
       "srn_weapon/sref531fa2_6.uti",
+      "srn_weapon/srf045ca76_096.tga",
+      "srn_weapon/srf045ca76_6.uti",
       "srn_weapon/srf18f52b3_035.tga",
       "srn_weapon/srf18f52b3_5.uti",
       "srn_weapon/srf24e2b56_048.tga",
@@ -28314,6 +30371,8 @@
       "srn_weapon/srf91fc563_08_n.dds",
       "srn_weapon/srf91fc563_08_r.dds",
       "srn_weapon/srf91fc563_08_s.dds",
+      "srn_weapon/srfc5579fd_075.tga",
+      "srn_weapon/srfc5579fd_5.uti",
       "srn_weapon/srfcb8a736_059.tga",
       "srn_weapon/srfcb8a736_9.uti",
       "srn_weapon/srffe5110d_0.uti",
@@ -28454,6 +30513,7 @@
       "srn_weapon/wbwxh_t_046.mdl",
       "srn_weapon/wbwxh_t_047.mdl",
       "srn_weapon/wbwxh_t_048.mdl",
+      "srn_weapon/wbwxh_t_049.mdl",
       "srn_weapon/wbwxh_t_055.mdl",
       "srn_weapon/wbwxh_t_056.mdl",
       "srn_weapon/wbwxh_t_057.mdl",
@@ -28464,6 +30524,19 @@
       "srn_weapon/wbwxh_t_067.mdl",
       "srn_weapon/wbwxh_t_068.mdl",
       "srn_weapon/wbwxh_t_069.mdl",
+      "srn_weapon/wbwxh_t_075.mdl",
+      "srn_weapon/wbwxh_t_076.mdl",
+      "srn_weapon/wbwxh_t_077.mdl",
+      "srn_weapon/wbwxh_t_078.mdl",
+      "srn_weapon/wbwxh_t_079.mdl",
+      "srn_weapon/wbwxh_t_085.mdl",
+      "srn_weapon/wbwxh_t_086.mdl",
+      "srn_weapon/wbwxh_t_087.mdl",
+      "srn_weapon/wbwxh_t_088.mdl",
+      "srn_weapon/wbwxh_t_089.mdl",
+      "srn_weapon/wbwxh_t_095.mdl",
+      "srn_weapon/wbwxh_t_096.mdl",
+      "srn_weapon/wbwxh_t_097.mdl",
       "srn_weapon/wdbqs_b_061.mdl",
       "srn_weapon/wdbqs_b_071.mdl",
       "srn_weapon/wdbqs_b_081.mdl",
