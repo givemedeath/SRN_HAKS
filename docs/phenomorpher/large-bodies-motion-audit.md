@@ -113,7 +113,14 @@ User, 2026-12-29: "Fix all the remaining issues and then open a PR". Before on t
 
 **Seen in the game client** (2026-12-29, bare bodies, packs built from this branch): [`sit` on all ten women](large-audit/client-sit.jpg), hands on
 the thighs; and the ten Large bodies in the held end of `getlow`, from the side, with no hole or fault. The worst frames of findings 1, 2, 5 and 6
-last a moment and were judged on the drawings only; no robe or long coat was looked at sitting.
+last a moment and were judged on the drawings only.
+
+**Coats sitting, in the game client** (2026-12-29, the women in the held `sit`, old arms before and new after): the published
+[blazer](large-audit/client-sit-blazer.jpg) (5010) and [closed puffer](large-audit/client-sit-puffer.jpg) (4020). The sleeves follow the new arms and
+the hands lie on the thighs, not in them. All ten women were seen in both coats with the new arms. With the old ones both Human
+women's blazers and the Elf and Troll Large women's puffers are missing. The blazer's lining shows at the front edge and on the Dwarf Fit woman's
+upper arm, and the vendor's belt comes through the puffer, with the old arms too; the Dwarf Fit woman shows a little more
+lining at the front with the new ones. `sitdown` was not looked at in the client.
 
 Left as they are: the Fit bodies' hip pieces, waists and thigh ends (Fit women have the same slot, faintly), the left fist against the
 thigh in the approved `pause1`, and the women's angular wrist ends in hard swings.
