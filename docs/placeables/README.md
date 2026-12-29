@@ -17,8 +17,8 @@ disagree, and on any `.utp` there that no entry names.
 
 ## Where the names come from
 
-`library.json` holds 4,112 entries in total: 4,052 `[mdrn]` rows plus 60 `[lpat]` rows. It held 4,226 `[mdrn]` rows until
-174 were taken out (Props taken out, below), and the counts that follow are of those. Some 3,420 of the 4,226 `[mdrn]`
+`library.json` holds 4,067 entries in total: 4,007 `[mdrn]` rows plus 60 `[lpat]` rows. It held 4,226 `[mdrn]` rows until
+219 were taken out (Props taken out, below), and the counts that follow are of those. Some 3,420 of the 4,226 `[mdrn]`
 names are those of the blueprints in the d20 Modern update module (`_mdrn_pl_*.utp`, its palette
 categories used as a hint only), with spelling put right and names that stood twice numbered. A picture sheet of 112
 rows taken at random matched their names, and so did the 400 or so pieces looked at for the srx02 rooms. The rest were
@@ -31,10 +31,11 @@ row's.
 
 ## Props taken out
 
-173 imported pieces (174 rows) that have no place in Shadowrun's 2070 were taken out of the packs (user, 2026-12-29: "they can
-stay if they fit the setting ok enough", then "Draft it"): starships and space stations, hovering speeders and pod racers, giant
-walkers, a few characters and aliens, space-fantasy guns, billboards for films, and pieces that show another world's brand or
-emblem. `withdrawn.json` lists each with its rows and why.
+218 imported pieces (220 rows) that have no place in Shadowrun's 2070 were taken out of the packs (user, 2026-12-29: "they can
+stay if they fit the setting ok enough", then "Draft it" for the 173 of the Fallout, Star Wars and film groups, and "Yes to both"
+for 45 more found among the rest): starships and space stations, hovering speeders, cars and sleds, giant walkers, characters and
+aliens, space-fantasy guns, billboards for films, and pieces that show another world's brand or emblem. `withdrawn.json` lists
+each with its rows and why.
 
 - Their rows of `srn_2da/placeables.2da` are blank (`****`) and stay so: no other row moved, and a blank row's number is not given
   to another piece. An area that placed one would show nothing there.

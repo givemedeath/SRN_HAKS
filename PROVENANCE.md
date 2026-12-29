@@ -4295,10 +4295,11 @@ The service track leaves out the grey container the sheet stands beside it: the 
 
 ## Imported placeables taken out (`srn_placeable`, `srn_plc_pbr`, `srn_2da`; 2026-12-29)
 
-173 pieces of the MDRNEE placeable import that do not fit the setting were removed (the user, 2026-12-29: "they can stay if they
-fit the setting ok enough"; "Draft it"). `docs/placeables/withdrawn.json` lists each model, its rows and why.
+218 pieces of the MDRNEE placeable import that do not fit the setting were removed (the user, 2026-12-29: "they can stay if they
+fit the setting ok enough"; "Draft it" for 173 of them, "Yes to both" for the other 45). `docs/placeables/withdrawn.json` lists
+each model, its rows and why.
 
-- Removed: 173 models, their 127 walkmeshes and 174 blueprints, and 1,561 pictures, materials and texture settings that nothing
-  else in the packs names (274 files in `srn_placeable`, 1,287 in `srn_plc_pbr`; about 329 MB).
-- The 174 rows of `srn_2da/placeables.2da` are blank and keep their numbers. No other row changes.
+- Removed: 218 models, their 145 walkmeshes and 219 blueprints, and 1,785 pictures, materials and texture settings that nothing
+  else in the packs names (318 files in `srn_placeable`, 1,467 in `srn_plc_pbr`; about 373 MB).
+- The 220 rows of `srn_2da/placeables.2da` are blank and keep their numbers. No other row changes.
 - This is a choice about the setting. It records no permission for, and no claim about, the pieces that stay.
