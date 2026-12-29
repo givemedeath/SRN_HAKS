@@ -66,6 +66,7 @@ PAD = 12  # pixels of a picture's own edge repeated round it: the maps ship at h
 WALLS = ('front', 'right', 'rear', 'left')  # in the order one meets them going round to the right: each ends where the next begins
 FACING = {'front': 90, 'right': 180, 'rear': 270, 'left': 0}  # degrees a door in that wall faces, as a game set states it
 KINDS = ('box', 'plate', 'pipe', 'turned', 'rail')
+FACES = ('skin', 'front', 'side', 'top', 'under', 'rear')  # what a part names pictures as
 SHADE, SHADE_REACH = 0.5, 0.22  # how much a deep recess is darkened, and over how many metres of its edge
 PROFILE = 64  # columns a plate's outline is cut in
 LOOSE = 0.03
@@ -94,9 +95,17 @@ def _wall(spec, wall):
     return {'from': 0.0, 'mirror': False, **(stated if isinstance(stated, dict) else {'picture': stated})}
 
 
+def patches(spec):
+    """{patch of the maps: the picture on it}. A part that glows has patches of its own, `<picture>#<part>`: what is lit is told by
+    where a patch lies on the model, so of lamps that shared one only the last drawn would be lit and have a halo."""
+    parts = spec.get('parts', []); used = lambda part: {part[key] for key in FACES if key in part}; glowing = [(index, name) for index, part in enumerate(parts) if part.get('glow') for name in sorted(used(part))]
+    plain = {name for part in parts if not part.get('glow') for name in used(part)} | {_wall(spec, wall)['picture'] for wall in WALLS} | {spec['roof'][key] for key in ('picture', 'cap', 'inside') if key in spec['roof']}
+    return {**{name: name for name in spec['pictures'] if name in plain}, **{f'{name}#{index}': name for index, name in glowing}}
+
+
 def layout(spec):
-    """({picture: (x, y, wide, high)} in pixels of the maps, pixels per metre)."""
-    wanted = [(name, 'face', (one['size'][0] * one.get('fine', 1.0), one['size'][1] * one.get('fine', 1.0))) for name, one in spec['pictures'].items()]
+    """({patch: (x, y, wide, high)} in pixels of the maps, pixels per metre)."""
+    wanted = [(patch, 'face', tuple(value * spec['pictures'][name].get('fine', 1.0) for value in spec['pictures'][name]['size'])) for patch, name in patches(spec).items()]
     spots, scale = pack(wanted, SIZE, PAD)
     return {name: spot for (name, _), spot in spots.items()}, scale
 
@@ -118,11 +127,11 @@ def grid(spec):
 class _Made(track._Mesh):
     """A mesh whose faces are laid by the name of the picture they show, at metres of it."""
     def __init__(self, spec):
-        super().__init__(); self.pictures = spec['pictures']; self.spots, _ = layout(spec)
+        super().__init__(); self.pictures = spec['pictures']; self.spots, _ = layout(spec); self.own = ''  # ending of the patches of the part being laid, where it has its own
 
     def uv(self, name, across, up):
         """Where the maps hold a place of a picture, metres from its left and foot; past its edge, its edge."""
-        x, y, wide, high = self.spots[name]; size = self.pictures[name]['size']
+        x, y, wide, high = self.spots[name + self.own]; size = self.pictures[name]['size']
         return ((x + min(max(across / size[0], 0.0), 1.0) * wide) / SIZE, (y + (1 - min(max(up / size[1], 0.0), 1.0)) * high) / SIZE)
 
     def face(self, name, corners, places, facing):
@@ -302,8 +311,8 @@ def _part(spec, part, made, images):
 def mesh(spec, images=None):
     """(vertices, normals, uvs, faces, [(first vertex, vertex after the last) of each part])."""
     made = _Made(spec); _walls(spec, made); _roof(spec, made); spans = []
-    for part in spec.get('parts', []):
-        start = len(made.vertices); _part(spec, part, made, images or {}); spans.append((start, len(made.vertices)))
+    for index, part in enumerate(spec.get('parts', [])):
+        made.own = f'#{index}' if part.get('glow') else ''; start = len(made.vertices); _part(spec, part, made, images or {}); spans.append((start, len(made.vertices)))
     vertices, normals, uvs, faces = made.arrays()
     return vertices, normals, uvs, faces, spans
 
@@ -373,8 +382,9 @@ def shades(spec, name, wide, high):
 def maps(spec, images):
     """{base_color, metallic, roughness, normal} as SIZE-square arrays (0-1)."""
     spots, scale = layout(spec); colour = np.full((SIZE, SIZE, 3), 0.3); rough = np.full((SIZE, SIZE), float(spec.get('roughness', 0.88))); walls = {_wall(spec, wall)['picture'] for wall in WALLS}
-    for name, (x, y, wide, high) in spots.items():
-        one = spec['pictures'][name]
+    held = patches(spec)
+    for patch, (x, y, wide, high) in spots.items():
+        name = held[patch]; one = spec['pictures'][name]
         if 'reference' in one:
             off = stretch(one, images[name]); require(abs(off) <= STRETCH, f"The picture {name} is {abs(off):.0%} too {'wide' if off > 0 else 'tall'} for its metres; draw it at them, or fit them to it")
         picture = _picture(name, one, images.get(name), wide, high); shine = np.full((high, wide), float(one.get('roughness', spec.get('roughness', 0.88))))
@@ -392,10 +402,13 @@ def told(spec, vertices, spans):
 
     def box(corners, part, grow=0.02):
         corners = np.asarray(corners, float) - middle; return {'part': part, 'box': [neat(corners.min(0) - grow), neat(corners.max(0) + grow)]}
+    def again(place, wall):  # whether a wall laid later shows the same place of the same picture: the light is told by where that one stands, and both are lit
+        shown = _wall(spec, wall); of = lambda wall, one, u: one['from'] + (length(spec['size'], wall) - u if one['mirror'] else u); spot = of(wall, shown, place)
+        return any(other['picture'] == shown['picture'] and other['from'] <= spot <= other['from'] + length(spec['size'], later) for later in WALLS[WALLS.index(wall) + 1:] for other in [_wall(spec, later)])
     for wall in WALLS:
         origin, along, outward = _axes(spec['size'], wall)
         for index, one in enumerate(spec.get('relief', {}).get(wall, [])):
-            if one.get('glass'):
+            if one.get('glass') and not again((one['at'][0] + one['at'][2]) / 2, wall):
                 left, foot, right, top = one['at']; lit.append(box([origin + along * u + outward * one['out'] + np.array([0, 0, z]) for u in (left, right) for z in (foot, top)], one.get('part', f'{wall} glass {index}')))
     for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)):
         if part.get('glow'):
@@ -416,6 +429,7 @@ def check(name, spec):
         require(isinstance(one, dict) and not set(one) - {'reference', 'colour', 'size', 'corners', 'fine', 'trim', 'wear', 'roughness'} and ('reference' in one) != ('colour' in one) and numbers(one.get('size'), 2) and min(one['size']) > 0
                 and (file(one['reference']) if 'reference' in one else numbers(one['colour'], 3)) and not ('trim' in one and 'corners' in one), f'{name}: the picture {key} is a reference (a file name) or a colour, with the size it shows in metres')
         require(number(one.get('fine', 1)) and 0.1 <= one.get('fine', 1) <= 8, f'{name}: the picture {key} is 0.1 to 8 times as fine as the rest')
+        require('#' not in key, f'{name}: the picture {key} has a # in its name')
     shown = lambda key: isinstance(key, str) and key in pictures
     require(isinstance(spec.get('walls'), dict) and set(spec['walls']) == set(WALLS), f'{name}: walls states the picture of each of {WALLS}')
     for wall in WALLS:

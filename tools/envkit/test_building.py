@@ -9,7 +9,7 @@ from unittest import mock
 import numpy as np
 from PIL import Image, ImageDraw
 
-from tools.envkit import building, convert
+from tools.envkit import building, convert, glow
 
 SETS = Path(__file__).with_name('sets')
 
@@ -122,6 +122,16 @@ class BuildingTests(unittest.TestCase):
         self.assertAlmostEqual(record['height'], 7.1); self.assertEqual([one['part'] for one in record['lit']], ['shop window', 'lamp']); self.assertEqual(record['door']['facing'], 90)
         self.assertAlmostEqual(record['door']['at'][1], 4 - (4.4 - 4.12) / 2, places=2)  # the lamp stands further out than the cornice behind: the middle of the bounds is off the building's
         self.assertAlmostEqual(float(np.ptp(points @ convert.TO_GAME.T, axis=0)[2]), 7.1, places=3)
+
+    def test_every_box_told_as_lit_holds_a_place_of_the_maps(self):
+        lamp = lambda wall, u: {'on': wall, 'box': [u, 2.5, u + 0.4, 2.7], 'out': [0, 0.3], 'skin': 'steel', 'glow': True, 'part': f'lamp {wall} {u}'}; pane = {'at': [1, 3, 3, 4], 'out': -0.1, 'glass': True, 'part': 'upper window'}; both = spec()['relief']
+        one = spec(parts=[lamp('front', 7), lamp('front', 6), lamp('right', 2), lamp('left', 2)], walls={'front': 'front', 'right': 'side', 'rear': 'steel', 'left': {'picture': 'side', 'mirror': True}},
+                   pictures={**spec()['pictures'], 'side': {'colour': [120, 70, 60], 'size': [8.0, 4.6]}, 'steel': {'colour': [90, 92, 96], 'size': [9.0, 4.6]}}, relief={**both, 'right': [*both['right'], pane], 'left': [*both['left'], {**pane, 'at': [5, 3, 7, 4]}]})
+        building.check('shop', one); vertices, _, uvs, faces, spans = building.mesh(one); lit = building.told(one, vertices, spans)['lit']; middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0)
+        self.assertEqual([row['part'] for row in lit], ['shop window', 'upper window', 'lamp front 7', 'lamp front 6', 'lamp right 2', 'lamp left 2'])  # the window both walls show, told once
+        where, covered = glow.position_map(vertices - middle, uvs, faces, 1024)
+        for row in lit:
+            self.assertTrue(glow.inside(where, covered, row['box']).any(), row['part'])
 
     def test_what_a_building_cannot_be_is_refused(self):
         wrong = [dict(size=[9, 8]), dict(walls={'front': 'front'}), dict(extra=1), dict(roof={'picture': 'none', 'deep': 0.5, 'thick': 0.3}), dict(door={'on': 'front', 'at': 12}), dict(relief={'front': [{'at': [1, 0, 12, 2], 'out': 1}]}),
