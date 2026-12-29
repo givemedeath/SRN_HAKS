@@ -134,6 +134,9 @@ class SeatedTest(unittest.TestCase):
         self.assertEqual(down['events'], [[.1, 'snd_footstep']])
         self.assertEqual(clip['nodes'], {})
         self.assertEqual(clip['animroot'], owner)
+        plays['clips']['sit'] = ('srn_fa_h0_coat', {**clip, 'animroot': 'a_fa'})  # a carrier's stock root
+        stock = anim_library.ascii_model(seated.overlay(body, plays, self.frames)[1])
+        self.assertEqual({c['animroot'] for c in stock['clips'].values()}, {name})
         for helper, (parent, side) in seated.HEM.items():
             self.assertEqual(parsed['nodes'][helper]['parent'], parent)
             track = down['nodes'][helper]['controls'][8]['values']
