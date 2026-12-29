@@ -209,6 +209,7 @@ def housed(t):
     round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
     d, k, plates = t.d, t.k, t.d['plates']; body, thick = (v / 1000 for v in d['half']); made = []; y = lambda x: t.at(x, 0)[0]; z = lambda row: t.at(0, row)[1]
     specs = {key: (part, half, one) for key, part, half, one in d['areas']} | {'body': ('frame', d['half'][0], {'slope': d.get('slope'), 'bevel': 1.4}), 'guard': ('frame', 1000 * d.get('guardHalf', .0085), {'bevel': 1.4}), 'trigger': ('trigger', 1000 * d.get('triggerHalf', .0052), {'bevel': 1.0})}
+    slots = [(points, min(one_half) / 1000 - .002) for key, _, one_half, one in d['areas'] if one.get('slot') for points in plates.get(key, {'outer': []})['outer']]      # what a handle on the right covers at rest: a dark slot, not the picture of itself
     def cavity(x, rows, half, off=.4):
         h, c, low, top = half / 1000, off / 1000, z(rows[1]), z(rows[0]); return pb.extruded('c', [(-h, low), (h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c)], y(x[0]), y(x[1]), 'y', '', 'inside')
     for key, (part, half, one) in specs.items():
@@ -220,6 +221,7 @@ def housed(t):
                 if one.get('slope'): t.sloped(solid, wide, wide * one['slope'][2], (one['slope'][0] - 2, one['slope'][1]))
                 if one.get('under'): t.sloped(solid, wide, wide * one['under'][2], (one['under'][0] + 2, one['under'][1]), -1)
                 for spec in d.get('hollows', {}).get(key, []): pb.cut(solid, cavity(*spec))
+                for points, depth in slots if key == 'body' else (): pb.cut(solid, t.plate('c', points, .05, '', 'inside', low=depth))
                 made.append(pb.bevel(solid, one.get('bevel', 1.0) / 1000))
     for part, row, rings, bore, *more in d.get('tubes', []):
         deep, material, sides = (*more, *(None, 'skin', 28)[len(more):]); grow = 1 / math.cos(math.pi / sides) if sides < 12 else 1.
@@ -243,8 +245,9 @@ def ribs(d):
 
 def grip_rows(d, body, thick, least=90):
     """The grip starts a little under the frame's plate, inside it, and reaches its own thickness and
-    roundness 150 rows further down. `least` is how wide (px) the last row of a slanted butt may be."""
-    wide = min(90, .8 * max(row[2] - row[1] for row in d['grip'])); first = next(row for row in d['grip'] if row[2] - row[1] > wide); rows = [(row, back, front) for row, back, front in d['grip'] if row >= first[0] and front - back > least]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
+    roundness 150 rows further down. `least` is how wide (px) the last row of a slanted butt may be; `gripWide` in a design
+    is how wide its first row must be, for a grip with a narrow neck."""
+    wide = d.get('gripWide') or min(90, .8 * max(row[2] - row[1] for row in d['grip'])); first = next(row for row in d['grip'] if row[2] - row[1] > wide); rows = [(row, back, front) for row, back, front in d['grip'] if row >= first[0] and front - back > least]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
     return [(row, back, front, 1000 * (start + (thick - start) * far(row)), .30 + (2 / 3 - .30) * far(row)) for row, back, front in rows]
 
 
