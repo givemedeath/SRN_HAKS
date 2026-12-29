@@ -19,11 +19,13 @@ POSTURE_CLIPS = {'pause1', 'pause2'}
 STOCK_PARENTS = {'f': 'a_fa', 'm': 'a_ba'}
 TEXTURE_ROLES = ('selected-palette', 'selected-map')
 HEX64 = re.compile(r'^[0-9a-f]{64}$')
-# Approved posture layers, by name and pinned bytes. Clip names alone never exempt a carrier.
+# Approved posture layers, by name and pinned bytes. Clip names alone never exempt a carrier. `clips` names what a layer
+# holds besides the idles; no other layer may hold it.
 DECLARED_POSTURE_LAYERS = {
-    'srn_fa_h0': {'sha256': '19435776bf8557fa0df736f477df69c9fc3e58150d5c844862aafcf4812e7112',
+    'srn_fa_h0': {'sha256': '363a02caac7ea83d947b60ad287b674b507f806f78221d8ada3b37351ff8476b',
                   'evidence': 'docs/phenotype-human-female-source-adoption-checkpoint.md (Human female shared posture, '
-                              'user approval 2026-10-08, shipped in #42)'},
+                              'user approval 2026-10-08, shipped in #42; docs/phenomorpher/large-bodies-motion-audit.md, sit)',
+                  'clips': ('sit',)},
 }
 # Approved overrides of installed-chain models, by name, role and pinned bytes. A clip change updates this pin.
 DECLARED_STOCK_OVERRIDES = {
@@ -102,10 +104,10 @@ def check(root, manifest, stock_manifest=None, max_texture=1024, overlay=None, p
         if keyed:
             fail('root-transform', name, 'clips key the root node: ' + ', '.join(keyed))
     def posture(name):
-        """A declared layer (name and bytes) that still has the posture shape: idle clips over a_fa/a_ba."""
+        """A declared layer (name and bytes) that still has the posture shape: idle clips (and the clips it declares) over a_fa/a_ba."""
         m = models[name]
         return (name in declared and rows[name]['sha256'] == declared[name]['sha256'] and roles[name] == 'rig-inheritance'
-                and m['parent'] in ('a_fa', 'a_ba') and bool(m['clips']) and set(m['clips']) <= POSTURE_CLIPS)
+                and m['parent'] in ('a_fa', 'a_ba') and bool(m['clips']) and set(m['clips']) <= POSTURE_CLIPS | set(declared[name].get('clips', ())))
     chains, used_by = {}, {}
     for target in manifest['targets']:
         prefix = target['modelPrefix'].lower(); names = [prefix]
