@@ -1,0 +1,2767 @@
+{
+ "models": {
+  "ek_sf_talis": {
+   "source": "built/talismonger",
+   "height": 6.58,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 6.58,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left window",
+     "box": [
+      [
+       1.61,
+       4.305,
+       0.96
+      ],
+      [
+       3.72,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "left side window",
+     "box": [
+      [
+       0.92,
+       4.305,
+       0.96
+      ],
+      [
+       1.54,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right side window",
+     "box": [
+      [
+       -1.51,
+       4.305,
+       0.96
+      ],
+      [
+       -0.89,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right window",
+     "box": [
+      [
+       -3.66,
+       4.305,
+       0.96
+      ],
+      [
+       -1.58,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       4.04,
+       4.595,
+       2.13
+      ],
+      [
+       4.42,
+       4.975,
+       2.53
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       -4.34,
+       4.595,
+       2.13
+      ],
+      [
+       -3.96,
+       4.975,
+       2.53
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.68,
+       1.085,
+       2.43
+      ],
+      [
+       -4.48,
+       1.485,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -3.43,
+       2.395,
+       6.43
+      ],
+      [
+       -3.29,
+       2.535,
+       6.6
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "SF_Talismonger",
+    "label": "Talismonger Shop 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     2,
+     2
+    ],
+    "fade": 3.2,
+    "door": {
+     "at": [
+      0.04,
+      4.465,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.4
+    }
+   }
+  },
+  "ek_sf_talisx": {
+   "source": "built/talismonger",
+   "height": 6.58,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 6.58,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left window",
+     "box": [
+      [
+       1.61,
+       4.305,
+       0.96
+      ],
+      [
+       3.72,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "left side window",
+     "box": [
+      [
+       0.92,
+       4.305,
+       0.96
+      ],
+      [
+       1.54,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right side window",
+     "box": [
+      [
+       -1.51,
+       4.305,
+       0.96
+      ],
+      [
+       -0.89,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right window",
+     "box": [
+      [
+       -3.66,
+       4.305,
+       0.96
+      ],
+      [
+       -1.58,
+       4.345,
+       2.9
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       4.04,
+       4.595,
+       2.13
+      ],
+      [
+       4.42,
+       4.975,
+       2.53
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       -4.34,
+       4.595,
+       2.13
+      ],
+      [
+       -3.96,
+       4.975,
+       2.53
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.68,
+       1.085,
+       2.43
+      ],
+      [
+       -4.48,
+       1.485,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -3.43,
+       2.395,
+       6.43
+      ],
+      [
+       -3.29,
+       2.535,
+       6.6
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "placeable": {
+    "label": "Building, Talismonger Shop",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_sf_casq": {
+   "source": "built/casquilho-imports",
+   "height": 6.15,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 6.15,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left window",
+     "box": [
+      [
+       1.13,
+       4.245,
+       0.68
+      ],
+      [
+       3.81,
+       4.285,
+       2.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "door",
+     "box": [
+      [
+       -0.95,
+       4.125,
+       -0.02
+      ],
+      [
+       0.44,
+       4.165,
+       2.87
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right window",
+     "box": [
+      [
+       -4.1,
+       4.245,
+       0.68
+      ],
+      [
+       -1.69,
+       4.285,
+       2.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       -5.23,
+       0.505,
+       0.86
+      ],
+      [
+       -5.19,
+       1.155,
+       2.02
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       0.58,
+       4.595,
+       2.03
+      ],
+      [
+       0.96,
+       4.975,
+       2.43
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       -1.45,
+       4.595,
+       2.13
+      ],
+      [
+       -1.07,
+       4.975,
+       2.53
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -5.53,
+       -0.915,
+       2.23
+      ],
+      [
+       -5.33,
+       -0.515,
+       2.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "SF_Casquilho",
+    "label": "Casquilho Imports 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     2,
+     2
+    ],
+    "fade": 3.2,
+    "door": {
+     "at": [
+      -0.25,
+      4.465,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.3
+    }
+   }
+  },
+  "ek_sf_casqx": {
+   "source": "built/casquilho-imports",
+   "height": 6.15,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 6.15,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left window",
+     "box": [
+      [
+       1.13,
+       4.245,
+       0.68
+      ],
+      [
+       3.81,
+       4.285,
+       2.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "door",
+     "box": [
+      [
+       -0.95,
+       4.125,
+       -0.02
+      ],
+      [
+       0.44,
+       4.165,
+       2.87
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right window",
+     "box": [
+      [
+       -4.1,
+       4.245,
+       0.68
+      ],
+      [
+       -1.69,
+       4.285,
+       2.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       -5.23,
+       0.505,
+       0.86
+      ],
+      [
+       -5.19,
+       1.155,
+       2.02
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       0.58,
+       4.595,
+       2.03
+      ],
+      [
+       0.96,
+       4.975,
+       2.43
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lantern",
+     "box": [
+      [
+       -1.45,
+       4.595,
+       2.13
+      ],
+      [
+       -1.07,
+       4.975,
+       2.53
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -5.53,
+       -0.915,
+       2.23
+      ],
+      [
+       -5.33,
+       -0.515,
+       2.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "placeable": {
+    "label": "Building, Casquilho Imports",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_sf_focus": {
+   "source": "built/focused-consulting",
+   "height": 7.98,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 7.98,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left upper window",
+     "box": [
+      [
+       4.215,
+       5.295,
+       3.48
+      ],
+      [
+       5.575,
+       5.335,
+       4.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right upper window",
+     "box": [
+      [
+       -5.775,
+       5.295,
+       3.48
+      ],
+      [
+       -4.395,
+       5.335,
+       4.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glazed front, left",
+     "box": [
+      [
+       0.945,
+       5.095,
+       0.03
+      ],
+      [
+       4.755,
+       5.135,
+       3.06
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "over the door",
+     "box": [
+      [
+       -1.155,
+       5.095,
+       2.4
+      ],
+      [
+       0.985,
+       5.135,
+       3.06
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glass door",
+     "box": [
+      [
+       -1.155,
+       5.035,
+       0.03
+      ],
+      [
+       0.985,
+       5.075,
+       2.44
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glazed front, right",
+     "box": [
+      [
+       -4.925,
+       5.095,
+       0.03
+      ],
+      [
+       -1.115,
+       5.135,
+       3.06
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper windows",
+     "box": [
+      [
+       5.795,
+       1.225,
+       2.77
+      ],
+      [
+       5.835,
+       5.045,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       2.295,
+       5.395,
+       3.07
+      ],
+      [
+       3.535,
+       5.595,
+       3.17
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.705,
+       5.395,
+       3.07
+      ],
+      [
+       0.535,
+       5.595,
+       3.17
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -3.705,
+       5.395,
+       3.07
+      ],
+      [
+       -2.465,
+       5.595,
+       3.17
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       6.465,
+       5.17,
+       2.42
+      ],
+      [
+       6.525,
+       5.26,
+       2.51
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       2.185,
+       -5.305,
+       2.53
+      ],
+      [
+       2.585,
+       -5.105,
+       2.64
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -0.485,
+       -5.305,
+       3.23
+      ],
+      [
+       -0.085,
+       -5.105,
+       3.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -5.63,
+       -5.695,
+       3.67
+      ],
+      [
+       -5.54,
+       -5.635,
+       3.76
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -3.755,
+       3.145,
+       7.83
+      ],
+      [
+       -3.615,
+       3.285,
+       8.0
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "SF_Focused",
+    "label": "Corner Office 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     2,
+     2
+    ],
+    "fade": 3.4,
+    "door": {
+     "at": [
+      -0.085,
+      5.415,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.3
+    }
+   }
+  },
+  "ek_sf_focusx": {
+   "source": "built/focused-consulting",
+   "height": 7.98,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 7.98,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left upper window",
+     "box": [
+      [
+       4.215,
+       5.295,
+       3.48
+      ],
+      [
+       5.575,
+       5.335,
+       4.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right upper window",
+     "box": [
+      [
+       -5.775,
+       5.295,
+       3.48
+      ],
+      [
+       -4.395,
+       5.335,
+       4.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glazed front, left",
+     "box": [
+      [
+       0.945,
+       5.095,
+       0.03
+      ],
+      [
+       4.755,
+       5.135,
+       3.06
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "over the door",
+     "box": [
+      [
+       -1.155,
+       5.095,
+       2.4
+      ],
+      [
+       0.985,
+       5.135,
+       3.06
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glass door",
+     "box": [
+      [
+       -1.155,
+       5.035,
+       0.03
+      ],
+      [
+       0.985,
+       5.075,
+       2.44
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glazed front, right",
+     "box": [
+      [
+       -4.925,
+       5.095,
+       0.03
+      ],
+      [
+       -1.115,
+       5.135,
+       3.06
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper windows",
+     "box": [
+      [
+       5.795,
+       1.225,
+       2.77
+      ],
+      [
+       5.835,
+       5.045,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       2.295,
+       5.395,
+       3.07
+      ],
+      [
+       3.535,
+       5.595,
+       3.17
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -0.705,
+       5.395,
+       3.07
+      ],
+      [
+       0.535,
+       5.595,
+       3.17
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -3.705,
+       5.395,
+       3.07
+      ],
+      [
+       -2.465,
+       5.595,
+       3.17
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       6.465,
+       5.17,
+       2.42
+      ],
+      [
+       6.525,
+       5.26,
+       2.51
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       2.185,
+       -5.305,
+       2.53
+      ],
+      [
+       2.585,
+       -5.105,
+       2.64
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -0.485,
+       -5.305,
+       3.23
+      ],
+      [
+       -0.085,
+       -5.105,
+       3.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -5.63,
+       -5.695,
+       3.67
+      ],
+      [
+       -5.54,
+       -5.635,
+       3.76
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -3.755,
+       3.145,
+       7.83
+      ],
+      [
+       -3.615,
+       3.285,
+       8.0
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "placeable": {
+    "label": "Building, Corner Office",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_sf_lone": {
+   "source": "built/lone-star-precinct",
+   "height": 8.38,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 8.38,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "glazed front, left",
+     "box": [
+      [
+       2.175,
+       5.02,
+       0.0
+      ],
+      [
+       5.745,
+       5.06,
+       3.26
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glass door",
+     "box": [
+      [
+       0.125,
+       4.96,
+       0.0
+      ],
+      [
+       2.215,
+       5.0,
+       2.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "over the door",
+     "box": [
+      [
+       0.125,
+       5.02,
+       2.41
+      ],
+      [
+       2.215,
+       5.06,
+       3.26
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glazed front, right",
+     "box": [
+      [
+       -1.455,
+       5.02,
+       0.0
+      ],
+      [
+       0.165,
+       5.06,
+       3.26
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "slit window",
+     "box": [
+      [
+       6.605,
+       -4.34,
+       3.4
+      ],
+      [
+       6.645,
+       -2.0,
+       3.71
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       3.295,
+       5.34,
+       3.11
+      ],
+      [
+       4.635,
+       5.54,
+       3.21
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.495,
+       5.34,
+       3.11
+      ],
+      [
+       1.835,
+       5.54,
+       3.21
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -4.565,
+       5.34,
+       3.11
+      ],
+      [
+       -3.225,
+       5.54,
+       3.21
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       6.765,
+       -0.98,
+       3.73
+      ],
+      [
+       6.965,
+       -0.58,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       6.765,
+       3.22,
+       3.73
+      ],
+      [
+       6.965,
+       3.62,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.035,
+       3.22,
+       3.73
+      ],
+      [
+       -6.835,
+       3.62,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.035,
+       -0.48,
+       3.73
+      ],
+      [
+       -6.835,
+       -0.08,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.735,
+       -5.68,
+       3.73
+      ],
+      [
+       -4.335,
+       -5.48,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       4.265,
+       -5.68,
+       3.73
+      ],
+      [
+       4.665,
+       -5.48,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       0.865,
+       -5.4,
+       2.43
+      ],
+      [
+       1.265,
+       -5.2,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       7.015,
+       4.975,
+       2.77
+      ],
+      [
+       7.075,
+       5.065,
+       2.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -1.905,
+       -0.15,
+       8.23
+      ],
+      [
+       -1.765,
+       -0.01,
+       8.4
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "SF_LoneStar",
+    "label": "Lone Star Precinct 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     2,
+     2
+    ],
+    "fade": 3.4,
+    "door": {
+     "at": [
+      1.165,
+      5.32,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.35
+    }
+   }
+  },
+  "ek_sf_lonex": {
+   "source": "built/lone-star-precinct",
+   "height": 8.38,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 8.38,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "glazed front, left",
+     "box": [
+      [
+       2.175,
+       5.02,
+       0.0
+      ],
+      [
+       5.745,
+       5.06,
+       3.26
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glass door",
+     "box": [
+      [
+       0.125,
+       4.96,
+       0.0
+      ],
+      [
+       2.215,
+       5.0,
+       2.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "over the door",
+     "box": [
+      [
+       0.125,
+       5.02,
+       2.41
+      ],
+      [
+       2.215,
+       5.06,
+       3.26
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glazed front, right",
+     "box": [
+      [
+       -1.455,
+       5.02,
+       0.0
+      ],
+      [
+       0.165,
+       5.06,
+       3.26
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "slit window",
+     "box": [
+      [
+       6.605,
+       -4.34,
+       3.4
+      ],
+      [
+       6.645,
+       -2.0,
+       3.71
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       3.295,
+       5.34,
+       3.11
+      ],
+      [
+       4.635,
+       5.54,
+       3.21
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       0.495,
+       5.34,
+       3.11
+      ],
+      [
+       1.835,
+       5.54,
+       3.21
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -4.565,
+       5.34,
+       3.11
+      ],
+      [
+       -3.225,
+       5.54,
+       3.21
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       6.765,
+       -0.98,
+       3.73
+      ],
+      [
+       6.965,
+       -0.58,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       6.765,
+       3.22,
+       3.73
+      ],
+      [
+       6.965,
+       3.62,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.035,
+       3.22,
+       3.73
+      ],
+      [
+       -6.835,
+       3.62,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.035,
+       -0.48,
+       3.73
+      ],
+      [
+       -6.835,
+       -0.08,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.735,
+       -5.68,
+       3.73
+      ],
+      [
+       -4.335,
+       -5.48,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       4.265,
+       -5.68,
+       3.73
+      ],
+      [
+       4.665,
+       -5.48,
+       3.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       0.865,
+       -5.4,
+       2.43
+      ],
+      [
+       1.265,
+       -5.2,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       7.015,
+       4.975,
+       2.77
+      ],
+      [
+       7.075,
+       5.065,
+       2.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -1.905,
+       -0.15,
+       8.23
+      ],
+      [
+       -1.765,
+       -0.01,
+       8.4
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "placeable": {
+    "label": "Building, Lone Star Precinct",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_sf_happ": {
+   "source": "built/happenstance",
+   "height": 9.48,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 9.48,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left shop window",
+     "box": [
+      [
+       2.46,
+       6.86,
+       0.95
+      ],
+      [
+       6.48,
+       6.9,
+       2.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right shop window",
+     "box": [
+      [
+       -6.25,
+       6.86,
+       0.95
+      ],
+      [
+       -2.2,
+       6.9,
+       2.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glass doors",
+     "box": [
+      [
+       -1.2,
+       6.61,
+       -0.02
+      ],
+      [
+       1.39,
+       6.65,
+       2.51
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "left upper window",
+     "box": [
+      [
+       3.64,
+       6.86,
+       4.28
+      ],
+      [
+       6.38,
+       6.9,
+       5.52
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right upper window",
+     "box": [
+      [
+       -6.13,
+       6.86,
+       4.28
+      ],
+      [
+       -3.34,
+       6.9,
+       5.52
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "back window",
+     "box": [
+      [
+       -4.9,
+       -6.67,
+       4.39
+      ],
+      [
+       -3.67,
+       -6.63,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "back window",
+     "box": [
+      [
+       -0.5,
+       -6.67,
+       4.39
+      ],
+      [
+       0.74,
+       -6.63,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "back window",
+     "box": [
+      [
+       3.88,
+       -6.67,
+       4.39
+      ],
+      [
+       5.13,
+       -6.63,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.07,
+       7.05,
+       5.13
+      ],
+      [
+       7.47,
+       7.25,
+       5.24
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.22,
+       7.05,
+       5.13
+      ],
+      [
+       -6.82,
+       7.25,
+       5.24
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       -4.97,
+       4.03
+      ],
+      [
+       7.85,
+       -4.57,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       -1.67,
+       4.03
+      ],
+      [
+       7.85,
+       -1.27,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       4.93,
+       4.03
+      ],
+      [
+       7.85,
+       5.33,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       4.93,
+       4.03
+      ],
+      [
+       -7.39,
+       5.33,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       -1.67,
+       4.03
+      ],
+      [
+       -7.39,
+       -1.27,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       -4.97,
+       4.03
+      ],
+      [
+       -7.39,
+       -4.57,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       1.67,
+       2.73
+      ],
+      [
+       7.85,
+       2.07,
+       2.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       1.67,
+       2.73
+      ],
+      [
+       -7.39,
+       2.07,
+       2.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       3.81,
+       -6.99,
+       2.48
+      ],
+      [
+       4.21,
+       -6.79,
+       2.59
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.43,
+       -6.99,
+       3.13
+      ],
+      [
+       -4.03,
+       -6.79,
+       3.24
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -5.24,
+       1.56,
+       9.33
+      ],
+      [
+       -5.1,
+       1.7,
+       9.5
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "SF_Happenstance",
+    "label": "Happenstance Nightclub 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     2,
+     2
+    ],
+    "fade": 4.0,
+    "door": {
+     "at": [
+      0.1,
+      7.03,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.4
+    },
+    "parts": [
+     {
+      "model": "ek_sf_hcanopy",
+      "at": [
+       0.13,
+       8.23,
+       0.0
+      ]
+     },
+     {
+      "model": "ek_sf_hsign",
+      "at": [
+       0.88,
+       7.23,
+       0.62
+      ]
+     },
+     {
+      "model": "ek_sf_hmartini",
+      "at": [
+       -2.22,
+       7.15,
+       0.9
+      ]
+     }
+    ]
+   }
+  },
+  "ek_sf_happx": {
+   "source": "built/happenstance",
+   "height": 9.48,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 9.48,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "left shop window",
+     "box": [
+      [
+       2.46,
+       6.86,
+       0.95
+      ],
+      [
+       6.48,
+       6.9,
+       2.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right shop window",
+     "box": [
+      [
+       -6.25,
+       6.86,
+       0.95
+      ],
+      [
+       -2.2,
+       6.9,
+       2.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "glass doors",
+     "box": [
+      [
+       -1.2,
+       6.61,
+       -0.02
+      ],
+      [
+       1.39,
+       6.65,
+       2.51
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "left upper window",
+     "box": [
+      [
+       3.64,
+       6.86,
+       4.28
+      ],
+      [
+       6.38,
+       6.9,
+       5.52
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "right upper window",
+     "box": [
+      [
+       -6.13,
+       6.86,
+       4.28
+      ],
+      [
+       -3.34,
+       6.9,
+       5.52
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "back window",
+     "box": [
+      [
+       -4.9,
+       -6.67,
+       4.39
+      ],
+      [
+       -3.67,
+       -6.63,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "back window",
+     "box": [
+      [
+       -0.5,
+       -6.67,
+       4.39
+      ],
+      [
+       0.74,
+       -6.63,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "back window",
+     "box": [
+      [
+       3.88,
+       -6.67,
+       4.39
+      ],
+      [
+       5.13,
+       -6.63,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.07,
+       7.05,
+       5.13
+      ],
+      [
+       7.47,
+       7.25,
+       5.24
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.22,
+       7.05,
+       5.13
+      ],
+      [
+       -6.82,
+       7.25,
+       5.24
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       -4.97,
+       4.03
+      ],
+      [
+       7.85,
+       -4.57,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       -1.67,
+       4.03
+      ],
+      [
+       7.85,
+       -1.27,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       4.93,
+       4.03
+      ],
+      [
+       7.85,
+       5.33,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       4.93,
+       4.03
+      ],
+      [
+       -7.39,
+       5.33,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       -1.67,
+       4.03
+      ],
+      [
+       -7.39,
+       -1.27,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       -4.97,
+       4.03
+      ],
+      [
+       -7.39,
+       -4.57,
+       4.14
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.65,
+       1.67,
+       2.73
+      ],
+      [
+       7.85,
+       2.07,
+       2.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -7.59,
+       1.67,
+       2.73
+      ],
+      [
+       -7.39,
+       2.07,
+       2.84
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       3.81,
+       -6.99,
+       2.48
+      ],
+      [
+       4.21,
+       -6.79,
+       2.59
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.43,
+       -6.99,
+       3.13
+      ],
+      [
+       -4.03,
+       -6.79,
+       3.24
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -5.24,
+       1.56,
+       9.33
+      ],
+      [
+       -5.1,
+       1.7,
+       9.5
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "placeable": {
+    "label": "Building, Happenstance Nightclub",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_sf_hsign": {
+   "source": "meshy/models/hs-happenstance-sign-a1",
+   "height": 1.4,
+   "lift": 3.2,
+   "colour": 2048,
+   "lit": [
+    {
+     "part": "neon script",
+     "box": [
+      [
+       -2.2,
+       -0.2,
+       3.2
+      ],
+      [
+       2.2,
+       0.2,
+       4.6
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.5
+    }
+   ],
+   "halo": {
+    "reach": 0.2,
+    "strength": 0.4
+   },
+   "measuredAt": {
+    "height": 1.4,
+    "lift": 3.2
+   }
+  },
+  "ek_sf_hcanopy": {
+   "source": "meshy/models/hs-entrance-canopy-a1",
+   "height": 0.9,
+   "lift": 2.6,
+   "colour": 2048,
+   "lit": [
+    {
+     "part": "neon bands",
+     "box": [
+      [
+       -2.15,
+       -1.2,
+       2.6
+      ],
+      [
+       2.15,
+       1.2,
+       3.5
+      ]
+     ],
+     "saturation": 0.5,
+     "value": 0.5
+    },
+    {
+     "part": "downlights",
+     "box": [
+      [
+       -2.0,
+       -1.1,
+       2.6
+      ],
+      [
+       2.0,
+       1.1,
+       3.2
+      ]
+     ],
+     "saturation": 0.25,
+     "value": 0.8
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.4
+   },
+   "measuredAt": {
+    "height": 0.9,
+    "lift": 2.6
+   }
+  },
+  "ek_sf_hmartini": {
+   "source": "meshy/models/hs-martini-sign-a1",
+   "height": 1.3,
+   "lift": 3.0,
+   "colour": 1024,
+   "lit": [
+    {
+     "part": "neon tubes",
+     "box": [
+      [
+       -0.7,
+       -0.1,
+       3.0
+      ],
+      [
+       0.7,
+       0.1,
+       4.3
+      ]
+     ],
+     "value": 0.4
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.4
+   },
+   "measuredAt": {
+    "height": 1.3,
+    "lift": 3.0
+   }
+  }
+ }
+}
