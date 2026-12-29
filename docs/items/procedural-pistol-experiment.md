@@ -358,3 +358,6 @@ TZ-115 (`t_057`, `t_058`), Colt M24A3 (`t_059`), Beretta Model 70 (`t_065`), HK 
   code, with a pistol grip, trigger and guard added. The F3a is the hand gun alone, without the tanks on the back.
 - The Praetor and the Sandler are too short for the rifle hold. The long guns' parts also carry the `fire_smgs`, `fire_smgb`
   and `fire_smgt` clips (`firearm_fx_pilot.EXTRA_CLIPS`), and these two are to be fired in those.
+
+The user saw the film of all seventeen on 2026-12-29. Asked "Do you approve the look of all 17 group 4 guns and want me to add them
+to `srn_weapon`, or should I change some first (tell me which)?": "Approved". All seventeen are in `srn_weapon`.
