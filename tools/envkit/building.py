@@ -99,13 +99,19 @@ def _wall(spec, wall):
     return {'from': 0.0, 'mirror': False, **(stated if isinstance(stated, dict) else {'picture': stated})}
 
 
+def _over(spec, wall, other, u):
+    """Where along another wall with the same picture a place along this one is shown."""
+    own, its = _wall(spec, wall), _wall(spec, other); end = own['from'] + (length(spec['size'], wall) - u if own['mirror'] else u)
+    return length(spec['size'], other) - (end - its['from']) if its['mirror'] else end - its['from']
+
+
 def _again(spec, wall, left, right):
     """[(wall, from, to)] of the walls laid after this one that show any of a stretch of it, and where along them the stretch lies: past
     an end of that wall, where it shows only some."""
-    size = spec['size']; own = _wall(spec, wall); long = length(size, wall); ends = [own['from'] + (long - u if own['mirror'] else u) for u in (left, right)]; found = []
+    found = []
     for later in WALLS[WALLS.index(wall) + 1:]:
-        other = _wall(spec, later); reach = length(size, later); a, b = sorted(reach - (end - other['from']) if other['mirror'] else end - other['from'] for end in ends)
-        if other['picture'] == own['picture'] and b > NEAR and a < reach - NEAR:
+        a, b = sorted(_over(spec, wall, later, end) for end in (left, right))
+        if _wall(spec, later)['picture'] == _wall(spec, wall)['picture'] and b > NEAR and a < length(spec['size'], later) - NEAR:
             found.append((later, a, b))
     return found
 
@@ -425,23 +431,41 @@ def stretch(one, image):
     return float((wide / high) / (one['size'][0] / one['size'][1]) - 1)
 
 
+def _panes(spec, wall, places, z):
+    """(how far out a wall stands, where it shows glass) at places along it and heights up it, (heights, places)."""
+    edges, heights, out = grid(spec)
+    column = np.clip(np.searchsorted(edges[wall], places) - 1, 0, len(edges[wall]) - 2); row = np.clip(np.searchsorted(heights, z) - 1, 0, len(heights) - 2)
+    off = out[wall][np.ix_(column, row)].T; panes = np.zeros((len(z), len(places)), bool)
+    for one in spec.get('relief', {}).get(wall, []):
+        left, foot, right, top = one['at']; inside = np.outer((z > foot) & (z < top), (places > left) & (places < right))
+        panes = panes | inside if one.get('glass') else panes & ~inside
+    for one, face, _ in _arches(spec, wall):  # the corners over an arch are filled level with the wall (`_arch`): no recess and no glass there, but for what stands before them
+        left, foot, right, top = one['at']; filled = np.outer((z > foot) & (z < top), (places > left) & (places < right)) & (z[:, None] > _bow(one, places)[None]) & (off <= face); off = np.where(filled, face, off); panes &= ~filled
+    return off, panes
+
+
+def _dark(spec, wall, one, later):
+    """Whether some of a wall's glass is no glass on a wall laid later that has the same picture: the light goes by where that wall stands."""
+    left, foot, right, top = one['at']; across, heights, _ = grid(spec); fine = lambda edges, low, high: np.unique(np.clip(np.r_[edges, np.linspace(low, high, 33)], low, high))
+    u = fine(np.r_[across[wall], _over(spec, later, wall, across[later])], left, right); z = fine(heights, foot, top)
+    places, up = ((edges[:-1] + edges[1:]) / 2 for edges in (u, z)); reach = length(spec['size'], later); lit = np.zeros((len(up), len(places)), bool)
+    for aside in (-NEAR, 0, NEAR):  # an edge the two walls state that much apart is one edge
+        there = _over(spec, wall, later, places + aside)
+        for higher in (-NEAR, 0, NEAR):
+            lit |= _panes(spec, later, there, up + higher)[1] & (there > 0) & (there < reach)
+    return bool((_panes(spec, wall, places, up)[1] & ~lit).any())
+
+
 def shades(spec, name, wide, high):
     """(how light, 1 or less, each texel of a wall's picture is left; where it is glass): the recesses of the walls that show it."""
     from scipy import ndimage
     across, up = spec['pictures'][name]['size']; light, glass = np.ones((high, wide)), np.zeros((high, wide), bool); u = (np.arange(wide) + 0.5) / wide * across; z = up - (np.arange(high) + 0.5) / high * up
-    edges, heights, out = grid(spec)
     for wall in WALLS:
         shown = _wall(spec, wall)
         if shown['picture'] != name:
             continue
         long = length(spec['size'], wall); places = u - shown['from']; places = long - places if shown['mirror'] else places; held = (places >= 0) & (places <= long)
-        column = np.clip(np.searchsorted(edges[wall], places) - 1, 0, len(edges[wall]) - 2); row = np.clip(np.searchsorted(heights, z) - 1, 0, len(heights) - 2)
-        off = out[wall][np.ix_(column, row)].T; panes = np.zeros((high, wide), bool)
-        for one in spec.get('relief', {}).get(wall, []):
-            left, foot, right, top = one['at']; inside = np.outer((z > foot) & (z < top), (places > left) & (places < right))
-            panes = panes | inside if one.get('glass') else panes & ~inside
-        for one, face, _ in _arches(spec, wall):  # the corners over an arch are filled level with the wall (`_arch`): no recess and no glass there, but for what stands before them
-            left, foot, right, top = one['at']; filled = np.outer((z > foot) & (z < top), (places > left) & (places < right)) & (z[:, None] > _bow(one, places)[None]) & (off <= face); off = np.where(filled, face, off); panes &= ~filled
+        off, panes = _panes(spec, wall, places, z)
         glass |= panes; behind = ndimage.gaussian_filter(off, (SHADE_REACH * high / up, SHADE_REACH * wide / across), mode='nearest') - off
         light = np.where(held[None], np.minimum(light, 1 - SHADE * np.clip(behind / 0.2, 0, 1)), light)
     return np.where(glass, 0.4 + 0.6 * light, light), glass
@@ -518,10 +542,8 @@ def check(name, spec):
         for one, face, round_ in _arches(spec, wall):
             require(one['out'] < face <= round_, f"{name}: the arch at {one['at']} of the {wall} wall is filled {face} m out, set back {one['out']}, and the wall beside or over it stands {round_} m out: an arch is set back from the wall all round it, and what fills it stands no further out than that wall, or its edge is open")
         for place, one in enumerate(relief.get(wall, [])):
-            left, foot, right, top = one['at']
-            for later, a, b in _again(spec, wall, left, right) if one.get('glass') else ():
-                require(any(other.get('glass') and other['at'][0] <= a + NEAR and other['at'][2] >= b - NEAR and other['at'][1] <= foot + NEAR and other['at'][3] >= top - NEAR for other in relief.get(later, [])),
-                        f"{name}: the glass {one.get('part', place)} of the {wall} wall shows on the {later} wall too, which has the same picture; state all of it there as well, or some of it stays unlit")
+            for later, _, _ in _again(spec, wall, one['at'][0], one['at'][2]) if one.get('glass') else ():
+                require(not _dark(spec, wall, one, later), f"{name}: the glass {one.get('part', place)} of the {wall} wall shows on the {later} wall too, which has the same picture; state all of it there as well, with nothing over it that this wall has not, or some of it stays unlit")
     met = _meet(spec); require(not met, f'{name}: recesses run into each other inside the building: ' + ', '.join(f'the {one} wall and the {other}' for one, other in met) + '; make them shallower or move them apart')
     parts = spec.get('parts', []); require(isinstance(parts, list) and len(parts) <= MOST, f'{name}: parts is a list of up to {MOST}')
     known = {'box': {'out', 'front', 'side', 'top', 'under', 'rear'}, 'plate': {'out', 'front'}, 'pipe': {'thick', 'bend'}, 'turned': {'at', 'axis'}, 'rail': {'high', 'thick', 'foot'}}

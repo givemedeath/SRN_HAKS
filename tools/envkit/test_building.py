@@ -136,7 +136,18 @@ class BuildingTests(unittest.TestCase):
         pane = {'at': [2, 1, 4, 3], 'out': -0.2, 'glass': True, 'part': 'pane'}; made = lambda left: spec(walls=walls, pictures=pictures, relief={**both, 'right': [*both['right'], pane], 'left': [*both['left'], *left]})
         with self.assertRaisesRegex(ValueError, 'pane.*left wall too'):
             building.check('shop', made([]))
-        piered = made([pane, {'at': [2, 1, 2.8, 3], 'out': 0.1}]); building.check('shop', piered); _, glass = building.shades(piered, 'side', 800, 460); self.assertTrue(glass[260, 240] and glass[260, 350])  # the pier is the left wall's alone
+        pier = {'at': [2, 1, 2.8, 3], 'out': 0.1}; piered = made([pane]); piered['relief']['right'].append(pier); building.check('shop', piered); _, glass = building.shades(piered, 'side', 800, 460); self.assertTrue(glass[260, 240] and glass[260, 350])  # the pier is the right wall's alone
+        with self.assertRaisesRegex(ValueError, 'nothing over it that this wall has not'):  # in the game the right wall's window was dark where the left wall's had the pier (2026-12-29)
+            building.check('shop', made([pane, pier]))
+        both_piered = made([pane, pier]); both_piered['relief']['right'].append(pier); building.check('shop', both_piered)
+        arch = {**pane, 'arch': 0.5}; narrow = {'at': [2, 1, 2.4, 3], 'out': -0.2, 'glass': True}
+        for right, left, fine in ((arch, arch, True), (arch, pane, True), (pane, arch, False), (narrow, narrow, True), (narrow, {**narrow, 'at': [2.01, 1, 2.39, 3]}, True), (narrow, {**narrow, 'at': [2.1, 1, 2.4, 3]}, False)):
+            one = made([left]); one['relief']['right'][-1] = right
+            with self.subTest(right=right, left=left):
+                if fine:
+                    building.check('shop', one)
+                else:
+                    self.assertRaisesRegex(ValueError, 'stays unlit', building.check, 'shop', one)
 
     def test_glass_another_wall_shows_is_stated_there_whole(self):
         both = spec()['relief']; pictures = {**spec()['pictures'], 'side': {'colour': [120, 70, 60], 'size': [14.0, 4.6]}, 'steel': {'colour': [90, 92, 96], 'size': [9.0, 4.6]}}; pane = lambda left, right: {'at': [left, 1, right, 3], 'out': -0.2, 'glass': True}
