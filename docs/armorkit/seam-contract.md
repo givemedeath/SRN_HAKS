@@ -1,6 +1,7 @@
-# Seam contract and head envelopes (version 11)
+# Seam contract and head envelopes (version 12)
 
-Version 11 re-measures the bends on body contract 1.12.0-rc.3 (**Version 11** below). Version 10 measured the [R23 Large body candidate](../phenomorpher/large-bodies-r23.md).
+Version 12 re-measures the Large bodies' smoothed joint ends of body contract 1.12.0-rc.4 (**Version 12** below). Version 11
+re-measured the bends on 1.12.0-rc.3 (**Version 11** below). Version 10 measured the [R23 Large body candidate](../phenomorpher/large-bodies-r23.md).
 The waist, hip and ankle measurements changed on all ten Large bodies and the neck
 measurements changed on nine. Fit measurements, head envelopes and animation
 bends are unchanged. The Human Fit tables below still apply.
@@ -268,6 +269,20 @@ plane lies up to 8.8 cm from the Fit body's, and the mean radius of the waist ri
 every body's planes and rings to the models in `srn_body`, and its animation models to the ones the bends were
 sampled from, as they did for the Human pair: a changed body model of any of the 20 now asks for a new
 measurement.
+
+## Version 12 (2026-12-29)
+
+Re-measured on contract 1.12.0-rc.4 ([motion audit](../phenomorpher/large-bodies-motion-audit.md#what-was-changed)): the hidden
+ends of the Large men's thighs and of all ten Large chests are smoother, and the women's `sit` and `sitdown` have new arms. All 20 bodies were
+measured again, in five processes, on the stock models version 11 records.
+
+* **Hip, Large men only.** The plane cuts the thigh where the hip piece covers it, so its ring moves: at most 2.2 cm smaller
+  and 0.9 cm larger in one direction (`pmg2`), and the minimum overlap is 1.8 to 5.1 mm smaller.
+* **How far a part reaches past the plane:** the Large chests 0.7 to 8.3 mm less at the waist, the Large men's thighs 1.5 to 3.1 cm
+  less at the hip. No gate reads these two.
+* **Bends:** the median of the Dwarf, Orc and Troll women's elbows, 0.1 degrees more each. Nothing else.
+
+Every other plane, ring and end is the version 11 number. No outfit was rebuilt.
 
 ## Version 11 (2026-12-24)
 

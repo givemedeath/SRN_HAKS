@@ -164,15 +164,21 @@ class Published(unittest.TestCase):
             found = procgun.names(d['item'], d['part']); self.assertIn(found['blueprint'], items[d['item']]['blueprints'], gun)
             self.assertIn(found['texture'].encode(), (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').read_bytes().lower(), gun)
 
+    def test_a_catalogue_long_gun_is_published_under_its_part_or_the_part_is_free(self):
+        items = {i['id'] for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}; self.assertTrue(T.CATALOG_LONG); self.assertFalse({*T.CATALOG_LONG} & {*T.LONG, *T.PISTOLS, *T.CATALOG})
+        for gun, d in T.CATALOG_LONG.items():
+            self.assertEqual(d['item'] in items, (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), f'{gun}: its part is not free, or it is published under another')
+            self.assertLessEqual({'fire_smgs', 'fire_smgb', 'fire_smgt'}, {*fx.EXTRA_CLIPS.get(procgun.resref(d['part']), ())}, f'{gun}: without a flash in the SMG clips')
+
     def test_the_picture_is_cut_in_whole_areas(self):
-        for gun, d in T.LONG.items():
+        for gun, d in T.SHOULDERED.items():
             keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d['hollows']}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = d['stroke'] / k
             moving = [[x for x, _ in points] for part, points in (*((a[1], a[3]) for a in d['areas']), *((t[0], t[2]) for t in d['tubes'])) if part in ('slide', 'barrel')]; self.assertTrue(moving, gun)
             for (a, b), *_ in d['chrome']: self.assertTrue(any(min(xs) - 5 <= a and b <= max(xs) + 5 and max(xs) - travel < b for xs in moving), f'{gun}: the chrome at {a} to {b} shows at rest or never')
 
     def test_no_hollow_comes_out_of_a_sloped_edge(self):
         """The bolt's channel in the R990 once cut through its receiver's rounded top: a black hole behind the bolt."""
-        for gun, d in T.LONG.items():
+        for gun, d in {**T.SHOULDERED, **{gun: {**d, 'hollows': {key: cuts for key, cuts in d['hollows'].items() if key != 'slide barrel'}} for gun, d in T.CATALOG.items() if 'areas' in d and 'hollows' in d}}.items():
             areas = {key: (half, (more or [{}])[0]) for key, _, half, _, *more in d['areas']}
             for key, cuts in d['hollows'].items():
                 half, more = (d['half'][0], d) if key == 'body' else areas[key]
@@ -181,15 +187,15 @@ class Published(unittest.TestCase):
                         if name in more: end, full, share = more[name]; wall = half * (share + (1 - share) * float(np.clip((row - end) / (full - end), 0, 1))); self.assertGreater(wall, hollow + .4, f'{gun}: {key} at row {row}')
 
     def test_a_bored_tube_is_open_at_its_end(self):
-        for gun, d in T.LONG.items():
+        for gun, d in T.SHOULDERED.items():
             for _, row, rings, bore, *more in d['tubes']:
                 if bore: self.assertLess(more[0] if more else 1700, rings[-1][0] - 20, f'{gun}: the bore at row {row} would begin past the tube'); self.assertLess(bore, 1000 * d['length'] / 1900 * rings[-1][1], gun)
 
 
 class Hold(unittest.TestCase):
     def test_every_long_gun_is_level_and_lies_in_the_support_hand(self):
-        self.assertTrue(T.LONG); self.assertFalse({*T.LONG} & {*T.PISTOLS}); parts = [d['part'] for d in T.LONG.values()]; self.assertEqual(len(parts), len(set(parts)))
-        for gun, d in T.LONG.items():
+        self.assertTrue(T.LONG); self.assertFalse({*T.LONG} & {*T.PISTOLS}); parts = [d['part'] for d in T.SHOULDERED.values()]; self.assertEqual(len(parts), len(set(parts)))
+        for gun, d in T.SHOULDERED.items():
             self.assertAlmostEqual(np.degrees(procgun.RAKE) - d['pitch'], T.LEVEL, delta=1., msg=f'{gun}: the clips hold the gun level at this rake'); self.assertTrue(d['part'].startswith('t_'), gun)
             self.assertIn(d['clips'], ('fire_rfl', 'fire_sg', 'fire_smg'), gun); self.assertTrue(.4 < d['length'] < 1.5, gun)
 
