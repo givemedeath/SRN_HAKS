@@ -4320,4 +4320,5 @@ The pictures as drawn, by sha256. Talismonger: `t-front.png` (1760 x 894) `497ea
 Checked in the client on 2026-12-29: each group in the city tileset by day from all sides and by night, its lights put
 out and on again, with walkers sent to its door and round it, none short; and each placeable, four by day and
 Happenstance's by night. The light at Happenstance's door was softened after its walk and seen again by night. The thin glowing lines round some windows
-were taken out the same day, and the five placeables seen again by night; Happenstance's back windows are dark glass. Not checked: the suburb tileset, the doors' transitions, and painting in the Toolset.
+were taken out the same day, and the five placeables seen again by night; Happenstance's back windows are dark glass. The corner office was then rebuilt with its
+parapet lined, so that its upper windows light to their tops, and its placeable seen by night again. Not checked: the suburb tileset, the doors' transitions, and painting in the Toolset.
