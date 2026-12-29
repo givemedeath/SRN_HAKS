@@ -171,8 +171,10 @@ entry says in `held` what the hand holds instead (the AS-7's drum, the Uzi IV's 
   body contract 1.12.0-rc.3 it is solved on these fore-ends (`PUMP_HOLD`, see "Pump clips"). The Roomsweeper is a pump gun too
   (user, 2026-12-24) and has clips of its own.
 - **What a gun fires** (`fires`): flash and case, `flash only`, `gas`, `shock`, `jet` (Super Squirt: splashes and streams of
-  droplets while it fires) or `rocket` (Striker: fire at the mouth and out of the back, smoke behind; `breech` is the
-  column of its back end). The numbers are read from the published models.
+  droplets while it fires), `rocket` (Striker: fire at the mouth and out of the back, smoke behind; `breech` is the
+  column of its back end), `laser` (Ares Redline: a red beam and a glow at the mouth) or `wave` (Fichetti Pain Inducer: pale
+  rings that widen as they leave). The numbers are read from the published models; no published gun was a laser or a
+  microwave weapon, so those two are our own.
 - **Pictures.** A picture drawn at an angle gives a warped side. Seven published guns and six of the catalogue have a
   clean side drawn by the local Qwen edit model from the published model's flat side view and the catalogue picture (user, 2026-12-24:
   "these look a bit warped", "you can use local Qwen for redraws"). The Striker's drawing had no trigger; one is painted in.
@@ -249,6 +251,7 @@ bundled barrels. `traced_pistols.standing` cuts the picture into its `areas`, ea
 
 - What moves: the cocking strap (Ingram), the bolt in its window (MP-5, Scorpion), the pump and the bolt (Roomsweeper),
   the rear slide (Palm Pistol), the barrel sleeves (Sting, Fubuki). A negative `stroke` moves forward: the tasers' noses.
+- `rods` are steel rods inside the housing that come out with a nose moving forward (Protector). The picture shows none.
 - `hollows` make room for a moving part, `windows` open the body behind one that lies `over` it, and `chrome` is what it
   uncovers. A hollow under a `slope` needs its corners cut as far as the slope goes in, or it comes through the side.
 - A pair of half thicknesses makes two side plates, for a wire stock on both sides. `whole` keeps such a wire in one

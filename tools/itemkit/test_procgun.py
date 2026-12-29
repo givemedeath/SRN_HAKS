@@ -181,6 +181,14 @@ class Model(unittest.TestCase):
         text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'shock'}, 77, 'srn_taser', self.old); bolts = re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)
         self.assertTrue(bolts); self.assertTrue(all(name.startswith('srn_flash') and 'fxpa_elect' in body and 'fxpa_flare' not in body for name, body in bolts)); self.assertNotIn(procgun.CASE, text)
 
+    def test_a_laser_and_a_microwave_pulse_leave_along_the_bore_and_throw_no_case(self):
+        tip = np.array(procgun.native((0, procgun.DESIGN['muzzle'], procgun.DESIGN['boreZ']))); value = lambda block, name: re.search(rf'(?mi)^\s*{name} (.*)$', block)[1]
+        for fires, texture, count in (('laser', 'fxpa_dot01', procgun.BEAM[0]), ('wave', 'fxpa_ringwave', len(procgun.PULSE))):
+            text = procgun.model(self.root, {**procgun.DESIGN, 'fires': fires}, 75, 'srn_beam', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text); self.assertTrue(all(name.startswith('srn_flash') for name in made))
+            light = [block for block in made.values() if value(block, 'texture') == texture]; self.assertEqual(len(light), count, fires); self.assertGreater(len(made), count, 'a glow at the mouth as well'); speeds = [float(value(block, 'velocity')) for block in light]; self.assertEqual(len(set(speeds)), count); self.assertGreater(min(speeds), 0)
+            for block in light: self.assertEqual(value(block, 'orientation'), procgun.aimed(procgun.direction((0, 1., 0)))); np.testing.assert_allclose([float(v) for v in value(block, 'position').split()], tip, atol=1e-3)
+            clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; self.assertTrue(all(f'node emitter {name}\n' in clip for name in made), fires)
+
     def test_a_machine_pistol_is_a_middle_part_with_its_own_clips(self):
         text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_smg'}, 'm_023', 'srn_smg', self.old); self.assertIn('newmodel wbwsl_m_023\n', text); names = set(re.findall(r'(?m)^newanim (\S+?)_[a-z]+ ', text)); self.assertLessEqual({'fire_smg', 'fire_smgs', 'fire_smgb', 'fire_smgt', 'fire_dsmg'}, names); self.assertNotIn('fire_pst', names)
         self.assertEqual(procgun.names('ingram-smartgun-x', 'm_023'), {'blueprint': 'sre9a211be_3', 'texture': 'sre9a211be_023', 'hak': 'sre9a211beh'}); self.assertEqual((procgun.part_name('53'), procgun.part_name('m_038')), (53, 'm_038'))
