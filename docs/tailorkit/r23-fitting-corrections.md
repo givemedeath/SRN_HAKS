@@ -215,6 +215,7 @@ Verify the client loaded the candidates (`screen24.py` checks each actor's parts
 **6. Body audit, separate.** Findings only, on its own branch, after step 5 is accepted. Re-run the 17 clips on the ten bare
 bodies, add clips only where a joint's extreme is not covered, and render the worst frame per joint. The merged review
 found no new crossings, splits or turned faces, so expect few findings. A body change needs its own candidate and review.
+Done 2026-12-29: [findings, and what was fixed](../phenomorpher/large-bodies-motion-audit.md).
 
 ## Deliverables
 

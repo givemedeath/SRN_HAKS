@@ -175,6 +175,11 @@ class RuntimeRuleTests(unittest.TestCase):
             # Undeclared, or declared with other bytes, it is a private carrier despite its idle clips.
             self.assertEqual(check(root, c, overlay=o, posture_layers={})['violationCounts'], {'private-carrier': 2})
             self.assertEqual(check(root, c, overlay=o, posture_layers={'srn_px_f': {'sha256': '0'*64}})['violationCounts'], {'private-carrier': 2})
+            # One more clip needs the layer's own leave, by name.
+            seated = layer(['pause1', 'pause2', 'sit']); c, o = release(seated); pin = hashlib.sha256(seated).hexdigest()
+            for clips, passed in ((None, False), (('getlow',), False), (('sit',), True)):
+                entry = {'sha256': pin} if clips is None else {'sha256': pin, 'clips': clips}
+                self.assertEqual(check(root, c, overlay=o, posture_layers={'srn_px_f': entry})['passed'], passed, clips)
             # A declared name with no clips is not a posture layer either.
             empty = layer([]); c, o = release(empty)
             report = check(root, c, overlay=o, posture_layers={'srn_px_f': {'sha256': hashlib.sha256(empty).hexdigest()}})

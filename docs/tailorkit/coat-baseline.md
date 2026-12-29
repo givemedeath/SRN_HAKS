@@ -21,6 +21,10 @@ v2's body pack pin was renewed on 2026-12-29 (user: "renew the a_ba_custom pin")
 were built again on main `742baf1e9` over the saved v2 outfits, with the new file, and all 45 files are v2's own bytes.
 The outfits were not built again; an outfit reads the animation chain for its model check alone. v1's pin stays as written.
 
+Its `srn_fa_h0.mdl` pin was renewed the same day for body contract 1.12.0-rc.4, whose women sit with new arms
+([motion audit](../phenomorpher/large-bodies-motion-audit.md#what-was-changed)). `pfh0`'s three coats were built again with the
+new file and are v2's own bytes; no file `pmh0` and `pmg0` are built from changed.
+
 v1 stays as it was written: the [nine staged coats](coat-production.md) were built over v1's outfits, and their reference
 pins v1's hash. `--reference v1` verifies saved v1 builds; a `--build` against v1 stops at the street vendor's changed design.
 The coats were staged again over v2's outfits on 2026-12-29 ([production reference v2](coat-production-v2.json)); they
