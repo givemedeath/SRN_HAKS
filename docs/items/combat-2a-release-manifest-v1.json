@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "8e381e127cdaa3b7caa4bdf917fe9fba789c616620d73a9e754ad3ced5f9834b",
-    "docs/items/approved-weapon-waves-release-validation.json": "0005cb79b0665817332651afc074af92c939378649e336a03b93d460ecc874be",
+    "docs/items/approved-weapons-v1.json": "e0613182bd076eaba0a467e69bf91f1d0eda2c8e3fc584c1390ea1469b85d245",
+    "docs/items/approved-weapon-waves-release-validation.json": "893b9447bbef77dd207c124dea9376361b2665ff23e18e53ba7381611ea98cb8",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -10504,6 +10504,362 @@
         "srn_weapon"
       ],
       "stockTableDependency": null
+    },
+    {
+      "id": "sr4-cavalier-safeguard-71636d963c",
+      "name": "Cavalier SafeGuard",
+      "status": "user-approved",
+      "family": "F7",
+      "sourceArchive": "sr71636d96h.hak",
+      "slingRelevant": true,
+      "baseItemRows": [
+        61
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr71636d96_1.uti",
+          "resRef": "sr71636d96_1",
+          "sha256": "c8fe3cac0420bec0c2cf6ae22c008034d85cbb54915a664cd4a63c80487cec7d",
+          "bytes": 741,
+          "pack": "srn_weapon",
+          "tag": "sr71636d96_1",
+          "templateResRef": "sr71636d96_1",
+          "baseItem": 61,
+          "baseItemLabel": "sling",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 71,
+            "ModelPart2": 11,
+            "ModelPart3": 11
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            0,
+            99
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Cavalier SafeGuard"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Cavalier SafeGuard pistol."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwSl"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwsl_b_071.tga",
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "sr71636d96_071.tga",
+        "sr71636d96_1.uti",
+        "srn_chrome.tga",
+        "wbwsl_b_071.mdl",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            61
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-defiance-protector-26c22cb82e",
+      "name": "Defiance Protector",
+      "status": "user-approved",
+      "family": "F7",
+      "sourceArchive": "sr26c22cb8h.hak",
+      "slingRelevant": true,
+      "baseItemRows": [
+        61
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr26c22cb8_2.uti",
+          "resRef": "sr26c22cb8_2",
+          "sha256": "cf20787effc3d360b9ace6964df87a07e370e717eb95aee9aa5835834054fd6e",
+          "bytes": 741,
+          "pack": "srn_weapon",
+          "tag": "sr26c22cb8_2",
+          "templateResRef": "sr26c22cb8_2",
+          "baseItem": 61,
+          "baseItemLabel": "sling",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 72,
+            "ModelPart2": 11,
+            "ModelPart3": 11
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            0,
+            99
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Defiance Protector"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Defiance Protector pistol."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwSl"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwsl_b_072.tga",
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "sr26c22cb8_072.tga",
+        "sr26c22cb8_2.uti",
+        "srn_chrome.tga",
+        "wbwsl_b_072.mdl",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            61
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-fichetti-pain-inducer-e5fb96f748",
+      "name": "Fichetti Pain Inducer",
+      "status": "user-approved",
+      "family": "F7",
+      "sourceArchive": "sre5fb96f7h.hak",
+      "slingRelevant": true,
+      "baseItemRows": [
+        61
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sre5fb96f7_3.uti",
+          "resRef": "sre5fb96f7_3",
+          "sha256": "6e35fa1ff0a7e3d9ad1f2dc121fd07a62484850b8e8ba27829b2da7b65c1b636",
+          "bytes": 747,
+          "pack": "srn_weapon",
+          "tag": "sre5fb96f7_3",
+          "templateResRef": "sre5fb96f7_3",
+          "baseItem": 61,
+          "baseItemLabel": "sling",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 73,
+            "ModelPart2": 11,
+            "ModelPart3": 11
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            0,
+            99
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Fichetti Pain Inducer"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Fichetti Pain Inducer pistol."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwSl"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwsl_b_073.tga",
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "sre5fb96f7_073.tga",
+        "sre5fb96f7_3.uti",
+        "srn_chrome.tga",
+        "wbwsl_b_073.mdl",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            61
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-ares-redline-06985334a5",
+      "name": "Ares Redline",
+      "status": "user-approved",
+      "family": "F7",
+      "sourceArchive": "sr06985334h.hak",
+      "slingRelevant": true,
+      "baseItemRows": [
+        61
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr06985334_5.uti",
+          "resRef": "sr06985334_5",
+          "sha256": "518830cf2df099a032f92555f67c9304acc3bb7013ee466ef19b49e6282efa67",
+          "bytes": 729,
+          "pack": "srn_weapon",
+          "tag": "sr06985334_5",
+          "templateResRef": "sr06985334_5",
+          "baseItem": 61,
+          "baseItemLabel": "sling",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 75,
+            "ModelPart2": 11,
+            "ModelPart3": 11
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            0,
+            99
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ares Redline"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ares Redline pistol."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwSl"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwsl_b_075.tga",
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "sr06985334_075.tga",
+        "sr06985334_5.uti",
+        "srn_chrome.tga",
+        "wbwsl_b_075.mdl",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            61
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
     }
   ],
   "resources": [
@@ -11220,6 +11576,42 @@
       "sourceArchive": "srdaa7551ch.hak"
     },
     {
+      "path": "srn_weapon/iwbwsl_b_071.tga",
+      "resRef": "iwbwsl_b_071",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "fe31db81177d5520990dc4b394ecc461b8f5f8eda5fe93c157971dc196ceb05e",
+      "pack": "srn_weapon",
+      "item": "sr4-cavalier-safeguard-71636d963c",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr71636d96h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwsl_b_072.tga",
+      "resRef": "iwbwsl_b_072",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "a972b4e725f866e81af69470d285640f89248afa4e1d652125df436765b10a4f",
+      "pack": "srn_weapon",
+      "item": "sr4-defiance-protector-26c22cb82e",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr26c22cb8h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwsl_b_073.tga",
+      "resRef": "iwbwsl_b_073",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "6d2f2da1567902808fd5574da4d36d6ca803e8a690fb4e9a61caec74f0abbb0b",
+      "pack": "srn_weapon",
+      "item": "sr4-fichetti-pain-inducer-e5fb96f748",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre5fb96f7h.hak"
+    },
+    {
       "path": "srn_weapon/iwbwsl_b_074.tga",
       "resRef": "iwbwsl_b_074",
       "type": "tga",
@@ -11230,6 +11622,18 @@
       "item": "sr4-seco-ld-120-bd40833e54",
       "publicationSha256Match": true,
       "sourceArchive": "srbd40833eh.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwsl_b_075.tga",
+      "resRef": "iwbwsl_b_075",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "a6f1ae167913b7bd7cbfdb25cd3093262bbb105bff0ea1821954afb818587fd6",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-redline-06985334a5",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr06985334h.hak"
     },
     {
       "path": "srn_weapon/iwbwsl_b_076.tga",
@@ -13973,6 +14377,30 @@
       "pbrMaterial": true
     },
     {
+      "path": "srn_weapon/sr06985334_075.tga",
+      "resRef": "sr06985334_075",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "deaa73bdbda4c3ea212f273f3325680e5f80046eed686715faca7d1c8de7726b",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-redline-06985334a5",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr06985334h.hak"
+    },
+    {
+      "path": "srn_weapon/sr06985334_5.uti",
+      "resRef": "sr06985334_5",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 729,
+      "sha256": "518830cf2df099a032f92555f67c9304acc3bb7013ee466ef19b49e6282efa67",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-redline-06985334a5",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr06985334h.hak"
+    },
+    {
       "path": "srn_weapon/sr0d65eaef_063.tga",
       "resRef": "sr0d65eaef_063",
       "type": "tga",
@@ -14495,6 +14923,30 @@
       "publicationSha256Match": false,
       "sourceArchive": null,
       "pbrMaterial": true
+    },
+    {
+      "path": "srn_weapon/sr26c22cb8_072.tga",
+      "resRef": "sr26c22cb8_072",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "e39a2f5187f2d82b83b7e6a2e4d2c8b32bff7d67b78e3f3db12da2ab912bbdf3",
+      "pack": "srn_weapon",
+      "item": "sr4-defiance-protector-26c22cb82e",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr26c22cb8h.hak"
+    },
+    {
+      "path": "srn_weapon/sr26c22cb8_2.uti",
+      "resRef": "sr26c22cb8_2",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 741,
+      "sha256": "cf20787effc3d360b9ace6964df87a07e370e717eb95aee9aa5835834054fd6e",
+      "pack": "srn_weapon",
+      "item": "sr4-defiance-protector-26c22cb82e",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr26c22cb8h.hak"
     },
     {
       "path": "srn_weapon/sr2cfd9956.uti",
@@ -15848,6 +16300,30 @@
       "item": "sr4-yamaha-sakura-fubuki-712dfc7818",
       "publicationSha256Match": true,
       "sourceArchive": "sr712dfc78h.hak"
+    },
+    {
+      "path": "srn_weapon/sr71636d96_071.tga",
+      "resRef": "sr71636d96_071",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "2060435ad33ec86af5b9f5445bc53cd0dc1adb3babba26138460f41a48470002",
+      "pack": "srn_weapon",
+      "item": "sr4-cavalier-safeguard-71636d963c",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr71636d96h.hak"
+    },
+    {
+      "path": "srn_weapon/sr71636d96_1.uti",
+      "resRef": "sr71636d96_1",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 741,
+      "sha256": "c8fe3cac0420bec0c2cf6ae22c008034d85cbb54915a664cd4a63c80487cec7d",
+      "pack": "srn_weapon",
+      "item": "sr4-cavalier-safeguard-71636d963c",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr71636d96h.hak"
     },
     {
       "path": "srn_weapon/sr738a9808_035.tga",
@@ -18657,6 +19133,30 @@
       "sourceArchive": "sre224caf1h.hak"
     },
     {
+      "path": "srn_weapon/sre5fb96f7_073.tga",
+      "resRef": "sre5fb96f7_073",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 12582956,
+      "sha256": "d33d46ac391502a0f0c73bf46956a921e7b1b003e83cc1faad7f6626f82e96be",
+      "pack": "srn_weapon",
+      "item": "sr4-fichetti-pain-inducer-e5fb96f748",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre5fb96f7h.hak"
+    },
+    {
+      "path": "srn_weapon/sre5fb96f7_3.uti",
+      "resRef": "sre5fb96f7_3",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 747,
+      "sha256": "6e35fa1ff0a7e3d9ad1f2dc121fd07a62484850b8e8ba27829b2da7b65c1b636",
+      "pack": "srn_weapon",
+      "item": "sr4-fichetti-pain-inducer-e5fb96f748",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre5fb96f7h.hak"
+    },
+    {
       "path": "srn_weapon/sre6e100e5_049.tga",
       "resRef": "sre6e100e5_049",
       "type": "tga",
@@ -20411,6 +20911,57 @@
       "invisiblePart": false
     },
     {
+      "path": "srn_weapon/wbwsl_b_071.mdl",
+      "resRef": "wbwsl_b_071",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1016884,
+      "sha256": "ad04bdf160d81ec4aded8b8c36344b14896534a0950d704fe146dfc4cc251181",
+      "pack": "srn_weapon",
+      "item": "sr4-cavalier-safeguard-71636d963c",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr71636d96h.hak",
+      "textureRefs": [
+        "sr71636d96_071",
+        "srn_chrome"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwsl_b_072.mdl",
+      "resRef": "wbwsl_b_072",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 846134,
+      "sha256": "11f39b3cfe08f39ff5a50f19ab588ceb1e4319254b7cadc4bb233734b33ef485",
+      "pack": "srn_weapon",
+      "item": "sr4-defiance-protector-26c22cb82e",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr26c22cb8h.hak",
+      "textureRefs": [
+        "sr26c22cb8_072",
+        "srn_chrome"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwsl_b_073.mdl",
+      "resRef": "wbwsl_b_073",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 875648,
+      "sha256": "7815fb6cfb246cdc3ac677efa375850470609906d62854ed863bb582af7ae37a",
+      "pack": "srn_weapon",
+      "item": "sr4-fichetti-pain-inducer-e5fb96f748",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre5fb96f7h.hak",
+      "textureRefs": [
+        "sre5fb96f7_073",
+        "srn_chrome"
+      ],
+      "invisiblePart": false
+    },
+    {
       "path": "srn_weapon/wbwsl_b_074.mdl",
       "resRef": "wbwsl_b_074",
       "type": "mdl",
@@ -20425,6 +20976,23 @@
         "srbd40833e_074",
         "srn_chrome",
         "srn_shell_pst"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwsl_b_075.mdl",
+      "resRef": "wbwsl_b_075",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1032804,
+      "sha256": "743a073abb62393a54a07827cce7da0528a7bf5835fe7c00d88838f75ab4566e",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-redline-06985334a5",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr06985334h.hak",
+      "textureRefs": [
+        "sr06985334_075",
+        "srn_chrome"
       ],
       "invisiblePart": false
     },
@@ -24057,7 +24625,8 @@
         "Five published revolvers recreated in code with a turning cylinder and a working hammer (Ruger Super Warhawk, Cavalier Deputy, Colt Asp, Taurus Multi-6, Nitama NeMax), 2026-12-24, after the film of them firing. Asked whether they approve the look of these five and whether the published ones in srn_weapon should be replaced with them, the user answered: \"Approve and replace\"",
         "Nine published one-hand guns recreated in code (Ingram Smartgun X, HK MP-5 TX, Ceska Black Scorpion, Remington Roomsweeper, Yamaha Pulsar, Defiance EX Shocker, Raecor Sting, Walther Palm Pistol, Yamaha Sakura Fubuki), 2026-12-24, after the film of them firing. Asked whether they approve the look of these nine and whether the published ones in srn_weapon should be replaced with them, the user answered: \"The nine one-hand guns are approved: \"Approve, test overnight\". Replace all nine published ones in srn_weapon with the new ones, and run the full suite overnight.\"",
         "All 16 published long guns, the Colt L36, the SA Retiarius and the Ares S-III Super Squirt recreated in code, the first 16 unpublished catalogue guns built the same way, and the rebuilt Roomsweeper, MP-5 TX, Black Scorpion and Ingram, 2026-12-24, after the films of them firing. Asked \"Do you approve the look of all these guns, and may I put them in srn_weapon and the pump animations in srn_body: yes to all, or which ones need changes?\", the user answered: \"Yes to all but i think the roomsweeper needs to be scaled up slightly in size\".",
-        "Yes to both (2026-12-24, asked: \"May I replace the Monofilament Whip in srn_weapon with the fixed one, then push the branch claude/recreate-one-hand-guns and open a pull request once the full suite passes: yes to both, or the whip only?\")"
+        "Yes to both (2026-12-24, asked: \"May I replace the Monofilament Whip in srn_weapon with the fixed one, then push the branch claude/recreate-one-hand-guns and open a pull request once the full suite passes: yes to both, or the whip only?\")",
+        "Cavalier SafeGuard, Defiance Protector, Fichetti Pain Inducer and Ares Redline built in code, 2026-12-28, after the film of them firing. Asked \"Do you approve the look of these four guns, and should I add them to `srn_weapon`?\", the user answered: \"approve the look, add all four to srn_weapon\"."
       ]
     },
     "productionDeploymentPerformed": false,
@@ -24343,6 +24912,13 @@
         "identicalBytes": false
       },
       {
+        "resource": "wbwsl_b_071.mdl",
+        "mdrneeSha256": "014e639d097fe01dc8c01282c4fa532a28ba3a1b12bf5a8893327eca59f38d2e",
+        "mdrneeDisposition": "quarantine",
+        "mdrneeRecommendedPack": "srn_item",
+        "identicalBytes": false
+      },
+      {
         "resource": "wbwsl_m_011.mdl",
         "mdrneeSha256": "b18fffb9f762e79e50bbf7060d4f984554cd0fbf6a45397d7566cee8bb0025e2",
         "mdrneeDisposition": "quarantine",
@@ -24578,7 +25154,11 @@
       "srn_weapon/iwbwsl_b_067.tga",
       "srn_weapon/iwbwsl_b_068.tga",
       "srn_weapon/iwbwsl_b_069.tga",
+      "srn_weapon/iwbwsl_b_071.tga",
+      "srn_weapon/iwbwsl_b_072.tga",
+      "srn_weapon/iwbwsl_b_073.tga",
       "srn_weapon/iwbwsl_b_074.tga",
+      "srn_weapon/iwbwsl_b_075.tga",
       "srn_weapon/iwbwsl_b_076.tga",
       "srn_weapon/iwbwsl_b_077.tga",
       "srn_weapon/iwbwsl_b_089.tga",
@@ -24807,6 +25387,8 @@
       "srn_weapon/sr05afd23e_08_n.dds",
       "srn_weapon/sr05afd23e_08_r.dds",
       "srn_weapon/sr05afd23e_08_s.dds",
+      "srn_weapon/sr06985334_075.tga",
+      "srn_weapon/sr06985334_5.uti",
       "srn_weapon/sr0d65eaef_063.tga",
       "srn_weapon/sr0d65eaef_3.uti",
       "srn_weapon/sr0eabace5.uti",
@@ -24849,6 +25431,8 @@
       "srn_weapon/sr2273b8c_06_n.dds",
       "srn_weapon/sr2273b8c_06_r.dds",
       "srn_weapon/sr2273b8c_06_s.dds",
+      "srn_weapon/sr26c22cb8_072.tga",
+      "srn_weapon/sr26c22cb8_2.uti",
       "srn_weapon/sr2cfd9956.uti",
       "srn_weapon/sr2cfd9956_03.dds",
       "srn_weapon/sr2cfd9956_03.tga",
@@ -24958,6 +25542,8 @@
       "srn_weapon/sr6ced0ebb_2.uti",
       "srn_weapon/sr712dfc78_039.tga",
       "srn_weapon/sr712dfc78_9.uti",
+      "srn_weapon/sr71636d96_071.tga",
+      "srn_weapon/sr71636d96_1.uti",
       "srn_weapon/sr738a9808_035.tga",
       "srn_weapon/sr738a9808_5.uti",
       "srn_weapon/sr76c47acf.uti",
@@ -25184,6 +25770,8 @@
       "srn_weapon/srdd7dc09_09_s.dds",
       "srn_weapon/sre224caf1_038.tga",
       "srn_weapon/sre224caf1_8.uti",
+      "srn_weapon/sre5fb96f7_073.tga",
+      "srn_weapon/sre5fb96f7_3.uti",
       "srn_weapon/sre6e100e5_049.tga",
       "srn_weapon/sre6e100e5_9.uti",
       "srn_weapon/sre99544ae.uti",
@@ -25303,7 +25891,11 @@
       "srn_weapon/wbwsl_b_067.mdl",
       "srn_weapon/wbwsl_b_068.mdl",
       "srn_weapon/wbwsl_b_069.mdl",
+      "srn_weapon/wbwsl_b_071.mdl",
+      "srn_weapon/wbwsl_b_072.mdl",
+      "srn_weapon/wbwsl_b_073.mdl",
       "srn_weapon/wbwsl_b_074.mdl",
+      "srn_weapon/wbwsl_b_075.mdl",
       "srn_weapon/wbwsl_b_076.mdl",
       "srn_weapon/wbwsl_b_077.mdl",
       "srn_weapon/wbwsl_b_089.mdl",
@@ -25555,7 +26147,7 @@
     {
       "id": "mdrnee-staged-resref-collision",
       "severity": "id-collision",
-      "text": "60 srn_weapon resrefs also exist with different bytes in the staged (quarantined) MDRNEE item HAK; a future MDRNEE promotion must renumber or drop them."
+      "text": "61 srn_weapon resrefs also exist with different bytes in the staged (quarantined) MDRNEE item HAK; a future MDRNEE promotion must renumber or drop them."
     },
     {
       "id": "mdrnee-legacy-row61",

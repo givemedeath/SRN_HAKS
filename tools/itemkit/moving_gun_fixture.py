@@ -11,7 +11,8 @@ plays its own clip of that name at the same fraction, so a slide's 60 ms stroke 
 
 VIEWS.json: [{"label", "actor": "male"|"female", "mode": "loop"|"cut"|"break"|"attack"|"stock"|"idle"|"walk", "clip": "fire_pst",
 "speed": .25, "face": camera direction in degrees (the actor looks to 90, so 180 shows its right side), "dist", "pitch", "height", "fwd": metres the
-view centre stands in front of the actor, "side": metres to its right, "hold": seconds, "gun": which of the parts, from 1}].
+view centre stands in front of the actor, "side": metres to its right, "hold": seconds, "gun": which of the parts, from 1,
+"outfit": what the actor wears, a blueprint of the game or of --outfits}].
 
 `cut` starts the clip and stops the actor 0.53 clip seconds in, while a slide is back: what the idle shows then is what
 an interrupted shot leaves behind. `break` does the same and starts a taunt, a clip the gun has no copy of. Put a view of
@@ -41,8 +42,8 @@ from tools.itemkit.publish import Tools
 
 REPO = Path(__file__).resolve().parents[2]
 MODULE, HAK, TABLE, PREFIX = 'mgun_test', 'mgun_test', 'mgun_views', 'MGUN_'
-COLUMNS = ('Label', 'Actor', 'Mode', 'Clip', 'Speed', 'Face', 'Dist', 'Pitch', 'Height', 'Fwd', 'Side', 'Hold', 'Gun')
-DEFAULTS = {'actor': 'male', 'mode': 'loop', 'speed': 1.0, 'clip': 'fire_pst', 'face': 180, 'dist': 1.2, 'pitch': 85, 'height': 1.4, 'fwd': .45, 'side': 0, 'hold': 5.0, 'gun': 1}
+COLUMNS = ('Label', 'Actor', 'Mode', 'Clip', 'Speed', 'Face', 'Dist', 'Pitch', 'Height', 'Fwd', 'Side', 'Hold', 'Gun', 'Outfit')
+DEFAULTS = {'actor': 'male', 'mode': 'loop', 'speed': 1.0, 'clip': 'fire_pst', 'face': 180, 'dist': 1.2, 'pitch': 85, 'height': 1.4, 'fwd': .45, 'side': 0, 'hold': 5.0, 'gun': 1, 'outfit': 'nw_cloth001'}
 # A plain bright day without cast shadows: from beside the hand the gun's own shadow lies across the picture.
 DAYLIGHT = (('SunAmbientColor', 'dword', 0xB8B8B8), ('SunDiffuseColor', 'dword', 0xE8F0F0), ('SunShadows', 'byte', 0), ('SkyBox', 'byte', 1))
 MODES, ACTORS = ('loop', 'cut', 'break', 'attack', 'stock', 'idle', 'walk'), ('male', 'female')
@@ -60,6 +61,11 @@ void Arm(object a,string r){
   if(!GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_BULLETS,a))) AssignCommand(a,ActionEquipItem(CreateItemOnObject("nw_wambu001",a,99),INVENTORY_SLOT_BULLETS));
   if(!GetIsObjectValid(GetItemInSlot(INVENTORY_SLOT_BOLTS,a))) AssignCommand(a,ActionEquipItem(CreateItemOnObject("nw_wambo001",a,99),INVENTORY_SLOT_BOLTS));
 }
+void Dress(object a,string r){
+  object worn=GetItemInSlot(INVENTORY_SLOT_CHEST,a); if(GetIsObjectValid(worn) && GetResRef(worn)==r) return;
+  object o=CreateItemOnObject(r,a); if(!GetIsObjectValid(o)){ WriteTimestampedLogEntry("MGUN_NO_OUTFIT "+r); return; }
+  SetIdentified(o,TRUE); AssignCommand(a,ActionEquipItem(o,INVENTORY_SLOT_CHEST));
+}
 void Stand(object a){      // a shooter backs away from a target that is near, and stops when one dies: ten metres off, unkillable, rooted
   object t=GetLocalObject(a,"TARGET"); vector v=GetPositionFromLocation(GetLocalLocation(a,"HOME")); v.y+=10.0;
   SetPlotFlag(t,FALSE); SetImmortal(t,FALSE); DestroyObject(t); t=CreateObject(OBJECT_TYPE_CREATURE,"sr_it_target",Location(GetArea(a),v,270.0)); SetLocalObject(a,"TARGET",t);
@@ -75,7 +81,7 @@ string Ready(string clip){      // a two-handed gun is a crossbow to the game: i
 }
 void Film(object pc,object a,int n){
   WriteTimestampedLogEntry("MGUN_VIEW n="+IntToString(n)+" label="+Cell("Label",n)+" held="+GetTag(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND,a))
-    +" facing="+FloatToString(GetFacing(a),0,1)+" combat="+IntToString(GetIsInCombat(a)));
+    +" worn="+GetResRef(GetItemInSlot(INVENTORY_SLOT_CHEST,a))+" facing="+FloatToString(GetFacing(a),0,1)+" combat="+IntToString(GetIsInCombat(a)));
 }
 void View(object pc,int n){
   string label=Cell("Label",n);
@@ -87,7 +93,7 @@ void View(object pc,int n){
   Clear(a); Clear(other);
   AssignCommand(a,JumpToLocation(Location(GetArea(a),GetPositionFromLocation(GetLocalLocation(a,"HOME")),90.0)));   // towards the target and away from the sun
   vector off=GetPositionFromLocation(GetLocalLocation(other,"HOME")); off.y-=12.0; AssignCommand(other,JumpToLocation(Location(GetArea(a),off,90.0)));
-  Arm(a,"mgun_"+Cell("Gun",n));
+  Arm(a,"mgun_"+Cell("Gun",n)); Dress(a,Cell("Outfit",n));
   object target=GetLocalObject(a,"TARGET");
   if(GetBaseItemType(GetItemPossessedBy(a,"mgun_"+Cell("Gun",n)))==BASE_ITEM_HEAVYCROSSBOW && mode!="stock") Map(a,"xbowrdy",Ready(clip)+(a==female ? "_hf" : "_hm"));
   if(GetStringLeft(clip,8)=="fire_psg") Ready61(a,"ready_psg"+(a==female ? "_hf" : "_hm"));      // the Roomsweeper's hand waits on its pump
@@ -114,7 +120,7 @@ void Begin(object pc,int tries){
   ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectCutsceneGhost(),pc);
   SetCutsceneMode(pc,TRUE,FALSE); SetCommandable(TRUE,pc);
   Arm(male,"mgun_1"); Arm(female,"mgun_1");
-  AssignCommand(male,ActionEquipItem(CreateItemOnObject("nw_cloth001",male),INVENTORY_SLOT_CHEST)); AssignCommand(female,ActionEquipItem(CreateItemOnObject("nw_cloth001",female),INVENTORY_SLOT_CHEST));
+  Dress(male,"nw_cloth001"); Dress(female,"nw_cloth001");
   Stand(male); Stand(female);
   WriteTimestampedLogEntry("MGUN_READY"); DelayCommand(3.0,View(pc,0));
 }
@@ -167,7 +173,7 @@ def leftovers(gun, packs):
     return out
 
 
-def build(out, gun, parts, template, packs, nwn_root, repo=REPO):
+def build(out, gun, parts, template, packs, nwn_root, repo=REPO, outfits=()):
     """The fixture's module and HAKs in the new folder `out`. `gun` holds the models, textures and icons under test."""
     packs = sorted(Path(packs).glob('*.hak'))
     if not packs: raise ValueError('The packs folder holds no HAK: the bodies would have no clips to fire with')
@@ -176,6 +182,7 @@ def build(out, gun, parts, template, packs, nwn_root, repo=REPO):
     out = Path(out).resolve(); out.mkdir(parents=True); tools = Tools(repo, nwn_root); user = out / 'userdir'
     for name in ('hak', 'modules', 'override'): (user / name).mkdir(parents=True)
     staged = out / 'module-resources'; shutil.copytree(template, staged)
+    for outfit in outfits: shutil.copyfile(outfit, staged / Path(outfit).name)
     order = [HAK]
     for pack in packs:
         order.append(pack.stem); os.link(pack, user / 'hak' / pack.name)       # the game only reads them
@@ -216,6 +223,15 @@ def started(client, nwn_root, user, size, wait):
             if 'already running' not in str(error) or time.monotonic() >= deadline: raise
 
 
+def undressed(line, view):
+    """What is wrong with the clothes of a view's log line, or None. An item that cannot be worn stays in the pack without a
+    word, and the film would show the outfit before it."""
+    from tools.armorkit import client
+    worn = client.parse_line(line).get('worn')
+    if worn is None: return f'{view["label"]}: the module was built before its log named the outfit; build it again without --again'
+    return None if worn.lower() == str(view['outfit']).lower() else f'{view["label"]}: the actor wears {worn or "nothing"}, not {view["outfit"]}'
+
+
 def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720), guns=None):
     """Start the client, keep every frame of every view (`<label>/NNN-<ms>.jpg`), stop the client. Frame times count
     from the moment the view's log line was read. `crop`: (x0, y0, x1, y1) as fractions of the window. A frame that may
@@ -233,7 +249,10 @@ def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)
             if process.poll() is not None: raise RuntimeError('The client exited early')
             for line in new:
                 if not line.startswith('MGUN_VIEW'): continue
-                view = {**DEFAULTS, **views[int(client.parse_line(line)['n'])]}; began = time.monotonic(); frames = 0; folder = captures / view['label']; folder.mkdir()
+                view = {**DEFAULTS, **views[int(client.parse_line(line)['n'])]}
+                wrong = undressed(line, view)
+                if wrong: raise RuntimeError(wrong)
+                began = time.monotonic(); frames = 0; folder = captures / view['label']; folder.mkdir()
                 end = before + view['hold']          # the line was written after the read before this one
                 while time.monotonic() < end - .1:
                     try: image = client.grab(process.pid)
@@ -242,6 +261,8 @@ def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)
                     if crop: image = image.crop((int(crop[0] * image.width), int(crop[1] * image.height), int(crop[2] * image.width), int(crop[3] * image.height)))
                     saved.append(saving.submit(keep, image, folder / f'{frames:03d}-{round((taken - began) * 1000):05d}.jpg')); frames += 1
                 record.append({'view': view, 'line': line, 'frames': frames}); print(line, frames, flush=True)
+            bare = next((line for line in new if line.startswith('MGUN_NO_OUTFIT')), None)
+            if bare: raise RuntimeError(f'{bare}: neither the game nor --outfits has it')
             if any(line == 'MGUN_DONE' for line in lines): break
         else: raise RuntimeError('The views did not finish in time')
     finally:
@@ -261,9 +282,12 @@ def main(argv=None):
     parser.add_argument('--template', type=Path, required=True); parser.add_argument('--packs', type=Path, required=True)
     parser.add_argument('--views', type=Path, required=True); parser.add_argument('--nwn-root', type=Path, required=True)
     parser.add_argument('--size', type=lambda text: tuple(int(v) for v in text.split('x')), default=(1280, 720)); parser.add_argument('--captures', default='captures'); parser.add_argument('--wait', type=float, default=0)
+    parser.add_argument('--outfits', type=lambda text: [Path(one) for one in text.split(',')], default=(), help='armour blueprints (.uti) the views may name')
     parser.add_argument('--again', action='store_true', help='film with the module already in OUT')
-    a = parser.parse_args(argv); views = json.loads(a.views.read_text(encoding='utf-8')); views_table(views, len(a.parts))
-    user = a.out.resolve() / 'userdir' if a.again else build(a.out, a.gun, a.parts, a.template, a.packs, a.nwn_root)
+    a = parser.parse_args(argv)
+    if a.again and a.outfits: parser.error('--again films with the module as it is: --outfits needs a new OUT')
+    views = json.loads(a.views.read_text(encoding='utf-8')); views_table(views, len(a.parts))
+    user = a.out.resolve() / 'userdir' if a.again else build(a.out, a.gun, a.parts, a.template, a.packs, a.nwn_root, outfits=a.outfits)
     film(user, views, a.out / a.captures, a.nwn_root, wait=a.wait, size=a.size, guns=len(a.parts))
     return 0
 
