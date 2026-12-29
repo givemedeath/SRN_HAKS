@@ -16,9 +16,15 @@ office worker was republished once more, on the Fit bodies but the Troll male, w
 that the buckle shows (user, 2026-12-24: "Republish them"): v2 pins those files for `pmh0` and `pfh0`, and `bodies` under
 `office` and `coat5010` names their commits (outfits `803c3b61d`, blazers `a523d2505`).
 
+v2's body pack pin was renewed on 2026-12-29 (user: "renew the a_ba_custom pin"). The pistols' clips (PR 319) rewrote
+`srn_body/a_ba_custom.mdl`, so a `--build` against v2 stopped at its input check. No resource changed: the nine coats
+were built again on main `742baf1e9` over the saved v2 outfits, with the new file, and all 45 files are v2's own bytes.
+The outfits were not built again; an outfit reads the animation chain for its model check alone. v1's pin stays as written.
+
 v1 stays as it was written: the [nine staged coats](coat-production.md) were built over v1's outfits, and their reference
 pins v1's hash. `--reference v1` verifies saved v1 builds; a `--build` against v1 stops at the street vendor's changed design.
-The staged coats need staging again over the republished outfits before they are published.
+The coats were staged again over v2's outfits on 2026-12-29 ([production reference v2](coat-production-v2.json)); they
+have not been looked at in the client.
 
 ## Reproduce or verify
 
