@@ -471,7 +471,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr05afd23e_08_r.dds` | sr4-stun-staff-00af501c83 | 174904 | `e86cc15120891bc3ec1aa07c26d1eceaca86ee1e690cf513eb3d45edecc29443` |  | **NO** |
 | `srn_weapon/sr05afd23e_08_s.dds` | sr4-stun-staff-00af501c83 | 174904 | `cb5a942844d62cecf1c07b0875f8056da6ad925faa12bf72e47530198d0038c5` |  | **NO** |
 | `srn_weapon/sr06985334_075.tga` | sr4-ares-redline-06985334a5 | 12582956 | `deaa73bdbda4c3ea212f273f3325680e5f80046eed686715faca7d1c8de7726b` |  | yes |
-| `srn_weapon/sr06985334_5.uti` | sr4-ares-redline-06985334a5 | 729 | `518830cf2df099a032f92555f67c9304acc3bb7013ee466ef19b49e6282efa67` |  | yes |
+| `srn_weapon/sr06985334_5.uti` | sr4-ares-redline-06985334a5 | 735 | `3d450195ffeb87e95e9488de56f7a98f8c010820b5ab3ac51828a0d6d8211776` |  | yes |
 | `srn_weapon/sr0d65eaef_063.tga` | sr4-ww-infiltrator-0d65eaef6e | 12582956 | `91319eef2ebdd30213ab76c0aec7f09ca6f5ff6f2c2172390d6916e20479153d` |  | yes |
 | `srn_weapon/sr0d65eaef_3.uti` | sr4-ww-infiltrator-0d65eaef6e | 733 | `1da756e1d2b9ef4193fd9e0b4004e2a89eb222e0dacdeb5aa8d08d2b474d831c` |  | yes |
 | `srn_weapon/sr0eabace5.uti` | sr4-club-0eabace56a | 730 | `06e341de840bb37ee2b07ece556ac83fb48907d0cdafe90780a959066854ba3f` |  | yes |
@@ -521,7 +521,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr25b18eba_081.tga` | sr4-shiawase-blazer-25b18eba79 | 12582956 | `66994584052c3bfaa49579fbd121e04b5366539fcdfa2edf80dc2211efad925c` |  | yes |
 | `srn_weapon/sr25b18eba_1.uti` | sr4-shiawase-blazer-25b18eba79 | 741 | `8905872bd806599d6d0c1f3c9c0e3873bd923fc08f4438c9b7b01e878a673f49` |  | yes |
 | `srn_weapon/sr26c22cb8_072.tga` | sr4-defiance-protector-26c22cb82e | 12582956 | `e39a2f5187f2d82b83b7e6a2e4d2c8b32bff7d67b78e3f3db12da2ab912bbdf3` |  | yes |
-| `srn_weapon/sr26c22cb8_2.uti` | sr4-defiance-protector-26c22cb82e | 741 | `cf20787effc3d360b9ace6964df87a07e370e717eb95aee9aa5835834054fd6e` |  | yes |
+| `srn_weapon/sr26c22cb8_2.uti` | sr4-defiance-protector-26c22cb82e | 740 | `d5d88b325f76a0e0f5b52077a4051fec21634005f23e9f807bdcea16a2984351` |  | yes |
 | `srn_weapon/sr2cfd9956.uti` | sr4-monofilament-whip-c44bfed9d4 | 702 | `1ff0c9ed0b0a8a3ab1956e967f720b7b07a5b763dc0b61c0b5b582f7d3a346d4` |  | yes |
 | `srn_weapon/sr2cfd9956_03.dds` | sr4-monofilament-whip-c44bfed9d4 | 2796236 | `00c30de713bbe6064920562dac7acbe300aa19dbc824cb3baaa2bc9f1590ec62` |  | yes |
 | `srn_weapon/sr2cfd9956_03.tga` | sr4-monofilament-whip-c44bfed9d4 | 12582956 | `239e99fdabd3579c007c91502878dbab46e35836b9f037998ba2703a743e21ee` |  | yes |
@@ -640,7 +640,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr712dfc78_039.tga` | sr4-yamaha-sakura-fubuki-712dfc7818 | 12582956 | `e2e8132090da42cb3137189338239ff45fd3c5e96588b4d4864fc6d4b7ef1ec6` |  | yes |
 | `srn_weapon/sr712dfc78_9.uti` | sr4-yamaha-sakura-fubuki-712dfc7818 | 750 | `3ca13e63b7069ad17dfc6dd92a3a6e1c26b90815be1070eb591afd77a4a1aad6` |  | yes |
 | `srn_weapon/sr71636d96_071.tga` | sr4-cavalier-safeguard-71636d963c | 12582956 | `2060435ad33ec86af5b9f5445bc53cd0dc1adb3babba26138460f41a48470002` |  | yes |
-| `srn_weapon/sr71636d96_1.uti` | sr4-cavalier-safeguard-71636d963c | 741 | `c8fe3cac0420bec0c2cf6ae22c008034d85cbb54915a664cd4a63c80487cec7d` |  | yes |
+| `srn_weapon/sr71636d96_1.uti` | sr4-cavalier-safeguard-71636d963c | 740 | `1318b0dc3aa20fe5c5b9fecede32657f133a87578545849a9d9c3c0621db8d63` |  | yes |
 | `srn_weapon/sr738a9808_035.tga` | sr4-cavalier-deputy-738a980837 | 12582956 | `b9aa1db0d1b8d71688af5f5a56ae69ad711b5f994b6bd5a11090fa40787139b8` |  | yes |
 | `srn_weapon/sr738a9808_5.uti` | sr4-cavalier-deputy-738a980837 | 745 | `5eaba09d0b90d9b82999b0bfe7b36feb148ddd40d3f2f9bc2ad75d4bc643317a` |  | yes |
 | `srn_weapon/sr76c47acf.uti` | sr4-shuriken-d066df7e74 | 734 | `f07d4d917cd09d08ee5d6992d263012cd275664d3f2324c05b1e30fffa6dfb0b` |  | yes |
@@ -882,7 +882,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sre224caf1_038.tga` | sr4-hk-urban-fighter-e224caf1ac | 12582956 | `056dcca2cb23b4ecd69d330efdc17503953fad1adf5d3f967de5a19cb1031b92` |  | yes |
 | `srn_weapon/sre224caf1_8.uti` | sr4-hk-urban-fighter-e224caf1ac | 746 | `f6f9537f73d7622a48204d876d2a463b8206f23f91e61f46d2f0501321a6b6d1` |  | yes |
 | `srn_weapon/sre5fb96f7_073.tga` | sr4-fichetti-pain-inducer-e5fb96f748 | 12582956 | `d33d46ac391502a0f0c73bf46956a921e7b1b003e83cc1faad7f6626f82e96be` |  | yes |
-| `srn_weapon/sre5fb96f7_3.uti` | sr4-fichetti-pain-inducer-e5fb96f748 | 747 | `6e35fa1ff0a7e3d9ad1f2dc121fd07a62484850b8e8ba27829b2da7b65c1b636` |  | yes |
+| `srn_weapon/sre5fb96f7_3.uti` | sr4-fichetti-pain-inducer-e5fb96f748 | 740 | `daf1354352a88692607c0aa24236189a8c69b1cfcd078c47c67bb7b34e314a81` |  | yes |
 | `srn_weapon/sre6e100e5_049.tga` | sr4-fn-5-7c-e6e100e574 | 12582956 | `1e827cc8bcd433bd58f7c92aea0fed57392e4d72c4da9344965ab8998f2a0b54` |  | yes |
 | `srn_weapon/sre6e100e5_9.uti` | sr4-fn-5-7c-e6e100e574 | 737 | `d51a94ced304d7eca4a8e313ec8cbc209dae00bbacb80828f6547dc781f35050` |  | yes |
 | `srn_weapon/sre99544ae.uti` | sr4-tomahawk-707e3f392c | 734 | `e703e8411be3d5bc600af7ef213bffb60ab8d256a58597c8cb79fbcc4e0ec04c` |  | yes |

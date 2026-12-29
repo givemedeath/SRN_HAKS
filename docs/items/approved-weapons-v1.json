@@ -10607,9 +10607,10 @@
       "sourceResource": "sr71636d96_1.uti",
       "approvedSourceSha256": "c8fe3cac0420bec0c2cf6ae22c008034d85cbb54915a664cd4a63c80487cec7d",
       "path": "srn_weapon/sr71636d96_1.uti",
-      "sha256": "c8fe3cac0420bec0c2cf6ae22c008034d85cbb54915a664cd4a63c80487cec7d",
-      "bytes": 741,
-      "resourceType": 2025
+      "sha256": "1318b0dc3aa20fe5c5b9fecede32657f133a87578545849a9d9c3c0621db8d63",
+      "bytes": 740,
+      "resourceType": 2025,
+      "note": "Description corrected on 2026-12-29: \"Cavalier SafeGuard pistol.\" is now \"Cavalier SafeGuard taser.\""
     },
     {
       "item": "sr4-defiance-protector-26c22cb82e",
@@ -10647,9 +10648,10 @@
       "sourceResource": "sr26c22cb8_2.uti",
       "approvedSourceSha256": "cf20787effc3d360b9ace6964df87a07e370e717eb95aee9aa5835834054fd6e",
       "path": "srn_weapon/sr26c22cb8_2.uti",
-      "sha256": "cf20787effc3d360b9ace6964df87a07e370e717eb95aee9aa5835834054fd6e",
-      "bytes": 741,
-      "resourceType": 2025
+      "sha256": "d5d88b325f76a0e0f5b52077a4051fec21634005f23e9f807bdcea16a2984351",
+      "bytes": 740,
+      "resourceType": 2025,
+      "note": "Description corrected on 2026-12-29: \"Defiance Protector pistol.\" is now \"Defiance Protector taser.\""
     },
     {
       "item": "sr4-fichetti-pain-inducer-e5fb96f748",
@@ -10687,9 +10689,10 @@
       "sourceResource": "sre5fb96f7_3.uti",
       "approvedSourceSha256": "6e35fa1ff0a7e3d9ad1f2dc121fd07a62484850b8e8ba27829b2da7b65c1b636",
       "path": "srn_weapon/sre5fb96f7_3.uti",
-      "sha256": "6e35fa1ff0a7e3d9ad1f2dc121fd07a62484850b8e8ba27829b2da7b65c1b636",
-      "bytes": 747,
-      "resourceType": 2025
+      "sha256": "daf1354352a88692607c0aa24236189a8c69b1cfcd078c47c67bb7b34e314a81",
+      "bytes": 740,
+      "resourceType": 2025,
+      "note": "Description corrected on 2026-12-29: \"Fichetti Pain Inducer pistol.\" is now \"Fichetti Pain Inducer.\""
     },
     {
       "item": "sr4-ares-redline-06985334a5",
@@ -10727,9 +10730,10 @@
       "sourceResource": "sr06985334_5.uti",
       "approvedSourceSha256": "518830cf2df099a032f92555f67c9304acc3bb7013ee466ef19b49e6282efa67",
       "path": "srn_weapon/sr06985334_5.uti",
-      "sha256": "518830cf2df099a032f92555f67c9304acc3bb7013ee466ef19b49e6282efa67",
-      "bytes": 729,
-      "resourceType": 2025
+      "sha256": "3d450195ffeb87e95e9488de56f7a98f8c010820b5ab3ac51828a0d6d8211776",
+      "bytes": 735,
+      "resourceType": 2025,
+      "note": "Description corrected on 2026-12-29: \"Ares Redline pistol.\" is now \"Ares Redline laser pistol.\""
     },
     {
       "item": "sr4-armtech-mgl-6-4be45a0f97",

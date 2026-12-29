@@ -19,7 +19,7 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 1058,
-      "sha256": "6b83a84451fadeeff50a9c4ca0c59185fb7b1481594fed78a2e50eec5e3b0186",
+      "sha256": "746b7ca0c45af80f923bc3789ebf8950005343742b1e38d8c9730299b9e61aa7",
       "exactPayload": true
     },
     {
@@ -1071,6 +1071,21 @@
         "sw37_f1"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        "sr4-cavalier-safeguard-71636d963c",
+        "sr4-defiance-protector-26c22cb82e",
+        "sr4-fichetti-pain-inducer-e5fb96f748",
+        "sr4-ares-redline-06985334a5"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The descriptions of these four items were corrected; nothing else of theirs changed."
     }
   ],
   "ddsTwinsChecked": 41

@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "1cb375dd8c981cc6e321216823c40b024223b197d09b69a226a10a99ae52160c",
-    "docs/items/approved-weapon-waves-release-validation.json": "d5bb1158994f567ccfeae1d046e584fb4fd7b6a9481bc8a09aec1c96449f4575",
+    "docs/items/approved-weapons-v1.json": "f2a8e13c323b950f32bdd5cc41f08415a064f5a609fbcf07db3dd07b99729e5f",
+    "docs/items/approved-weapon-waves-release-validation.json": "433a276e9e3a00de45dd19660f60e83151e94cd9529ea0a5cae2c21a206012f2",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -10519,8 +10519,8 @@
         {
           "path": "srn_weapon/sr71636d96_1.uti",
           "resRef": "sr71636d96_1",
-          "sha256": "c8fe3cac0420bec0c2cf6ae22c008034d85cbb54915a664cd4a63c80487cec7d",
-          "bytes": 741,
+          "sha256": "1318b0dc3aa20fe5c5b9fecede32657f133a87578545849a9d9c3c0621db8d63",
+          "bytes": 740,
           "pack": "srn_weapon",
           "tag": "sr71636d96_1",
           "templateResRef": "sr71636d96_1",
@@ -10546,7 +10546,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Cavalier SafeGuard pistol."
+              "0": "Cavalier SafeGuard taser."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -10608,8 +10608,8 @@
         {
           "path": "srn_weapon/sr26c22cb8_2.uti",
           "resRef": "sr26c22cb8_2",
-          "sha256": "cf20787effc3d360b9ace6964df87a07e370e717eb95aee9aa5835834054fd6e",
-          "bytes": 741,
+          "sha256": "d5d88b325f76a0e0f5b52077a4051fec21634005f23e9f807bdcea16a2984351",
+          "bytes": 740,
           "pack": "srn_weapon",
           "tag": "sr26c22cb8_2",
           "templateResRef": "sr26c22cb8_2",
@@ -10635,7 +10635,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Defiance Protector pistol."
+              "0": "Defiance Protector taser."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -10697,8 +10697,8 @@
         {
           "path": "srn_weapon/sre5fb96f7_3.uti",
           "resRef": "sre5fb96f7_3",
-          "sha256": "6e35fa1ff0a7e3d9ad1f2dc121fd07a62484850b8e8ba27829b2da7b65c1b636",
-          "bytes": 747,
+          "sha256": "daf1354352a88692607c0aa24236189a8c69b1cfcd078c47c67bb7b34e314a81",
+          "bytes": 740,
           "pack": "srn_weapon",
           "tag": "sre5fb96f7_3",
           "templateResRef": "sre5fb96f7_3",
@@ -10724,7 +10724,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Fichetti Pain Inducer pistol."
+              "0": "Fichetti Pain Inducer."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -10786,8 +10786,8 @@
         {
           "path": "srn_weapon/sr06985334_5.uti",
           "resRef": "sr06985334_5",
-          "sha256": "518830cf2df099a032f92555f67c9304acc3bb7013ee466ef19b49e6282efa67",
-          "bytes": 729,
+          "sha256": "3d450195ffeb87e95e9488de56f7a98f8c010820b5ab3ac51828a0d6d8211776",
+          "bytes": 735,
           "pack": "srn_weapon",
           "tag": "sr06985334_5",
           "templateResRef": "sr06985334_5",
@@ -10813,7 +10813,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Ares Redline pistol."
+              "0": "Ares Redline laser pistol."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -16123,8 +16123,8 @@
       "resRef": "sr06985334_5",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 729,
-      "sha256": "518830cf2df099a032f92555f67c9304acc3bb7013ee466ef19b49e6282efa67",
+      "bytes": 735,
+      "sha256": "3d450195ffeb87e95e9488de56f7a98f8c010820b5ab3ac51828a0d6d8211776",
       "pack": "srn_weapon",
       "item": "sr4-ares-redline-06985334a5",
       "publicationSha256Match": true,
@@ -16743,8 +16743,8 @@
       "resRef": "sr26c22cb8_2",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 741,
-      "sha256": "cf20787effc3d360b9ace6964df87a07e370e717eb95aee9aa5835834054fd6e",
+      "bytes": 740,
+      "sha256": "d5d88b325f76a0e0f5b52077a4051fec21634005f23e9f807bdcea16a2984351",
       "pack": "srn_weapon",
       "item": "sr4-defiance-protector-26c22cb82e",
       "publicationSha256Match": true,
@@ -18216,8 +18216,8 @@
       "resRef": "sr71636d96_1",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 741,
-      "sha256": "c8fe3cac0420bec0c2cf6ae22c008034d85cbb54915a664cd4a63c80487cec7d",
+      "bytes": 740,
+      "sha256": "1318b0dc3aa20fe5c5b9fecede32657f133a87578545849a9d9c3c0621db8d63",
       "pack": "srn_weapon",
       "item": "sr4-cavalier-safeguard-71636d963c",
       "publicationSha256Match": true,
@@ -21215,8 +21215,8 @@
       "resRef": "sre5fb96f7_3",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 747,
-      "sha256": "6e35fa1ff0a7e3d9ad1f2dc121fd07a62484850b8e8ba27829b2da7b65c1b636",
+      "bytes": 740,
+      "sha256": "daf1354352a88692607c0aa24236189a8c69b1cfcd078c47c67bb7b34e314a81",
       "pack": "srn_weapon",
       "item": "sr4-fichetti-pain-inducer-e5fb96f748",
       "publicationSha256Match": true,
