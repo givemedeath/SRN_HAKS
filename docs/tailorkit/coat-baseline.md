@@ -5,6 +5,21 @@ Use [the v1 reference](coat-baseline-v1.json) for speed comparisons. Both outfit
 over its compiled parts, so a puffer must use the rebuilt vendor and a blazer the rebuilt office worker.
 All 15 builds passed their gates on clean main `8d38c227eb2a2f876e26af3b78f38dce7e7dac8a`. No pack changed.
 
+**v2 (2026-12-24).** The kit no longer makes v1's bytes: the R23 fitting corrections changed the vendor and the office
+worker (PR 298), the street vendor's short sleeve ends at 0.6 of the upper arm, not 0.45, and a tucked shirt's hidden end
+runs 4 cm into its trousers (user, 2026-12-23: "Publish"). [The v2 reference](coat-baseline-v2.json) pins both outfits
+and their three coats as republished on all twenty bodies, on the same three bodies, inputs, Blender and layout library as
+v1: 534 files, 257 of them v1's own bytes. Its `builds` name the commit and code digest of each job (the vendor and its
+coats `3acdbadeb`, the office worker and its blazer `cc974a181`, which differ only in the tuck) and its `runtime` the
+Python they ran on (3.12.10, with v1's packages). The commands below verify and build against v2. Before v2 was merged the
+office worker was republished once more, on the Fit bodies but the Troll male, with its shirt curved in behind the belt so
+that the buckle shows (user, 2026-12-24: "Republish them"): v2 pins those files for `pmh0` and `pfh0`, and `bodies` under
+`office` and `coat5010` names their commits (outfits `803c3b61d`, blazers `a523d2505`).
+
+v1 stays as it was written: the [nine staged coats](coat-production.md) were built over v1's outfits, and their reference
+pins v1's hash. `--reference v1` verifies saved v1 builds; a `--build` against v1 stops at the street vendor's changed design.
+The staged coats need staging again over the republished outfits before they are published.
+
 ## Reproduce or verify
 
 Work from the repository root. Use the bundled Python 3.12.14, shared `itemkit-python-v1` on `PYTHONPATH`,

@@ -12,7 +12,7 @@
  "garments": {
   "shirt": {
    "kind": "work shirt",
-   "sleeve": {"to": 0.45, "end": "cuff"},
+   "sleeve": {"to": 0.6, "end": "cuff"},
    "collar": true,
    "placket": true,
    "pocket": "left",
