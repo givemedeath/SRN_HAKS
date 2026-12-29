@@ -363,3 +363,26 @@ TZ-115 (`t_057`, `t_058`), Colt M24A3 (`t_059`), Beretta Model 70 (`t_065`), HK 
 
 The user saw the film of all seventeen on 2026-12-29. Asked "Do you approve the look of all 17 group 4 guns and want me to add them
 to `srn_weapon`, or should I change some first (tell me which)?": "Approved". All seventeen are in `srn_weapon`.
+
+### Catalogue group 5 (built from 2026-12-29)
+
+User: "Start the next group", in answer to the offer to build six assault rifles and the HK XM30 and Steyr AUG-CSL families
+as one group, and "show me the video of group 5 firing when it's ready". Fourteen guns, all held in both hands and fired in the rifle clips, in
+`traced_catalog_long.py`: Colt M22A3 (`t_049`), Colt M23 (`t_075`), HK G12A3z (`t_076`), Sernopal vz 88V (`t_077`), Ares HVAR
+(`t_078`), Nitama Optimum II (`t_079`), HK XM30 (`t_085`), its Carbine (`t_086`), Light Machine Gun (`t_087`), Shotgun
+(`t_088`) and Sniper (`t_089`), and Steyr AUG-CSL Assault Rifle (`t_095`), Light Machine Gun (`t_096`) and Rifle (`t_097`).
+
+- The catalogue draws the HVAR at an angle: its side view is that picture straightened in code. Both its barrels run
+  back with the bolt.
+- A raised handle that moves lies over its own picture on the housing, so a second handle stayed behind in every shot. With
+  `slot` in its options the housing has a dark slot there. The published FN P93 Praetor and Ingram SuperMach 100 still
+  show the painted one.
+- A grip starts where it is 90 px wide. One with a narrow neck (M23, HVAR) began too low and hung under a gap:
+  `gripWide` gives the width its first row must have.
+- A picture with a white rim gets its mask cut 4 px smaller, or the rim lights up along the gun's edges.
+- SafeGuard, Protector and Redline of group 3 were called pistols in their item texts, and the Pain Inducer too. Their designs
+  now have a `kind`., and their texts are written again.
+- The foregrips of the AUG-CSL Assault Rifle and Rifle lay behind the left fist at 86 cm. They are built 94 cm long.
+
+The user saw the film of all fourteen on 2026-12-29. Asked "do you approve the look of all 14 guns and want me to add them to `srn_weapon`, or
+should I change some first (tell me which)?": "Approve all 14". All fourteen are in `srn_weapon`.
