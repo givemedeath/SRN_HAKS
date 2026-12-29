@@ -40,7 +40,7 @@ class Traced:
         (a, top), (b, bottom) = self.at(x[0], rows[0]), self.at(x[1], rows[1]); return pb.box('c', (-half if low is None else low, half), (a, b), (bottom, top), part, material)
     def tube(self, name, row, radius, x, part, material='skin', sides=24): return pb.rod(name, (0, self.at(0, row)[1]), radius, self.at(x[0], 0)[0], self.at(x[1], 0)[0], part, material, sides=sides)
     def knob(self, name, centre, radius, base, height, part='frame', sides=18):
-        return [pb.bevel(pb.rod(name, self.at(*centre), radius * self.k, *sorted((s * (base - .002), s * (base + height))), part, 'skin', axis='x', sides=sides), .0006, 1) for s in (-1, 1)]
+        return [pb.bevel(pb.rod(name, self.at(*centre), radius * self.k, *sorted((s * (base - .002), s * (base + height))), part, 'skin', axis='x', sides=sides if radius * self.k < .020 else 44), .0006, 1) for s in (-1, 1)]
     def button(self, name, x, rows, base, height, part='frame'):
         return [pb.bevel(self.block(x, max(ends), rows, 'skin', part, min(ends)), .0011) for ends in ((s * (base - .002), s * (base + height)) for s in (-1, 1))]
     def sloped(self, made, half, inward, rows, up=1):
@@ -226,6 +226,7 @@ def housed(t):
         solid = lathe('tube', z(row), [(y(x), r * k * grow) for x, r in rings], part, material, sides, start=180 / sides if sides < 12 else 0.)
         if bore: pb.cut(solid, t.tube('c', row, bore / 1000, (deep or 1700, 1960), '', 'inside', sides=20))
         made.append(pb.bevel(solid, .0007))
+    for part, row, radius, x in d.get('rods', []): made.append(pb.bevel(t.tube('rod', row, radius / 1000, x, part, 'steel'), .0007))      # inside the housing at rest: the picture does not show them
     base = lambda on: (max(specs[on][1]) if isinstance(specs[on][1], list) else specs[on][1]) / 1000 if on in specs else thick - .0004
     for x, row, r, height, on in d['knobs']: made += t.knob('knob', (x, row), r, base(on), height, specs.get(on, ('frame',))[0])
     for x, rows, height, on in d['buttons']: made += t.button('button', x, rows, base(on), height, specs.get(on, ('frame',))[0])

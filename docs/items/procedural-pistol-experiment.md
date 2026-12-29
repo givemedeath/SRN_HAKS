@@ -171,11 +171,15 @@ entry says in `held` what the hand holds instead (the AS-7's drum, the Uzi IV's 
   body contract 1.12.0-rc.3 it is solved on these fore-ends (`PUMP_HOLD`, see "Pump clips"). The Roomsweeper is a pump gun too
   (user, 2026-12-24) and has clips of its own.
 - **What a gun fires** (`fires`): flash and case, `flash only`, `gas`, `shock`, `jet` (Super Squirt: splashes and streams of
-  droplets while it fires) or `rocket` (Striker: fire at the mouth and out of the back, smoke behind; `breech` is the
-  column of its back end). The numbers are read from the published models.
+  droplets while it fires), `rocket` (Striker: fire at the mouth and out of the back, smoke behind; `breech` is the
+  column of its back end), `laser` (Ares Redline: a red beam and a glow at the mouth) or `wave` (Fichetti Pain Inducer: pale
+  rings that widen as they leave). The numbers are read from the published models; no published gun was a laser or a
+  microwave weapon, so those two are our own.
 - **Pictures.** A picture drawn at an angle gives a warped side. Seven published guns and six of the catalogue have a
   clean side drawn by the local Qwen edit model from the published model's flat side view and the catalogue picture (user, 2026-12-24:
   "these look a bit warped", "you can use local Qwen for redraws"). The Striker's drawing had no trigger; one is painted in.
+  The Ares Redline is shown at an angle only: its side face is warped flat by four points of the slide, and the front face
+  that the turned picture shows is cut away.
 
 Mistakes found in the first builds, each with a test: a hollow that cuts through a sloped edge (Remington 990), a slide's
 hollow that comes out of its top where that falls away before the muzzle (Colt L36, `traced_pistols.dip`), and a white line round some
@@ -249,6 +253,7 @@ bundled barrels. `traced_pistols.standing` cuts the picture into its `areas`, ea
 
 - What moves: the cocking strap (Ingram), the bolt in its window (MP-5, Scorpion), the pump and the bolt (Roomsweeper),
   the rear slide (Palm Pistol), the barrel sleeves (Sting, Fubuki). A negative `stroke` moves forward: the tasers' noses.
+- `rods` are steel rods inside the housing that come out with a nose moving forward (Protector). The picture shows none.
 - `hollows` make room for a moving part, `windows` open the body behind one that lies `over` it, and `chrome` is what it
   uncovers. A hollow under a `slope` needs its corners cut as far as the slope goes in, or it comes through the side.
 - A pair of half thicknesses makes two side plates, for a wire stock on both sides. `whole` keeps such a wire in one
@@ -292,6 +297,9 @@ in `shot-6`. The approved Hammerli is `ham-2`, filmed in `ham-shot-2`; its publi
 - Two sessions can start a client in the same second, each having seen none. The fixture now looks again after its
   start and closes its own.
 - Without the checkout's `baseitems.2da` a part number past the stock range shows the loot bag in the hand.
+- A combat round lasts six seconds: an `attack` view held for less may show no shot at all. Hold it 6.6 seconds.
+- An `attack` view throws the stock ammunition the module loads: a black sling stone or a crossbow bolt shows for a frame or
+  two. It is not part of the gun; a `loop` view has none.
 
 ### Only the right side opens (2026-12-24)
 
@@ -320,3 +328,10 @@ were filmed the same evening. User: "Yes to all but i think the roomsweeper
 needs to be scaled up slightly in size". It is a tenth larger (.3381 m; pump travel kept at 36 mm), with its clips solved again. All
 are in `srn_weapon`; the Colt's second finish (`sr_cl36_2`, part 052) is the same model with a cooler picture. The Uzi IV and the HK-227X are held in the `fire_smg*` clips, as the
 published ones are: in the rifle clip the left hand would stand in front of the Uzi's muzzle.
+
+### Catalogue group 3 (2026-12-28)
+
+Cavalier SafeGuard, Defiance Protector, Fichetti Pain Inducer and Ares Redline (parts 071, 072, 073 and 075), the first guns
+with `laser` and `wave`, filmed on Human male and female. Seen in the first film and corrected: the rings' picture
+is a sheet of four, so a grid of one drew all four for each ring, and the glow of both effects hung in the air after the
+recoil (`procgun.GLOW`). User: "approve the look, add all four to srn_weapon".

@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-25",
-  "weaponDesigns": 117,
-  "blueprints": 119,
-  "weaponResources": 974,
-  "publicationPins": 785,
-  "modelsDecoded": 252,
-  "imagesChecked": 371,
+  "updated": "2026-12-28",
+  "weaponDesigns": 121,
+  "blueprints": 123,
+  "weaponResources": 990,
+  "publicationPins": 801,
+  "modelsDecoded": 256,
+  "imagesChecked": 379,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 974,
-      "sha256": "dd137de84be3da918c503ddde918af5b7e7b0f5f9dfb1da00001696c7477d483",
+      "resources": 990,
+      "sha256": "03a54e0d81c2dfc4986f771abdfce15dc94dd189d88bffa472febbf6cee6d0c1",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "6d1bb4b611e250f8499ed0ad003c17d04c963103ce42790bcbf5982c40631eed",
+      "sha256": "caf24ee4ef583e7e51bbe612495bb50ddf917d0a8c0febcbf8edeb4d883b0213",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 270,
-      "sha256": "72f04102d05d4133722953bdcd793a66de4da4a54b9ddd1c232d7eff8aa44e14",
+      "resources": 278,
+      "sha256": "afcab7ff6a693b0068dd9b4b935c49da946d7b02301aa3df26c96cb517c96581",
       "exactPayload": true
     }
   ],
@@ -986,6 +986,29 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "15 empty ready_psg clips added (code review of PR 319, 2026-12-25): without them the gun would go on playing its fire clip while its shooter stands ready. Shape, pictures and the 226 clips it had unchanged. Not filmed."
+    },
+    {
+      "date": "2026-12-28",
+      "items": [
+        "sr4-cavalier-safeguard-71636d963c",
+        "sr4-defiance-protector-26c22cb82e",
+        "sr4-fichetti-pain-inducer-e5fb96f748",
+        "sr4-ares-redline-06985334a5"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw33_m0",
+        "sw33_f0",
+        "sw33_m1",
+        "sw33_f1",
+        "sw33_m2",
+        "sw33_f2",
+        "sw33_m3",
+        "sw33_f3"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
   ],
   "ddsTwinsChecked": 41

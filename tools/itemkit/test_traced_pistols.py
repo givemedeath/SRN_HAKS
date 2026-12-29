@@ -49,8 +49,9 @@ class Guns(unittest.TestCase):
         parts = [d['part'] for d in ALL.values()]; self.assertEqual(len(parts), len(set(parts)))
         for gun, d in T.CATALOG.items():
             self.assertEqual(d['item'] in items, (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), f'{gun}: its part is not free, or it is published under another')
-            rows = sorted(y for _, y in d['grip']); row = (d['hand'][1] + rows[0]) / 2; cross = [xa + (xb - xa) * (row - ya) / (yb - ya) for (xa, ya), (xb, yb) in zip(d['grip'], d['grip'][1:] + d['grip'][:1]) if (ya > row) != (yb > row)]
-            self.assertTrue(.050 < (max(cross) - min(cross)) * d['length'] / 1900 < .090, f'{gun}: the grip is not as deep as a published one')      # those are 54 to 90 mm
+            cross = lambda row: [xa + (xb - xa) * (row - ya) / (yb - ya) for (xa, ya), (xb, yb) in zip(d['grip'], d['grip'][1:] + d['grip'][:1]) if (ya > row) != (yb > row)]; high = min(y for _, y in d['grip'])
+            wide = min(max(xs) - min(xs) for xs in (cross((d['hand'][1] + high) / 2), cross(d['hand'][1])))      # halfway up, or in the palm: a bird's-head grip leans so far that its neck is cut lengthwise
+            self.assertTrue(.050 < wide * d['length'] / 1900 < .090, f'{gun}: the grip is not as deep as a published one')      # those are 54 to 90 mm
 
     def test_the_moving_parts_fit_in_each_other(self):
         self.assertEqual(sorted([*SLIDES, *WHEELS, *STILL]), sorted(ALL), 'one kind each')
@@ -75,7 +76,7 @@ class Guns(unittest.TestCase):
 
     def test_every_gun_fires_what_the_published_one_did(self):
         self.assertEqual({gun: d['fires'] for gun, d in SLIDES.items() if 'fires' in d}, {'tiffani': 'gas', 'gyrojet': 'flash only'})      # weapon wave 13; a gyrojet's rocket takes its case along
-        self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertEqual({gun: d['fires'] for gun, d in STILL.items() if 'fires' in d}, {'retiarius': 'gas', 'squirt': 'jet', 'pulsar': 'shock', 'shocker': 'shock', 'sting': 'flash only', 'palm': 'flash only', 'fubuki': 'flash only'}); self.assertEqual({gun for gun, d in STILL.items() if d.get('clips') == 'fire_smg'}, {'ingram', 'mp5', 'ppsk4'})
+        self.assertEqual({d.get('fires') for d in WHEELS.values()}, {'flash only'}); self.assertEqual({gun: d['fires'] for gun, d in STILL.items() if 'fires' in d}, {'retiarius': 'gas', 'squirt': 'jet', 'pulsar': 'shock', 'shocker': 'shock', 'sting': 'flash only', 'palm': 'flash only', 'fubuki': 'flash only', 'safeguard': 'shock', 'protector': 'shock', 'inducer': 'wave', 'redline': 'laser'}); self.assertEqual({gun for gun, d in STILL.items() if d.get('clips') == 'fire_smg'}, {'ingram', 'mp5', 'ppsk4'})
         self.assertTrue(all(d.get('fires', 'flash') in procgun.FIRES for d in T.PISTOLS.values()))
 
     def test_what_moves_uncovers_the_chrome_and_hides_it_at_rest(self):

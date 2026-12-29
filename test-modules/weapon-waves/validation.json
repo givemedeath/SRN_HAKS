@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 270,
-      "sha256": "72f04102d05d4133722953bdcd793a66de4da4a54b9ddd1c232d7eff8aa44e14",
+      "resources": 278,
+      "sha256": "afcab7ff6a693b0068dd9b4b935c49da946d7b02301aa3df26c96cb517c96581",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 118,
-    "NPCs": 236,
+    "pairs": 122,
+    "NPCs": 244,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -257,6 +257,16 @@
       ],
       "moduleSha256": "72f04102d05d4133722953bdcd793a66de4da4a54b9ddd1c232d7eff8aa44e14",
       "note": "Cavalier Scout, Beretta 200ST, Walther Secura Kompakt, Ceska vz/120, Walther PB-120, PSK-3 Collapsible Pistol, Morrissey Alta, Walther Secura, Morrissey Elite, SA Puzzler, WW Infiltrator, Fichetti Tiffani Self-Defender, FN-AAL Gyrojet pistol, Colt America L36, PPSK-4 Collapsible Machine Pistol, Eichiro Hatamoto II reviewer pairs were added (sw29_, sw30_, sw31_, sw32_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension21": {
+      "date": "2026-12-28",
+      "addedPairs": 4,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Cavalier SafeGuard, Defiance Protector, Fichetti Pain Inducer and Ares Redline built in code, 2026-12-28, after the film of them firing. Asked \"Do you approve the look of these four guns, and should I add them to `srn_weapon`?\", the user answered: \"approve the look, add all four to srn_weapon\"."
+      ],
+      "moduleSha256": "afcab7ff6a693b0068dd9b4b935c49da946d7b02301aa3df26c96cb517c96581",
+      "note": "Cavalier SafeGuard, Defiance Protector, Fichetti Pain Inducer, Ares Redline reviewer pairs were added (sw33_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }

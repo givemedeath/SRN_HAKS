@@ -1,3 +1,5 @@
+import contextlib
+import io
 from pathlib import Path
 import re
 import struct
@@ -181,6 +183,16 @@ class Model(unittest.TestCase):
         text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'shock'}, 77, 'srn_taser', self.old); bolts = re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)
         self.assertTrue(bolts); self.assertTrue(all(name.startswith('srn_flash') and 'fxpa_elect' in body and 'fxpa_flare' not in body for name, body in bolts)); self.assertNotIn(procgun.CASE, text)
 
+    def test_a_laser_and_a_microwave_pulse_leave_along_the_bore_and_throw_no_case(self):
+        tip = np.array(procgun.native((0, procgun.DESIGN['muzzle'], procgun.DESIGN['boreZ']))); value = lambda block, name: re.search(rf'(?mi)^\s*{name} (.*)$', block)[1]
+        for fires, texture, count in (('laser', 'fxpa_dot01', procgun.BEAM[0]), ('wave', 'fxpa_ringwave', len(procgun.PULSE))):
+            text = procgun.model(self.root, {**procgun.DESIGN, 'fires': fires}, 75, 'srn_beam', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text); self.assertTrue(all(name.startswith('srn_flash') for name in made))
+            light = [block for block in made.values() if value(block, 'texture') == texture]; self.assertEqual(len(light), count, fires); self.assertGreater(len(made), count, 'a glow at the mouth as well'); speeds = [float(value(block, 'velocity')) for block in light]; self.assertEqual(len(set(speeds)), count); self.assertGreater(min(speeds), 0)
+            sheet = '2' if fires == 'wave' else '1'; self.assertTrue(all(value(block, 'xgrid') == value(block, 'ygrid') == sheet for block in light), 'one ring of the four on the sheet')
+            self.assertTrue(all(float(value(block, 'lifeExp')) <= .15 for block in made.values() if value(block, 'texture') == 'fxpa_flare'), 'the glow is gone before the gun kicks up')
+            for block in light: self.assertEqual(value(block, 'orientation'), procgun.aimed(procgun.direction((0, 1., 0)))); np.testing.assert_allclose([float(v) for v in value(block, 'position').split()], tip, atol=1e-3)
+            clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; self.assertTrue(all(f'node emitter {name}\n' in clip for name in made), fires)
+
     def test_a_machine_pistol_is_a_middle_part_with_its_own_clips(self):
         text = procgun.model(self.root, {**procgun.DESIGN, 'clips': 'fire_smg'}, 'm_023', 'srn_smg', self.old); self.assertIn('newmodel wbwsl_m_023\n', text); names = set(re.findall(r'(?m)^newanim (\S+?)_[a-z]+ ', text)); self.assertLessEqual({'fire_smg', 'fire_smgs', 'fire_smgb', 'fire_smgt', 'fire_dsmg'}, names); self.assertNotIn('fire_pst', names)
         self.assertEqual(procgun.names('ingram-smartgun-x', 'm_023'), {'blueprint': 'sre9a211be_3', 'texture': 'sre9a211be_023', 'hak': 'sre9a211beh'}); self.assertEqual((procgun.part_name('53'), procgun.part_name('m_038')), (53, 'm_038'))
@@ -280,6 +292,16 @@ class Fixture(unittest.TestCase):
                     [{'label': 'a', 'speed': 0}], [{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 3}]):
             with self.subTest(bad), self.assertRaises(AssertionError): fixture.views_table(bad, 1)
         fixture.views_table([{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 6}, {'label': 'a.2'}], 1)
+        self.assertEqual(fixture.views_table([{'label': 'coat', 'outfit': 'srn_vendorjko'}]).split()[-1], b'srn_vendorjko'); self.assertIn('Dress(a,Cell("Outfit",n))', fixture.ENTER)
+
+    def test_a_view_in_the_wrong_clothes_is_refused(self):
+        line = 'MGUN_VIEW n=0 label=coat held=mgun_1 worn={} facing=90.0 combat=0'; view = {'label': 'coat', 'outfit': 'SRN_vendorjko'}
+        self.assertIsNone(fixture.undressed(line.format('srn_vendorjko'), view)); self.assertIn('wears nw_cloth001, not', fixture.undressed(line.format('nw_cloth001'), view)); self.assertIn('wears nothing', fixture.undressed(line.format(''), view))
+        self.assertIn('build it again', fixture.undressed('MGUN_VIEW n=0 label=coat held=mgun_1 facing=90.0', view)); self.assertIn('" worn="+GetResRef(GetItemInSlot(INVENTORY_SLOT_CHEST,a))', fixture.ENTER)
+
+    def test_outfits_are_refused_for_a_module_already_built(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as said: fixture.main('OUT --gun g --parts 53 --template t --packs p --views v --nwn-root n --again --outfits a.uti'.split())
+        self.assertIn('--outfits needs a new OUT', said.getvalue())
 
     def test_a_folder_without_packs_is_refused_before_anything_is_made(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -319,7 +341,7 @@ class Fixture(unittest.TestCase):
         with mock.patch.multiple(client, LogTail=mock.Mock(return_value=tail), start=mock.Mock(return_value=mock.Mock(pid=7, poll=lambda: None)), running=lambda: [7], stop=mock.Mock(), grab=grab), mock.patch.object(fixture, 'time', clock):
             return fixture.film(user, views, Path(folder) / 'shots', 'game')
 
-    SCRIPT = ((0, 'MGUN_VIEW n=0 label=one'), (1.0, 'MGUN_VIEW n=1 label=two'), (1.8, 'MGUN_DONE'))
+    SCRIPT = ((0, 'MGUN_VIEW n=0 label=one worn=nw_cloth001'), (1.0, 'MGUN_VIEW n=1 label=two worn=nw_cloth001'), (1.8, 'MGUN_DONE'))
 
     def test_a_picture_taken_after_its_views_hold_is_dropped(self):
         from PIL import Image
