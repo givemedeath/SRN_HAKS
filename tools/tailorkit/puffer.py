@@ -22,8 +22,16 @@ def tape(surface, side, levels):
     if not surface.open:
         across = np.r_[-across[:0:-1], across]
         rise = np.r_[rise[:0:-1], rise]
-    rows = [surface.row(side, z, across) for z in levels]
-    return strip(rows, rise, across)
+    def row(z):
+        # A sliver of the shell can cut the section short within a millimetre of height (the Large Dwarf woman at
+        # her collar, 2026-12-29): the row is taken a millimetre or two beside it. The first try is the level itself.
+        for nudge in (0., 0.001, -0.001, 0.002, -0.002):
+            try:
+                return surface.row(side, z + nudge * s, across)
+            except ValueError:
+                if nudge == -0.002:
+                    raise
+    return strip([row(z) for z in levels], rise, across)
 
 
 def pocket(surface, side):
