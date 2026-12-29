@@ -25,11 +25,22 @@ v2's pins were renewed the same day for body contract 1.12.0-rc.4, whose women s
 `srn_fa_coat`, `srn_fa_h0_coat`, baseline v2's hash and the seated overlay `tk_lap1_pfh0`, which holds the new clips.
 All nine coats were built again, three at a time by the same `jacket` command and not by the staging command below: all 45
 robe files and the other two seated overlays are v2's own bytes.
+The client shots below were taken before that, so the Human woman's seated ones show the old arms. A v2 stage saved before the
+renewal no longer verifies: build it again.
 
-v2 is a build reference, not a look approval: the client comparison was of v1's
-shapes, and none of v2's coats has been looked at in the client or on a sheet. The
-commands below build and verify against v2. `--reference v1` verifies a saved v1
-stage; a `--build` against v1 stops at the street vendor's changed design.
+v2 was written as a build reference, since the client comparison was of v1's
+shapes. The nine v2 coats were shot in the client on 2026-12-29, 27 runs with no
+missed shot: in review colours standing, sitting and walking, then in their shipped
+colours standing and sitting, beside the plain coats shipping now. Each loads with its
+seated overlay and plays all three. Zippers and pulls, pocket welts and flaps, cuffs,
+lapels and buttons show. Seen and put to the user with the sheets: the sleeve caps stand
+out from the chest on the Human and Large male, as they do on the shipped coats; the
+street vendor's apron lies over the lap when seated, as shipped; the blazer's right
+pocket flap reads fainter than its left in review colours. The user approved the
+look of the nine from those sheets on 2026-12-29. That approves the look alone, not a
+rollout or publication. The commands below build and verify against v2.
+`--reference v1` verifies a saved v1 stage; a `--build` against v1 stops at the street
+vendor's changed design.
 
 ## Build and check
 
@@ -80,4 +91,4 @@ published handoff or packs. The existing ArmorKit publisher adds new registry
 parts and requires the complete body set. Replacing existing robe numbers needs a
 separate release path with published-file checks, shared maps, icons and handoff
 updates. Compare against the shipped outfits and obtain rollout and publication
-approval before proceeding. For v2 that starts with a look in the client.
+approval before proceeding. For v2 the look is approved; the release path and its approvals are open.
