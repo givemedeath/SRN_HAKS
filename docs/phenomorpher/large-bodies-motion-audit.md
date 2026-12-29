@@ -3,7 +3,7 @@
 Audit of 2026-12-29 (contract 1.12.0-rc.3), step 6 of [the R23 fitting corrections](../tailorkit/r23-fitting-corrections.md). The ten bare
 Large bodies (`pmh2 pfh2 pmd2 pfd2 pme2 pfe2 pmo2 pfo2 pmg2 pfg2`) in all 172 clips each can
 play, beside the Fit body of the same race and sex. The same day the user asked for the findings to be fixed: candidate
-**1.12.0-rc.4**, [What was changed](#what-was-changed). Its look awaits the user's approval. The findings and the
+**1.12.0-rc.4**, [What was changed](#what-was-changed). The user approved its look the same day ("Approve the look"). The findings and the
 measurements below describe the bodies as they were before it.
 
 **Result: no joint comes apart on any body in any clip.** Two faults belong to the Large women's hip piece, both in deep
