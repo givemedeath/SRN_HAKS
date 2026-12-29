@@ -30,6 +30,12 @@ pins v1's hash. `--reference v1` verifies saved v1 builds; a `--build` against v
 The coats were staged again over v2's outfits on 2026-12-29 ([production reference v2](coat-production-v2.json)); they
 were shot in the client the same day, and the user approved their look. Their release is a separate step.
 
+**v3 (2026-12-29).** [The v3 reference](coat-baseline-v3.json) pins both outfits as published on all twenty bodies
+(`bodies`), for [production reference v3](coat-production.md). Its 3,260 files are the publication builds, gathered and
+held to the hashes the parts handoff records (materials apart, which publication rewrites for shared maps); the three
+bodies v2 covers wear v2's own bytes. It pins no plain coat, and its outfits are verified, not built:
+`coat_baseline <root> --reference v3`. The donor, clips, Blender and runtime pins are v2's.
+
 ## Reproduce or verify
 
 Work from the repository root. Use the bundled Python 3.12.14, shared `itemkit-python-v1` on `PYTHONPATH`,
