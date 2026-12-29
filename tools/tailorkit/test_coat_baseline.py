@@ -14,7 +14,42 @@ class CoatBaselineTest(unittest.TestCase):
     def test_reference_matrix(self):
         for version, path in baseline.LOCKS.items():
             with self.subTest(version):
-                self.matrix(baseline.read(path))
+                (self.matrix if version in ('v1', 'v2') else self.published)(baseline.read(path))
+
+    def published(self, lock):
+        """v3: both outfits as published on every body, and no plain coat."""
+        from tools.armorkit import registry
+        from tools.tailorkit import design
+        self.assertEqual(baseline.bodies_of(lock), tuple(registry.BODIES))
+        self.assertEqual(baseline.jobs_of(lock), tuple(baseline.OUTFITS))
+        self.assertEqual(list(lock['resources']), list(registry.BODIES))
+        self.assertEqual(lock['designs'], {name: design.digest(design.load(name)) for name in baseline.OUTFITS.values()})
+        self.assertEqual(lock['inputs'], baseline.read(baseline.LOCKS['v2'])['inputs'])
+        self.assertLessEqual({body + '.mdl' for body in registry.BODIES}, set(lock['bodyPack']))
+        for body, jobs in lock['resources'].items():
+            self.assertEqual({job: len(files) for job, files in jobs.items()}, {'vendor': 95, 'office': 68})
+            for job, files in jobs.items():
+                shared = {name for name in files if not name.startswith(body + '_')}
+                self.assertEqual(shared, {'srn_logo.mtr', 'srn_logos.tga', 'srn_vslogo.shd'} if job == 'office' else set())
+        for body in baseline.BODIES:  # the three earlier references covered wear the same outfits
+            self.assertEqual(lock['resources'][body], {job: baseline.read(baseline.LOCKS['v2'])['resources'][body][job] for job in baseline.OUTFITS})
+
+    def test_a_reference_names_its_own_bodies_and_builds(self):
+        self.assertEqual(baseline.bodies_of({}), baseline.BODIES)
+        self.assertEqual(baseline.jobs_of({}), baseline.JOBS)
+        self.assertEqual(baseline.bodies_of({'bodies': ['pmd2']}), ('pmd2',))
+        self.assertEqual(baseline.jobs_of({'builds': {'office': {}, 'vendor': {}}}), ('vendor', 'office'))
+        for version in ('v1', 'v2'):
+            lock = baseline.read(baseline.LOCKS[version])
+            self.assertEqual((baseline.bodies_of(lock), baseline.jobs_of(lock)), (baseline.BODIES, baseline.JOBS))
+
+    def test_outfits_gathered_from_their_publication_are_verified_and_not_built(self):
+        import contextlib, io
+        for argv in (['out', '--reference', 'v3', '--build', '--inputs', 'i', '--blender', 'b', '--xatlas', 'x', '--nwn-root', 'n'],
+                     ['out', '--reference', 'v3', '--job', 'coat4020'], ['out', '--reference', 'v2', '--body', 'pmh2']):
+            with self.subTest(argv), contextlib.redirect_stderr(io.StringIO()) as said, self.assertRaises(SystemExit):
+                baseline.main(argv)
+            self.assertIn('pins', said.getvalue())
 
     def test_the_current_reference_is_of_the_designs_as_they_are_and_v1_is_kept(self):
         from tools.tailorkit import design

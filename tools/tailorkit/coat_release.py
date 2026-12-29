@@ -2,7 +2,7 @@
 
     python -B -m tools.tailorkit.coat_release STAGE [--trial ROOT [--build] | --apply] [--report FILE]
 
-STAGE is a `coat_production` stage that verifies against reference v2: the closed puffer (4020), the open puffer (4021)
+STAGE is a `coat_production` stage that verifies against reference v3: the closed puffer (4020), the open puffer (4021)
 and the blazer (5010) on the bodies the reference pins. armorkit's `publish` adds new registry parts and refuses a
 part that is published already; these numbers are published on all twenty bodies, so their robes are replaced in
 place, body by body, and nothing else of the outfits moves:
@@ -22,7 +22,7 @@ with the repository's `srn_robe`, `srn_body` and records, and `--build` packs th
 `--apply` writes the repository. The command exits 1 when a gate fails.
 
 A release grants no approval: the user approves the rollout and the publication before `--apply` (the look of the
-nine was approved on 2026-12-29).
+nine of reference v2 was approved on 2026-12-29; v3's sixty are drawn in to the body and not yet reviewed in the client).
 """
 import argparse
 import json
@@ -37,6 +37,7 @@ from tools.armorkit.registry import require
 from . import coat_baseline as base, coat_production as production
 
 BODY_PACK = 'srn_body'
+REFERENCE = 'v3'  # sixty coats, all twenty bodies
 CONTRACT = Path('docs/phenomorpher/game-ready-assets.json')
 RECORDS = (publish.REGISTRY, publish.HANDOFF, publish.COPIES)
 
@@ -275,7 +276,8 @@ def seed(root, repo=base.ROOT):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('stage', type=Path, help='a coat_production stage that verifies against reference v2')
+    parser.add_argument('stage', type=Path, help='a coat_production stage that verifies against the reference')
+    parser.add_argument('--reference', choices=tuple(production.LOCKS), default=REFERENCE, help=f'the pinned reference the stage is of (default {REFERENCE})')
     parser.add_argument('--trial', type=Path, metavar='ROOT', help='write a new scratch folder under .tmp or output instead of the repository')
     parser.add_argument('--build', action='store_true', help='with --trial: pack its srn_robe and srn_body for a client check')
     parser.add_argument('--apply', action='store_true', help='write the repository; without it or --trial nothing is written')
@@ -284,8 +286,8 @@ def main(argv=None):
     if args.trial and args.apply or args.build and not args.trial:
         parser.error('ask for --trial ROOT [--build] or --apply')
     require(Path.cwd() == base.ROOT, 'Release from the repository root')
-    production.run(argparse.Namespace(root=args.stage, build=False, reference='v2', job=None))  # the stage is the one the reference pins, whole
-    lock = base.read(production.LOCKS['v2'][0])
+    production.run(argparse.Namespace(root=args.stage, build=False, reference=args.reference, job=None))  # the stage is the one the reference pins, whole
+    lock = base.read(production.LOCKS[args.reference][0])
     root = seed(args.trial) if args.trial else base.ROOT
     report = released(root, args.stage, lock, apply=bool(args.trial or args.apply))
     if args.trial and args.build and report['written']:

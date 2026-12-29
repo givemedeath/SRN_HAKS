@@ -6309,6 +6309,7 @@
     "tools/tailorkit/coat_baseline.py": [
       "docs/tailorkit/coat-baseline-v1.json",
       "docs/tailorkit/coat-baseline-v2.json",
+      "docs/tailorkit/coat-baseline-v3.json",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/design.py",
       "tools/tailorkit/tailor.py"
@@ -6316,6 +6317,7 @@
     "tools/tailorkit/coat_production.py": [
       "docs/tailorkit/coat-production-v1.json",
       "docs/tailorkit/coat-production-v2.json",
+      "docs/tailorkit/coat-production-v3.json",
       "tools/armorkit/__init__.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/registry.py",
@@ -6478,9 +6480,19 @@
       "tools/tailorkit/cap.py"
     ],
     "tools/tailorkit/test_coat_baseline.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/registry.py",
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/coat_baseline.py",
       "tools/tailorkit/design.py"
+    ],
+    "tools/tailorkit/test_coat_production.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/coat_baseline.py",
+      "tools/tailorkit/coat_production.py"
     ],
     "tools/tailorkit/test_coat_release.py": [
       "PROVENANCE.md",
@@ -8518,6 +8530,7 @@
     "tools/tailorkit/test_cache.py",
     "tools/tailorkit/test_cap.py",
     "tools/tailorkit/test_coat_baseline.py",
+    "tools/tailorkit/test_coat_production.py",
     "tools/tailorkit/test_coat_release.py",
     "tools/tailorkit/test_design.py",
     "tools/tailorkit/test_gear.py",
