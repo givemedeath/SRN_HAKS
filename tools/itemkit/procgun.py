@@ -550,6 +550,16 @@ def names(item, part):
     return {'blueprint': f'{prefix}_{part % 10}', 'texture': f'{prefix}_{part:03d}', 'hak': f'{prefix}h'}
 
 
+def described(item, part, title):
+    """What the item's text calls a gun: a two-handed one by its name, a one-hand one a pistol unless its design's `kind` says otherwise ('' when the name says it)."""
+    from .traced_pistols import GUNS
+    d = next((d for d in GUNS.values() if d['item'] == item), {}); kind = d.get('kind')
+    if kind is None and base_item(part) == 61:
+        if d.get('fires', 'flash') not in ('flash', 'flash only') or d.get('clips') == 'fire_smg' and not title.lower().endswith('pistol'): raise ValueError(f'{title} is not a plain pistol: say in its design what `kind` of weapon it is')
+        kind = '' if title.lower().endswith('pistol') else 'pistol'
+    return f'{title} {kind}.' if kind else f'{title}.'
+
+
 def package(resources, out, part, item, title, replaces=()):
     """OUT/native: the compiled files and the item's blueprint in one HAK, and the record `publish.survey_firearm` reads. `replaces`: the package's files
     whose names the base game uses too (allowed by the user, 2026-11-15), which `publish` wants declared."""
@@ -567,14 +577,14 @@ def package(resources, out, part, item, title, replaces=()):
     held = native_dir / 'resources'; shutil.copytree(resources, held); tools = Tools(REPO, None)
     for shared in (f'{case}.{kind}' for case in thrown for kind in ('mdl', 'tga')):       # every gun uses the published case; the compiler does not write the same bytes twice
         if (held / shared).is_file() and (REPO / 'srn_weapon' / shared).is_file(): shutil.copyfile(REPO / 'srn_weapon' / shared, held / shared)
-    item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}; item_blueprint['Description']['value'] = {'0': f'{title}.' if base_item(part) != 61 or title.lower().endswith('pistol') else f'{title} pistol.'}
+    item_blueprint = blueprint(name['blueprint'], part); item_blueprint['LocalizedName']['value'] = {'0': title}
     with tempfile.TemporaryDirectory() as work:
         shipped = REPO / 'srn_weapon' / f'{name["blueprint"]}.uti'       # a published gun is recreated under its own blueprint, byte for byte
         if shipped.is_file():
             shutil.copyfile(shipped, held / shipped.name); item_blueprint = tools.to_json(shipped, work)
             slot = {'b': 1, 'm': 2, 't': 3}[model[6]]; shows = item_blueprint[f'ModelPart{slot}']['value']
             if shows != number(part): raise ValueError(f'{shipped.name} shows part {shows}, not {part}')
-        else: tools.to_gff(item_blueprint, held / f'{name["blueprint"]}.uti', work)
+        else: item_blueprint['Description']['value'] = {'0': described(item, part, title)}; tools.to_gff(item_blueprint, held / f'{name["blueprint"]}.uti', work)
         if tools.to_json(held / f'{name["blueprint"]}.uti', work) != item_blueprint: raise ValueError('The blueprint did not read back as written')
     hak = native_dir / f'{name["hak"]}.hak'; tools.run('erf', '-c', '-e', 'HAK', '-f', hak, held)
     record = {'schemaVersion': 1, 'route': 'procedural (tools/itemkit/procgun.py)', 'item': item, 'baseItem': base_item(part), 'hak': {'path': str(hak), 'sha256': hashlib.sha256(hak.read_bytes()).hexdigest()},
