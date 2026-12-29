@@ -120,7 +120,6 @@
       "newsstand",
       "chainlink_fence",
       "mod01_o01_06",
-      "ffscout",
       "vos_sign_motl",
       "vos_sign_xxx",
       "vos_fireescape_2",
@@ -147,8 +146,6 @@
     {
      "name": "large",
      "models": [
-      "ffscoutlg",
-      "ffcargo2",
       "mod01_o01_01",
       "p_jruin_06",
       "p_jruin_07"
@@ -158,18 +155,6 @@
      "apart": 35,
      "distance": 50,
      "pitch": 40,
-     "bearing": 1.5708
-    },
-    {
-     "name": "huge",
-     "models": [
-      "ffcargo2lg"
-     ],
-     "across": 1,
-     "spacing": 160,
-     "apart": 40,
-     "distance": 60,
-     "pitch": 35,
      "bearing": 1.5708
     }
    ]
