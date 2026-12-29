@@ -37,6 +37,20 @@ class SeatedTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '--detail'):
             jacket.write(None, 'unused', 'pack', 'pmh0', 4020, 'donor', folders=['stock'], seated=True)
 
+    def test_a_stage_verified_against_the_other_reference_says_which_to_pass(self):
+        import json
+        from argparse import Namespace
+        for built, asked in (('v1', 'v2'), ('v2', 'v1')):
+            with self.subTest(built), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                frozen = {'kit': {}, 'inputs': {path.relative_to(production.base.ROOT).as_posix(): production.publish.sha(path)
+                                                for path in production.LOCKS[built]}}
+                (root / 'inputs.json').write_text(json.dumps(frozen), encoding='utf-8')
+                (root / 'production.json').write_text(json.dumps({'snapshot': frozen, 'receipts': {}}), encoding='utf-8')
+                # a bare KeyError before: the default became v2, and a saved v1 stage names only v1's lock (review of PR 321)
+                with self.assertRaisesRegex(ValueError, f'built against {built}.*--reference {built}'):
+                    production.run(Namespace(root=root, reference=asked, build=False))
+
     def test_stage_requires_all_overlay_and_parent_bytes_and_nothing_else(self):
         with tempfile.TemporaryDirectory() as tmp:
             stage = Path(tmp) / 'body-overlays'
