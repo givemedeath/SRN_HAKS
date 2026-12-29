@@ -81,7 +81,7 @@ string Ready(string clip){      // a two-handed gun is a crossbow to the game: i
 }
 void Film(object pc,object a,int n){
   WriteTimestampedLogEntry("MGUN_VIEW n="+IntToString(n)+" label="+Cell("Label",n)+" held="+GetTag(GetItemInSlot(INVENTORY_SLOT_RIGHTHAND,a))
-    +" facing="+FloatToString(GetFacing(a),0,1)+" combat="+IntToString(GetIsInCombat(a)));
+    +" worn="+GetResRef(GetItemInSlot(INVENTORY_SLOT_CHEST,a))+" facing="+FloatToString(GetFacing(a),0,1)+" combat="+IntToString(GetIsInCombat(a)));
 }
 void View(object pc,int n){
   string label=Cell("Label",n);
@@ -223,6 +223,15 @@ def started(client, nwn_root, user, size, wait):
             if 'already running' not in str(error) or time.monotonic() >= deadline: raise
 
 
+def undressed(line, view):
+    """What is wrong with the clothes of a view's log line, or None. An item that cannot be worn stays in the pack without a
+    word, and the film would show the outfit before it."""
+    from tools.armorkit import client
+    worn = client.parse_line(line).get('worn')
+    if worn is None: return f'{view["label"]}: the module was built before its log named the outfit; build it again without --again'
+    return None if worn.lower() == str(view['outfit']).lower() else f'{view["label"]}: the actor wears {worn or "nothing"}, not {view["outfit"]}'
+
+
 def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720), guns=None):
     """Start the client, keep every frame of every view (`<label>/NNN-<ms>.jpg`), stop the client. Frame times count
     from the moment the view's log line was read. `crop`: (x0, y0, x1, y1) as fractions of the window. A frame that may
@@ -240,7 +249,10 @@ def film(user, views, captures, nwn_root, *, wait=0, crop=None, size=(1280, 720)
             if process.poll() is not None: raise RuntimeError('The client exited early')
             for line in new:
                 if not line.startswith('MGUN_VIEW'): continue
-                view = {**DEFAULTS, **views[int(client.parse_line(line)['n'])]}; began = time.monotonic(); frames = 0; folder = captures / view['label']; folder.mkdir()
+                view = {**DEFAULTS, **views[int(client.parse_line(line)['n'])]}
+                wrong = undressed(line, view)
+                if wrong: raise RuntimeError(wrong)
+                began = time.monotonic(); frames = 0; folder = captures / view['label']; folder.mkdir()
                 end = before + view['hold']          # the line was written after the read before this one
                 while time.monotonic() < end - .1:
                     try: image = client.grab(process.pid)
@@ -272,7 +284,9 @@ def main(argv=None):
     parser.add_argument('--size', type=lambda text: tuple(int(v) for v in text.split('x')), default=(1280, 720)); parser.add_argument('--captures', default='captures'); parser.add_argument('--wait', type=float, default=0)
     parser.add_argument('--outfits', type=lambda text: [Path(one) for one in text.split(',')], default=(), help='armour blueprints (.uti) the views may name')
     parser.add_argument('--again', action='store_true', help='film with the module already in OUT')
-    a = parser.parse_args(argv); views = json.loads(a.views.read_text(encoding='utf-8')); views_table(views, len(a.parts))
+    a = parser.parse_args(argv)
+    if a.again and a.outfits: parser.error('--again films with the module as it is: --outfits needs a new OUT')
+    views = json.loads(a.views.read_text(encoding='utf-8')); views_table(views, len(a.parts))
     user = a.out.resolve() / 'userdir' if a.again else build(a.out, a.gun, a.parts, a.template, a.packs, a.nwn_root, outfits=a.outfits)
     film(user, views, a.out / a.captures, a.nwn_root, wait=a.wait, size=a.size, guns=len(a.parts))
     return 0

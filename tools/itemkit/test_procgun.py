@@ -1,3 +1,5 @@
+import contextlib
+import io
 from pathlib import Path
 import re
 import struct
@@ -292,6 +294,15 @@ class Fixture(unittest.TestCase):
         fixture.views_table([{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 6}, {'label': 'a.2'}], 1)
         self.assertEqual(fixture.views_table([{'label': 'coat', 'outfit': 'srn_vendorjko'}]).split()[-1], b'srn_vendorjko'); self.assertIn('Dress(a,Cell("Outfit",n))', fixture.ENTER)
 
+    def test_a_view_in_the_wrong_clothes_is_refused(self):
+        line = 'MGUN_VIEW n=0 label=coat held=mgun_1 worn={} facing=90.0 combat=0'; view = {'label': 'coat', 'outfit': 'SRN_vendorjko'}
+        self.assertIsNone(fixture.undressed(line.format('srn_vendorjko'), view)); self.assertIn('wears nw_cloth001, not', fixture.undressed(line.format('nw_cloth001'), view)); self.assertIn('wears nothing', fixture.undressed(line.format(''), view))
+        self.assertIn('build it again', fixture.undressed('MGUN_VIEW n=0 label=coat held=mgun_1 facing=90.0', view)); self.assertIn('" worn="+GetResRef(GetItemInSlot(INVENTORY_SLOT_CHEST,a))', fixture.ENTER)
+
+    def test_outfits_are_refused_for_a_module_already_built(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as said: fixture.main('OUT --gun g --parts 53 --template t --packs p --views v --nwn-root n --again --outfits a.uti'.split())
+        self.assertIn('--outfits needs a new OUT', said.getvalue())
+
     def test_a_folder_without_packs_is_refused_before_anything_is_made(self):
         with tempfile.TemporaryDirectory() as folder:
             with self.assertRaises(ValueError): fixture.build(Path(folder) / 'out', folder, [53], folder, Path(folder) / 'none', folder)
@@ -330,7 +341,7 @@ class Fixture(unittest.TestCase):
         with mock.patch.multiple(client, LogTail=mock.Mock(return_value=tail), start=mock.Mock(return_value=mock.Mock(pid=7, poll=lambda: None)), running=lambda: [7], stop=mock.Mock(), grab=grab), mock.patch.object(fixture, 'time', clock):
             return fixture.film(user, views, Path(folder) / 'shots', 'game')
 
-    SCRIPT = ((0, 'MGUN_VIEW n=0 label=one'), (1.0, 'MGUN_VIEW n=1 label=two'), (1.8, 'MGUN_DONE'))
+    SCRIPT = ((0, 'MGUN_VIEW n=0 label=one worn=nw_cloth001'), (1.0, 'MGUN_VIEW n=1 label=two worn=nw_cloth001'), (1.8, 'MGUN_DONE'))
 
     def test_a_picture_taken_after_its_views_hold_is_dropped(self):
         from PIL import Image
