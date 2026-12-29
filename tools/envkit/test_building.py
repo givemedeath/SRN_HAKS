@@ -79,6 +79,12 @@ class BuildingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'inside the parapet'):
             building.check('shop', spec(roof={**roof, 'inside': 'tar'}))
 
+    def test_a_wall_is_drawn_after_the_sides_of_its_recesses(self):
+        # The converter lights a texel by where the last face drawn with it stands: the reveals, drawn last, lit lines on the walls round the windows (2026-12-29).
+        one = spec(); one['relief']['front'][1]['arch'] = 0.8; vertices, normals, uvs, faces, _ = building.mesh(one); x, y, wide, high = building.layout(one)[0]['front']; at = uvs[faces] * building.SIZE
+        shown = np.flatnonzero(((at >= [x - 1, y - 1]) & (at <= [x + wide + 1, y + high + 1])).all((1, 2)) & (vertices[faces][:, :, 2].max(1) <= 4.1)); face = normals[faces[shown, 0]] @ [0, 1, 0] > 0.99
+        self.assertTrue(face.any() and not face.all()); self.assertLess(shown[~face].max(), shown[face].min())
+
     def test_recesses_are_darkened_and_glass_shines(self):
         with small():
             made = building.maps(spec(), pictures()); spots, _ = building.layout(spec()); x, y, wide, high = spots['front']; look = lambda kind, u, z: made[kind][y + int((1 - z / 4.6) * high), x + int(u / 9 * wide)]

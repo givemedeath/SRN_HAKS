@@ -209,7 +209,10 @@ class _Made(track._Mesh):
 
 
 def _walls(spec, made):
-    size = spec['size']; across, heights, out = grid(spec); rows = len(heights) - 1
+    """The walls: first the sides of every step in them, then their faces. A side shows the strip of the picture beside it, which a
+    face shows too, and the converter lights a texel by where the last face drawn with it stands: with the sides last, the end of a
+    window's reveal that touches the glass lit a line on the wall as far from the window as the reveal is deep (2026-12-29)."""
+    size = spec['size']; across, heights, out = grid(spec); rows = len(heights) - 1; fronts = []
     for index, wall in enumerate(WALLS):
         origin, along, outward = _axes(size, wall); cells = out[wall]; edges = across[wall]; long = length(size, wall); shown = _wall(spec, wall); name = shown['picture']
         before, after = out[WALLS[index - 1]][-1], out[WALLS[(index + 1) % 4]][0]  # how far out the walls beside it stand at the corners
@@ -222,7 +225,7 @@ def _walls(spec, made):
         for column in range(len(edges) - 1):
             for row in range(rows):
                 off = cells[column, row]; low, high = heights[row], heights[row + 1]; a, b = at(column, row, off), at(column + 1, row, off)
-                made.face(name, [point(a, low), point(b, low), point(b, high), point(a, high)], [read(edges[column], low), read(edges[column + 1], low), read(edges[column + 1], high), read(edges[column], high)], outward)
+                fronts.append((name, [point(a, low), point(b, low), point(b, high), point(a, high)], [read(edges[column], low), read(edges[column + 1], low), read(edges[column + 1], high), read(edges[column], high)], outward))
                 if column + 2 < len(edges) and cells[column + 1, row] != off:  # a step to the next cell: its side carries on the picture of the one that stands out
                     other = cells[column + 1, row]; u = edges[column + 1]; deep = abs(off - other); near = u - deep if off > other else u + deep; lo, hi = min(off, other), max(off, other)
                     made.face(name, [point((u, lo), low), point((u, hi), low), point((u, hi), high), point((u, lo), high)], [read(near, low), read(u, low), read(u, high), read(near, high)], along if off > other else -along)
@@ -231,17 +234,20 @@ def _walls(spec, made):
                     inner, own = (near, high) if off > other else (high, near)  # of the upper cell's edge and of this one's
                     made.face(name, [point(a, high), point(b, high), point(d, high), point(c, high)], [read(edges[column], own), read(edges[column + 1], own), read(edges[column + 1], inner), read(edges[column], inner)], (0, 0, 1) if off > other else (0, 0, -1))
         for one, face, _ in _arches(spec, wall):
-            _arch(made, name, one, face, point, read)
+            fronts += _arch(made, name, one, face, point, read)
+    for front in fronts:
+        made.face(*front)
 
 
 def _arch(made, name, one, face, point, read):
-    """What fills the upper corners of a set-back rectangle, `face` metres out as the wall round it is, and the arch's underside."""
+    """Lays the arch's underside and returns the faces of what fills the upper corners of a set-back rectangle, `face` metres out as the wall round it is."""
     left, foot, right, top = one['at']; middle, half = (left + right) / 2, (right - left) / 2; back = one['out']; steps = 16
-    u = middle - half * np.cos(np.linspace(0, np.pi, steps + 1)); z = _bow(one, u)
+    u = middle - half * np.cos(np.linspace(0, np.pi, steps + 1)); z = _bow(one, u); filled = []
     for a, b, c, d in zip(u, u[1:], z, z[1:]):
-        outward = point((0, 1), 0) - point((0, 0), 0); made.face(name, [point((a, face), c), point((b, face), d), point((b, face), top), point((a, face), top)], [read(a, c), read(b, d), read(b, top), read(a, top)], outward)
+        outward = point((0, 1), 0) - point((0, 0), 0); filled.append((name, [point((a, face), c), point((b, face), d), point((b, face), top), point((a, face), top)], [read(a, c), read(b, d), read(b, top), read(a, top)], outward))
         under = np.array([0, 0, -1.0]) * abs(b - a) + (point((1, 0), 0) - point((0, 0), 0)) * (d - c)
         made.face(name, [point((a, back), c), point((b, back), d), point((b, face), d), point((a, face), c)], [read(a, c + face - back), read(b, d + face - back), read(b, d), read(a, c)], under)
+    return filled
 
 
 def _roof(spec, made):
