@@ -58,14 +58,23 @@ class SeatedHands(unittest.TestCase):
                         self.deepest[name, side] = max(self.deepest.get((name, side), 0.0), depth)
                         self.assertLess(depth, DEEPEST, f'{name} {side} hand at {time:.1f} s')
 
+    def test_sitting_down_ends_in_the_held_pose(self):
+        def arm(clip, bone, time):
+            return native_motion.sample({bone: {'parent': None, 'controls': {}}}, {bone: clip['nodes'][bone]}, time)[bone][:3, :3]
+        for owner in SEATED.values():  # else the hands jump as `sit` takes over: 15 to 94 mm when `sit` alone had new arms
+            clips = anim_library.load_model(BODIES / f'{owner}.mdl')['clips']
+            for bone in (f'{side}{part}_g' for side in 'lr' for part in ('bicep', 'forearm', 'hand')):
+                np.testing.assert_allclose(arm(clips['sitdown'], bone, clips['sitdown']['length']), arm(clips['sit'], bone, 0.0), atol=2e-3,
+                                           err_msg=f'{owner} {bone}')
+
     def test_a_long_coat_sits_with_the_same_arms(self):
-        def arms(path):
-            clip = re.search(r'(?ms)^newanim sit .*?^doneanim', path.read_text(encoding='cp1252'))[0]
+        def arms(path, name):
+            clip = re.search(rf'(?ms)^newanim {name} .*?^doneanim', path.read_text(encoding='cp1252'))[0]
             return {bone: np.array([line.split() for line in block.strip().splitlines()], float) for bone, block in
                     re.findall(r'(?s)node \S+ ([lr](?:bicep|forearm|hand)_g)\n(?:(?!endnode).)*?orientationkey[^\n]*\n(.*?)endlist', clip)}
-        for owner in SEATED.values():
-            coat = arms(BODIES / f'{owner}_coat.mdl')
-            clip = anim_library.load_model(BODIES / f'{owner}.mdl')['clips']['sit']
+        for owner, name in ((owner, name) for owner in SEATED.values() for name in ('sitdown', 'sit')):
+            coat = arms(BODIES / f'{owner}_coat.mdl', name)
+            clip = anim_library.load_model(BODIES / f'{owner}.mdl')['clips'][name]
             self.assertEqual(len(coat), 6, owner)
             for bone, keys in coat.items():
                 pose = {t: native_motion.sample({bone: {'parent': None, 'controls': {}}}, {bone: clip['nodes'][bone]}, t)[bone][:3, :3] for t in keys[:, 0]}
@@ -73,7 +82,7 @@ class SeatedHands(unittest.TestCase):
                     x, y, z = np.array(axis) / max(np.linalg.norm(axis), 1e-9)
                     cross = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
                     turn = np.eye(3) + np.sin(angle) * cross + (1 - np.cos(angle)) * cross @ cross
-                    np.testing.assert_allclose(turn, pose[time], atol=2e-3, err_msg=f'{owner} {bone} at {time}')
+                    np.testing.assert_allclose(turn, pose[time], atol=2e-3, err_msg=f'{owner} {name} {bone} at {time}')
 
 
 if __name__ == '__main__':

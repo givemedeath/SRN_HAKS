@@ -7684,8 +7684,8 @@
   },
   {
    "path": "srn_body/srn_fa_h0.mdl",
-   "sha256": "363a02caac7ea83d947b60ad287b674b507f806f78221d8ada3b37351ff8476b",
-   "bytes": 122300,
+   "sha256": "f5e821bf7533ea19ea264106ab9c0e672b2f4875cfda8639e81df2ec8e7b41b2",
+   "bytes": 138824,
    "role": "rig-inheritance",
    "sourceResource": "srn_fa_h0.mdl",
    "sourceArchive": "sr_pm17c.hak",
@@ -7698,7 +7698,7 @@
   },
   {
    "path": "srn_body/srn_an_df.mdl",
-   "sha256": "1296da7a40aa25e447566151e448ed6b3c2646a88ae3c33e8a6dbec9aebf5835",
+   "sha256": "e53c0c9d3d4d37d295dccdeeffa3770d5207b0db25137a5389652e76c7b5a99b",
    "bytes": 2276380,
    "role": "animation-library",
    "sourceResource": "srn_an_df.mdl",
@@ -7748,7 +7748,7 @@
   },
   {
    "path": "srn_body/srn_an_ef.mdl",
-   "sha256": "e67c918d46d705c7ac78d3a56151ab77e73adfe6900681c95b07e0b60f853915",
+   "sha256": "cbf1ea4585b6be51225db7ca4e22b3b81d9101bf8e1b838c5bd48243c487dbe0",
    "bytes": 2101568,
    "role": "animation-library",
    "sourceResource": "srn_an_ef.mdl",
@@ -7798,7 +7798,7 @@
   },
   {
    "path": "srn_body/srn_an_gf.mdl",
-   "sha256": "4221289891b7a2fa2fff47c8b00e2b10e0cfc016a6664e860f77fd0e196452f3",
+   "sha256": "7697708570f5d591773d10b5b0297197953ee112c824585aed813166e0e0f90a",
    "bytes": 2110176,
    "role": "animation-library",
    "sourceResource": "srn_an_gf.mdl",
@@ -7848,7 +7848,7 @@
   },
   {
    "path": "srn_body/srn_an_of.mdl",
-   "sha256": "db9b17551754dc8751a91955cc4654bd5ce3f7f62ec1877e5a5959b6b7e907a8",
+   "sha256": "db51f4393fecc8c1f426071ebbd2e718784ed17cfe72e9b0fdf32cef8b5a33a6",
    "bytes": 2109696,
    "role": "animation-library",
    "sourceResource": "srn_an_of.mdl",
@@ -16324,12 +16324,12 @@
   },
   {
    "path": "srn_body/srn_an_df_coat.mdl",
-   "sha256": "30472d210d31d53c8ec6f078f25ccf89be2ccbc4890798a1d736bc1723c4c8b2",
-   "bytes": 2336674,
+   "sha256": "e81da7934e686f1b754dc9c8ffd79a881e137b2c2a950115e8d2913a33dc1ca9",
+   "bytes": 2336681,
    "role": "coat-overlay",
    "sourceResource": "srn_an_df_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "30472d210d31d53c8ec6f078f25ccf89be2ccbc4890798a1d736bc1723c4c8b2",
+   "sourceSHA256": "e81da7934e686f1b754dc9c8ffd79a881e137b2c2a950115e8d2913a33dc1ca9",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16348,12 +16348,12 @@
   },
   {
    "path": "srn_body/srn_an_ef_coat.mdl",
-   "sha256": "45884c5d5ae21ca48e8c7762d9ce85ea195df0b84556b25c9e792ec1d419ebfe",
-   "bytes": 2180974,
+   "sha256": "1478355fb9c2f1ca4c506704b78c569cc784334f45637060824d29fab5be37aa",
+   "bytes": 2180988,
    "role": "coat-overlay",
    "sourceResource": "srn_an_ef_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "45884c5d5ae21ca48e8c7762d9ce85ea195df0b84556b25c9e792ec1d419ebfe",
+   "sourceSHA256": "1478355fb9c2f1ca4c506704b78c569cc784334f45637060824d29fab5be37aa",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16372,12 +16372,12 @@
   },
   {
    "path": "srn_body/srn_an_gf_coat.mdl",
-   "sha256": "844717d35a2ab1a4c66d5099fbdbf582efb6f616b49a57bbd4d967f4e85e118f",
-   "bytes": 2212901,
+   "sha256": "983bd314b01b83e368d8c4916bf984434027d187b7435f10822e48e961d3aaed",
+   "bytes": 2212902,
    "role": "coat-overlay",
    "sourceResource": "srn_an_gf_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "844717d35a2ab1a4c66d5099fbdbf582efb6f616b49a57bbd4d967f4e85e118f",
+   "sourceSHA256": "983bd314b01b83e368d8c4916bf984434027d187b7435f10822e48e961d3aaed",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16396,12 +16396,12 @@
   },
   {
    "path": "srn_body/srn_an_of_coat.mdl",
-   "sha256": "5de0c4afb8ac1eafd6b25d031465cef1961078b0b14b712a5f649c611c9cb43d",
-   "bytes": 2211780,
+   "sha256": "ead4311da351ee0e5ed0c2d49eb7ea2ea4459f5594caa4cd29f15aef89462c68",
+   "bytes": 2211794,
    "role": "coat-overlay",
    "sourceResource": "srn_an_of_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "5de0c4afb8ac1eafd6b25d031465cef1961078b0b14b712a5f649c611c9cb43d",
+   "sourceSHA256": "ead4311da351ee0e5ed0c2d49eb7ea2ea4459f5594caa4cd29f15aef89462c68",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16432,24 +16432,24 @@
   },
   {
    "path": "srn_body/srn_fa_coat.mdl",
-   "sha256": "5947de78266a9742add72685eb4c17542a96f124fa4ca3764a0e07d686032cce",
-   "bytes": 8437209,
+   "sha256": "131009c74f4520ec9e88a22bf04bb32e600ef2199b7446cecb6506937176f2c0",
+   "bytes": 8419003,
    "role": "coat-overlay",
    "sourceResource": "srn_fa_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "5947de78266a9742add72685eb4c17542a96f124fa4ca3764a0e07d686032cce",
+   "sourceSHA256": "131009c74f4520ec9e88a22bf04bb32e600ef2199b7446cecb6506937176f2c0",
    "nameOnlyChanges": [],
    "supermodel": "a_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
   },
   {
    "path": "srn_body/srn_fa_h0_coat.mdl",
-   "sha256": "80764b55c446a1d255080acdde2772ba447fd8617b730991d9881ca5e3cc2364",
-   "bytes": 136452,
+   "sha256": "9d2b0d22815c6d9ffd2b64ea208b6fcf0def37c30a6c05e7aeea237b8e808cb3",
+   "bytes": 154691,
    "role": "coat-overlay",
    "sourceResource": "srn_fa_h0_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "80764b55c446a1d255080acdde2772ba447fd8617b730991d9881ca5e3cc2364",
+   "sourceSHA256": "9d2b0d22815c6d9ffd2b64ea208b6fcf0def37c30a6c05e7aeea237b8e808cb3",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -21215,7 +21215,7 @@
   "1.12.0-rc.1 proposes Large R23 across all five races. See docs/phenomorpher/large-bodies-r23.md for changes and review limits. Production approval is pending.",
   "1.12.0-rc.2 (user request 2026-12-23, docs/phenomorpher/neck-tone.md): the twenty neck001.plt skins move from shade 119 (male) and 99 (female) to their chest's 145 and 128, and the dark slit at the male nape is filled. No model, rig, UV or other texture changes. The user accepted the appearance on 2026-12-23.",
   "1.12.0-rc.3 (user request 2026-12-24, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl refits the 30 shotgun clips (fire_sg, ready_sg) to the fore-ends of the Remington 990 and the Defiance T-250, and adds 30 clips for the Remington Roomsweeper (fire_psg, ready_psg), for every slot and Female Large. Every other clip is byte-identical to 1.11.0. The coat overlays srn_ba_coat and srn_fa_coat are rewritten to match (2026-12-25), with the firearm clips added since 1.8.0 that they lacked. No body model, rig, texture or 2DA changes.",
-  "1.12.0-rc.4 (user request 2026-12-29, docs/phenomorpher/large-bodies-motion-audit.md): the ends of the Large bodies' hip pieces (women), thighs (men) and chests that only bending uncovers are smoothed, and the women's inner-thigh slot is closed: 25 models, same topology, UVs, rigs and sizes. The women's sit clip is solved again so that the hands rest on the thighs: srn_an_df, srn_an_ef, srn_an_of and srn_an_gf in place, srn_fa_h0 with a sit clip of its own, and the six coat overlays that follow them. No texture or 2DA changes. The user approved the appearance on 2026-12-29."
+  "1.12.0-rc.4 (user request 2026-12-29, docs/phenomorpher/large-bodies-motion-audit.md): the ends of the Large bodies' hip pieces (women), thighs (men) and chests that only bending uncovers are smoothed, and the women's inner-thigh slot is closed: 25 models, same topology, UVs, rigs and sizes. The women's sit clip is solved again so that the hands rest on the thighs: srn_an_df, srn_an_ef, srn_an_of and srn_an_gf in place, srn_fa_h0 with a sit clip of its own; sitdown, which leads into it, eases its arms into the same pose (srn_fa_h0 holds its own sitdown for that), and the six coat overlays that follow them. No texture or 2DA changes. The user approved the appearance on 2026-12-29."
  ],
  "raceSelection": {
   "rows": {

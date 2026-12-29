@@ -101,12 +101,15 @@ User, 2026-12-29: "Fix all the remaining issues and then open a PR". Before on t
   and the joints overlap as before to within 3 points: the change is to what that surface looks like, not to how far the parts move.
 * **`sit`.** Both builds of a race share one clip, so the Fit women's hands move too. `srn_an_df`, `srn_an_ef`, `srn_an_of` and `srn_an_gf` hold
   it in place; the Human women took it from the base game's `a_fa` and now have one of their own in `srn_fa_h0`, whose two idle clips keep
-  their keys. Only the arm bones move, and every other clip is as it was. The runtime rules allow that layer this one clip by name.
-* **Coat overlays.** Five (`srn_fa_h0_coat`, `srn_an_df_coat`, `srn_an_ef_coat`, `srn_an_of_coat`, `srn_an_gf_coat`) are written again for the new `sit`, and
-  `srn_fa_coat` no longer holds one: every body that plays it has its own nearer.
+  their keys. Only the arm bones move. The runtime rules allow that layer these clips by name.
+* **`sitdown`**, the clip that leads into `sit`, turns its arms into the same pose over its first 0.8 of 1.17 s (`srn_fa_h0` holds its own for
+  that too), so the hands do not jump as `sit` takes over. With `sit` alone changed they stood 15 to 94 mm apart there (found in the review of the
+  pull request). On the way down a hand is at most 50 mm in its thigh for a moment (`pfg2`), 154 mm before. Every other clip is as it was.
+* **Coat overlays.** Five (`srn_fa_h0_coat`, `srn_an_df_coat`, `srn_an_ef_coat`, `srn_an_of_coat`, `srn_an_gf_coat`) are written again for the new `sit` and `sitdown`, and
+  `srn_fa_coat` no longer holds them: every body that plays it has its own nearer.
 * **Armorkit** seam contract version 12 ([seam contract](../armorkit/seam-contract.md)). No outfit was rebuilt.
 * **Guard:** `tools/armorkit/test_body_motion.py` refuses an open edge on the Large women's hip piece, a hand more than 3 cm deep in
-  its thigh in `sit`, and a coat overlay whose arms sit otherwise.
+  its thigh in `sit`, a `sitdown` that ends in another pose than `sit` holds, and a coat overlay whose arms sit otherwise.
 
 **Seen in the game client** (2026-12-29, bare bodies, packs built from this branch): [`sit` on all ten women](large-audit/client-sit.jpg), hands on
 the thighs; and the ten Large bodies in the held end of `getlow`, from the side, with no hole or fault. The worst frames of findings 1, 2, 5 and 6

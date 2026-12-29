@@ -22,10 +22,10 @@ HEX64 = re.compile(r'^[0-9a-f]{64}$')
 # Approved posture layers, by name and pinned bytes. Clip names alone never exempt a carrier. `clips` names what a layer
 # holds besides the idles; no other layer may hold it.
 DECLARED_POSTURE_LAYERS = {
-    'srn_fa_h0': {'sha256': '363a02caac7ea83d947b60ad287b674b507f806f78221d8ada3b37351ff8476b',
+    'srn_fa_h0': {'sha256': 'f5e821bf7533ea19ea264106ab9c0e672b2f4875cfda8639e81df2ec8e7b41b2',
                   'evidence': 'docs/phenotype-human-female-source-adoption-checkpoint.md (Human female shared posture, '
-                              'user approval 2026-10-08, shipped in #42; docs/phenomorpher/large-bodies-motion-audit.md, sit)',
-                  'clips': ('sit',)},
+                              'user approval 2026-10-08, shipped in #42; docs/phenomorpher/large-bodies-motion-audit.md, sit and sitdown)',
+                  'clips': ('sit', 'sitdown')},
 }
 # Approved overrides of installed-chain models, by name, role and pinned bytes. A clip change updates this pin.
 DECLARED_STOCK_OVERRIDES = {

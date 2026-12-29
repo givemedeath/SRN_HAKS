@@ -273,14 +273,14 @@ measurement.
 ## Version 12 (2026-12-29)
 
 Re-measured on contract 1.12.0-rc.4 ([motion audit](../phenomorpher/large-bodies-motion-audit.md#what-was-changed)): the hidden
-ends of the Large men's thighs and of all ten Large chests are smoother, and the women's `sit` has new arms. All 20 bodies were
+ends of the Large men's thighs and of all ten Large chests are smoother, and the women's `sit` and `sitdown` have new arms. All 20 bodies were
 measured again, in five processes, on the stock models version 11 records.
 
 * **Hip, Large men only.** The plane cuts the thigh where the hip piece covers it, so its ring moves: at most 2.2 cm smaller
   and 0.9 cm larger in one direction (`pmg2`), and the minimum overlap is 1.8 to 5.1 mm smaller.
 * **How far a part reaches past the plane:** the Large chests 0.7 to 8.3 mm less at the waist, the Large men's thighs 1.5 to 3.1 cm
   less at the hip. No gate reads these two.
-* **Bends:** the median of the Orc women's elbow, 70.9 to 71.0 degrees. Nothing else.
+* **Bends:** the median of the Dwarf, Orc and Troll women's elbows, 0.1 degrees more each. Nothing else.
 
 Every other plane, ring and end is the version 11 number. No outfit was rebuilt.
 
