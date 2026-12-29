@@ -6308,6 +6308,7 @@
     ],
     "tools/tailorkit/coat_production.py": [
       "docs/tailorkit/coat-production-v1.json",
+      "docs/tailorkit/coat-production-v2.json",
       "tools/armorkit/__init__.py",
       "tools/armorkit/publish.py",
       "tools/armorkit/registry.py",
