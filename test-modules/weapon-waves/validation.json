@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 278,
-      "sha256": "afcab7ff6a693b0068dd9b4b935c49da946d7b02301aa3df26c96cb517c96581",
+      "resources": 312,
+      "sha256": "1660f223861f61ab1e1a42445ea1173e1e06bbc6537bbbc02e733f998c39779f",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 122,
-    "NPCs": 244,
+    "pairs": 139,
+    "NPCs": 278,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -267,6 +267,16 @@
       ],
       "moduleSha256": "afcab7ff6a693b0068dd9b4b935c49da946d7b02301aa3df26c96cb517c96581",
       "note": "Cavalier SafeGuard, Defiance Protector, Fichetti Pain Inducer, Ares Redline reviewer pairs were added (sw33_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension22": {
+      "date": "2026-12-29",
+      "addedPairs": 17,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Seventeen catalogue guns built in code, 2026-12-29 (ArmTech MGL-6, Grapple Gun, Shiawase Blazer, Aztechnology F3a, Micro Flare Launcher, Ingram Warrior-10, AK-97 Carbine, FN P93 Praetor, Ingram SuperMach 100, Colt Cobra TZ-110, Colt Cobra TZ-115, Colt M24A3 Water Carbine, Beretta Model 70, HK Urban Combat, SCK Model 100, Sandler TMP, Ares Executive Protector), after the film of them firing. Asked \"Do you approve the look of all 17 group 4 guns and want me to add them to `srn_weapon`, or should I change some first (tell me which)?\", the user answered: \"Approved\"."
+      ],
+      "moduleSha256": "1660f223861f61ab1e1a42445ea1173e1e06bbc6537bbbc02e733f998c39779f",
+      "note": "ArmTech MGL-6, Grapple Gun, Shiawase Blazer, Aztechnology F3a, Micro Flare Launcher, Ingram Warrior-10, AK-97 Carbine, FN P93 Praetor, Ingram SuperMach 100, Colt Cobra TZ-110, Colt Cobra TZ-115, Colt M24A3 Water Carbine, Beretta Model 70, HK Urban Combat, SCK Model 100, Sandler TMP, Ares Executive Protector reviewer pairs were added (sw34_, sw35_, sw36_, sw37_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }

@@ -49,7 +49,7 @@ class Traced:
         return pb.cut(made, *(pb.extruded('c', [(s * (half - inward), top), (s * (half - inward), top + .02 * up), (s * (half + .01), top + .02 * up), (s * (half + .01), low), (s * half, low)], -.2, .5, 'y', '', 'skin') for s in (-1, 1)))
 
 
-def grip(t, rows=GRIP):
+def grip(t, rows=GRIP, name='grip'):
     around, verts = 36, []
     for row, back, front, thick, *round_off in reversed(rows):
         e = round_off[0] if round_off else 2 / 3
@@ -59,7 +59,7 @@ def grip(t, rows=GRIP):
             verts.append((thick / 1000 * math.copysign(abs(s) ** e, s), middle + reach * math.copysign(abs(c) ** e, c), z))
     n = len(rows); faces = [tuple(range(around)), tuple(range((n - 1) * around, n * around))]
     faces += [(i * around + j, i * around + (j + 1) % around, (i + 1) * around + (j + 1) % around, (i + 1) * around + j) for i in range(n - 1) for j in range(around)]
-    return pb.solid('grip', verts, faces, 'frame', 'skin')
+    return pb.solid(name, verts, faces, 'frame', 'skin')
 
 
 def hammerli(t):
@@ -230,6 +230,7 @@ def housed(t):
     base = lambda on: (max(specs[on][1]) if isinstance(specs[on][1], list) else specs[on][1]) / 1000 if on in specs else thick - .0004
     for x, row, r, height, on in d['knobs']: made += t.knob('knob', (x, row), r, base(on), height, specs.get(on, ('frame',))[0])
     for x, rows, height, on in d['buttons']: made += t.button('button', x, rows, base(on), height, specs.get(on, ('frame',))[0])
+    for key, rows in d.get('rounds', {}).items(): made.append(grip(t, [(row, back, front, min(specs[key][1], 500 * (front - back) * k), 1.) for row, back, front in rows], key))      # an upright bottle: a circle at every row
     made.append(grip(t, grip_rows(d, body, thick, 40)))
     return made
 
@@ -259,13 +260,16 @@ def chamber(d, k):
     return bars, tubes
 
 
+def about(place, axis, degrees): c = Matrix.Translation((0, *place)); return c @ Matrix.Rotation(math.radians(degrees), 4, axis) @ c.inverted()
+
+
 def pose(t, back=0., pull=0.):
     y, z = t.at(*t.d['triggerPivot']); turn = Matrix.Translation((0, y, z)) @ Matrix.Rotation(math.radians(-pull * t.d['triggerPull']), 4, 'X') @ Matrix.Translation((0, -y, -z))
     if 'hammerPivot' in t.d: a, b = t.at(*t.d['hammerPivot']); hammer = Matrix.Translation((0, a, b)) @ Matrix.Rotation(math.radians(back * t.d['hammerDown']), 4, 'X') @ Matrix.Translation((0, -a, -b))
     else: hammer = Matrix()
     if 'cylinder' in t.d:
         c = Matrix.Translation((0, 0, t.at(0, t.d['cylinder'][2])[1])); return {'hammer': hammer, 'frame': Matrix(), 'trigger': turn, 'cylinder': c @ Matrix.Rotation(math.radians(-30. * back), 4, 'Y') @ c.inverted()}
-    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0))}
+    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **({'reel': about(t.at(*t.d['reel']), 'X', -90. * back)} if 'reel' in t.d else {})}
 
 
 def corners(t, one):
@@ -354,6 +358,7 @@ def main():
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
         design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke', 'pumpClip') if key in t.d})
+        if 'reel' in t.d: design['reelPivot'] = t.at(*t.d['reel'])
         if 'breech' in t.d: design['breech'] = t.at(t.d['breech'], 0)[0]
         (out / 'design.json').write_text(json.dumps({'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'boreZ': z, 'muzzle': y, 'chrome': chrome, **design}, indent=1), encoding='utf-8')
     else: (out / 'design.json').write_text(json.dumps({

@@ -17,9 +17,16 @@ staged again over the republished outfits (user: "finish it up and update the PR
 with the body pack's coat overlays as they are since the pistols' clips (PR 319):
 `srn_ba_coat` and `srn_fa_coat` changed, the other two parents did not. It pins
 baseline v2's hash. Of its 45 robe files 9 are v1's own bytes, and the three seated
-overlays are v1's. All nine pass their gates (13,326 to 21,024 triangles). The nine
+overlays were v1's. All nine pass their gates (13,326 to 21,024 triangles). The nine
 were built twice on main `742baf1e9` with this change, 31 and 22 minutes, to the same
 bytes; the second run is this command's own.
+
+v2's pins were renewed the same day for body contract 1.12.0-rc.4, whose women sit down and sit with new arms:
+`srn_fa_coat`, `srn_fa_h0_coat`, baseline v2's hash and the seated overlay `tk_lap1_pfh0`, which holds the new clips.
+All nine coats were built again, three at a time by the same `jacket` command and not by the staging command below: all 45
+robe files and the other two seated overlays are v2's own bytes.
+The client shots below were taken before that, so the Human woman's seated ones show the old arms. A v2 stage saved before the
+renewal no longer verifies: build it again.
 
 v2 was written as a build reference, since the client comparison was of v1's
 shapes. The nine v2 coats were shot in the client on 2026-12-29, 27 runs with no
