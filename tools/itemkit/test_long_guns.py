@@ -168,7 +168,7 @@ class Published(unittest.TestCase):
         items = {i['id'] for i in json.loads((REPO / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}; self.assertTrue(T.CATALOG_LONG); self.assertFalse({*T.CATALOG_LONG} & {*T.LONG, *T.PISTOLS, *T.CATALOG})
         for gun, d in T.CATALOG_LONG.items():
             self.assertEqual(d['item'] in items, (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), f'{gun}: its part is not free, or it is published under another')
-            self.assertLessEqual({'fire_smgs', 'fire_smgb', 'fire_smgt'}, {*fx.EXTRA_CLIPS.get(procgun.resref(d['part']), ())}, f'{gun}: without a flash in the SMG clips')
+            if d['case'] == 'pistol' or gun in ('ak97c', 'm24a3'): self.assertLessEqual({'fire_smgs', 'fire_smgb', 'fire_smgt'}, {*fx.EXTRA_CLIPS.get(procgun.resref(d['part']), ())}, f'{gun}: without a flash in the SMG clips')      # machine pistols and carbines; a full rifle fires in the rifle clips only
 
     def test_the_picture_is_cut_in_whole_areas(self):
         for gun, d in T.SHOULDERED.items():
