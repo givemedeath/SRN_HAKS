@@ -335,3 +335,23 @@ Cavalier SafeGuard, Defiance Protector, Fichetti Pain Inducer and Ares Redline (
 with `laser` and `wave`, filmed on Human male and female. Seen in the first film and corrected: the rings' picture
 is a sheet of four, so a grid of one drew all four for each ring, and the glow of both effects hung in the air after the
 recoil (`procgun.GLOW`). User: "approve the look, add all four to srn_weapon".
+
+### Catalogue group 4 (built from 2026-12-29)
+
+User: "do a larger set for group 4 and show me a video of group 4 firing when it's ready". Seventeen guns. One-hand, in
+`traced_catalog.py`: ArmTech MGL-6 (078), Grapple Gun (079), Shiawase Blazer (081), Aztechnology F3a (082), Micro Flare Launcher
+(083) and Ingram Warrior-10 (`m_025`, held in the `fire_smg*` clips like the published Ingram). In both hands, in
+`traced_catalog_long.py`: AK-97 Carbine (`t_048`), FN P93 Praetor (`t_055`), Ingram SuperMach 100 (`t_056`), Colt Cobra TZ-110 and
+TZ-115 (`t_057`, `t_058`), Colt M24A3 (`t_059`), Beretta Model 70 (`t_065`), HK Urban Combat (`t_066`), SCK Model 100
+(`t_067`), Sandler TMP (`t_068`) and Ares Executive Protector (`t_069`).
+
+- `bolted` writes the keys of a gun whose bolt lies in a window: the bolt's cover, the space it goes back into and the
+  bright chamber.
+- A `round` area is a bottle, a circle at every row (the Blazer's tank). `reel` is a part that turns about its own axle
+  with the slide's keys (the Grapple Gun's wheel, whose hook goes out and comes back).
+- `fires`: `flame` is a stream of fire that burns from the first shot until a third of a second after the last; `flare` a red star that
+  flies off along the bore and leaves smoke.
+- The catalogue draws the flare launcher at an angle and without a grip. Its side view is that picture straightened in
+  code, with a pistol grip, trigger and guard added. The F3a is the hand gun alone, without the tanks on the back.
+- The Praetor and the Sandler are too short for the rifle hold. The long guns' parts also carry the `fire_smgs`, `fire_smgb`
+  and `fire_smgt` clips (`firearm_fx_pilot.EXTRA_CLIPS`), and these two are to be fired in those.
