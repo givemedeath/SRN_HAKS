@@ -351,7 +351,8 @@ TZ-115 (`t_057`, `t_058`), Colt M24A3 (`t_059`), Beretta Model 70 (`t_065`), HK 
   bright chamber.
 - A `round` area is a bottle, a circle at every row (the Blazer's tank). `reel` is a part that turns about its own axle
   with the slide's keys (the Grapple Gun's wheel, whose hook goes out and comes back).
-- `fires`: `flame` is a stream of fire that burns from the first shot until a third of a second after the last; `flare` a red star that
+- `fires`: `flame` is a stream of fire that burns for a quarter of a second up to the last shot, while the gun is
+  aimed (later the kick lifts the gun, and in the client the fire followed it into the sky); `flare` a red star that
   flies off along the bore and leaves smoke.
 - The catalogue draws the flare launcher at an angle and without a grip. Its side view is that picture straightened in
   code, with a pistol grip, trigger and guard added. The F3a is the hand gun alone, without the tanks on the back.

@@ -273,8 +273,8 @@ JET = (*((800, speed, 1.5, .003, .024, .04, 1., .1, GREEN) for speed in (4.5, 4.
 
 BEAM = 8, 40., .035, .16                                          # a laser's streaks: how many, the speed (m/s) of the fastest, the thickness of the red ones, how long they live
 GLOW = .12                                                       # s: a glow stays where it was lit, so it is gone before the gun kicks up
-FLAME = (70, 4.2, .8, .10, .05, .34, .50, ('1 0.95 0.8', '1 0.45 0.1')), (55, 5.4, .8, .06, .04, .20, .42, ('1 1 0.9', '1 0.7 0.25')), (12, 3.2, .8, .16, .12, .55, .80, ('0.3 0.28 0.26', '0.16 0.15 0.14'))      # a flamethrower's fire, its hot middle and its smoke: a second's birth rate, speed and its spread (m/s), the cone (rad), sizes at birth and death, life, colours
-BURN = .32                                                       # s: how long it burns after the last shot of a clip
+FLAME = (190, 4.2, .8, .08, .11, .42, .50, ('1 0.95 0.8', '1 0.45 0.1')), (150, 5.4, .8, .05, .08, .26, .42, ('1 1 0.9', '1 0.7 0.25')), (12, 3.2, .8, .16, .12, .55, .80, ('0.3 0.28 0.26', '0.16 0.15 0.14'))      # a flamethrower's fire, its hot middle and its smoke: a second's birth rate, speed and its spread (m/s), the cone (rad), sizes at birth and death, life, colours
+BURN = .28, .03                                                  # s: how long it burns before the first shot of a clip and after the last: the kick lifts the gun, and fire would follow it into the sky
 STAR = 11., .55                                                  # a flare: its speed (m/s) and how long it is seen
 REEL = 150.                                                      # degrees a grapple's reel turns while its hook is out
 PULSE = 2., 4., 6., 8.                                            # m/s: the rings of a microwave pulse
@@ -381,13 +381,13 @@ def flare(flash, tip):
     return out
 
 
-def sprayed(clip, emitters=JET, after=.025):
-    """The jet runs from just before the first shot of a clip to just after its last; a stream of fire burns on for a while."""
+def sprayed(clip, emitters=JET, before=.03, after=.025):
+    """The jet runs from just before the first shot of a clip to just after its last; a stream of fire burns while the gun is aimed."""
     shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; rates = {f'srn_flash{i + 3:02}': one[0] for i, one in enumerate(emitters)}
     if not shots: return clip
     def keyed(m):
         if m[1] not in rates: return m[0]
-        rows = ((0, 0), (shots[0] - .04, 0), (shots[0] - .03, rates[m[1]]), (min(shots[-1] + after, .97), rates[m[1]]), (min(shots[-1] + after, .97) + .01, 0), (1, 0)); return m[0].replace('  endnode', f'    birthratekey {len(rows)}\n' + ''.join(f'      {t:.4f} {v:g}\n' for t, v in rows) + '    endlist\n  endnode')
+        rows = ((0, 0), (max(shots[0] - before, .02) - .01, 0), (max(shots[0] - before, .02), rates[m[1]]), (min(shots[-1] + after, .97), rates[m[1]]), (min(shots[-1] + after, .97) + .01, 0), (1, 0)); return m[0].replace('  endnode', f'    birthratekey {len(rows)}\n' + ''.join(f'      {t:.4f} {v:g}\n' for t, v in rows) + '    endlist\n  endnode')
     return re.sub(r'(?ms)^  node emitter (\S+)\n.*?^  endnode', keyed, clip)
 
 
@@ -446,7 +446,7 @@ def _model(baked, d, part, bitmap, old, **case):
     finally: fx.muzzle = muzzle
     pumps = lambda clip: 'pumpStroke' in d or 'pumpClip' in d and clip.startswith(f"newanim {d['pumpClip']}_")      # a pistol's pump gun is pumped in a clip of its own and only kicks in the pistol's
     def keyed(m): one = d if 'pumpStroke' in d or not pumps(m[0]) else {**d, 'pumpStroke': d['stroke']}; return m[0].replace('doneanim', key_nodes(one, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
-    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text) if pumps(m[0]) else keyed(m)) if 'pumpStroke' in d or 'pumpClip' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else (lambda m: sprayed(keyed(m), FLAME, BURN)) if d.get('fires') == 'flame' else keyed, text)
+    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text) if pumps(m[0]) else keyed(m)) if 'pumpStroke' in d or 'pumpClip' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else (lambda m: sprayed(keyed(m), FLAME, *BURN)) if d.get('fires') == 'flame' else keyed, text)
     return text if text.rstrip().endswith(f'donemodel {root}') else text.rstrip('\n') + f'\ndonemodel {root}\n'
 
 
