@@ -411,6 +411,12 @@ describes a spec. In short:
 - **Name and high windows.** Where a painted name is on the front, give the roof an `inside` picture, or it reads backwards inside the
   parapet. A window that reaches the parapet's depth needs one too, and is refused without it: the lining would show the window
   again and leave its top dark, as on the corner office until 2026-12-29. A plain wall's picture will do.
+- **More than one box.** A building of several states `blocks`, each with its place, size, walls, roof and parts: a taller hall
+  between two wings, an office with a canopy beside it. A block that stands off the ground is open under it: a checkpoint's lanes are a
+  raised block on pillars, and the walkmesh leaves them open. Keep a lane 3.5 metres wide between its pillars, and look at the walk picture before the drawings are made.
+- **Round and cut corners.** A block with a `line` in place of a size has one wall that follows it: a curved glass wing, a round marquee, a booth
+  with cut corners. Draw that wall unrolled, as long as the line. Where the block stands forward of its neighbour, carry the line back into it at the end, or one looks in
+  at the open end.
 - **Glowing tubes.** A tube is lit in one box round it. State one that runs round a board as a pipe for each leg.
 - **Game set.** Copy `height`, `door` (add `type` 58 and the measured `leaf`) and the `lit` boxes from `built.json`. They are on
   the finished model as the game centres it, parts included: build again and copy them again after moving a part. State
