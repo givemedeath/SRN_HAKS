@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "c3334c730c091e7ae49a287ce924f1d9ddeb5c1fdfed80c444cb60847f58894c",
-    "docs/items/approved-weapon-waves-release-validation.json": "652232db20ae2cf3ba0aa47780ab08b67a0f7a75b8723eea9d86a106440b745e",
+    "docs/items/approved-weapons-v1.json": "1cb375dd8c981cc6e321216823c40b024223b197d09b69a226a10a99ae52160c",
+    "docs/items/approved-weapon-waves-release-validation.json": "d5bb1158994f567ccfeae1d046e584fb4fd7b6a9481bc8a09aec1c96449f4575",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -10875,8 +10875,8 @@
         {
           "path": "srn_weapon/sr4be45a0f_8.uti",
           "resRef": "sr4be45a0f_8",
-          "sha256": "8db59e1dac60899d8c4b21301ccc9deadab65956dd4258546ec3e2e6c977c14e",
-          "bytes": 731,
+          "sha256": "8091f5039d13cde83c2c1fe5f9ff4e38e0871ce471c7f647d49a88e5fed01362",
+          "bytes": 741,
           "pack": "srn_weapon",
           "tag": "sr4be45a0f_8",
           "templateResRef": "sr4be45a0f_8",
@@ -10902,7 +10902,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "ArmTech MGL-6 pistol."
+              "0": "ArmTech MGL-6 grenade launcher."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -10964,8 +10964,8 @@
         {
           "path": "srn_weapon/srb08c6448_9.uti",
           "resRef": "srb08c6448_9",
-          "sha256": "5c2f3ac04ac2ab439a2f851384e5d9016dce062d794400e5de8ccc939b5cd28b",
-          "bytes": 727,
+          "sha256": "c5140e01a0523afeb597c2916463497823f3e7a59281409402b706657f1a57df",
+          "bytes": 720,
           "pack": "srn_weapon",
           "tag": "srb08c6448_9",
           "templateResRef": "srb08c6448_9",
@@ -10991,7 +10991,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Grapple Gun pistol."
+              "0": "Grapple Gun."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -11053,8 +11053,8 @@
         {
           "path": "srn_weapon/sr25b18eba_1.uti",
           "resRef": "sr25b18eba_1",
-          "sha256": "4d36997f75dcaa8d9aba8ee03349c74ac37363f629ca2cc9199dfbb3a26259cb",
-          "bytes": 735,
+          "sha256": "8905872bd806599d6d0c1f3c9c0e3873bd923fc08f4438c9b7b01e878a673f49",
+          "bytes": 741,
           "pack": "srn_weapon",
           "tag": "sr25b18eba_1",
           "templateResRef": "sr25b18eba_1",
@@ -11080,7 +11080,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Shiawase Blazer pistol."
+              "0": "Shiawase Blazer flamethrower."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -11142,8 +11142,8 @@
         {
           "path": "srn_weapon/sr5a7f53d3_2.uti",
           "resRef": "sr5a7f53d3_2",
-          "sha256": "3cf6448eb5e8e45cc5c5413bb708b91b02d87098d6236bad16e175e015aceff5",
-          "bytes": 737,
+          "sha256": "e4d1c9756f207aea6e84af95ebe006b768b96292eb4c9922bbbc00bfd1b756b2",
+          "bytes": 743,
           "pack": "srn_weapon",
           "tag": "sr5a7f53d3_2",
           "templateResRef": "sr5a7f53d3_2",
@@ -11169,7 +11169,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Aztechnology F3a pistol."
+              "0": "Aztechnology F3a flamethrower."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -11231,8 +11231,8 @@
         {
           "path": "srn_weapon/sr1a178243_3.uti",
           "resRef": "sr1a178243_3",
-          "sha256": "90eced396d41b52a8d449b41aeb26fe8a31e63f531b8ab4904bc579d5fb8f21c",
-          "bytes": 745,
+          "sha256": "cef9a043e78985dcb9fb005acce740a9c17863652afba038473877b8b2faeeca",
+          "bytes": 738,
           "pack": "srn_weapon",
           "tag": "sr1a178243_3",
           "templateResRef": "sr1a178243_3",
@@ -11258,7 +11258,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Micro Flare Launcher pistol."
+              "0": "Micro Flare Launcher."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -11320,8 +11320,8 @@
         {
           "path": "srn_weapon/srdd781915_5.uti",
           "resRef": "srdd781915_5",
-          "sha256": "b0b05061985638f7042318db8cd9130d784d21ed30063818e02cb603c24703e8",
-          "bytes": 739,
+          "sha256": "17d3cb4e6a32187130a4482fc713990ef73d133871a6630f907c8eba1de6aef7",
+          "bytes": 747,
           "pack": "srn_weapon",
           "tag": "srdd781915_5",
           "templateResRef": "srdd781915_5",
@@ -11347,7 +11347,7 @@
           "description": {
             "strRef": null,
             "embedded": {
-              "0": "Ingram Warrior-10 pistol."
+              "0": "Ingram Warrior-10 submachine gun."
             }
           },
           "tlkDependency": "none (embedded locstrings)",
@@ -16421,8 +16421,8 @@
       "resRef": "sr1a178243_3",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 745,
-      "sha256": "90eced396d41b52a8d449b41aeb26fe8a31e63f531b8ab4904bc579d5fb8f21c",
+      "bytes": 738,
+      "sha256": "cef9a043e78985dcb9fb005acce740a9c17863652afba038473877b8b2faeeca",
       "pack": "srn_weapon",
       "item": "sr4-micro-flare-launcher-1a17824381",
       "publicationSha256Match": true,
@@ -16719,8 +16719,8 @@
       "resRef": "sr25b18eba_1",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 735,
-      "sha256": "4d36997f75dcaa8d9aba8ee03349c74ac37363f629ca2cc9199dfbb3a26259cb",
+      "bytes": 741,
+      "sha256": "8905872bd806599d6d0c1f3c9c0e3873bd923fc08f4438c9b7b01e878a673f49",
       "pack": "srn_weapon",
       "item": "sr4-shiawase-blazer-25b18eba79",
       "publicationSha256Match": true,
@@ -17637,8 +17637,8 @@
       "resRef": "sr4be45a0f_8",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 731,
-      "sha256": "8db59e1dac60899d8c4b21301ccc9deadab65956dd4258546ec3e2e6c977c14e",
+      "bytes": 741,
+      "sha256": "8091f5039d13cde83c2c1fe5f9ff4e38e0871ce471c7f647d49a88e5fed01362",
       "pack": "srn_weapon",
       "item": "sr4-armtech-mgl-6-4be45a0f97",
       "publicationSha256Match": true,
@@ -17822,8 +17822,8 @@
       "resRef": "sr5a7f53d3_2",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 737,
-      "sha256": "3cf6448eb5e8e45cc5c5413bb708b91b02d87098d6236bad16e175e015aceff5",
+      "bytes": 743,
+      "sha256": "e4d1c9756f207aea6e84af95ebe006b768b96292eb4c9922bbbc00bfd1b756b2",
       "pack": "srn_weapon",
       "item": "sr4-aztechnology-f3a-5a7f53d3a8",
       "publicationSha256Match": true,
@@ -19963,8 +19963,8 @@
       "resRef": "srb08c6448_9",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 727,
-      "sha256": "5c2f3ac04ac2ab439a2f851384e5d9016dce062d794400e5de8ccc939b5cd28b",
+      "bytes": 720,
+      "sha256": "c5140e01a0523afeb597c2916463497823f3e7a59281409402b706657f1a57df",
       "pack": "srn_weapon",
       "item": "sr4-grapple-gun-b08c644842",
       "publicationSha256Match": true,
@@ -21054,8 +21054,8 @@
       "resRef": "srdd781915_5",
       "type": "uti",
       "resourceType": 2025,
-      "bytes": 739,
-      "sha256": "b0b05061985638f7042318db8cd9130d784d21ed30063818e02cb603c24703e8",
+      "bytes": 747,
+      "sha256": "17d3cb4e6a32187130a4482fc713990ef73d133871a6630f907c8eba1de6aef7",
       "pack": "srn_weapon",
       "item": "sr4-ingram-warrior-10-dd781915a9",
       "publicationSha256Match": true,
