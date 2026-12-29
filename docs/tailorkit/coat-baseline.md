@@ -23,7 +23,8 @@ The outfits were not built again; an outfit reads the animation chain for its mo
 
 v1 stays as it was written: the [nine staged coats](coat-production.md) were built over v1's outfits, and their reference
 pins v1's hash. `--reference v1` verifies saved v1 builds; a `--build` against v1 stops at the street vendor's changed design.
-The staged coats need staging again over the republished outfits before they are published.
+The coats were staged again over v2's outfits on 2026-12-29 ([production reference v2](coat-production-v2.json)); they
+have not been looked at in the client.
 
 ## Reproduce or verify
 

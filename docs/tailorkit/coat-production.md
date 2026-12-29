@@ -10,14 +10,27 @@ rigs, stock animations and runtime.
 
 Since 2026-12-24 the street vendor and the office worker are republished with other
 shapes (the fitting corrections, a longer short sleeve, a deeper tuck: [baseline
-v2](coat-baseline.md)). The nine coats here still stand on v1's outfits, which the kit
-no longer builds; `--reuse-outfits` needs those saved builds. Stage the coats again
-over the republished outfits before they are published.
+v2](coat-baseline.md)), and the kit no longer builds v1's outfits.
+
+**v2 (2026-12-29).** [Reference v2](coat-production-v2.json) pins the same nine coats
+staged again over the republished outfits (user: "finish it up and update the PR"),
+with the body pack's coat overlays as they are since the pistols' clips (PR 319):
+`srn_ba_coat` and `srn_fa_coat` changed, the other two parents did not. It pins
+baseline v2's hash. Of its 45 robe files 9 are v1's own bytes, and the three seated
+overlays are v1's. All nine pass their gates (13,326 to 21,024 triangles). The nine
+were built twice on main `742baf1e9` with this change, 31 and 22 minutes, to the same
+bytes; the second run is this command's own.
+
+v2 is a build reference, not a look approval: the client comparison was of v1's
+shapes, and none of v2's coats has been looked at in the client or on a sheet. The
+commands below build and verify against v2. `--reference v1` verifies a saved v1
+stage; a `--build` against v1 stops at the street vendor's changed design.
 
 ## Build and check
 
 Use the bundled Python and local Blender binding from the baseline setup. Run from
-the repository root. Supply the verified Blender 5.2.1 vendor and office builds
+the repository root. Supply the verified Blender 5.2.1 vendor and office builds of
+the reference's baseline (v2: the builds as republished, which `coat_baseline` verifies)
 under `$outfits/<body>/vendor` and `$outfits/<body>/office`. The jacket step reuses
 their compiled clothes and does not run another drape. Choose a new output for
 every build. The verification command can be run again on the saved result.
@@ -62,4 +75,4 @@ published handoff or packs. The existing ArmorKit publisher adds new registry
 parts and requires the complete body set. Replacing existing robe numbers needs a
 separate release path with published-file checks, shared maps, icons and handoff
 updates. Compare against the shipped outfits and obtain rollout and publication
-approval before proceeding.
+approval before proceeding. For v2 that starts with a look in the client.
