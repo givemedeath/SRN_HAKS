@@ -244,6 +244,16 @@ class Published(unittest.TestCase):
                     for name, row in zip(('slope', 'under'), rows):
                         if name in more: end, full, share = more[name]; wall = half * (share + (1 - share) * float(np.clip((row - end) / (full - end), 0, 1))); self.assertGreater(wall, hollow + .4, f'{gun}: {key} at row {row}')
 
+    def test_a_wooden_stock_and_its_grip_are_one_piece_and_a_handles_slot_is_in_the_part_under_it(self):
+        """The grip of the Remington 950 stood as a block of its own under the stock, and a copy of its bolt handle stayed painted on the wood."""
+        mask = np.zeros((500, 1900), bool); mask[20:120, 100:1890] = True; mask[100:420, 300:480] = True; mask[100:240, 560:700] = True; mask[140:210, 600:660] = False
+        gun = {**next(d for d in T.CATALOG_LONG.values() if 'gripIn' in d), 'tubes': [], 'chrome': [], 'knobs': [], 'areas': [('stock', 'frame', 17.5, [(90, 10), (900, 10), (900, 200), (90, 200)])], 'guard': [(540, 118), (720, 118), (720, 250), (540, 250)], 'trigger': [(620, 118), (640, 118), (640, 180), (620, 180)], 'grip': [(290, 200), (490, 200), (490, 430), (290, 430)]}
+        with mock.patch.dict(T.GUNS, {'one': gun}): plates = T.standing('one', mask)[0]['plates']
+        self.assertEqual(len(plates['stock']['outer']), 1); self.assertGreater(max(y for _, y in plates['stock']['outer'][0]), 410)
+        for gun, d in T.SHOULDERED.items():
+            areas = {key: (more or [{}])[0] for key, _, _, _, *more in d['areas']}; self.assertIn(d.get('gripIn', 'body'), {*areas, 'body'}, gun)
+            for key, one in areas.items(): self.assertIn(one.get('slot', True), {*areas, True}, f'{gun}: {key}')
+
     def test_a_bored_tube_is_open_at_its_end(self):
         for gun, d in T.SHOULDERED.items():
             for _, row, rings, bore, *more in d['tubes']:

@@ -386,3 +386,19 @@ as one group, and "show me the video of group 5 firing when it's ready". Fourtee
 
 The user saw the film of all fourteen on 2026-12-29. Asked "do you approve the look of all 14 guns and want me to add them to `srn_weapon`, or
 should I change some first (tell me which)?": "Approve all 14". All fourteen are in `srn_weapon`.
+
+## Guns worked by hand, and a turning drum (catalogue group 6)
+
+A design's `worked` says what the shooter does after a single shot. The clips' shot falls at .5 s and the times are in
+`procgun.BY_HAND`. A burst leaves no time for it, so there a bolt runs by itself and a lever or barrels stay shut.
+
+- `bolt`: the part `slide` turns about the bore by `boltTurn` degrees, opens, shuts and turns back. Its raised handle is on
+  the right only, with a ball from `balls` (part, column, row, radius in pixels, distance from the middle in mm).
+- `lever`: the part `lever` turns about the point `lever` by `leverDrop` degrees while the bolt opens.
+- `break`: the part `barrel` slides forward by `barrelBack` (negative) and its muzzle drops by `barrelDrop` (negative) about `hinge`.
+- The case flies when the breech is open, not at the shot, as with a pump gun (`racked`).
+- `reelTurn`: a part `reel` turns by that many degrees after every shot and jumps back. Its face must look the same after the
+  turn: the Auto-Assault 16's drum has six arms and turns by 60.
+- A rifle with a wooden stock has its `receiver` as a part of its own, because the housing takes one half width only.
+- `gripIn` names the area a wooden stock's grip belongs to, so that both are one piece. A handle's `slot` may name the area it
+  lies on (`'stock'`); `True` still means the housing.

@@ -209,7 +209,7 @@ def housed(t):
     round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
     d, k, plates = t.d, t.k, t.d['plates']; body, thick = (v / 1000 for v in d['half']); made = []; y = lambda x: t.at(x, 0)[0]; z = lambda row: t.at(0, row)[1]
     specs = {key: (part, half, one) for key, part, half, one in d['areas']} | {'body': ('frame', d['half'][0], {'slope': d.get('slope'), 'bevel': 1.4}), 'guard': ('frame', 1000 * d.get('guardHalf', .0085), {'bevel': 1.4}), 'trigger': ('trigger', 1000 * d.get('triggerHalf', .0052), {'bevel': 1.0})}
-    slots = [(points, min(one_half) / 1000 - .002) for key, _, one_half, one in d['areas'] if one.get('slot') for points in plates.get(key, {'outer': []})['outer']]      # what a handle on the right covers at rest: a dark slot, not the picture of itself
+    slots = [(points, min(one_half) / 1000 - .002, one['slot'] if isinstance(one['slot'], str) else 'body') for key, _, one_half, one in d['areas'] if one.get('slot') for points in plates.get(key, {'outer': []})['outer']]      # what a handle on the right covers at rest: a dark slot, not the picture of itself
     def cavity(x, rows, half, off=.4):
         h, c, low, top = half / 1000, off / 1000, z(rows[1]), z(rows[0]); return pb.extruded('c', [(-h, low), (h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c)], y(x[0]), y(x[1]), 'y', '', 'inside')
     for key, (part, half, one) in specs.items():
@@ -221,7 +221,7 @@ def housed(t):
                 if one.get('slope'): t.sloped(solid, wide, wide * one['slope'][2], (one['slope'][0] - 2, one['slope'][1]))
                 if one.get('under'): t.sloped(solid, wide, wide * one['under'][2], (one['under'][0] + 2, one['under'][1]), -1)
                 for spec in d.get('hollows', {}).get(key, []): pb.cut(solid, cavity(*spec))
-                for points, depth in slots if key == 'body' else (): pb.cut(solid, t.plate('c', points, .05, '', 'inside', low=depth))
+                for points, depth in (slot[:2] for slot in slots if slot[2] == key): pb.cut(solid, t.plate('c', points, .05, '', 'inside', low=depth))
                 made.append(pb.bevel(solid, one.get('bevel', 1.0) / 1000))
     for part, row, rings, bore, *more in d.get('tubes', []):
         deep, material, sides = (*more, *(None, 'skin', 28)[len(more):]); grow = 1 / math.cos(math.pi / sides) if sides < 12 else 1.
@@ -235,7 +235,7 @@ def housed(t):
     for x, row, r, height, on in d['knobs']: made += t.knob('knob', (x, row), r, base(on), height, specs.get(on, ('frame',))[0])
     for x, rows, height, on in d['buttons']: made += t.button('button', x, rows, base(on), height, specs.get(on, ('frame',))[0])
     for key, rows in d.get('rounds', {}).items(): made.append(grip(t, [(row, back, front, min(specs[key][1], 500 * (front - back) * k), 1.) for row, back, front in rows], key))      # an upright bottle: a circle at every row
-    made.append(grip(t, grip_rows(d, body, thick, 40)))
+    if 'gripIn' not in d: made.append(grip(t, grip_rows(d, body, thick, 40)))
     return made
 
 
