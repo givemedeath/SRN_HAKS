@@ -37,7 +37,7 @@ night and shines by day; built.json gives its boxes as `lit`, which the game set
 a surface lies behind its neighbours, as a recess is.
 
 `roof` lies `deep` under the top of a parapet `thick` metres wide. The parapet's inner faces show the wall outside them, read through
-it; where that wall bears a painted name, state a plain picture as wide as the longest wall as `inside`, or the name shows there backwards.
+it; where that wall bears a painted name, or glass within the parapet's depth and width of its top, state a plain picture as wide as the longest wall as `inside`, or the name shows there backwards and the glass is refused.
 `cap`, a picture for the parapet's top, is as wide too; without `inside` it lines the parapet as well.
 
 `parts` hang on a wall (`"on": "front"`) or stand on the roof (`"on": "roof"`, with `"facing"` the wall they look the same way as,
@@ -51,7 +51,8 @@ and out from the wall's face, less than 0 behind it (on the roof all of them are
   ring has a radius is left open: end it at 0 where one can see it;
 - `"rail": [[across, out], ...], "high": 1.0`: a handrail with posts and a middle rail, standing at `foot`;
 
-each with `skin`, the picture its plain faces take, and `"glow": true` for one that is lit (a lamp's glass). A part that touches
+each with `skin`, the picture its plain faces take, and `"glow": true` for one that is lit (a lamp's glass). A glowing tube is lit in one box
+round it: state one that runs round a board as a pipe for each leg. An unlit part does not show a wall's picture that has glass. A part that touches
 neither the building nor another part is refused: it would hang in the air. So is one that reaches under the ground."""
 import hashlib
 import json
@@ -74,6 +75,7 @@ SHADE, SHADE_REACH = 0.5, 0.22  # how much a deep recess is darkened, and over h
 PROFILE = 64  # columns a plate's outline is cut in
 LOOSE = 0.03
 NEAR = 0.02  # metres two walls' statements of one window may differ by
+KEEP = 0.002  # metres the light of a tube or a cut-out keeps off what it lies on
 SIDES = 10
 GLASS_ROUGHNESS = 0.3
 MOST = 120  # parts
@@ -222,10 +224,15 @@ def _walls(spec, made):
             return u, off
         point = lambda place, z: origin + along * place[0] + outward * place[1] + np.array([0, 0, z])
         read = lambda u, z: ((shown['from'] + (long - min(max(u, 0), long) if shown['mirror'] else min(max(u, 0), long))), z)
+        arches = _arches(spec, wall); late = []  # (how far out, whether it fills an arch's corners, the face): the furthest out last
         for column in range(len(edges) - 1):
             for row in range(rows):
                 off = cells[column, row]; low, high = heights[row], heights[row + 1]; a, b = at(column, row, off), at(column + 1, row, off)
-                fronts.append((name, [point(a, low), point(b, low), point(b, high), point(a, high)], [read(edges[column], low), read(edges[column + 1], low), read(edges[column + 1], high), read(edges[column], high)], outward))
+                cell = (name, [point(a, low), point(b, low), point(b, high), point(a, high)], [read(edges[column], low), read(edges[column + 1], low), read(edges[column + 1], high), read(edges[column], high)], outward)
+                if any(off > face and one['at'][0] - 1e-4 <= edges[column] < one['at'][2] - 1e-4 and one['at'][1] - 1e-4 <= low < one['at'][3] - 1e-4 for one, face, _ in arches):  # it hides some of what fills an arch's corners
+                    late.append((off, False, cell))
+                else:
+                    fronts.append(cell)
                 if column + 2 < len(edges) and cells[column + 1, row] != off:  # a step to the next cell: its side carries on the picture of the one that stands out
                     other = cells[column + 1, row]; u = edges[column + 1]; deep = abs(off - other); near = u - deep if off > other else u + deep; lo, hi = min(off, other), max(off, other)
                     made.face(name, [point((u, lo), low), point((u, hi), low), point((u, hi), high), point((u, lo), high)], [read(near, low), read(u, low), read(u, high), read(near, high)], along if off > other else -along)
@@ -233,8 +240,9 @@ def _walls(spec, made):
                     other = cells[column, row + 1]; deep = abs(off - other); near = high - deep if off > other else high + deep; c, d = at(column, row + 1, other), at(column + 1, row + 1, other)
                     inner, own = (near, high) if off > other else (high, near)  # of the upper cell's edge and of this one's
                     made.face(name, [point(a, high), point(b, high), point(d, high), point(c, high)], [read(edges[column], own), read(edges[column + 1], own), read(edges[column + 1], inner), read(edges[column], inner)], (0, 0, 1) if off > other else (0, 0, -1))
-        for one, face, _ in _arches(spec, wall):
-            fronts += _arch(made, name, one, face, point, read)
+        for one, face, _ in arches:
+            late += [(face, True, filled) for filled in _arch(made, name, one, face, point, read)]
+        fronts += [face for _, _, face in sorted(late, key=lambda one: one[:2])]
     for front in fronts:
         made.face(*front)
 
@@ -348,15 +356,22 @@ def _part(spec, part, made, images):
     elif 'plate' in part:
         left, foot, right, top = part['plate']; near, far = part['out']; name = part['front']; tops, feet = _profile(images[name]); high, wide = top - foot, right - left; w, h = size(name)
         a = np.linspace(left, right, PROFILE + 1); u = np.linspace(0, w, PROFILE + 1); hi, lo = top - tops * high, top - feet * high; v, l = h * (1 - tops), h * (1 - feet)
+        lit = []  # the faces of one that glows, laid last: the converter lights them by where they stand, not by the back that shows the same picture
         for k in range(PROFILE):
             j = k + 1; spots = lambda out: [put((a[k], lo[k], out)), put((a[j], lo[j], out)), put((a[j], hi[j], out)), put((a[k], hi[k], out))]
-            made.face(name, spots(far), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])], outward)
+            face = (name, spots(far), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])], outward)
+            if part.get('glow'):
+                lit.append(face)
+            else:
+                made.face(*face)
             made.face(skin or name, spots(near), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])] if not skin else [(0.1, 0.1), (0.2, 0.1), (0.2, 0.3), (0.1, 0.3)], -outward)
             for level, edge, inner, sign in ((hi, v, -0.02, 1), (lo, l, 0.02, -1)):
                 ends = [put((a[k], level[k], far)), put((a[j], level[j], far)), put((a[j], level[j], near)), put((a[k], level[k], near))]
                 made.face(name, ends, [(u[k], edge[k]), (u[j], edge[j]), (u[j], edge[j] + inner * h), (u[k], edge[k] + inner * h)], sign * (up * (a[j] - a[k]) - along * (level[j] - level[k])))
         for k, sign, inner in ((0, -1, 0.02), (PROFILE, 1, -0.02)):
             made.face(name, [put((a[k], lo[k], near)), put((a[k], lo[k], far)), put((a[k], hi[k], far)), put((a[k], hi[k], near))], [(u[k] + inner * w, l[k]), (u[k], l[k]), (u[k], v[k]), (u[k] + inner * w, v[k])], sign * along)
+        for face in lit:
+            made.face(*face)
     elif 'pipe' in part:
         _tube(made, skin, _round([put(one) for one in part['pipe']], part.get('bend', 2 * part['thick'])), part['thick'] / 2)
     elif 'turned' in part:
@@ -494,6 +509,63 @@ def maps(spec, images):
     return {'base_color': colour.clip(0, 1), 'metallic': np.zeros((SIZE, SIZE)), 'roughness': rough, 'normal': normal * 0.5 + 0.5}
 
 
+def _light(spec, part, corners, grow=0.02):
+    """The box [low, high] a glowing part is lit in: 2 cm round it. That of a part which does not fill its box, as a tube or a cut-out
+    does not, keeps off the wall or the roof it lies on, which would be lit wherever the part leaves it bare."""
+    low, high = corners.min(0) - grow, corners.max(0) + grow
+    if 'box' in part:
+        return np.array([low, high])
+    if part['on'] == 'roof':
+        floor = spec['size'][2] - spec['roof']['deep']; low[2] = max(low[2], floor + KEEP) if low[2] + grow > floor - KEEP else low[2]
+    else:
+        _, _, outward = _axes(spec['size'], part['on']); axis = int(np.abs(outward).argmax())
+        if outward[axis] > 0:
+            low[axis] += grow + KEEP
+        else:
+            high[axis] -= grow + KEEP
+    return np.array([low, high])
+
+
+def _spilt(spec, vertices, faces, spans):
+    """[(a glowing part, what else stands in its light)]: a board or a pier a tube runs round, of which 100 square centimetres or more
+    lie in the tube's box."""
+    corners = vertices[faces]; least, most = corners.min(1), corners.max(1); owner = np.full(len(faces), -1); found = []
+    for index, (a, b) in enumerate(spans):
+        owner[(faces[:, 0] >= a) & (faces[:, 0] < b)] = index
+    for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)):
+        if part.get('glow') and 'box' not in part:
+            low, high = _light(spec, part, vertices[a:b], 0.0); shared = np.minimum(most, high - KEEP) - np.maximum(least, low + KEEP); area = np.where((shared >= -1e-9).all(1), np.sort(shared, axis=1)[:, 1:].prod(1), 0)
+            found += [(index, int(other)) for other in np.unique(owner) if other != index and area[owner == other].sum() / 2 >= 0.01]
+    return found
+
+
+def _borrowed(spec):
+    """[(picture, what shows it)] of the roof and the unlit parts that show glass of a wall's picture: they are laid after the walls, and
+    the light goes by where the last of all that shows a place of a picture stands, so the window would stay dark."""
+    size, roof = spec['size'], spec['roof']; thick, deep = roof['thick'], roof['deep']; found = []
+
+    def glass(name, left, foot, right, top):  # whether a stretch of a picture is glass of some wall
+        u, z = (np.arange(low + 0.005, high, 0.01) for low, high in ((left, right), (foot, top)))
+        for wall in WALLS:
+            shown = _wall(spec, wall); long = length(size, wall); places = u - shown['from']; places = long - places if shown['mirror'] else places; held = places[(places > 0) & (places < long)]
+            if shown['picture'] == name and len(held) and len(z) and _panes(spec, wall, held, z)[1].any():
+                return True
+        return False
+    whole = lambda name: glass(name, 0, 0, *spec['pictures'][name]['size'])
+    for wall in WALLS:
+        shown = _wall(spec, wall); long = length(size, wall); own = roof.get('cap'); name = own or shown['picture']; start = 0 if own else shown['from']; tall = spec['pictures'][name]['size'][1] if own else size[2]
+        if glass(name, start, tall - thick - (0 if 'inside' in roof else deep), start + long, tall):
+            found.append((name, 'the parapet'))
+    if 'inside' in roof and glass(roof['inside'], 0, spec['pictures'][roof['inside']]['size'][1] - thick - deep, max(size[:2]), spec['pictures'][roof['inside']]['size'][1] - thick):
+        found.append((roof['inside'], 'the parapet'))
+    if whole(roof['picture']):
+        found.append((roof['picture'], 'the roof'))
+    walls = {_wall(spec, wall)['picture'] for wall in WALLS}
+    for index, part in enumerate(spec.get('parts', [])):
+        found += [(name, f"part {index} ({part.get('part', next(kind for kind in KINDS if kind in part))})") for name in sorted({part[key] for key in FACES if key in part} & walls) if not part.get('glow') and whole(name)]
+    return list(dict.fromkeys(found))
+
+
 def told(spec, vertices, spans):
     """{height, door, lit}: what the game set copies, on the finished model, which the converter stands on the ground with the middle of its bounds over the origin."""
     middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0.0); neat = lambda values: [round(float(one), 3) for one in values]; lit = []
@@ -507,7 +579,7 @@ def told(spec, vertices, spans):
                 left, foot, right, top = one['at']; lit.append(box([origin + along * u + outward * one['out'] + np.array([0, 0, z]) for u in (left, right) for z in (foot, top)], one.get('part', f'{wall} glass {index}')))
     for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)):
         if part.get('glow'):
-            lit.append(box(vertices[a:b], part.get('part', f'lamp {index}')))
+            lit.append(box(vertices[a:b], part.get('part', f'lamp {index}'))); low, high = _light(spec, part, vertices[a:b]) - middle; lit[-1]['box'] = [neat(low), neat(high)]
     found = {'height': round(float(vertices[:, 2].max()), 4), 'lit': lit}
     if 'door' in spec:
         origin, along, outward = _axes(spec['size'], spec['door']['on']); found['door'] = {'at': neat(origin + along * spec['door']['at'] - middle), 'facing': FACING[spec['door']['on']]}
@@ -567,6 +639,7 @@ def check(name, spec):
             require(isinstance(part['turned'], list) and len(part['turned']) >= 2 and all(numbers(one, 2) and one[1] >= 0 for one in part['turned']) and numbers(part.get('at'), 3) and numbers(part.get('axis', [0, 1, 0]), 3) and any(part.get('axis', [1])), f'{name}: part {index} is turned rings of [along, radius] and states where its foot is')
         else:
             require(isinstance(part['rail'], list) and len(part['rail']) >= 2 and all(numbers(one, 2) for one in part['rail']) and number(part.get('high')) and part['high'] > 0, f'{name}: part {index} is a rail through two places or more, and states how high it is')
+    borrowed = _borrowed(spec); require(not borrowed, f'{name}: glass of a wall is shown again by what is laid after it and would stay dark: ' + ', '.join(f'{what} shows the picture {key}' for key, what in borrowed) + '; give the parapet an `inside` and a `cap` picture without glass, and the roof and each part one of their own')
     door = spec.get('door'); require(door is None or isinstance(door, dict) and set(door) == {'on', 'at'} and door['on'] in WALLS and number(door['at']) and 0 < door['at'] < length(size, door['on']), f'{name}: the door states the wall it is on and its middle along it')
 
 
@@ -580,6 +653,8 @@ def build(name, spec, references, output):
     require(not adrift, f'{name}: parts hang in the air: ' + ', '.join(f"{index} ({spec['parts'][index].get('part', next(kind for kind in KINDS if kind in spec['parts'][index]))})" for index in adrift))
     sunk = [f"{index} ({part.get('part', next(kind for kind in KINDS if kind in part))})" for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)) if vertices[a:b, 2].min() < -1e-3]
     require(not sunk, f'{name}: parts reach under the ground, which the converter would stand the building on: ' + ', '.join(sunk))
+    spilt = _spilt(spec, vertices, faces, spans); called = lambda index: 'a wall or the roof' if index < 0 else f"part {index} ({spec['parts'][index].get('part', next(kind for kind in KINDS if kind in spec['parts'][index]))})"
+    require(not spilt, f'{name}: what stands within the outline of a glowing part would be lit with it: ' + ', '.join(f'{called(other)} in {called(index)}' for index, other in spilt) + '; state a tube that runs round something as a pipe for each leg, or stand it further out')
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', vertices, normals, uvs, faces, generator='envkit building')
         for kind, picture in maps(spec, images).items():

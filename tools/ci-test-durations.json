@@ -35,7 +35,7 @@
   "tools/armorkit/test_view.py": 0.062,
   "tools/envkit/test_bar.py": 36.0,
   "tools/envkit/test_fittings.py": 14.0,
-  "tools/envkit/test_building.py": 6.0,
+  "tools/envkit/test_building.py": 13.0,
   "tools/envkit/test_built.py": 5.9,
   "tools/envkit/test_cache.py": 0.13,
   "tools/envkit/test_catalog.py": 0.05,

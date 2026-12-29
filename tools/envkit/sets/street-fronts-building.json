@@ -3831,7 +3831,8 @@
    "roof": {
     "picture": "tar",
     "deep": 0.55,
-    "thick": 0.32
+    "thick": 0.32,
+    "inside": "rear"
    },
    "parts": [
     {

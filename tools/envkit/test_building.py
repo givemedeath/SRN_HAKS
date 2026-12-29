@@ -234,14 +234,47 @@ class BuildingTests(unittest.TestCase):
         self.assertAlmostEqual(float(np.ptp(points @ convert.TO_GAME.T, axis=0)[2]), 7.1, places=3)
 
     def test_every_box_told_as_lit_holds_a_place_of_the_maps(self):
-        lamp = lambda wall, u: {'on': wall, 'box': [u, 2.5, u + 0.4, 2.7], 'out': [0, 0.3], 'skin': 'steel', 'glow': True, 'part': f'lamp {wall} {u}'}; pane = {'at': [1, 3, 3, 4], 'out': -0.1, 'glass': True, 'part': 'upper window'}; both = spec()['relief']
+        lamp = lambda wall, u: {'on': wall, 'box': [u, 2.5, u + 0.4, 2.7], 'out': [0, 0.3], 'skin': 'steel', 'glow': True, 'part': f'lamp {wall} {u}'}; pane = {'at': [1, 2.7, 3, 3.7], 'out': -0.1, 'glass': True, 'part': 'upper window'}; both = spec()['relief']
         one = spec(parts=[lamp('front', 7), lamp('front', 6), lamp('right', 2), lamp('left', 2)], walls={'front': 'front', 'right': 'side', 'rear': 'steel', 'left': {'picture': 'side', 'mirror': True}},
-                   pictures={**spec()['pictures'], 'side': {'colour': [120, 70, 60], 'size': [8.0, 4.6]}, 'steel': {'colour': [90, 92, 96], 'size': [9.0, 4.6]}}, relief={**both, 'right': [*both['right'], pane], 'left': [*both['left'], {**pane, 'at': [5, 3, 7, 4]}]})
+                   pictures={**spec()['pictures'], 'side': {'colour': [120, 70, 60], 'size': [8.0, 4.6]}, 'steel': {'colour': [90, 92, 96], 'size': [9.0, 4.6]}}, relief={**both, 'right': [*both['right'], pane], 'left': [*both['left'], {**pane, 'at': [5, 2.7, 7, 3.7]}]})
         building.check('shop', one); vertices, _, uvs, faces, spans = building.mesh(one); lit = building.told(one, vertices, spans)['lit']; middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0)
         self.assertEqual([row['part'] for row in lit], ['shop window', 'upper window', 'lamp front 7', 'lamp front 6', 'lamp right 2', 'lamp left 2'])  # the window both walls show, told once
         where, covered = glow.position_map(vertices - middle, uvs, faces, 1024)
         for row in lit:
             self.assertTrue(glow.inside(where, covered, row['box']).any(), row['part'])
+
+    def lit(self, one, name, wide=1024):
+        """(which texels of a picture are glass, which lie in a lit box), as the converter finds them."""
+        building.check('shop', one); vertices, _, uvs, faces, spans = building.mesh(one, pictures()); middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0); where, covered = glow.position_map(vertices - middle, uvs, faces, wide)
+        within = np.any([glow.inside(where, covered, row['box']) for row in building.told(one, vertices, spans)['lit']], axis=0); x, y, across, up = (round(value * wide / building.SIZE) for value in building.layout(one)[0][name])
+        return (building.shades(one, name, across, up)[1] if name in one['pictures'] else None), within[y:y + up, x:x + across]
+
+    def test_glass_the_roof_or_a_part_shows_again_is_refused(self):
+        high = {**spec()['relief'], 'front': [{'at': [1, 2.6, 4, 4.2], 'out': -0.2, 'glass': True}]}; plain = {**spec()['pictures'], 'in': {'colour': [90, 90, 90], 'size': [9, 1]}}; roof = spec()['roof']; box = {'on': 'roof', 'box': [1, 0, 3, 1], 'out': [-3, -2], 'skin': 'steel'}
+        for wrong in (spec(relief=high), spec(relief=high, roof={**roof, 'cap': 'front'}), spec(relief=high, pictures=plain, roof={**roof, 'inside': 'front', 'cap': 'in'}), spec(parts=[{**box, 'front': 'front'}])):
+            with self.subTest(wrong['roof'], parts=wrong.get('parts')), self.assertRaisesRegex(ValueError, 'would stay dark.*the picture front'):
+                building.check('shop', wrong)
+        glass, lit = self.lit(spec(relief=high, pictures=plain, roof={**roof, 'inside': 'in'}), 'front'); self.assertTrue(glass.any()); self.assertLess((glass & ~lit).sum(), 0.01 * glass.sum())
+        building.check('shop', spec(relief={**high, 'front': [{'at': [1, 2.6, 4, 3.8], 'out': -0.2, 'glass': True}]})); building.check('shop', spec(parts=[{**box, 'front': 'front', 'glow': True}, {**box, 'box': [4, 0, 5, 1], 'front': 'side'}]))  # what glows has a patch of its own
+
+    def test_glass_before_the_corner_over_an_arch_is_lit(self):
+        one = spec(relief={**spec()['relief'], 'front': [{'at': [1, 0, 4, 3], 'out': -0.1, 'arch': 0.8}, {'at': [3.6, 2.4, 4.4, 3.2], 'out': 0.1, 'glass': True}]}); glass, lit = self.lit(one, 'front'); self.assertTrue(glass.any()); self.assertLess((glass & ~lit).sum(), 0.02 * glass.sum())
+
+    def test_a_glowing_tube_or_board_does_not_light_the_wall_it_hangs_on(self):
+        tube = {'on': 'front', 'pipe': [[5.6, 2.6, 0.02], [5.6, 3.9, 0.02], [8.4, 3.9, 0.02], [8.4, 2.6, 0.02]], 'thick': 0.04, 'skin': 'steel', 'glow': True}; board = {'on': 'front', 'plate': [5.5, 3, 7.5, 4], 'out': [0, 0.1], 'front': 'sign', 'glow': True}; dark = {**spec()['relief'], 'front': []}
+        for part, patch in ((tube, 'steel#0'), (board, 'sign#0'), ({'on': 'roof', 'pipe': [[2, 0.02, -2], [4, 0.02, -2], [4, 0.02, -4]], 'thick': 0.04, 'skin': 'steel', 'glow': True}, 'steel#0')):
+            with self.subTest(part=part):
+                one = spec(relief=dark, parts=[part]); self.assertEqual(self.lit(one, 'front')[1].sum(), 0); self.assertEqual(self.lit(one, 'tar')[1].sum(), 0); self.assertTrue(self.lit(one, patch)[1].any())
+        self.assertGreater(self.lit(spec(relief=dark, parts=[board]), 'sign#0')[1].mean(), 0.7)  # its face, not its back, which shows the same picture
+
+    def test_what_stands_within_a_glowing_tube_is_refused(self):
+        tube = {'on': 'front', 'pipe': [[5.6, 2.6, 0.02], [5.6, 3.9, 0.02], [8.4, 3.9, 0.02], [8.4, 2.6, 0.02]], 'thick': 0.04, 'skin': 'steel', 'glow': True, 'part': 'neon'}; board = lambda far: {'on': 'front', 'box': [5.7, 2.7, 8.3, 3.8], 'out': [0, far], 'skin': 'steel', 'part': 'board'}; legs = [{**tube, 'pipe': tube['pipe'][index:index + 2]} for index in range(3)]
+        with tempfile.TemporaryDirectory() as folder, small():
+            pictures(folder)
+            for index, (wrong, words) in enumerate(((dict(parts=[tube, board(0.03)]), r'\(board\) in part 0 \(neon\)'), (dict(parts=[tube], relief={**spec()['relief'], 'front': [{'at': [6, 0, 7, 4], 'out': 0.02}]}), 'a wall or the roof in part 0'))):
+                with self.subTest(words), self.assertRaisesRegex(ValueError, 'would be lit with it.*' + words):
+                    building.build('shop', spec(**wrong), folder, Path(folder) / f'wrong{index}')
+            building.build('shop', spec(parts=[*legs, board(0.03)]), folder, Path(folder) / 'legs'); building.build('shop', spec(parts=[tube]), folder, Path(folder) / 'alone')
 
     def test_what_a_building_cannot_be_is_refused(self):
         wrong = [dict(size=[9, 8]), dict(walls={'front': 'front'}), dict(extra=1), dict(roof={'picture': 'none', 'deep': 0.5, 'thick': 0.3}), dict(door={'on': 'front', 'at': 12}), dict(relief={'front': [{'at': [1, 0, 12, 2], 'out': 1}]}),
