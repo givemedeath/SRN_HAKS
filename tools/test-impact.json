@@ -575,6 +575,7 @@
       "tools/envkit/additions.py",
       "tools/envkit/bar.py",
       "tools/envkit/blocks.py",
+      "tools/envkit/building.py",
       "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
@@ -625,6 +626,14 @@
     ],
     "tools/envkit/blueprints.py": [
       "tools/envkit/placeables.py"
+    ],
+    "tools/envkit/building.py": [
+      "tools/envkit/blocks.py",
+      "tools/envkit/built.py",
+      "tools/envkit/local.py",
+      "tools/envkit/reference.py",
+      "tools/envkit/shed.py",
+      "tools/envkit/track.py"
     ],
     "tools/envkit/built.py": [
       "tools/envkit/local.py",
@@ -754,6 +763,12 @@
       "tools/envkit/sets/blocks-built.json",
       "tools/envkit/sets/blocks-game.json",
       "tools/envkit/shapes.py"
+    ],
+    "tools/envkit/test_building.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/building.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/sets/street-fronts-building.json"
     ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",
@@ -8150,6 +8165,7 @@
     "tools/armorkit/test_view.py",
     "tools/envkit/test_bar.py",
     "tools/envkit/test_blocks.py",
+    "tools/envkit/test_building.py",
     "tools/envkit/test_built.py",
     "tools/envkit/test_cache.py",
     "tools/envkit/test_catalog.py",

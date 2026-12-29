@@ -11,6 +11,8 @@ from PIL import Image, ImageDraw
 
 from tools.envkit import building, convert
 
+SETS = Path(__file__).with_name('sets')
+
 
 def spec(**changes):
     band = lambda long: {'at': [0, 4.2, long, 4.6], 'out': 0.12}
@@ -128,6 +130,14 @@ class BuildingTests(unittest.TestCase):
         for changes in wrong:
             with self.subTest(changes), self.assertRaises(ValueError):
                 building.check('shop', spec(**changes))
+
+    def test_the_shipped_buildings_are_sound_and_bear_no_name_backwards(self):
+        every = json.loads((SETS / 'street-fronts-building.json').read_text(encoding='utf-8'))['buildings']; self.assertEqual(len(every), 5)
+        for name, one in every.items():
+            with self.subTest(name):
+                board = Image.new('RGB', (100, 100), 'white'); board.paste('navy', (5, 5, 95, 95)); drawn = {part['front']: board for part in one['parts'] if 'plate' in part}
+                building.check(name, one); vertices, _, _, faces, spans = building.mesh(one, drawn); self.assertEqual(building.loose(one, vertices, spans), []); self.assertLess(len(faces), 12000)
+                self.assertTrue(all(shown.get('picture') != 'front' for shown in one['walls'].values() if isinstance(shown, dict) and shown.get('mirror')))
 
     def test_a_drawing_off_its_metres_is_refused(self):
         with small(), self.assertRaisesRegex(ValueError, 'front.*too tall'):
