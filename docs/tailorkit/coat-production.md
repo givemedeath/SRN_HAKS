@@ -22,8 +22,15 @@ were built twice on main `742baf1e9` with this change, 31 and 22 minutes, to the
 bytes; the second run is this command's own.
 
 v2 is a build reference, not a look approval: the client comparison was of v1's
-shapes, and none of v2's coats has been looked at in the client or on a sheet. The
-commands below build and verify against v2. `--reference v1` verifies a saved v1
+shapes. The nine v2 coats were shot in the client on 2026-12-29, 27 runs with no
+missed shot: in review colours standing, sitting and walking, then in their shipped
+colours standing and sitting, beside the plain coats shipping now. Each loads with its
+seated overlay and plays all three. Zippers and pulls, pocket welts and flaps, cuffs,
+lapels and buttons show. Seen and left for the look decision: the sleeve caps stand
+out from the chest on the Human and Large male, as they do on the shipped coats; the
+street vendor's apron lies over the lap when seated, as shipped; the blazer's right
+pocket flap reads fainter than its left in review colours. The user has the sheets
+and has not approved the look. The commands below build and verify against v2. `--reference v1` verifies a saved v1
 stage; a `--build` against v1 stops at the street vendor's changed design.
 
 ## Build and check
@@ -75,4 +82,4 @@ published handoff or packs. The existing ArmorKit publisher adds new registry
 parts and requires the complete body set. Replacing existing robe numbers needs a
 separate release path with published-file checks, shared maps, icons and handoff
 updates. Compare against the shipped outfits and obtain rollout and publication
-approval before proceeding. For v2 that starts with a look in the client.
+approval before proceeding. For v2 the client shots are in and the look approval is open.
