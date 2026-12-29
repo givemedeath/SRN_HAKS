@@ -90,6 +90,28 @@ class BuildingTests(unittest.TestCase):
         self.assertTrue(any(1 < u < 1.4 and 2.4 < z < 3 for u, z in ahead)); self.assertFalse(any(2 < u < 3 and z < 2.9 and z > 0.6 for u, z in ahead))
         across = vertices[faces]; way = np.cross(across[:, 1] - across[:, 0], across[:, 2] - across[:, 0]); self.assertTrue((np.einsum('ij,ij->i', way, normals[faces].sum(axis=1)) > 0).all())
 
+    def test_the_corners_over_an_arch_are_painted_as_wall(self):
+        arched = spec(); arched['relief']['front'][1]['arch'] = 0.8; light, glass = building.shades(arched, 'front', 900, 460); at = lambda u, z: (int((4.6 - z) * 100), int(u * 100))
+        self.assertFalse(glass[at(1.1, 2.9)]); self.assertTrue(glass[at(2.5, 2.8)] and glass[at(1.1, 1.5)]); self.assertGreater(light[at(1.1, 2.9)], 0.95)
+
+    def test_glass_on_a_picture_two_walls_show_is_stated_on_both(self):
+        both = spec()['relief']; walls = {'front': 'front', 'right': 'side', 'rear': 'steel', 'left': 'side'}; pictures = {**spec()['pictures'], 'side': {'colour': [120, 70, 60], 'size': [8.0, 4.6]}, 'steel': {'colour': [90, 92, 96], 'size': [9.0, 4.6]}}
+        pane = {'at': [2, 1, 4, 3], 'out': -0.2, 'glass': True, 'part': 'pane'}; made = lambda left: spec(walls=walls, pictures=pictures, relief={**both, 'right': [*both['right'], pane], 'left': [*both['left'], *left]})
+        with self.assertRaisesRegex(ValueError, 'pane.*left wall too'):
+            building.check('shop', made([]))
+        piered = made([pane, {'at': [2, 1, 2.8, 3], 'out': 0.1}]); building.check('shop', piered); _, glass = building.shades(piered, 'side', 800, 460); self.assertTrue(glass[260, 240] and glass[260, 350])  # the pier is the left wall's alone
+
+    def test_a_cap_is_as_wide_as_the_longest_wall(self):
+        capped = lambda size: spec(pictures={**spec()['pictures'], 'cap': {'colour': [90, 90, 90], 'size': size}}, roof={**spec()['roof'], 'cap': 'cap'}); building.check('shop', capped([9.0, 0.8]))
+        for size in ([3.0, 0.8], [9.0, 0.3]):
+            with self.assertRaisesRegex(ValueError, 'on the cap'):
+                building.check('shop', capped(size))
+
+    def test_a_recess_at_a_corner_is_no_deeper_than_the_strip_beside_it(self):
+        made = lambda wide: spec(relief={**spec()['relief'], 'front': [{'at': [7, 0, 9, 3], 'out': -0.5}], 'right': [{'at': [0, 0, wide, 4.6], 'out': 0.1}]}); building.check('shop', made(0.6))
+        with self.assertRaisesRegex(ValueError, 'right wall runs to the corner'):
+            building.check('shop', made(0.2))
+
     def test_parts_stand_where_they_are_told(self):
         parts = [{'on': 'roof', 'box': [2, 0, 4, 1.2], 'out': [-4, -2.5], 'skin': 'steel'}, {'on': 'right', 'pipe': [[1, 0, 0.1], [1, 3, 0.1], [4, 3, 0.1]], 'thick': 0.1, 'skin': 'steel'},
                  {'on': 'roof', 'turned': [[0, 0.2], [1, 0.2], [1, 0]], 'at': [6, 0, -3], 'skin': 'steel'}, {'on': 'roof', 'rail': [[1, -1], [5, -1]], 'high': 1.0, 'skin': 'steel'},
@@ -111,6 +133,18 @@ class BuildingTests(unittest.TestCase):
                 building.build('shop', adrift, folder, Path(folder) / 'out')
         for one in ({'on': 'roof', 'box': [2, 0.4, 4, 1.2], 'out': [-4, -2.5], 'skin': 'steel'}, {'on': 'front', 'box': [1, 5, 2, 6], 'out': [0, 0.1], 'skin': 'steel'}):
             vertices, _, _, _, spans = building.mesh(spec(parts=[one])); self.assertEqual(building.loose(spec(parts=[one]), vertices, spans), [0])
+
+    def test_a_part_is_held_by_the_wall_it_stands_before_not_by_its_furthest_relief(self):
+        cornice = [{'at': [0, 4.2, 9, 4.6], 'out': 0.3}, {'at': [1, 0.6, 4, 3], 'out': -0.4}]; box = lambda at, out: {'on': 'front', 'box': at, 'out': out, 'skin': 'steel'}
+        for part, adrift in ((box([6, 1, 7, 2], [0.25, 0.5]), True), (box([6, 1, 7, 2], [0, 0.5]), False), (box([6, 4.3, 7, 4.5], [0.3, 0.5]), False), (box([2, 1, 3, 2], [0, 0.2]), True), (box([2, 1, 3, 2], [-0.4, 0.2]), False), (box([3, 1, 5, 2], [0, 0.2]), False)):
+            with self.subTest(part=part):
+                one = spec(relief={**spec()['relief'], 'front': cornice}, parts=[part]); vertices, _, _, _, spans = building.mesh(one); self.assertEqual(building.loose(one, vertices, spans), [0] if adrift else [])
+
+    def test_a_part_under_the_ground_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder)
+            with small(), self.assertRaisesRegex(ValueError, r'under the ground.*\(step\)'):
+                building.build('shop', spec(parts=[{'on': 'front', 'box': [1, -0.5, 2, 1], 'out': [0, 0.2], 'skin': 'steel', 'part': 'step'}]), folder, Path(folder) / 'out')
 
     def test_the_record_tells_the_game_set_its_height_door_and_lights(self):
         lamp = {'on': 'front', 'box': [7, 2.5, 7.4, 2.7], 'out': [0, 0.4], 'skin': 'steel', 'glow': True, 'part': 'lamp'}; mast = {'on': 'roof', 'pipe': [[1, 0, -1], [1, 3, -1]], 'thick': 0.1, 'skin': 'steel'}

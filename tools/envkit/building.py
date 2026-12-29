@@ -27,7 +27,7 @@ street front over the back.
 
 A place on a wall is told as one faces that wall from outside: metres from its left end and up from the ground. `right`
 and `left` are the building's as one faces its front. A wall may start `from` some metres into its picture and may show it mirrored, so
-one picture serves two walls: a picture with lettering on it is not mirrored.
+one picture serves two walls: a picture with lettering on it is not mirrored. Glass on a picture two walls show is stated on both.
 
 `relief`: rectangles of a wall and how far each stands `out` of it, back where less than 0; a later one wins over an earlier. Where a
 rectangle reaches a wall's end it goes round the corner to meet the next wall, whatever that stands out by at that height: state a
@@ -37,6 +37,7 @@ a surface lies behind its neighbours, as a recess is.
 
 `roof` lies `deep` under the top of a parapet `thick` metres wide. The parapet's inner faces show the wall outside them, read through
 it; where that wall bears a painted name, state a plain picture as wide as the longest wall as `inside`, or the name shows there backwards.
+`cap`, a picture for the parapet's top, is as wide too; without `inside` it lines the parapet as well.
 
 `parts` hang on a wall (`"on": "front"`) or stand on the roof (`"on": "roof"`, with `"facing"` the wall they look the same way as,
 front where left out). Theirs are the same places: across and up as one faces that wall, up from the roof for what stands on it,
@@ -49,7 +50,7 @@ and out from the wall's face, less than 0 behind it (on the roof all of them are
 - `"rail": [[across, out], ...], "high": 1.0`: a handrail with posts and a middle rail, standing at `foot`;
 
 each with `skin`, the picture its plain faces take, and `"glow": true` for one that is lit (a lamp's glass). A part that touches
-neither the building nor another part is refused: it would hang in the air."""
+neither the building nor another part is refused: it would hang in the air. So is one that reaches under the ground."""
 import hashlib
 import json
 from pathlib import Path
@@ -93,6 +94,16 @@ def _wall(spec, wall):
     """{picture, from, mirror} of a wall, however it is stated."""
     stated = spec['walls'][wall]
     return {'from': 0.0, 'mirror': False, **(stated if isinstance(stated, dict) else {'picture': stated})}
+
+
+def _again(spec, wall, place):
+    """[(wall, place along it)] of the walls laid after this one that show the same place of the same picture."""
+    of = lambda name, shown, u: shown['from'] + (length(spec['size'], name) - u if shown['mirror'] else u); own = _wall(spec, wall); spot = of(wall, own, place); found = []
+    for later in WALLS[WALLS.index(wall) + 1:]:
+        other = _wall(spec, later); long = length(spec['size'], later); u = spot - other['from']
+        if other['picture'] == own['picture'] and 0 <= u <= long:
+            found.append((later, long - u if other['mirror'] else u))
+    return found
 
 
 def patches(spec):
@@ -195,7 +206,7 @@ def _roof(spec, made):
         origin, along, outward = _axes(size, wall); long = length(size, wall); shown = _wall(spec, wall); cap = roof.get('cap', shown['picture']); own = 'cap' in roof; edges = across[wall]; cells = out[wall][:, -1]
         before, after = out[WALLS[index - 1]][-1, -1], out[WALLS[(index + 1) % 4]][0, -1]; tall = made.pictures[cap]['size'][1]
         point = lambda u, off, z: origin + along * u + outward * off + np.array([0, 0, z])
-        read = lambda u, down: ((u % made.pictures[cap]['size'][0]) if own and long > made.pictures[cap]['size'][0] else u if own else shown['from'] + (long - u if shown['mirror'] else u), (tall if own else top) - down)
+        read = lambda u, down: (u if own else shown['from'] + (long - u if shown['mirror'] else u), (tall if own else top) - down)
         for column, off in enumerate(cells):
             u0, u1 = edges[column], edges[column + 1]; a = -before if column == 0 else u0; b = long + after if column == len(cells) - 1 else u1; c, d = max(u0, thick), min(u1, long - thick)
             c, d = min(c, long - thick), max(d, thick)
@@ -319,13 +330,24 @@ def mesh(spec, images=None):
 
 def loose(spec, vertices, spans):
     """[parts] that touch neither the building nor, through others, anything that does: by the boxes round them."""
-    x, y, z = spec['size'][0] / 2, spec['size'][1] / 2, spec['size'][2]; boxes = [(vertices[a:b].min(0), vertices[a:b].max(0)) for a, b in spans]; floor = z - spec['roof']['deep']
-    reach = {wall: max(0.0, float(cells.max())) for wall, cells in grid(spec)[2].items()}; held, waiting = [], list(range(len(boxes)))
-    low, high = np.array([-x - reach['right'], -y - reach['rear'], 0]), np.array([x + reach['left'], y + reach['front'], z])
-    touches = lambda one, a, b: bool((one[0] <= b + LOOSE).all() and (one[1] >= a - LOOSE).all())
+    size = spec['size']; x, y, z = size[0] / 2, size[1] / 2, size[2]; thick = spec['roof']['thick']; boxes = [(vertices[a:b].min(0), vertices[a:b].max(0)) for a, b in spans]; floor = z - spec['roof']['deep']
+    across, heights, out = grid(spec); held, waiting = [], list(range(len(boxes))); touches = lambda one, a, b: bool((one[0] <= b + LOOSE).all() and (one[1] >= a - LOOSE).all())
+    deep = {wall: LOOSE * 2 + max(0.0, -float(cells.min())) for wall, cells in out.items()}; core = np.array([-x + deep['right'], -y + deep['rear'], 0]), np.array([x - deep['left'], y - deep['front'], floor])
+
+    def against(one):  # whether a box meets a wall where it stands: the relief there, not the furthest of it
+        if touches(one, *core):
+            return True
+        corners = np.array([[a, b, 0] for a in (one[0][0], one[1][0]) for b in (one[0][1], one[1][1])])
+        for index, wall in enumerate(WALLS):
+            origin, along, outward = _axes(size, wall); u, off = (corners - origin) @ along, (corners - origin) @ outward; cells = out[wall]
+            left, right = np.repeat(across[wall][:-1, None], cells.shape[1], 1), np.repeat(across[wall][1:, None], cells.shape[1], 1)
+            left[0], right[-1] = -out[WALLS[index - 1]][-1], length(size, wall) + out[WALLS[(index + 1) % 4]][0]  # to where the walls beside it stand
+            if ((u.min() <= right + LOOSE) & (u.max() >= left - LOOSE) & (one[0][2] <= heights[1:] + LOOSE) & (one[1][2] >= heights[:-1] - LOOSE) & (off.min() <= cells + LOOSE) & (off.max() >= np.minimum(cells, -thick) - LOOSE)).any():
+                return True
+        return False
     for index in list(waiting):
-        one = boxes[index]; above = (abs(one[0][:2] + one[1][:2]) / 2 < [x - spec['roof']['thick'], y - spec['roof']['thick']]).all() and one[0][2] > floor + LOOSE  # over the sunk roof: it stands on it or on nothing
-        if touches(one, low, high) and not above or one[0][2] <= LOOSE:
+        one = boxes[index]; above = (abs(one[0][:2] + one[1][:2]) / 2 < [x - thick, y - thick]).all() and one[0][2] > floor + LOOSE  # over the sunk roof: it stands on it or on nothing
+        if not above and against(one) or one[0][2] <= LOOSE:
             held.append(index); waiting.remove(index)
     while True:
         found = [index for index in waiting if any(touches(boxes[index], *boxes[other]) for other in held)]
@@ -372,10 +394,15 @@ def shades(spec, name, wide, high):
             continue
         long = length(spec['size'], wall); places = u - shown['from']; places = long - places if shown['mirror'] else places; held = (places >= 0) & (places <= long)
         column = np.clip(np.searchsorted(edges[wall], places) - 1, 0, len(edges[wall]) - 2); row = np.clip(np.searchsorted(heights, z) - 1, 0, len(heights) - 2)
-        off = out[wall][np.ix_(column, row)].T; behind = ndimage.gaussian_filter(off, (SHADE_REACH * high / up, SHADE_REACH * wide / across), mode='nearest') - off
-        light = np.where(held[None], np.minimum(light, 1 - SHADE * np.clip(behind / 0.2, 0, 1)), light)
+        off = out[wall][np.ix_(column, row)].T; panes = np.zeros((high, wide), bool)
         for one in spec.get('relief', {}).get(wall, []):
-            left, foot, right, top = one['at']; inside = np.outer((z > foot) & (z < top), (places > left) & (places < right)); glass = glass | inside if one.get('glass') else glass & ~inside
+            left, foot, right, top = one['at']; inside = np.outer((z > foot) & (z < top), (places > left) & (places < right))
+            if 'arch' in one:  # the corners over an arch are filled level with the wall (`_arch`): no recess, and no glass
+                bow = top - one['arch'] * (1 - np.sqrt(np.clip(1 - ((places - (left + right) / 2) / ((right - left) / 2)) ** 2, 0, 1))); filled = inside & (z[:, None] > bow[None]); inside &= ~filled
+                off = np.where(filled & (off == one['out']), one.get('face', 0.0), off)
+            panes = panes | inside if one.get('glass') else panes & ~inside
+        glass |= panes; behind = ndimage.gaussian_filter(off, (SHADE_REACH * high / up, SHADE_REACH * wide / across), mode='nearest') - off
+        light = np.where(held[None], np.minimum(light, 1 - SHADE * np.clip(behind / 0.2, 0, 1)), light)
     return np.where(glass, 0.4 + 0.6 * light, light), glass
 
 
@@ -402,13 +429,10 @@ def told(spec, vertices, spans):
 
     def box(corners, part, grow=0.02):
         corners = np.asarray(corners, float) - middle; return {'part': part, 'box': [neat(corners.min(0) - grow), neat(corners.max(0) + grow)]}
-    def again(place, wall):  # whether a wall laid later shows the same place of the same picture: the light is told by where that one stands, and both are lit
-        shown = _wall(spec, wall); of = lambda wall, one, u: one['from'] + (length(spec['size'], wall) - u if one['mirror'] else u); spot = of(wall, shown, place)
-        return any(other['picture'] == shown['picture'] and other['from'] <= spot <= other['from'] + length(spec['size'], later) for later in WALLS[WALLS.index(wall) + 1:] for other in [_wall(spec, later)])
     for wall in WALLS:
         origin, along, outward = _axes(spec['size'], wall)
         for index, one in enumerate(spec.get('relief', {}).get(wall, [])):
-            if one.get('glass') and not again((one['at'][0] + one['at'][2]) / 2, wall):
+            if one.get('glass') and not _again(spec, wall, (one['at'][0] + one['at'][2]) / 2):  # a wall laid later that shows it tells of it: the light goes by where that one stands, and both are lit
                 left, foot, right, top = one['at']; lit.append(box([origin + along * u + outward * one['out'] + np.array([0, 0, z]) for u in (left, right) for z in (foot, top)], one.get('part', f'{wall} glass {index}')))
     for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)):
         if part.get('glow'):
@@ -443,6 +467,16 @@ def check(name, spec):
             require('arch' not in one or number(one['arch']) and 0 < one['arch'] <= top - foot and one['out'] < one.get('face', 0.0), f'{name}: relief {index} of the {wall} wall is arched by a rise within its height, and set back')
     roof = spec.get('roof'); require(isinstance(roof, dict) and {'picture', 'deep', 'thick'} <= set(roof) <= {'picture', 'deep', 'thick', 'cap', 'inside'} and shown(roof['picture']) and ('cap' not in roof or shown(roof['cap'])) and ('inside' not in roof or shown(roof['inside'])) and number(roof['deep']) and 0 < roof['deep'] < size[2] and number(roof['thick']) and 0 < roof['thick'] < min(size[:2]) / 3, f'{name}: the roof states its picture, how deep it lies and how thick its parapet is')
     require('inside' not in roof or spec['pictures'][roof['inside']]['size'][0] >= max(size[:2]) - 1e-6 and spec['pictures'][roof['inside']]['size'][1] >= roof['deep'] + roof['thick'], f'{name}: the picture inside the parapet is as wide as the longest wall')
+    covers = roof['thick'] + (0 if 'inside' in roof else roof['deep']); require('cap' not in roof or pictures[roof['cap']]['size'][0] >= max(size[:2]) - 1e-6 and pictures[roof['cap']]['size'][1] >= covers - 1e-6, f'{name}: the picture on the cap is as wide as the longest wall and shows {covers:g} m up')
+    across, _, out = grid(spec)
+    for index, wall in enumerate(WALLS):  # what is set back at a corner takes that much off the end of the wall beside it
+        first, last = np.maximum(0, -out[WALLS[index - 1]][-1]), np.maximum(0, -out[WALLS[(index + 1) % 4]][0]); wide = np.diff(across[wall])
+        require((first <= wide[0] + 1e-6).all() and (last <= wide[-1] + 1e-6).all() and (len(wide) > 1 or (first + last <= wide[0] + 1e-6).all()), f'{name}: a recess beside the {wall} wall runs to the corner and is deeper than the first strip of that wall; keep it off the corner or make it shallower')
+        for place, one in enumerate(relief.get(wall, [])):
+            left, foot, right, top = one['at']
+            for later, spot in _again(spec, wall, (left + right) / 2) if one.get('glass') else ():
+                require(any(other.get('glass') and other['at'][0] <= spot <= other['at'][2] and other['at'][1] <= (foot + top) / 2 <= other['at'][3] for other in relief.get(later, [])),
+                        f"{name}: the glass {one.get('part', place)} of the {wall} wall shows on the {later} wall too, which has the same picture; state it there as well, or neither is lit")
     parts = spec.get('parts', []); require(isinstance(parts, list) and len(parts) <= MOST, f'{name}: parts is a list of up to {MOST}')
     known = {'box': {'out', 'front', 'side', 'top', 'under', 'rear'}, 'plate': {'out', 'front'}, 'pipe': {'thick', 'bend'}, 'turned': {'at', 'axis'}, 'rail': {'high', 'thick', 'foot'}}
     for index, part in enumerate(parts):
@@ -470,6 +504,8 @@ def build(name, spec, references, output):
     missing = sorted(str(path) for path in sources.values() if not path.is_file()); require(not missing, 'Reference missing: ' + ', '.join(missing))
     images = {key: Image.open(path).convert('RGB') for key, path in sources.items()}; vertices, normals, uvs, faces, spans = mesh(spec, images); adrift = loose(spec, vertices, spans)
     require(not adrift, f'{name}: parts hang in the air: ' + ', '.join(f"{index} ({spec['parts'][index].get('part', next(kind for kind in KINDS if kind in spec['parts'][index]))})" for index in adrift))
+    sunk = [f"{index} ({part.get('part', next(kind for kind in KINDS if kind in part))})" for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)) if vertices[a:b, 2].min() < -1e-3]
+    require(not sunk, f'{name}: parts reach under the ground, which the converter would stand the building on: ' + ', '.join(sunk))
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', vertices, normals, uvs, faces, generator='envkit building')
         for kind, picture in maps(spec, images).items():
