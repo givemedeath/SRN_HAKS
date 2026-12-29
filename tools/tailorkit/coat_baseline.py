@@ -9,7 +9,8 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCK = ROOT / 'docs/tailorkit/coat-baseline-v1.json'
+LOCK = ROOT / 'docs/tailorkit/coat-baseline-v1.json'  # the reference the nine staged coats were built over (`coat_production` pins its hash): never rewritten
+LOCKS = {'v1': LOCK, 'v2': ROOT / 'docs/tailorkit/coat-baseline-v2.json'}  # v2: both outfits and their coats as republished on 2026-12-24
 BODIES = ('pmh0', 'pfh0', 'pmg0')
 OUTFITS = {'vendor': 'street-vendor', 'office': 'office'}
 OVER = {'coat4020': 'vendor', 'coat4021': 'vendor', 'coat5010': 'office'}
@@ -100,10 +101,11 @@ def main(argv=None):
     parser.add_argument('--build', action='store_true', help='run the serial baseline before comparing')
     parser.add_argument('--profile', action='store_true', help='save cProfile data for each build')
     parser.add_argument('--reuse-outfits', type=Path, help='build only coats over verified outfits from this root')
+    parser.add_argument('--reference', choices=tuple(LOCKS), default='v2', help="the pinned reference: v2 (default, as republished 2026-12-24) or v1 (what the staged coats stand on; its saved builds verify, but the kit no longer builds them)")
     for flag in ('inputs', 'blender', 'xatlas', 'nwn-root'):
         parser.add_argument('--' + flag, type=Path)
     args = parser.parse_args(argv)
-    lock = read(LOCK)
+    lock = read(LOCKS[args.reference])
     bodies = (args.body,) if args.body else BODIES
     jobs = tuple(dict.fromkeys(args.job)) if args.job else JOBS
     if args.build:

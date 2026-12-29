@@ -1,5 +1,5 @@
 renderhint NormalTangents
-texture1 pfd2_shinl4010n
+texture1 shinl4010n_d1af
 parameter float Roughness 0
 parameter float Specularity 0.04
 parameter float Metallicness 0.001

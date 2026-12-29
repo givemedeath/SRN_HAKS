@@ -442,6 +442,16 @@ class PublishTests(Workspace):
         files = {name: Path(name) for name in ('pmh0_legl1n.tga', 'pmg0_legl1n.tga', 'pfh0_legl1n.tga', 'pfg0_legl1n.tga')}
         alike = publish.shared_maps([], files, lambda path: ('abcd1111' if path.name[1] == 'm' else 'abcd2222') + '0' * 56)[0]
         self.assertEqual((alike['pmh0_legl1n'], alike['pmg0_legl1n'], alike['pfh0_legl1n']), ('legl1n_abcd', 'legl1n_abcd', 'legl1n_2222'))
+        # one image in the files of two packs is a map in each: no pack's material names a map that lies in another (the street
+        # vendor, the bartender and the office worker published in one run, 2026-12-24: 202 materials of `srn_vendor` named a map
+        # in `srn_office` and 97 the other way; review of PR 312)
+        packs = {'pmh0_legl4020n.tga', 'pfh0_legl4020n.tga', 'pmh0_legl4010n.tga', 'pmh0_legl5010n.tga', 'pfh0_legl5010n.tga', 'pmh0_belt5010n.tga', 'pmh0_robe5010n.tga', 'pfh0_robe5010n.tga',
+                 'pmh0_legl6020n.tga'}
+        apart = publish.shared_maps([], {name: Path(name) for name in packs}, lambda path: 'abcd' + '0' * 60)[0]
+        self.assertEqual({publish.pack_of(name + '.tga') == publish.pack_of(shared + '.tga') for name, shared in apart.items()}, {True})
+        self.assertEqual(apart, {'pmh0_legl4020n': 'legl4010n_abcd', 'pfh0_legl4020n': 'legl4010n_abcd', 'pmh0_legl4010n': 'legl4010n_abcd',  # two outfits of one pack share
+                                 'pmh0_legl5010n': 'belt5010n_abcd', 'pfh0_legl5010n': 'belt5010n_abcd', 'pmh0_belt5010n': 'belt5010n_abcd',
+                                 'pmh0_robe5010n': 'robe5010n_abcd', 'pfh0_robe5010n': 'robe5010n_abcd'})  # and the one alone in its pack keeps its name
         self.assertNotIn(f'pmg0_shinl{NUMBER}n.tga', troll)
         self.assertEqual(troll[f'pmg0_shinl{NUMBER}.mtr']['sha256'], publish.sha(pack / f'pmg0_shinl{NUMBER}.mtr'))
         self.assertEqual(troll[f'pmg0_shinl{NUMBER}.mtr']['bytes'], (pack / f'pmg0_shinl{NUMBER}.mtr').stat().st_size)

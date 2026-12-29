@@ -3717,6 +3717,14 @@ TailorKit build ledger: each body's bake record and the commit and code digest i
 with; the jackets as republished on 2026-12-16 were built with the jacket code of commit 572ea6906, the first
 publication's with that of commit aec347f06, which recorded their bake alone) are in `docs/armorkit/parts-handoff.json`.
 
+Republished on 2026-12-24 (user, 2026-12-23: "Publish"), all 20 bodies rebuilt in code, the outfit and both
+jackets, at commit `3acdbadeb`: with the fitting corrections of 2026-12-23 for the Large bodies of 2026-12-22
+(`docs/tailorkit/r23-fitting-corrections.md`), the short sleeve ending at 0.6 of the upper arm instead of 0.45 (user,
+2026-12-23: "many of our procedural short-sleeved outfits have the sleeves a bit too short") and every point of its hem
+standing out with its cuff. Nothing was generated and no third-party file added; the jackets' donor is the one named
+above. The part numbers, blueprints and table rows are unchanged. The history record is the new build ledger
+(`vendor-r23/ledger.json` in `docs/armorkit/parts-handoff.json`).
+
 ## Bartender (`srn_vendor`, `srn_parts`, `srn_2da`; 2026-12-09)
 
 The dive bar bartender's outfit (set `bartender`, model `bartender`, number 4010) on all 20 SRN bodies: a dark work
@@ -3732,6 +3740,12 @@ material files, maps, tint textures and inventory icons are in `srn_vendor`; the
 `srn_bartender.uti`, in the sheet's colours (`docs/armorkit/looks/bartender.json`), is in `srn_parts`. `srn_2da` gains
 live row 4010 in the chest, bicep, pelvis, legs, shin, foot and belt tables. Hashes and the history record (the
 TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
+
+Republished on 2026-12-24 (user, 2026-12-23: "Publish"), all 20 bodies rebuilt in code at commit `3acdbadeb`
+with the fitting corrections of 2026-12-23 for the Large bodies of 2026-12-22
+(`docs/tailorkit/r23-fitting-corrections.md`). Nothing was generated and no third-party file added. The part number,
+blueprint and table rows are unchanged. The history record is the new build ledger (`bartender-r23/ledger.json` in
+`docs/armorkit/parts-handoff.json`).
 
 ## Office worker (`srn_office`, `srn_robe`, `srn_parts`, `srn_2da`; 2026-12-17)
 
@@ -3762,6 +3776,28 @@ legs, shin, foot, belt, neck and robe tables and 5011 in the belt table. The bui
 3 cm off the shirt, and after the pull request's review the Trolls' blazers are closed in against a corrected map by the collar,
 their points there moved 2 mm at the most; the other sixteen bodies' files are byte for byte those of `2557dc73b`). Hashes
 and the history record (the TailorKit build ledger) are in `docs/armorkit/parts-handoff.json`.
+
+Republished on 2026-12-24 (user, 2026-12-23: "Publish"), all 20 bodies rebuilt in code, the outfit, its belt with the
+shoulder bag and its blazer, at commit `cc974a181`: with the fitting corrections of 2026-12-23 for the Large bodies of
+2026-12-22 (`docs/tailorkit/r23-fitting-corrections.md`), every point of the short sleeve's hem standing out with its
+cuff, and the shirt's hidden end run 4 cm into the trousers, so that they do not show over the belt when the wearer
+leans (the Dwarf male's read 4.0 mm on the average all round, now 0.4). Nothing was generated and no third-party file
+added; the blazer's donor is the one named above. The part numbers, blueprints and table rows are unchanged. The history
+record was the build ledger `office-r23/ledger.json`.
+
+Republished again on 2026-12-24 (user: "Republish them") on nine of the ten Fit bodies, all but the Troll male: the tucked
+shirt curves in behind the belt, so that the belt's buckle shows in front of it (`docs/tailorkit/r23-fitting-corrections.md`).
+Their outfits and belts with the bag are of commit `803c3b61d`, their blazers, rebuilt over them, of `a523d2505`. The Troll
+male, whose belly hangs over his belt (user, 2026-12-24), and the ten Large bodies keep the files of `cc974a181`. Nothing
+was generated and no third-party file added; the part numbers, blueprints and table rows are unchanged. The history record
+is the new build ledger (`office-buckle/ledger.json` in `docs/armorkit/parts-handoff.json`).
+
+Published once more on 2026-12-25 (user: "Republish"), the street vendor, the bartender and the office worker together,
+from the same 200 builds and with the same three ledgers: a map that is one image on several parts is now shared within
+one pack only (`publish.shared_maps`). Published in one run on 2026-12-24, the three outfits had shared such maps across
+`srn_vendor` and `srn_office`, so 202 material files of `srn_vendor` named a map in `srn_office` and 97 of `srn_office`
+maps in `srn_vendor`. Those 299 material files now name a map of their own pack, and six maps are added for them (five in
+`srn_office`, one in `srn_vendor`). No model, tint texture, icon, blueprint or table row changed.
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 

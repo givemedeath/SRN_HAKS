@@ -1,5 +1,5 @@
 renderhint NormalTangents
-texture1 pfe0_legl4010n
+texture1 legl4010n_b462
 parameter float Roughness 0
 parameter float Specularity 0.04
 parameter float Metallicness 0.001
