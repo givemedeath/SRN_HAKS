@@ -132,20 +132,18 @@ def faces(spec):
     return found
 
 
-def layout(spec, size=SIZE):
-    """({(block, way): (x, y, wide, high)} in pixels of the maps, pixels per metre): every face at one scale, the
-    largest at which they all pack into shelves."""
-    wanted = faces(spec)
-
+def pack(wanted, size, pad):
+    """({(key, way): (x, y, wide, high)} in pixels of `size`-square maps, pixels per metre): faces [(key, way, (across, up) in
+    metres)] at one scale, the largest at which they all pack into shelves, `pad` pixels clear round each."""
     def packed(scale):
         spots, x, y, shelf = {}, 0, 0, 0
         for index, way, (across, up) in sorted(wanted, key=lambda one: -one[2][1]):
             wide, high = max(2, int(across * scale)), max(2, int(up * scale))
-            if x + wide + 2 * PAD > size:
+            if x + wide + 2 * pad > size:
                 x, y, shelf = 0, y + shelf, 0
-            if wide + 2 * PAD > size or y + high + 2 * PAD > size:
+            if wide + 2 * pad > size or y + high + 2 * pad > size:
                 return None
-            spots[(index, way)] = (x + PAD, y + PAD, wide, high); x += wide + 2 * PAD; shelf = max(shelf, high + 2 * PAD)
+            spots[(index, way)] = (x + pad, y + pad, wide, high); x += wide + 2 * pad; shelf = max(shelf, high + 2 * pad)
         return spots
     low, high = 1.0, 4000.0
     for _ in range(40):
@@ -154,6 +152,11 @@ def layout(spec, size=SIZE):
     spots = packed(low)
     require(spots is not None, 'The faces do not fit the maps')
     return spots, low
+
+
+def layout(spec, size=SIZE):
+    """({(block, way): (x, y, wide, high)} in pixels of the maps, pixels per metre) of every face (`pack`)."""
+    return pack(faces(spec), size, PAD)
 
 
 def mesh(spec):
