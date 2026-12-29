@@ -388,6 +388,40 @@ customers see it, and one that faces the other way the other end. A room of seve
 bars clear of the lines between its tiles (the nightclub's long bar is two for that) and out of a door's swing; the
 build refuses both.
 
+### A building with walls in relief, built
+
+```
+envkit built --set tools/envkit/sets/<name>-building.json --references <pictures> --output <root>/built [--prop <name>]
+```
+
+A shop, an office or a small plain building is built in code by `tools/envkit/building.py` (user, 2026-12-29:
+`docs/envkit/buildings-plan.md`), where `shed` would leave its front flat. The set is `{"buildings": {name: spec}}`; the module's head
+describes a spec. In short:
+
+- **Size.** Read it off the drawing by a 2.1 m door leaf, and keep about half a metre of ground inside the tile group's edge.
+- **Walls.** One flat, square-on elevation for each wall that differs, drawn at the wall's own proportions, bare: no sign, lamp,
+  pipe, cabinet, plant or lettering in it, since those are parts. Never straighten one out of an angled picture. A wall with no
+  lettering may be shown `mirror`ed on the other side.
+- **Relief.** Read each window, door, pier and band off the finished drawing in metres and state how far it stands back or out.
+  A drawing never lands exactly where it was asked to: measure it, do not reuse the numbers in the prompt. A window on a picture
+  that two walls show is stated whole on both. Keep an arch off the building's corners.
+- **Parts.** What stands on the roof or hangs on a wall is boxes, plates, round pipes, turned pieces and rails. A part that
+  touches nothing, or reaches under the ground, is refused. A turned piece is open at an end whose ring has a radius: close with
+  a ring of 0 one that is seen from below, such as a lantern's cap.
+- **Name and high windows.** Where a painted name is on the front, give the roof an `inside` picture, or it reads backwards inside the
+  parapet. A window that reaches the parapet's depth needs one too, and is refused without it: the lining would show the window
+  again and leave its top dark, as on the corner office until 2026-12-29. A plain wall's picture will do.
+- **Glowing tubes.** A tube is lit in one box round it. State one that runs round a board as a pipe for each leg.
+- **Game set.** Copy `height`, `door` (add `type` 58 and the measured `leaf`) and the `lit` boxes from `built.json`. They are on
+  the finished model as the game centres it, parts included: build again and copy them again after moving a part. State
+  `"square": false` and `"measuredAt": {"height": <height>, "square": false}`: the walls are square already, and squaring them again
+  moves the model off its lit boxes. A building under ten metres a side states `"least": [2, 2]` so that its walls keep off the
+  edge of its tiles.
+- **Light.** Each glowing part has a patch of the maps to itself, so each can be lit apart. A picture's own lamps and coloured
+  goods light at a `saturation` of 0.3 and a `value` of 0.55; a pale office behind glass shows only its monitors at that and
+  takes 0 and 0.4. Look at each with `view --lit`. State a tile `lamps` entry at the lamps over the front and by the back door,
+  or the ground before a lit shop stays dark.
+
 ### A gabled shed, built
 
 ```

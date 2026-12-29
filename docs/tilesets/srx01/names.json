@@ -2247,6 +2247,86 @@
    "category": "Civic",
    "display": "Civic: Stone Academy Wing 2x3 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_Talismonger",
+   "was": "Talismonger Shop 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Talismonger Shop 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_Talismonger",
+   "was": "Talismonger Shop 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Talismonger Shop 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_Casquilho",
+   "was": "Casquilho Imports 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Casquilho Imports 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_Casquilho",
+   "was": "Casquilho Imports 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Casquilho Imports 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_Focused",
+   "was": "Corner Office 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Corner Office 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_Focused",
+   "was": "Corner Office 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Corner Office 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_LoneStar",
+   "was": "Lone Star Precinct 2x2",
+   "category": "Security",
+   "display": "Security: Lone Star Precinct 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_LoneStar",
+   "was": "Lone Star Precinct 2x2",
+   "category": "Security",
+   "display": "Security: Lone Star Precinct 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_Happenstance",
+   "was": "Happenstance Nightclub 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Happenstance Nightclub 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_Happenstance",
+   "was": "Happenstance Nightclub 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Happenstance Nightclub 2x2 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2291,7 +2371,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 87
+    "blueprints": 92
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -5945,6 +6025,31 @@
     "resref": "ek_rt_service",
     "name": "Rail Freight Yard, Service Track",
     "to": "Shadowrun City > Vehicles and Rail"
+   },
+   {
+    "resref": "ek_sf_talisx",
+    "name": "Talismonger, Shop",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_casqx",
+    "name": "Casquilho Imports, Shop",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_focusx",
+    "name": "Street Front, Corner Office",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_lonex",
+    "name": "Lone Star, Precinct",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_happx",
+    "name": "Happenstance, Nightclub",
+    "to": "Shadowrun City > Building Parts"
    }
   ]
  },
