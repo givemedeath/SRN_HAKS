@@ -76,6 +76,7 @@ PROFILE = 64  # columns a plate's outline is cut in
 LOOSE = 0.03
 NEAR = 0.02  # metres two walls' statements of one window may differ by
 KEEP = 0.002  # metres the light of a tube or a cut-out keeps off what it lies on
+SPILT = 0.01  # square metres of something else that a glowing part would light
 SIDES = 10
 GLASS_ROUGHNESS = 0.3
 MOST = 120  # parts
@@ -356,22 +357,15 @@ def _part(spec, part, made, images):
     elif 'plate' in part:
         left, foot, right, top = part['plate']; near, far = part['out']; name = part['front']; tops, feet = _profile(images[name]); high, wide = top - foot, right - left; w, h = size(name)
         a = np.linspace(left, right, PROFILE + 1); u = np.linspace(0, w, PROFILE + 1); hi, lo = top - tops * high, top - feet * high; v, l = h * (1 - tops), h * (1 - feet)
-        lit = []  # the faces of one that glows, laid last: the converter lights them by where they stand, not by the back that shows the same picture
         for k in range(PROFILE):
             j = k + 1; spots = lambda out: [put((a[k], lo[k], out)), put((a[j], lo[j], out)), put((a[j], hi[j], out)), put((a[k], hi[k], out))]
-            face = (name, spots(far), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])], outward)
-            if part.get('glow'):
-                lit.append(face)
-            else:
-                made.face(*face)
+            made.face(name, spots(far), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])], outward)
             made.face(skin or name, spots(near), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])] if not skin else [(0.1, 0.1), (0.2, 0.1), (0.2, 0.3), (0.1, 0.3)], -outward)
             for level, edge, inner, sign in ((hi, v, -0.02, 1), (lo, l, 0.02, -1)):
                 ends = [put((a[k], level[k], far)), put((a[j], level[j], far)), put((a[j], level[j], near)), put((a[k], level[k], near))]
                 made.face(name, ends, [(u[k], edge[k]), (u[j], edge[j]), (u[j], edge[j] + inner * h), (u[k], edge[k] + inner * h)], sign * (up * (a[j] - a[k]) - along * (level[j] - level[k])))
         for k, sign, inner in ((0, -1, 0.02), (PROFILE, 1, -0.02)):
             made.face(name, [put((a[k], lo[k], near)), put((a[k], lo[k], far)), put((a[k], hi[k], far)), put((a[k], hi[k], near))], [(u[k] + inner * w, l[k]), (u[k], l[k]), (u[k], v[k]), (u[k] + inner * w, v[k])], sign * along)
-        for face in lit:
-            made.face(*face)
     elif 'pipe' in part:
         _tube(made, skin, _round([put(one) for one in part['pipe']], part.get('bend', 2 * part['thick'])), part['thick'] / 2)
     elif 'turned' in part:
@@ -392,6 +386,11 @@ def mesh(spec, images=None):
     for index, part in enumerate(spec.get('parts', [])):
         made.own = f'#{index}' if part.get('glow') else ''; start = len(made.vertices); _part(spec, part, made, images or {}); spans.append((start, len(made.vertices)))
     vertices, normals, uvs, faces = made.arrays()
+    for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)):
+        if part.get('glow') and 'box' not in part:  # its light keeps off what it lies on (`_light`), and its back may show the picture its front does: the side away from there is laid last, and tells
+            box, sides = _light(part, index, vertices, faces, spans)
+            if sides:
+                own = np.flatnonzero((faces[:, 0] >= a) & (faces[:, 0] < b)); middle = vertices[faces[own]].mean(1); off = sum(np.abs(middle[:, axis] - box[end][axis]) for axis, end in sides); faces[own] = faces[own][np.argsort(off.round(5), kind='stable')]
     return vertices, normals, uvs, faces, spans
 
 
@@ -509,33 +508,38 @@ def maps(spec, images):
     return {'base_color': colour.clip(0, 1), 'metallic': np.zeros((SIZE, SIZE)), 'roughness': rough, 'normal': normal * 0.5 + 0.5}
 
 
-def _light(spec, part, corners, grow=0.02):
-    """The box [low, high] a glowing part is lit in: 2 cm round it. That of a part which does not fill its box, as a tube or a cut-out
-    does not, keeps off the wall or the roof it lies on, which would be lit wherever the part leaves it bare."""
-    low, high = corners.min(0) - grow, corners.max(0) + grow
+def _shared(least, most, low, high):
+    """How much of each face lies in a box, in square metres, by the boxes round the faces: twice that of a triangle square to the axes."""
+    shared = np.minimum(most, high) - np.maximum(least, low)
+    return np.where((shared >= -1e-9).all(1), np.sort(shared, axis=1)[:, 1:].prod(1), 0)
+
+
+def _light(part, index, vertices, faces, spans, grow=0.02):
+    """([low, high], [(axis, end)]): the box a glowing part is lit in, 2 cm round it, and the sides of it that keep off a surface there. A
+    part which does not fill its box, as a tube or a cut-out does not, leaves what it lies on bare: a wall, the parapet's top or inner
+    face, the roof, the top of another part. Its light ends short of that, or all of it in the box would be lit too."""
+    a, b = spans[index]; low, high = vertices[a:b].min(0), vertices[a:b].max(0); box = np.array([low - grow, high + grow]); sides = []
     if 'box' in part:
-        return np.array([low, high])
-    if part['on'] == 'roof':
-        floor = spec['size'][2] - spec['roof']['deep']; low[2] = max(low[2], floor + KEEP) if low[2] + grow > floor - KEEP else low[2]
-    else:
-        _, _, outward = _axes(spec['size'], part['on']); axis = int(np.abs(outward).argmax())
-        if outward[axis] > 0:
-            low[axis] += grow + KEEP
-        else:
-            high[axis] -= grow + KEEP
-    return np.array([low, high])
+        return box, sides
+    corners = vertices[faces[(faces[:, 0] < a) | (faces[:, 0] >= b)]]; least, most = corners.min(1), corners.max(1); way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]); way = np.abs(way) / np.maximum(np.linalg.norm(way, axis=1, keepdims=True), 1e-12)
+    for axis in range(3):
+        for end in (0, 1):
+            slab = box.copy(); slab[1 - end][axis] = (low[axis] + KEEP / 2) if end == 0 else (high[axis] - KEEP / 2); flat = way[:, axis] > 0.7
+            if _shared(least[flat], most[flat], *slab).sum() / 2 >= SPILT:
+                sides.append((axis, end))
+    for axis, end in sides:
+        box[end][axis] = low[axis] + KEEP if end == 0 else high[axis] - KEEP
+    return box, sides
 
 
 def _spilt(spec, vertices, faces, spans):
-    """[(a glowing part, what else stands in its light)]: a board or a pier a tube runs round, of which 100 square centimetres or more
-    lie in the tube's box."""
+    """[(a glowing part, what else stands in its light)]: a board or a pier a tube runs round, of which SPILT or more lies in the tube's box."""
     corners = vertices[faces]; least, most = corners.min(1), corners.max(1); owner = np.full(len(faces), -1); found = []
     for index, (a, b) in enumerate(spans):
         owner[(faces[:, 0] >= a) & (faces[:, 0] < b)] = index
     for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)):
         if part.get('glow') and 'box' not in part:
-            low, high = _light(spec, part, vertices[a:b], 0.0); shared = np.minimum(most, high - KEEP) - np.maximum(least, low + KEEP); area = np.where((shared >= -1e-9).all(1), np.sort(shared, axis=1)[:, 1:].prod(1), 0)
-            found += [(index, int(other)) for other in np.unique(owner) if other != index and area[owner == other].sum() / 2 >= 0.01]
+            area = _shared(least, most, vertices[a:b].min(0) + KEEP / 2, vertices[a:b].max(0) - KEEP / 2); found += [(index, int(other)) for other in np.unique(owner) if other != index and area[owner == other].sum() / 2 >= SPILT]
     return found
 
 
@@ -566,7 +570,7 @@ def _borrowed(spec):
     return list(dict.fromkeys(found))
 
 
-def told(spec, vertices, spans):
+def told(spec, vertices, faces, spans):
     """{height, door, lit}: what the game set copies, on the finished model, which the converter stands on the ground with the middle of its bounds over the origin."""
     middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0.0); neat = lambda values: [round(float(one), 3) for one in values]; lit = []
 
@@ -579,7 +583,7 @@ def told(spec, vertices, spans):
                 left, foot, right, top = one['at']; lit.append(box([origin + along * u + outward * one['out'] + np.array([0, 0, z]) for u in (left, right) for z in (foot, top)], one.get('part', f'{wall} glass {index}')))
     for index, (part, (a, b)) in enumerate(zip(spec.get('parts', []), spans)):
         if part.get('glow'):
-            lit.append(box(vertices[a:b], part.get('part', f'lamp {index}'))); low, high = _light(spec, part, vertices[a:b]) - middle; lit[-1]['box'] = [neat(low), neat(high)]
+            lit.append(box(vertices[a:b], part.get('part', f'lamp {index}'))); low, high = _light(part, index, vertices, faces, spans)[0] - middle; lit[-1]['box'] = [neat(low), neat(high)]
     found = {'height': round(float(vertices[:, 2].max()), 4), 'lit': lit}
     if 'door' in spec:
         origin, along, outward = _axes(spec['size'], spec['door']['on']); found['door'] = {'at': neat(origin + along * spec['door']['at'] - middle), 'facing': FACING[spec['door']['on']]}
@@ -659,7 +663,7 @@ def build(name, spec, references, output):
         track.write_glb(folder / 'model.glb', vertices, normals, uvs, faces, generator='envkit building')
         for kind, picture in maps(spec, images).items():
             require(kind in local.MAPS, 'An unknown map: ' + kind); Image.fromarray((picture * 255).round().astype(np.uint8)).save(folder / f'texture_0_{kind}.png')
-        record = {'schemaVersion': 1, 'kind': 'envkit-building', 'prop': name, **spec, **told(spec, vertices, spans), 'triangles': len(faces), 'pixelsPerMetre': round(layout(spec)[1], 1),
+        record = {'schemaVersion': 1, 'kind': 'envkit-building', 'prop': name, **spec, **told(spec, vertices, faces, spans), 'triangles': len(faces), 'pixelsPerMetre': round(layout(spec)[1], 1),
                   'referenceSha256': {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in sources.items()},
                   'files': {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(folder.iterdir())}}
         (folder / 'built.json').write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')

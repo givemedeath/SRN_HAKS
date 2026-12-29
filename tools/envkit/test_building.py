@@ -237,7 +237,7 @@ class BuildingTests(unittest.TestCase):
         lamp = lambda wall, u: {'on': wall, 'box': [u, 2.5, u + 0.4, 2.7], 'out': [0, 0.3], 'skin': 'steel', 'glow': True, 'part': f'lamp {wall} {u}'}; pane = {'at': [1, 2.7, 3, 3.7], 'out': -0.1, 'glass': True, 'part': 'upper window'}; both = spec()['relief']
         one = spec(parts=[lamp('front', 7), lamp('front', 6), lamp('right', 2), lamp('left', 2)], walls={'front': 'front', 'right': 'side', 'rear': 'steel', 'left': {'picture': 'side', 'mirror': True}},
                    pictures={**spec()['pictures'], 'side': {'colour': [120, 70, 60], 'size': [8.0, 4.6]}, 'steel': {'colour': [90, 92, 96], 'size': [9.0, 4.6]}}, relief={**both, 'right': [*both['right'], pane], 'left': [*both['left'], {**pane, 'at': [5, 2.7, 7, 3.7]}]})
-        building.check('shop', one); vertices, _, uvs, faces, spans = building.mesh(one); lit = building.told(one, vertices, spans)['lit']; middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0)
+        building.check('shop', one); vertices, _, uvs, faces, spans = building.mesh(one); lit = building.told(one, vertices, faces, spans)['lit']; middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0)
         self.assertEqual([row['part'] for row in lit], ['shop window', 'upper window', 'lamp front 7', 'lamp front 6', 'lamp right 2', 'lamp left 2'])  # the window both walls show, told once
         where, covered = glow.position_map(vertices - middle, uvs, faces, 1024)
         for row in lit:
@@ -246,7 +246,7 @@ class BuildingTests(unittest.TestCase):
     def lit(self, one, name, wide=1024):
         """(which texels of a picture are glass, which lie in a lit box), as the converter finds them."""
         building.check('shop', one); vertices, _, uvs, faces, spans = building.mesh(one, pictures()); middle = np.append((vertices[:, :2].min(0) + vertices[:, :2].max(0)) / 2, 0); where, covered = glow.position_map(vertices - middle, uvs, faces, wide)
-        within = np.any([glow.inside(where, covered, row['box']) for row in building.told(one, vertices, spans)['lit']], axis=0); x, y, across, up = (round(value * wide / building.SIZE) for value in building.layout(one)[0][name])
+        within = np.any([glow.inside(where, covered, row['box']) for row in building.told(one, vertices, faces, spans)['lit']], axis=0); x, y, across, up = (round(value * wide / building.SIZE) for value in building.layout(one)[0][name])
         return (building.shades(one, name, across, up)[1] if name in one['pictures'] else None), within[y:y + up, x:x + across]
 
     def test_glass_the_roof_or_a_part_shows_again_is_refused(self):
@@ -266,6 +266,20 @@ class BuildingTests(unittest.TestCase):
             with self.subTest(part=part):
                 one = spec(relief=dark, parts=[part]); self.assertEqual(self.lit(one, 'front')[1].sum(), 0); self.assertEqual(self.lit(one, 'tar')[1].sum(), 0); self.assertTrue(self.lit(one, patch)[1].any())
         self.assertGreater(self.lit(spec(relief=dark, parts=[board]), 'sign#0')[1].mean(), 0.7)  # its face, not its back, which shows the same picture
+
+    def test_a_glowing_tube_keeps_its_light_off_whatever_it_lies_on(self):
+        tube = lambda on, *line: {'on': on, 'pipe': list(line), 'thick': 0.04, 'skin': 'steel', 'glow': True}; case = {'on': 'roof', 'box': [2, 0, 4, 1], 'out': [-4, -2], 'skin': 'steel', 'top': 'lid'}; more = {**spec()['pictures'], 'lid': {'colour': [230, 230, 230], 'size': [2, 2]}}
+        for what, parts, picture in (('the top of the parapet', [tube('front', [1, 4.62, -0.1], [8, 4.62, -0.1], [8, 4.62, -0.25])], 'front'), ('its inner face', [tube('roof', [2, 0.3, -0.32], [4, 0.3, -0.32], [4, 0.1, -0.32])], 'front'),
+                                     ('another part', [case, tube('roof', [2.2, 1.02, -3.8], [3.8, 1.02, -3.8], [3.8, 1.02, -2.2])], 'lid')):
+            with self.subTest(what):
+                one = spec(relief={**spec()['relief'], 'front': []}, pictures=more, parts=parts); self.assertEqual(self.lit(one, picture)[1].sum(), 0); self.assertTrue(self.lit(one, f'steel#{len(parts) - 1}')[1].any())
+
+    def test_a_glowing_tube_is_lit_wherever_one_sees_it(self):
+        for wall in building.WALLS:  # its back shows the picture its front does, and lies on the wall
+            for line in ([[2, 1, 0.02], [2, 3, 0.02]], [[2, 2, 0.02], [5, 2, 0.02]])[:2 if wall == 'right' else 1]:
+                with self.subTest(wall=wall, line=line):
+                    one = spec(relief={}, parts=[{'on': wall, 'pipe': line, 'thick': 0.04, 'skin': 'steel', 'glow': True}]); vertices, normals, uvs, faces, spans = building.mesh(one); x, y, wide, high = (value / building.SIZE for value in building.layout(one)[0]['steel#0']); lit = self.lit(one, 'steel#0')[1]
+                    seen = faces[(faces[:, 0] >= spans[0][0]) & (normals[faces].mean(1) @ building._axes(one['size'], wall)[2] > 0.3)]; at = (uvs[seen].mean(1) - [x, y]) / [wide, high] * lit.shape[::-1]; self.assertGreater(lit[at[:, 1].astype(int), at[:, 0].astype(int)].mean(), 0.97)
 
     def test_what_stands_within_a_glowing_tube_is_refused(self):
         tube = {'on': 'front', 'pipe': [[5.6, 2.6, 0.02], [5.6, 3.9, 0.02], [8.4, 3.9, 0.02], [8.4, 2.6, 0.02]], 'thick': 0.04, 'skin': 'steel', 'glow': True, 'part': 'neon'}; board = lambda far: {'on': 'front', 'box': [5.7, 2.7, 8.3, 3.8], 'out': [0, far], 'skin': 'steel', 'part': 'board'}; legs = [{**tube, 'pipe': tube['pipe'][index:index + 2]} for index in range(3)]
