@@ -99,9 +99,31 @@ class BuildingTests(unittest.TestCase):
         light, glass = building.shades(nested, 'front', 900, 460); at = lambda u, z: (int((4.6 - z) * 100), int(u * 100)); self.assertFalse(glass[at(1.2, 2.9)]); self.assertGreater(light[at(1.2, 2.9)], 0.95); self.assertTrue(glass[at(2.5, 2)] and glass[at(3.8, 2.9)])  # the last stands before the corner
 
     def test_an_arch_keeps_off_the_buildings_corners(self):
-        for at in ([0, 0, 3, 3], [6, 0, 9, 3]):
-            with self.subTest(at), self.assertRaisesRegex(ValueError, 'reaches a corner'):
+        for at in ([0, 0, 3, 3], [6, 0, 9, 3], [3, 2, 5, 4.6]):
+            with self.subTest(at), self.assertRaisesRegex(ValueError, 'reaches a corner or the top'):
                 building.check('shop', spec(relief={**spec()['relief'], 'front': [{'at': at, 'out': -0.3, 'arch': 0.8}]}))
+
+    def test_an_arch_is_filled_level_with_the_wall_round_it(self):
+        made = lambda *rows: spec(relief={**spec()['relief'], 'front': list(rows)}); arch = {'at': [1, 0.6, 4, 3], 'out': -0.2, 'arch': 0.8}; bay = {'at': [0.5, 0, 5, 4], 'out': 0.15}
+        for one, face in ((made(arch), 0), (made(bay, arch), 0.15), (made(bay, {**arch, 'face': 0.05}), 0.05), (made({**arch, 'out': -0.4}, {'at': [4, 0, 5, 3], 'out': -0.1}), -0.1)):
+            with self.subTest(face=face):
+                building.check('shop', one); vertices, normals, _, faces, _ = building.mesh(one); middle = vertices[faces].mean(1)
+                self.assertTrue(any(1 < 4.5 - x < 1.15 and 2.5 < z < 3 and abs(y - 4 - face) < 1e-6 and normals[face_[0]][1] > 0.99 for (x, y, z), face_ in zip(middle, faces)))
+        self.assertGreater(building.shades(made(bay, arch), 'front', 900, 460)[0][170, 110], 0.95)
+        for wrong in (made(arch, {'at': [4, 0, 5, 3], 'out': -0.2}), made(arch, {'at': [0, 3, 9, 3.5], 'out': -0.2}), made({**arch, 'face': 0.3}), made({**arch, 'out': 0.1})):
+            with self.subTest(wrong['relief']['front']), self.assertRaisesRegex(ValueError, 'the arch at'):
+                building.check('shop', wrong)
+
+    def test_recesses_of_two_walls_do_not_meet_inside(self):
+        porch = lambda deep, right=8.8: {'at': [5.5, 0, right, 2.6], 'out': -deep}; window = lambda out, foot=0.8: {'at': [0.4, foot, 1.4, foot + 1.4], 'out': out}; made = lambda front, right, **more: spec(relief={**spec()['relief'], 'front': [front], 'right': [right]}, **more)
+        for one in (made(porch(1.2), window(-0.2)), made(porch(0.4), window(-0.3)), made(porch(1.2), window(-0.3, 2.6)), made(porch(1.2), window(0.3)), made(porch(0.3, 9), {'at': [0, 0, 1.4, 2.6], 'out': -0.3})):
+            with self.subTest(one['relief']):
+                building.check('shop', one)
+        with self.assertRaisesRegex(ValueError, 'the front wall and the right'):
+            building.check('shop', made(porch(1.2), window(-0.3)))
+        shallow = spec(size=[9.0, 5.0, 4.6], relief={'front': [{'at': [1, 0, 4, 3], 'out': -3}], 'rear': [{'at': [5, 0, 8, 3], 'out': -3}]})
+        with self.assertRaisesRegex(ValueError, 'the front wall and the rear'):
+            building.check('shop', shallow)
 
     def test_a_recess_does_not_break_through_the_parapet(self):
         made = lambda top, out: spec(relief={**spec()['relief'], 'front': [{'at': [3, 0, 6, top], 'out': out}]}); building.check('shop', made(4.6, -0.2)); building.check('shop', made(4.1, -0.5))
@@ -207,7 +229,7 @@ class BuildingTests(unittest.TestCase):
     def test_what_a_building_cannot_be_is_refused(self):
         wrong = [dict(size=[9, 8]), dict(walls={'front': 'front'}), dict(extra=1), dict(roof={'picture': 'none', 'deep': 0.5, 'thick': 0.3}), dict(door={'on': 'front', 'at': 12}), dict(relief={'front': [{'at': [1, 0, 12, 2], 'out': 1}]}),
                  dict(size=[10.0, 8.0, 4.6]), dict(size=[9.0, 8.0, 5.6]), dict(parts=[{'on': 'front', 'box': [1, 1, 2, 2], 'out': [0, 0.1]}]), dict(parts=[{'on': 'front', 'plate': [1, 1, 2, 2], 'out': [0, 0.1], 'front': 'front'}]),
-                 dict(parts=[{'on': 'front', 'facing': 'rear', 'box': [1, 1, 2, 2], 'out': [0, 0.1], 'skin': 'steel'}]), dict(relief={'front': [{'at': [1, 0, 2, 2], 'out': 0.2, 'arch': 0.5}]})]
+                 dict(parts=[{'on': 'front', 'facing': 'rear', 'box': [1, 1, 2, 2], 'out': [0, 0.1], 'skin': 'steel'}]), dict(relief={'front': [{'at': [1, 0, 2, 2], 'out': 0.2, 'arch': 0.5}]}), dict(relief={'front': [{'at': [1, 0, 2, 2], 'out': -0.2, 'arch': 0.5, 'face': 'wall'}]})]
         for changes in wrong:
             with self.subTest(changes), self.assertRaises(ValueError):
                 building.check('shop', spec(**changes))
