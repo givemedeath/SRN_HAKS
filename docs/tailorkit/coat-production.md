@@ -88,7 +88,42 @@ check the source, outfit and resource hashes and produce the nine-bake handoff.
 
 This command stages a candidate without modifying the body contract, registry,
 published handoff or packs. The existing ArmorKit publisher adds new registry
-parts and requires the complete body set. Replacing existing robe numbers needs a
-separate release path with published-file checks, shared maps, icons and handoff
-updates. Compare against the shipped outfits and obtain rollout and publication
-approval before proceeding. For v2 the look is approved; the release path and its approvals are open.
+parts and requires the complete body set, so it cannot put these in place: the
+three numbers are published on all twenty bodies. Compare against the shipped
+outfits and obtain rollout and publication approval before releasing. For v2 the
+look is approved; the rollout and the publication are open.
+
+## Release
+
+`coat_release` puts a verified stage in place of the plain coats published under
+the same numbers, body by body. The other seventeen bodies keep their plain coats.
+
+```powershell
+& $python -B -m tools.tailorkit.coat_release $stage                      # the gates alone, nothing written
+& $python -B -m tools.tailorkit.coat_release $stage --trial .tmp/coat-release/new --build
+& $python -B -m tools.tailorkit.coat_release $stage --apply              # the repository, after approval
+```
+
+It first verifies the stage against v2, as above. Then, per staged coat:
+
+- the five robe files replace the published ones of the same names in `srn_robe`,
+  each published file first held to the hash its handoff records;
+- the handoff entry of that robe takes the new bake, its ledger and `production.json`
+  as history, and the new file hashes;
+- the two inventory icons of each number are drawn again from the new Human models;
+- the seated overlay `tk_lap1_<body>.mdl` joins `srn_body`, byte for byte the pinned one.
+
+The registry, parts tables, blueprints and `hakbuilder.json` do not change: the part,
+its bodies, channels and colours stay. A map is replaced under its own name, so no
+shared map is made or broken; a material that stays and names a replaced map fails.
+The gates also hold the channels of each part across all its bodies, the map size,
+the pinned parent overlays in `srn_body` and the robe pack's size.
+
+The three seated overlays are additions to the body contract. Before `--apply`, list
+them in `docs/phenomorpher/game-ready-assets.json` with their hashes, in a release of
+that contract: the command refuses the repository until they are there. A body pack
+that moved on since the stage was built fails the parents' pins: renew the reference
+and build the stage again.
+
+`--trial` writes a new scratch folder holding copies of `srn_robe`, `srn_body` and the
+records, and `--build` packs the two for a client check. A release grants no approval.

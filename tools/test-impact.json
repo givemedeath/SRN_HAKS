@@ -6323,6 +6323,15 @@
       "tools/tailorkit/register.py",
       "tools/tailorkit/tailor.py"
     ],
+    "tools/tailorkit/coat_release.py": [
+      "docs/phenomorpher/game-ready-assets.json",
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/robe.py",
+      "tools/tailorkit/coat_baseline.py",
+      "tools/tailorkit/coat_production.py"
+    ],
     "tools/tailorkit/design.py": [
       "tools/armorkit/registry.py"
     ],
@@ -6472,6 +6481,16 @@
       "tools/tailorkit/__init__.py",
       "tools/tailorkit/coat_baseline.py",
       "tools/tailorkit/design.py"
+    ],
+    "tools/tailorkit/test_coat_release.py": [
+      "PROVENANCE.md",
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/publish.py",
+      "tools/armorkit/registry.py",
+      "tools/armorkit/test_publish.py",
+      "tools/armorkit/test_registry.py",
+      "tools/tailorkit/__init__.py",
+      "tools/tailorkit/coat_release.py"
     ],
     "tools/tailorkit/test_design.py": [
       "tools/armorkit/__init__.py",
@@ -7793,8 +7812,16 @@
     "tools/tailorkit/coat_production.py": [
       "srn_body"
     ],
+    "tools/tailorkit/coat_release.py": [
+      "srn_body",
+      "srn_robe"
+    ],
     "tools/tailorkit/gear_motion.py": [
       "srn_body"
+    ],
+    "tools/tailorkit/test_coat_release.py": [
+      "srn_body",
+      "srn_robe"
     ],
     "tools/tailorkit/test_jacket.py": [
       "srn_body"
@@ -8491,6 +8518,7 @@
     "tools/tailorkit/test_cache.py",
     "tools/tailorkit/test_cap.py",
     "tools/tailorkit/test_coat_baseline.py",
+    "tools/tailorkit/test_coat_release.py",
     "tools/tailorkit/test_design.py",
     "tools/tailorkit/test_gear.py",
     "tools/tailorkit/test_jacket.py",
