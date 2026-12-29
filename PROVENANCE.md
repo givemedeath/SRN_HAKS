@@ -4292,3 +4292,27 @@ source had a part in them. Maps are 2048 pixels; seven of the pieces show the st
   service track's posts, signal and cabinet. The pit is painted and 0.3 m deep under the rails: a placeable cannot cut the ground.
 
 The service track leaves out the grey container the sheet stands beside it: the packs hold two.
+
+## Five street fronts built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)
+
+Five small buildings of the FRFZ concept sheets, the first round of the remaining buildings (user, 2026-12-29: "Start with
+Happenstance"; `docs/envkit/buildings-plan.md`). Each joins the packs twice: as a 2 by 2 tile group in `srn_t_common`,
+listed in the city and suburb tilesets and the unified set, with door type 58 at its front entrance, and as a placeable
+in `srn_envprop`. They are the Talismonger (`SF_Talismonger`, `ek_sf_talis`, 9 by 9 m, walls 4.6 m), Casquilho Imports
+(`SF_Casquilho`, `ek_sf_casq`, 10.5 by 9 m, 4.5 m), a corner office drawn from the Focused Consulting sheet with no name
+on it, so that it serves other firms (`SF_Focused`, `ek_sf_focus`, 12 by 10.5 m, 5.2 m), the Lone Star precinct
+(`SF_LoneStar`, `ek_sf_lone`, 13 by 10.5 m, 5.4 m) and the Happenstance nightclub (`SF_Happenstance`, `ek_sf_happ`,
+15 by 13.8 m, 6.8 m); the placeables carry the same names with an `x`. In its group Happenstance wears the neon sign,
+the martini glass and the entrance canopy already published as placeables (`ek_hs_sign`, `ek_hs_martini`,
+`ek_hs_canopy`; their origin is in Happenstance's own section); the placeable `ek_sf_happx` is the bare building.
+No existing row or tile changes.
+
+Origin: the shapes are original work, built in code by `tools/envkit/building.py` from the measures in
+`tools/envkit/sets/street-fronts-building.json`; no new generated model goes into them and nothing was sent to Meshy.
+Their paint comes from flat square-on elevations drawn with OpenAI's image model through the Codex CLI from the
+operator's concept sheets (`52_talismonger_and_enchanting_shop.png`,
+`37_casquilho_imports_antiques_and_specialty_goods_shop.png`, `42_focused_consulting_and_brokerage_office.png`,
+`13_lone_star_precinct.png`, `61_happenstance_nightclub.png`). Roughness is one value and the relief map is worked out
+from the colour. All maps are 2048 pixels.
+
+The pictures as drawn, by sha256. Talismonger: `t-front.png` (1760 x 894) `497eacfe53fabc1a7f4ac133b406494d97dbdf171e216f9385588cb12e778df7`, `t-side.png` (1754 x 896) `ebd1e5ce4f4fc9e20563af6faffecd0b3a713705761dfe231e93128f9754ff6c`, `t-plain.png` (1756 x 896) `1bb0d9ed1465251a4b3dd4af32015341ef69e86f5854af3e96ff2b8e21c19768`, `t-sign.png` (2153 x 730) `acae44754dfec01c1ca9bf4ea50e23211f786acf5c1efd56336e2d0e7772d7f9`, `t-banner.png` (1093 x 1438) `aae1af13680b232a66d2ffc531034d8d621da92cc75d6d89b01122b7402c9b9e`. Casquilho Imports: `c-front.png` (1918 x 820) `836bbf74be142c59fea55d91f72554ad020f76a28cdd29bfafa47276a78ca8a8`, `c-side.png` (1774 x 887) `60ae1d95675310072894c7bac05ab4b152e324e2db9b1cf0d532eb7de6b1842c`, `c-plain.png` (1914 x 822) `2e0dfc3b2765209e9d9d2e5a79a194e85c27f8ee5f08a5fb4d25f822480d4459`, `c-banner.png` (841 x 1870) `7c391be173286bda81dca2bb54435d79a8fdde7c9b451872685ef4ff952120d3`. Corner office: `f-front.png` (1906 x 825) `c88fe7e6a40f846017b6def8755a3d4b76783690712e57606b1a5cd170f0d310`, `f-side.png` (1783 x 882) `0ca6148c5cbf55a11ec0c515904fbae85b075f84f64b8910a44c33c2b904b41b`, `f-rear.png` (1906 x 825) `5ca7dd0ca417e99c36e354f2623595d0269688440e9e92e778c968d5a2ee972a`. Lone Star: `l-front.png` (1942 x 809) `61ac12f10b6369ec65f9b578bdca25515a60ab1467e3b5e896cf2d842344ee04`, `l-side.png` (1747 x 900) `a4ae930328851a6f15dfdd9c09cfeaab314d19f116f3174f8c57235e9c0fb661`, `l-rear.png` (1947 x 808) `85667203c8a6651b1d0d99a48e90b53c830dae99baec3d790dda824ffe3b355f`, `l-sign.png` (2172 x 724) `191d683bf7c5820bbcf03dc9f0c2caf5bf648d119550e8961b3b3d77032257ba`. Happenstance: `h-front.png` (1859 x 846) `8be0ab9e959bca00d2d7b420383eddf64b8d3ecca21eeb94847a20594b222c24`, `h-side.png` (1983 x 793) `40769778bcbff727d2a5468d023f6cadaaa6141cb00a3abf5e85148d48d2f55a`, `h-rear.png` (1864 x 844) `01490febb4c82254c1fed34c6bc140b2f904eafaad1df88c63ad8cd13041d8a9`. Shared pieces: `k-hvac.png` (1642 x 958) `2f64b06a08f7508853c7cd1c961bb60ed58cabd87b999d254c4aeae60d757262`, `k-hvactop.png` (1536 x 1024) `c7a3f746c4c11b92831f305252e2654fa797758fe584643cb4fc1cfd14ec69c3`, `k-cabinet.png` (1024 x 1536) `31a4f2915ef318d54b1cd6284fa3510b883bd2c8cb54f1555ad5c67848749b41`, `k-acwall.png` (1447 x 1087) `317bc4af58b0dc273188301c3a4e57a97935c370b0b94fe304cfd74102651b46`, `k-lantern.png` (887 x 1774) `71ac9d05d29681ae821ff84d3bc1bd49bfdd56754af770cc277a6c8ad3449128`, `k-tar.png` (1254 x 1254) `90bed1dc628cf83d3f1b595f481ccb92e17b4159ebb228abf1f805937eb749e1`, `k-metal.png` (1254 x 1254) `3c0401330bd3bc54db4d17481602f7f2daeb0f6fe560c43150c56448b0d03b3a`.

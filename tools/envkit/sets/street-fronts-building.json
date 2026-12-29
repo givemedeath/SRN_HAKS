@@ -66,6 +66,18 @@
      ],
      "trim": true
     },
+    "galv": {
+     "colour": [
+      118,
+      119,
+      116
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
     "hvac": {
      "reference": "k-hvac.png",
      "size": [
@@ -88,18 +100,6 @@
       2.0,
       2.0
      ]
-    },
-    "pale": {
-     "colour": [
-      172,
-      172,
-      168
-     ],
-     "size": [
-      1.0,
-      1.0
-     ],
-     "wear": 1.5
     },
     "pane": {
      "reference": "k-pane.png",
@@ -822,10 +822,26 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      6.4,
+      6.48,
       0.0,
+      7.42,
+      0.1
+     ],
+     "out": [
+      -4.32,
+      -3.48
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      6.4,
+      0.08,
       7.5,
-      1.0
+      0.94
      ],
      "out": [
       -4.4,
@@ -838,10 +854,59 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      1.2,
+      6.35,
+      0.93,
+      7.55,
+      1.0
+     ],
+     "out": [
+      -4.45,
+      -3.35
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      6.45,
+      0.13,
+      7.45,
+      0.83
+     ],
+     "out": [
+      -3.42,
+      -3.36
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.28,
       0.0,
+      2.62,
+      0.1
+     ],
+     "out": [
+      -6.72,
+      -5.68
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.2,
+      0.08,
       2.7,
-      0.8
+      0.89
      ],
      "out": [
       -6.8,
@@ -849,6 +914,39 @@
      ],
      "skin": "metal",
      "part": "roof box"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.15,
+      0.88,
+      2.75,
+      0.95
+     ],
+     "out": [
+      -6.85,
+      -5.55
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.45,
+      0.13,
+      2.45,
+      0.83
+     ],
+     "out": [
+      -5.62,
+      -5.56
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
     },
     {
      "on": "roof",
@@ -1019,7 +1117,7 @@
       0,
       -7.2
      ],
-     "skin": "pale",
+     "skin": "galv",
      "part": "turbine vent"
     },
     {
@@ -1876,6 +1974,18 @@
      ],
      "trim": true
     },
+    "galv": {
+     "colour": [
+      118,
+      119,
+      116
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
     "hvac": {
      "reference": "k-hvac.png",
      "size": [
@@ -1898,18 +2008,6 @@
       2.0,
       2.0
      ]
-    },
-    "pale": {
-     "colour": [
-      172,
-      172,
-      168
-     ],
-     "size": [
-      1.0,
-      1.0
-     ],
-     "wear": 1.5
     },
     "pane": {
      "reference": "k-pane.png",
@@ -2545,10 +2643,26 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      1.6,
+      1.68,
       0.0,
+      3.12,
+      0.1
+     ],
+     "out": [
+      -4.72,
+      -3.68
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.6,
+      0.08,
       3.2,
-      0.7
+      0.89
      ],
      "out": [
       -4.8,
@@ -2556,6 +2670,39 @@
      ],
      "skin": "metal",
      "part": "roof box"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.55,
+      0.88,
+      3.25,
+      0.95
+     ],
+     "out": [
+      -4.85,
+      -3.55
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.9,
+      0.13,
+      2.9,
+      0.83
+     ],
+     "out": [
+      -3.62,
+      -3.56
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
     },
     {
      "on": "roof",
@@ -2682,7 +2829,7 @@
       0,
       -6.8
      ],
-     "skin": "pale",
+     "skin": "galv",
      "part": "turbine vent"
     },
     {
@@ -3358,6 +3505,18 @@
      ],
      "trim": true
     },
+    "galv": {
+     "colour": [
+      118,
+      119,
+      116
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
     "hvac": {
      "reference": "k-hvac.png",
      "size": [
@@ -3978,10 +4137,26 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      3.2,
+      3.28,
       0.0,
+      4.92,
+      0.1
+     ],
+     "out": [
+      -4.52,
+      -3.48
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      3.2,
+      0.08,
       5.0,
-      0.6
+      0.89
      ],
      "out": [
       -4.6,
@@ -3989,6 +4164,39 @@
      ],
      "skin": "metal",
      "part": "roof box"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      3.15,
+      0.88,
+      5.05,
+      0.95
+     ],
+     "out": [
+      -4.65,
+      -3.35
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      3.6,
+      0.13,
+      4.6,
+      0.83
+     ],
+     "out": [
+      -3.42,
+      -3.36
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
     },
     {
      "on": "roof",
@@ -4030,10 +4238,26 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      9.3,
+      9.38,
       0.0,
+      10.42,
+      0.1
+     ],
+     "out": [
+      -6.92,
+      -5.88
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      9.3,
+      0.08,
       10.5,
-      1.0
+      0.94
      ],
      "out": [
       -7.0,
@@ -4041,6 +4265,39 @@
      ],
      "skin": "metal",
      "part": "roof box"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      9.25,
+      0.93,
+      10.55,
+      1.0
+     ],
+     "out": [
+      -7.05,
+      -5.75
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      9.4,
+      0.13,
+      10.4,
+      0.83
+     ],
+     "out": [
+      -5.82,
+      -5.76
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
     },
     {
      "on": "roof",
@@ -4167,7 +4424,7 @@
       0,
       -8.0
      ],
-     "skin": "pale",
+     "skin": "galv",
      "part": "turbine vent"
     },
     {
@@ -4911,6 +5168,14 @@
      ],
      "trim": true,
      "fine": 1.6
+    },
+    "acwall": {
+     "reference": "k-acwall.png",
+     "size": [
+      1.0,
+      0.7
+     ],
+     "trim": true
     },
     "cabinet": {
      "reference": "k-cabinet.png",
@@ -5666,10 +5931,26 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      7.6,
+      7.68,
       0.0,
+      9.12,
+      0.1
+     ],
+     "out": [
+      -4.52,
+      -3.28
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      7.6,
+      0.08,
       9.2,
-      1.3
+      1.24
      ],
      "out": [
       -4.6,
@@ -5682,10 +5963,59 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      1.4,
+      7.55,
+      1.23,
+      9.25,
+      1.3
+     ],
+     "out": [
+      -4.65,
+      -3.15
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      7.9,
+      0.13,
+      8.9,
+      0.83
+     ],
+     "out": [
+      -3.22,
+      -3.16
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.48,
       0.0,
+      3.52,
+      0.1
+     ],
+     "out": [
+      -3.92,
+      -2.68
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.4,
+      0.08,
       3.6,
-      0.8
+      0.89
      ],
      "out": [
       -4.0,
@@ -5693,6 +6023,39 @@
      ],
      "skin": "metal",
      "part": "roof box"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.35,
+      0.88,
+      3.65,
+      0.95
+     ],
+     "out": [
+      -4.05,
+      -2.55
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      2.0,
+      0.13,
+      3.0,
+      0.83
+     ],
+     "out": [
+      -2.62,
+      -2.56
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
     },
     {
      "on": "roof",
@@ -5734,10 +6097,26 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      2.0,
+      2.08,
       0.0,
+      3.92,
+      0.1
+     ],
+     "out": [
+      -7.92,
+      -6.48
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      2.0,
+      0.08,
       4.0,
-      1.2
+      1.14
      ],
      "out": [
       -8.0,
@@ -5745,6 +6124,39 @@
      ],
      "skin": "metal",
      "part": "roof box"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      1.95,
+      1.13,
+      4.05,
+      1.2
+     ],
+     "out": [
+      -8.05,
+      -6.35
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      2.5,
+      0.13,
+      3.5,
+      0.83
+     ],
+     "out": [
+      -6.42,
+      -6.36
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
     },
     {
      "on": "roof",
@@ -6521,6 +6933,18 @@
       1.75
      ],
      "trim": true
+    },
+    "galv": {
+     "colour": [
+      118,
+      119,
+      116
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
     },
     "hvac": {
      "reference": "k-hvac.png",
@@ -7541,10 +7965,26 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      6.6,
+      6.68,
       0.0,
+      7.92,
+      0.1
+     ],
+     "out": [
+      -5.32,
+      -4.08
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      6.6,
+      0.08,
       8.0,
-      1.2
+      1.14
      ],
      "out": [
       -5.4,
@@ -7557,10 +7997,59 @@
      "on": "roof",
      "facing": "front",
      "box": [
-      11.0,
+      6.55,
+      1.13,
+      8.05,
+      1.2
+     ],
+     "out": [
+      -5.45,
+      -3.95
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      6.8,
+      0.13,
+      7.8,
+      0.83
+     ],
+     "out": [
+      -4.02,
+      -3.96
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      11.08,
       0.0,
+      12.52,
+      0.1
+     ],
+     "out": [
+      -11.92,
+      -10.68
+     ],
+     "skin": "pipe",
+     "part": "roof box foot"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      11.0,
+      0.08,
       12.6,
-      0.9
+      0.89
      ],
      "out": [
       -12.0,
@@ -7568,6 +8057,39 @@
      ],
      "skin": "metal",
      "part": "roof box"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      10.95,
+      0.88,
+      12.65,
+      0.95
+     ],
+     "out": [
+      -12.05,
+      -10.55
+     ],
+     "skin": "metal",
+     "part": "roof box lid"
+    },
+    {
+     "on": "roof",
+     "facing": "front",
+     "box": [
+      11.3,
+      0.13,
+      12.3,
+      0.83
+     ],
+     "out": [
+      -10.62,
+      -10.56
+     ],
+     "front": "acwall",
+     "skin": "metal",
+     "part": "roof box fan"
     },
     {
      "on": "roof",
@@ -7895,7 +8417,7 @@
       0,
       -11.2
      ],
-     "skin": "pale",
+     "skin": "galv",
      "part": "turbine vent"
     },
     {
@@ -7935,7 +8457,7 @@
       0,
       -9.4
      ],
-     "skin": "pale",
+     "skin": "galv",
      "part": "turbine vent"
     },
     {
