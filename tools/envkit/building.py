@@ -16,7 +16,7 @@ Measures are in metres. A spec:
                   "<name>": {"colour": [r, g, b], "size": [across, up]}},
      "walls": {"front": "<picture>", "right": {"picture": "<picture>", "from": 0.0, "mirror": true}, "rear": ..., "left": ...},
      "relief": {"front": [{"at": [left, foot, right, top], "out": -0.3, "glass": true, "arch": 0.8}, ...]},
-     "roof": {"picture": "<picture>", "deep": 0.5, "thick": 0.3, "cap": "<picture>"},
+     "roof": {"picture": "<picture>", "deep": 0.5, "thick": 0.3, "cap": "<picture>", "inside": "<picture>"},
      "parts": [{"on": "front", ...}], "door": {"on": "front", "at": 4.5}, "roughness": 0.88, "bump": 2.0}
 
 `size` is the building from wall face to wall face and from the ground to the top of its parapet. A picture with a
@@ -35,7 +35,8 @@ cornice on all four and it is closed at the corners. `arch` rounds a set-back re
 night and shines by day; built.json gives its boxes as `lit`, which the game set copies. The colour is darkened a little where
 a surface lies behind its neighbours, as a recess is.
 
-`roof` lies `deep` under the top of a parapet `thick` metres wide.
+`roof` lies `deep` under the top of a parapet `thick` metres wide. The parapet's inner faces show the wall outside them, read through
+it; where that wall bears a painted name, state a plain picture as wide as the longest wall as `inside`, or the name shows there backwards.
 
 `parts` hang on a wall (`"on": "front"`) or stand on the roof (`"on": "roof"`, with `"facing"` the wall they look the same way as,
 front where left out). Theirs are the same places: across and up as one faces that wall, up from the roof for what stands on it,
@@ -190,8 +191,9 @@ def _roof(spec, made):
             u0, u1 = edges[column], edges[column + 1]; a = -before if column == 0 else u0; b = long + after if column == len(cells) - 1 else u1; c, d = max(u0, thick), min(u1, long - thick)
             c, d = min(c, long - thick), max(d, thick)
             made.face(cap, [point(a, off, top), point(b, off, top), point(d, -thick, top), point(c, -thick, top)], [read(u0, 0), read(u1, 0), read(u1, thick), read(u0, thick)], (0, 0, 1))
-        made.face(cap, [point(thick, -thick, level), point(long - thick, -thick, level), point(long - thick, -thick, top), point(thick, -thick, top)],
-                  [read(thick, thick + deep), read(long - thick, thick + deep), read(long - thick, thick), read(thick, thick)], -outward)
+        lining = roof.get('inside', cap); reads = (lambda u, down: (u, made.pictures[lining]['size'][1] - down)) if 'inside' in roof else read
+        made.face(lining, [point(thick, -thick, level), point(long - thick, -thick, level), point(long - thick, -thick, top), point(thick, -thick, top)],
+                  [reads(thick, thick + deep), reads(long - thick, thick + deep), reads(long - thick, thick), reads(thick, thick)], -outward)
     name = roof['picture']; tile = made.pictures[name]['size']; x = np.arange(0, size[0] - 2 * thick, tile[0]).tolist() + [size[0] - 2 * thick]; y = np.arange(0, size[1] - 2 * thick, tile[1]).tolist() + [size[1] - 2 * thick]
     origin, along, outward = _axes(size, 'front'); point = lambda u, back: origin + along * (thick + u) - outward * (thick + back) + np.array([0, 0, level])
     for i, (a, b) in enumerate(zip(x, x[1:])):  # the picture is laid there and back, so its edges meet
@@ -425,7 +427,8 @@ def check(name, spec):
             require(isinstance(one, dict) and {'at', 'out'} <= set(one) <= {'at', 'out', 'glass', 'arch', 'face', 'part'} and numbers(one['at'], 4) and number(one['out']) and -3 <= one['out'] <= 3, f'{name}: relief {index} of the {wall} wall is at [left, foot, right, top] and stands out by metres')
             left, foot, right, top = one['at']; require(0 <= left < right <= length(size, wall) + 1e-6 and 0 <= foot < top <= size[2] + 1e-6, f'{name}: relief {index} of the {wall} wall lies on it')
             require('arch' not in one or number(one['arch']) and 0 < one['arch'] <= top - foot and one['out'] < one.get('face', 0.0), f'{name}: relief {index} of the {wall} wall is arched by a rise within its height, and set back')
-    roof = spec.get('roof'); require(isinstance(roof, dict) and {'picture', 'deep', 'thick'} <= set(roof) <= {'picture', 'deep', 'thick', 'cap'} and shown(roof['picture']) and ('cap' not in roof or shown(roof['cap'])) and number(roof['deep']) and 0 < roof['deep'] < size[2] and number(roof['thick']) and 0 < roof['thick'] < min(size[:2]) / 3, f'{name}: the roof states its picture, how deep it lies and how thick its parapet is')
+    roof = spec.get('roof'); require(isinstance(roof, dict) and {'picture', 'deep', 'thick'} <= set(roof) <= {'picture', 'deep', 'thick', 'cap', 'inside'} and shown(roof['picture']) and ('cap' not in roof or shown(roof['cap'])) and ('inside' not in roof or shown(roof['inside'])) and number(roof['deep']) and 0 < roof['deep'] < size[2] and number(roof['thick']) and 0 < roof['thick'] < min(size[:2]) / 3, f'{name}: the roof states its picture, how deep it lies and how thick its parapet is')
+    require('inside' not in roof or spec['pictures'][roof['inside']]['size'][0] >= max(size[:2]) - 1e-6 and spec['pictures'][roof['inside']]['size'][1] >= roof['deep'] + roof['thick'], f'{name}: the picture inside the parapet is as wide as the longest wall')
     parts = spec.get('parts', []); require(isinstance(parts, list) and len(parts) <= MOST, f'{name}: parts is a list of up to {MOST}')
     known = {'box': {'out', 'front', 'side', 'top', 'under', 'rear'}, 'plate': {'out', 'front'}, 'pipe': {'thick', 'bend'}, 'turned': {'at', 'axis'}, 'rail': {'high', 'thick', 'foot'}}
     for index, part in enumerate(parts):

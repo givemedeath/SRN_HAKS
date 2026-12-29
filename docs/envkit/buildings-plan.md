@@ -1,12 +1,14 @@
 # Finishing the EnvKit buildings: proposal
 
-2026-12-29, regrouped the same day by how much the game needs each building (user request). **Proposal, not approved.** Nothing has
-been built, drawn, sent to Meshy or pushed for it. Checked against `main` at 23812ffd3, the set files, the additions catalog, the Meshy
+2026-12-29, regrouped the same day by how much the game needs each building (user request). **Groups and defaults approved by the user on
+2026-12-29** ("Start with Happenstance"): group 1 starts with its four street fronts and Happenstance's building, up to a client look before
+any push. Not approved: Meshy credits (asked at group 2) and any push or merge. Checked against `main` at 23812ffd3, the set files, the additions catalog, the Meshy
 ledger and the drawings of every building.
 
 ## In short
 
 - **48 buildings are left: 41 in code, 1 reskin, 5 through Meshy, 1 to drop.** The 47 to make are in five groups, most needed first.
+  Happenstance's building, which was not in the 48, is added to group 1 (user, 2026-12-29).
 - **Group 1 is nine buildings for the first three districts of the game, and costs no credits.**
 - Meshy is first needed in group 2. In all it is 195 credits, 265 with two spare tries. The ledger is full (4,365 of 4,365).
 - No new pack is needed, if a building's placeable shows its tile group's pictures instead of carrying copies.
@@ -111,7 +113,7 @@ are made, and the srx02 interior tileset has sewer tunnels and caverns.
 **Not in the 48.**
 - *Happenstance* draws a building, a plain two-storey brick box, but you asked for "only the props, not the building" on
   2026-11-23. **By need it belongs in group 1:** it is a canon place (L-027), the area generator's Middle pilot stands on it, and RUN-05
-  plays there. It is easy, since its signs, canopy, doors and windows are already props. See decision 4.
+  plays there. It is easy, since its signs, canopy, doors and windows are already props. The user added it on 2026-12-29.
 - *Council Hall* is a canon place too (L-019). You replaced its sheet with the prop kit, whose shell comes from a tileset.
 - *Rail freight yard*: the control tower, office, service bay and warehouses are made, inside the 8x8 depot. You skipped the
   maintenance shop. You also asked for the buildings as groups of their own; five are defined in the game set
@@ -140,7 +142,7 @@ Groups are made in order, in rounds of about five buildings, one pull request a 
 | 4 Companies, utilities | 12 | 93 | drums and curved glass, the pipe kit, cable masts | 70 | about 205 |
 | 5 After 2070, unplaced | 6 | 86 | battlements, round tower, flared roof, stadium bowl | 55 | about 105 |
 
-**Group 1 goes in two rounds.** First four plain street fronts: Talismonger, Casquilho, Focused Consulting and Lone Star. You see them in the client
+**Group 1 goes in two rounds.** First five plain street fronts: Talismonger, Casquilho, Focused Consulting, Lone Star and Happenstance. You see them in the client
 before anything else is built. Then the three checkpoints, Sports Medical and Weekday Eclipse.
 
 **Building mode (group 1).** The six code-built buildings are plain boxes and sheds, unlit at night. The box builder makes
@@ -192,12 +194,12 @@ The account's own balance was not checked.
 
 ## Decisions for you
 
-Approving the plan takes the default of each. Only the first is needed to start.
+The plan was approved on 2026-12-29 with the default of each, but for the fourth.
 
 1. **Start group 1?** Default: yes, its first four street fronts, up to a client look before any push.
 2. **Meshy.** Default: nothing now; I ask at group 2, for 70 credits plus 35 for a spare try.
 3. **Smuggling tunnel.** Default: drop.
-4. **Happenstance's building.** Default: leave it out, as you said. I recommend adding it to group 1, for the reasons above.
+4. **Happenstance's building.** Decided 2026-12-29: made, in the first round of group 1.
 5. **Stadium.** Default: decide at group 5. It takes 48 tiles for one landmark that is not built until 2072.
 6. **Names on buildings.** Default: company sites keep their names on the walls. Focused Consulting, Sports Medical, Weekday Eclipse, the executive
    terminal, media centre, parking garage, T-Bird hangar and Utility Hub are built blank, to serve anywhere, with their signs as props.

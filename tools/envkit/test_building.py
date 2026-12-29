@@ -68,6 +68,15 @@ class BuildingTests(unittest.TestCase):
         ends = {round(float(vertices[i][1]), 2): (uvs[i][0] * building.SIZE - x) / wide * 9 for i in range(len(vertices)) if normals[i][0] > 0.99 and abs(vertices[i][0] - 4.5) < 1e-6}
         self.assertAlmostEqual(ends[-4.0], 8.5, places=2); self.assertAlmostEqual(ends[4.0], 0.5, places=2)
 
+    def test_the_parapets_inner_faces_take_a_plain_picture_where_one_is_stated(self):
+        def lining(one):  # the picture the middle of the front parapet's inner face shows
+            building.check('shop', one); vertices, normals, uvs, _, _ = building.mesh(one); spots, _ = building.layout(one)
+            inner = [i for i in range(len(vertices)) if normals[i][1] < -0.99 and abs(vertices[i][1] - 3.7) < 1e-6]; u, v = uvs[inner].mean(0) * building.SIZE
+            return [name for name, (x, y, wide, high) in spots.items() if x <= u <= x + wide and y <= v <= y + high]
+        roof = spec()['roof']; self.assertEqual(lining(spec()), ['front']); self.assertEqual(lining(spec(roof={**roof, 'inside': 'side'})), ['side'])
+        with self.assertRaisesRegex(ValueError, 'inside the parapet'):
+            building.check('shop', spec(roof={**roof, 'inside': 'tar'}))
+
     def test_recesses_are_darkened_and_glass_shines(self):
         with small():
             made = building.maps(spec(), pictures()); spots, _ = building.layout(spec()); x, y, wide, high = spots['front']; look = lambda kind, u, z: made[kind][y + int((1 - z / 4.6) * high), x + int(u / 9 * wide)]
