@@ -356,6 +356,8 @@ TZ-115 (`t_057`, `t_058`), Colt M24A3 (`t_059`), Beretta Model 70 (`t_065`), HK 
   flies off along the bore and leaves smoke.
 - The catalogue draws the flare launcher at an angle and without a grip. Its side view is that picture straightened in
   code, with a pistol grip, trigger and guard added. The F3a is the hand gun alone, without the tanks on the back.
+- `kind` is the weapon's word in the item's text (`flamethrower`, `grenade launcher`; empty when the name says it). A one-hand gun
+  without it is called a pistol; `package` refuses one that fires something else and has none.
 - The Praetor and the Sandler are too short for the rifle hold. The long guns' parts also carry the `fire_smgs`, `fire_smgb`
   and `fire_smgt` clips (`firearm_fx_pilot.EXTRA_CLIPS`), and these two are to be fired in those.
 
