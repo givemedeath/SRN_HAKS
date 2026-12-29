@@ -144,8 +144,10 @@ def overlay(body, plays, frames):
     for clip in CLIPS:
         owner, data = plays['clips'][clip]
         clips[clip] = seated_clip(clip, data, size, body)
-        # Female clips can be rooted on the previous animation model itself.
-        if data.get('animroot') == owner:
+        # Female clips can be rooted on the previous animation model itself, or name the
+        # stock root (a_fa) that their carrier renamed: neither is a node of this overlay.
+        root = data.get('animroot')
+        if root == owner or root in anim_library.STOCK_ROOTS and root not in data['nodes']:
             clips[clip]['animroot'] = name
     layer = {'parent': plays['supermodel'], 'model': body, 'nodes': models[body]['nodes'], 'clips': clips}
     return name, robe.overlay_text(name, layer, extra=helpers(body))

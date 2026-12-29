@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kind": "PhenoMorpher-game-ready-bodies",
- "version": "1.12.0-rc.3",
+ "version": "1.12.0-rc.4",
  "accepted": null,
  "packs": [
   "srn_body",
@@ -2209,7 +2209,7 @@
   },
   {
    "path": "srn_body/pfd2_chest001.mdl",
-   "sha256": "dfbdba7ae793f1f3164767ddb81f13f8c44af58adf826c7ef2ac9ef9c600fafb",
+   "sha256": "83474295eef933ea9e12b8c3d716e808f64a001caeae5cff8f4f95ce6fe482b2",
    "bytes": 364120,
    "role": "body-part",
    "sourceResource": "pfd2_chest001.mdl",
@@ -2227,6 +2227,10 @@
    "largeR23": {
     "fromSHA256": "c679acbffa9b90990ca722401243eb7cbe75eab65506e1fa429795eb8a18986c",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "dfbdba7ae793f1f3164767ddb81f13f8c44af58adf826c7ef2ac9ef9c600fafb",
+    "change": "joint-ends"
    }
   },
   {
@@ -2259,7 +2263,7 @@
   },
   {
    "path": "srn_body/pfd2_pelvis001.mdl",
-   "sha256": "9010fd357ab82208b3099403c2c870210fad5db0a3cb799573e996e254ba9f47",
+   "sha256": "dc5f45b1c738b354e8055dd45332078a3d35be76937336781109dec6a367dc98",
    "bytes": 653532,
    "role": "body-part",
    "sourceResource": "pfd2_pelvis001.mdl",
@@ -2273,6 +2277,10 @@
    "largeR23": {
     "fromSHA256": "9c413d9c13292cae0098b5325ff163d29469a7a8da33305cd150d9537e0aabd7",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "9010fd357ab82208b3099403c2c870210fad5db0a3cb799573e996e254ba9f47",
+    "change": "joint-ends"
    }
   },
   {
@@ -4340,7 +4348,7 @@
   },
   {
    "path": "srn_body/pmd2_chest001.mdl",
-   "sha256": "374e48d1d438f37281aba003bf4324a806a4d39a4b259522c5bc26002d8291f5",
+   "sha256": "f78111d101298605abb900d00a3132dccb1cb7635d4341a2042edc4815896e0c",
    "bytes": 367120,
    "role": "body-part",
    "sourceResource": "pmd2_chest001.mdl",
@@ -4354,6 +4362,10 @@
    "largeR23": {
     "fromSHA256": "8ffbd7c7b643a5aeecb15a37d7037e41a78ef659edda2b40917040fc358906ca",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "374e48d1d438f37281aba003bf4324a806a4d39a4b259522c5bc26002d8291f5",
+    "change": "joint-ends"
    }
   },
   {
@@ -4648,7 +4660,7 @@
   },
   {
    "path": "srn_body/pmd2_legl001.mdl",
-   "sha256": "e6e39e5b3a9b8bae8085698c4ea06664a50b868a1784eac2dacb681b87edfcce",
+   "sha256": "88a9f2299b4c8af29e37a7f87a088cf90ad92dbecf986b0958dde2974c80cf55",
    "bytes": 213984,
    "role": "body-part",
    "sourceResource": "pmd2_legl001.mdl",
@@ -4662,6 +4674,10 @@
    "largeR23": {
     "fromSHA256": "8558db2e5281e1cc6f6496a21644fa634e4422146ba46ad81e31e0998b558d98",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "e6e39e5b3a9b8bae8085698c4ea06664a50b868a1784eac2dacb681b87edfcce",
+    "change": "joint-ends"
    }
   },
   {
@@ -4702,7 +4718,7 @@
   },
   {
    "path": "srn_body/pmd2_legr001.mdl",
-   "sha256": "853da68464a5489ca8302bb282683be594f0543ddd832d9907b4c244cdd9bc5f",
+   "sha256": "c8d76821761c1b34aeb034679f9774f01633c36738ba5b1c513acfc35109055e",
    "bytes": 213744,
    "role": "body-part",
    "sourceResource": "pmd2_legr001.mdl",
@@ -4716,6 +4732,10 @@
    "largeR23": {
     "fromSHA256": "baff46b70e863e0ae229a6a83320aed260282e421ad5b74c79543e61c9d43149",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "853da68464a5489ca8302bb282683be594f0543ddd832d9907b4c244cdd9bc5f",
+    "change": "joint-ends"
    }
   },
   {
@@ -5695,7 +5715,7 @@
   },
   {
    "path": "srn_body/pfe2_chest001.mdl",
-   "sha256": "8a04badb281b5299b8d1f593506042acb665879fdc2b3b4053af52418a02b340",
+   "sha256": "d05ba95c01bb4b94b0172270f1271e71ce17cc1ea22252f3f164b898055bcf43",
    "bytes": 364120,
    "role": "body-part",
    "sourceResource": "pfe2_chest001.mdl",
@@ -5713,6 +5733,10 @@
    "largeR23": {
     "fromSHA256": "398c1be8e63ac6c6a15585a3cbfd94a4724cf89ddbf22e556db03a7073a36fee",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "8a04badb281b5299b8d1f593506042acb665879fdc2b3b4053af52418a02b340",
+    "change": "joint-ends"
    }
   },
   {
@@ -5745,7 +5769,7 @@
   },
   {
    "path": "srn_body/pfe2_pelvis001.mdl",
-   "sha256": "d439a2cd6c95bc50b4385e1d31d38473f66b3fe4be567b522bb0e3b404fe93b4",
+   "sha256": "8d390c8c497011ea1248caba7070ffb455e5b99beffc93bb5bb85450afa3c03f",
    "bytes": 653532,
    "role": "body-part",
    "sourceResource": "pfe2_pelvis001.mdl",
@@ -5759,6 +5783,10 @@
    "largeR23": {
     "fromSHA256": "930b8bf9bc7d92900b58775ed83a9dc7be6dc7557564fb27535be3a998bd982d",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "d439a2cd6c95bc50b4385e1d31d38473f66b3fe4be567b522bb0e3b404fe93b4",
+    "change": "joint-ends"
    }
   },
   {
@@ -7022,7 +7050,7 @@
   },
   {
    "path": "srn_body/pme2_chest001.mdl",
-   "sha256": "878746d54eb7b567be7794594cc60a6d5d2d6c51e55e3497ebadd79166383d57",
+   "sha256": "dc9a004678ca74dd1ee4d929a5899f0b97963850e48e17b974bd7014369f619a",
    "bytes": 367120,
    "role": "body-part",
    "sourceResource": "pme2_chest001.mdl",
@@ -7036,6 +7064,10 @@
    "largeR23": {
     "fromSHA256": "49c8993956d3b9f19525bfc0c347e00a594c41de158412a4c62c0124e1d12621",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "878746d54eb7b567be7794594cc60a6d5d2d6c51e55e3497ebadd79166383d57",
+    "change": "joint-ends"
    }
   },
   {
@@ -7330,7 +7362,7 @@
   },
   {
    "path": "srn_body/pme2_legl001.mdl",
-   "sha256": "309c8c7ddf1ae03c0ac0267231359ca2c87905235272047f53c907cd9b6e803a",
+   "sha256": "a21d67b1163bcc40be7d6df0409e57c63cdab4de105900f6fc2148a13b55a5af",
    "bytes": 213984,
    "role": "body-part",
    "sourceResource": "pme2_legl001.mdl",
@@ -7344,6 +7376,10 @@
    "largeR23": {
     "fromSHA256": "44edf0899be6605711aa344ece69f60fbd7e35a737ce6bd3ef50545dca1ec355",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "309c8c7ddf1ae03c0ac0267231359ca2c87905235272047f53c907cd9b6e803a",
+    "change": "joint-ends"
    }
   },
   {
@@ -7384,7 +7420,7 @@
   },
   {
    "path": "srn_body/pme2_legr001.mdl",
-   "sha256": "3e2a8df36bdcff69ac54e40d83a82934486931fdd9c45b60ebc61d90302fd55b",
+   "sha256": "c9d8c800a75c443f312e40e685deb997233637614d7060bef36fd36c326bdec6",
    "bytes": 213744,
    "role": "body-part",
    "sourceResource": "pme2_legr001.mdl",
@@ -7398,6 +7434,10 @@
    "largeR23": {
     "fromSHA256": "c1389629b3f1c011b3b22e78d3dffe460743e615b5e0473f030dd49c27d82723",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "3e2a8df36bdcff69ac54e40d83a82934486931fdd9c45b60ebc61d90302fd55b",
+    "change": "joint-ends"
    }
   },
   {
@@ -7644,17 +7684,21 @@
   },
   {
    "path": "srn_body/srn_fa_h0.mdl",
-   "sha256": "19435776bf8557fa0df736f477df69c9fc3e58150d5c844862aafcf4812e7112",
-   "bytes": 112600,
+   "sha256": "f5e821bf7533ea19ea264106ab9c0e672b2f4875cfda8639e81df2ec8e7b41b2",
+   "bytes": 138824,
    "role": "rig-inheritance",
    "sourceResource": "srn_fa_h0.mdl",
    "sourceArchive": "sr_pm17c.hak",
    "sourceSHA256": "19435776bf8557fa0df736f477df69c9fc3e58150d5c844862aafcf4812e7112",
-   "nameOnlyChanges": []
+   "nameOnlyChanges": [],
+   "motionFixes": {
+    "fromSHA256": "19435776bf8557fa0df736f477df69c9fc3e58150d5c844862aafcf4812e7112",
+    "change": "sit-hands"
+   }
   },
   {
    "path": "srn_body/srn_an_df.mdl",
-   "sha256": "397c1e8d85fd4daa78c85f406ba7adca5050cd39159274e623f2f300ad6966d3",
+   "sha256": "e53c0c9d3d4d37d295dccdeeffa3770d5207b0db25137a5389652e76c7b5a99b",
    "bytes": 2276380,
    "role": "animation-library",
    "sourceResource": "srn_an_df.mdl",
@@ -7673,6 +7717,10 @@
    "release130": {
     "fromSHA256": "8c591a33aac9100257b2171427a660984fb479b8dd143b6baa86a021496cb8dc",
     "change": "race-animation-library"
+   },
+   "motionFixes": {
+    "fromSHA256": "397c1e8d85fd4daa78c85f406ba7adca5050cd39159274e623f2f300ad6966d3",
+    "change": "sit-hands"
    }
   },
   {
@@ -7700,7 +7748,7 @@
   },
   {
    "path": "srn_body/srn_an_ef.mdl",
-   "sha256": "012af4e552c86ac8ea6f214d044f44bdd4400af15f383f643f806b9115bd26e4",
+   "sha256": "cbf1ea4585b6be51225db7ca4e22b3b81d9101bf8e1b838c5bd48243c487dbe0",
    "bytes": 2101568,
    "role": "animation-library",
    "sourceResource": "srn_an_ef.mdl",
@@ -7719,6 +7767,10 @@
    "release130": {
     "fromSHA256": "3ad211a8965a0667b0ab2a53543b0ab2e2300b9ac784aac2ef0945d081a55adb",
     "change": "race-animation-library"
+   },
+   "motionFixes": {
+    "fromSHA256": "012af4e552c86ac8ea6f214d044f44bdd4400af15f383f643f806b9115bd26e4",
+    "change": "sit-hands"
    }
   },
   {
@@ -7746,7 +7798,7 @@
   },
   {
    "path": "srn_body/srn_an_gf.mdl",
-   "sha256": "8921abf740dc021eafc02ab46da9cc1fbecc6c1797b6876eb76848a83a3e32a1",
+   "sha256": "7697708570f5d591773d10b5b0297197953ee112c824585aed813166e0e0f90a",
    "bytes": 2110176,
    "role": "animation-library",
    "sourceResource": "srn_an_gf.mdl",
@@ -7765,6 +7817,10 @@
    "release130": {
     "fromSHA256": "537b7dd59f71f288ac7cacd3c3f63680b992b01dfe0e20f00552f54bdb73aafb",
     "change": "race-animation-library"
+   },
+   "motionFixes": {
+    "fromSHA256": "8921abf740dc021eafc02ab46da9cc1fbecc6c1797b6876eb76848a83a3e32a1",
+    "change": "sit-hands"
    }
   },
   {
@@ -7792,7 +7848,7 @@
   },
   {
    "path": "srn_body/srn_an_of.mdl",
-   "sha256": "2a265897c89b8925e1ee675d872b8c83a08353894ba3e1015473aa2897886485",
+   "sha256": "db51f4393fecc8c1f426071ebbd2e718784ed17cfe72e9b0fdf32cef8b5a33a6",
    "bytes": 2109696,
    "role": "animation-library",
    "sourceResource": "srn_an_of.mdl",
@@ -7811,6 +7867,10 @@
    "release130": {
     "fromSHA256": "b019b56229d7e3df4fe3964252fea3a77cb28b0fabd53675fe7c77a2552b5fe7",
     "change": "race-animation-library"
+   },
+   "motionFixes": {
+    "fromSHA256": "2a265897c89b8925e1ee675d872b8c83a08353894ba3e1015473aa2897886485",
+    "change": "sit-hands"
    }
   },
   {
@@ -8732,7 +8792,7 @@
   },
   {
    "path": "srn_body/pfh2_chest001.mdl",
-   "sha256": "136b61eaf5ed442966a0a06a37dd05d554baf532d262f5256cd7ca88f1932f83",
+   "sha256": "f37b63d5a675720f8b4b0e4e160d45e2c3fadeaf234fa6e68e5f1bea2ca9d24b",
    "bytes": 364120,
    "role": "body-part",
    "sourceResource": "pfh2_chest001.mdl",
@@ -8750,6 +8810,10 @@
    "largeR23": {
     "fromSHA256": "6d0d6ac5091a61468b2857016ea947e3757b3f1bcd7af087b3089bcd613798b6",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "136b61eaf5ed442966a0a06a37dd05d554baf532d262f5256cd7ca88f1932f83",
+    "change": "joint-ends"
    }
   },
   {
@@ -8782,7 +8846,7 @@
   },
   {
    "path": "srn_body/pfh2_pelvis001.mdl",
-   "sha256": "3f71c26c40c5021d55313ac990a619be774336837cb5d62ae002bd682b07b07e",
+   "sha256": "acf4fe9a505d22babacb7f6f229c91383797c3d87075629da4e13f9f7aaccaa3",
    "bytes": 653532,
    "role": "body-part",
    "sourceResource": "pfh2_pelvis001.mdl",
@@ -8796,6 +8860,10 @@
    "largeR23": {
     "fromSHA256": "eb315ea583f4bc305f4d9489e0137e9272fd6cfabcc342e0f8970a3806f245a1",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "3f71c26c40c5021d55313ac990a619be774336837cb5d62ae002bd682b07b07e",
+    "change": "joint-ends"
    }
   },
   {
@@ -10150,7 +10218,7 @@
   },
   {
    "path": "srn_body/pmh2_chest001.mdl",
-   "sha256": "99d392b4ae4de08e7bec8843d6a4985e8859f008b78dc328d555459480620619",
+   "sha256": "d4a2aae031a6d4f9b62943dd8dacf41a505653498545aec4438bbf987eb02913",
    "bytes": 367120,
    "role": "body-part",
    "sourceResource": "pmh2_chest001.mdl",
@@ -10164,6 +10232,10 @@
    "largeR23": {
     "fromSHA256": "67a391ac2ef7f9bb083ec55514efbd059b1767b3e019a1692596f5f7f0db641d",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "99d392b4ae4de08e7bec8843d6a4985e8859f008b78dc328d555459480620619",
+    "change": "joint-ends"
    }
   },
   {
@@ -10458,7 +10530,7 @@
   },
   {
    "path": "srn_body/pmh2_legl001.mdl",
-   "sha256": "9584ff7eace4fe626d4eaf75a38fd8e902bdde6ddc70072d73a27b2993d8eb07",
+   "sha256": "8ba52aeccd8158e58d01f6318278ffdd6295210dbe5412c2f21bee3fbfbb339b",
    "bytes": 213984,
    "role": "body-part",
    "sourceResource": "pmh2_legl001.mdl",
@@ -10472,6 +10544,10 @@
    "largeR23": {
     "fromSHA256": "83fd51a973be194b9a75a40357b09f27e4fea918f3802200f1db13f96e1ae264",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "9584ff7eace4fe626d4eaf75a38fd8e902bdde6ddc70072d73a27b2993d8eb07",
+    "change": "joint-ends"
    }
   },
   {
@@ -10512,7 +10588,7 @@
   },
   {
    "path": "srn_body/pmh2_legr001.mdl",
-   "sha256": "b6306d021d9294c7fc94ba995adecb26e2fe7fde915f0db7ab5d4f3e7fe45527",
+   "sha256": "ba06f508af3e45c54e96ccd722f75be1b7d505c5ab8198bd3b596f7da6e6225b",
    "bytes": 213744,
    "role": "body-part",
    "sourceResource": "pmh2_legr001.mdl",
@@ -10526,6 +10602,10 @@
    "largeR23": {
     "fromSHA256": "28bd48865e0c71f2414db229aa4971b989506dd4cc5465af7ec979e0b38659be",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "b6306d021d9294c7fc94ba995adecb26e2fe7fde915f0db7ab5d4f3e7fe45527",
+    "change": "joint-ends"
    }
   },
   {
@@ -11505,7 +11585,7 @@
   },
   {
    "path": "srn_body/pfo2_chest001.mdl",
-   "sha256": "d8a1c20f23401f424485821f9f6b6a0aa6fb343e6c8342d5c50c645923c1a2ee",
+   "sha256": "8f2dbdcf15bd9400bdcbad17736f44b3edbcba2989248d00970c94ea6d53e423",
    "bytes": 364120,
    "role": "body-part",
    "sourceResource": "pfo2_chest001.mdl",
@@ -11523,6 +11603,10 @@
    "largeR23": {
     "fromSHA256": "db94959d3d55755f8347949995585ad8a0b205b98a5eb15700dfa882c3941a23",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "d8a1c20f23401f424485821f9f6b6a0aa6fb343e6c8342d5c50c645923c1a2ee",
+    "change": "joint-ends"
    }
   },
   {
@@ -11555,7 +11639,7 @@
   },
   {
    "path": "srn_body/pfo2_pelvis001.mdl",
-   "sha256": "808a64dc4c69be5ac3db01cb68939a1e4475bdb1f73aa053ccb288415c9dbe2f",
+   "sha256": "56d1582008f39b3dcd51228a752eb449de1bc13527915e151d532fe676c03a86",
    "bytes": 653532,
    "role": "body-part",
    "sourceResource": "pfo2_pelvis001.mdl",
@@ -11569,6 +11653,10 @@
    "largeR23": {
     "fromSHA256": "a2e61437a3bcf0673a3fa19e9ec873a04ea1d661adba0a8d91530a8602ae109b",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "808a64dc4c69be5ac3db01cb68939a1e4475bdb1f73aa053ccb288415c9dbe2f",
+    "change": "joint-ends"
    }
   },
   {
@@ -12832,7 +12920,7 @@
   },
   {
    "path": "srn_body/pmo2_chest001.mdl",
-   "sha256": "e2efe2f61b229926fbd80015aa7bdc0a2daef85b560d94c59c9f192ed79f1938",
+   "sha256": "dbd1bcae06885ea12fedbc43485d3f7ac57a3d36c6e2d89fb000ef91d6a1a336",
    "bytes": 367120,
    "role": "body-part",
    "sourceResource": "pmo2_chest001.mdl",
@@ -12846,6 +12934,10 @@
    "largeR23": {
     "fromSHA256": "22454fbf04c05fb32e65fe86bdfa48f24f1b433c5d2ec30cbc02f69a045130bb",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "e2efe2f61b229926fbd80015aa7bdc0a2daef85b560d94c59c9f192ed79f1938",
+    "change": "joint-ends"
    }
   },
   {
@@ -13140,7 +13232,7 @@
   },
   {
    "path": "srn_body/pmo2_legl001.mdl",
-   "sha256": "d8680fcdc6aace60498ac0a3a84395e66f76288f4e67fc0b774c8b583bc00e8a",
+   "sha256": "ddf1aea7a0bccdb1243f90d0f8432f3de5f63819f8c527f5c74e3f36696c5ab2",
    "bytes": 213984,
    "role": "body-part",
    "sourceResource": "pmo2_legl001.mdl",
@@ -13154,6 +13246,10 @@
    "largeR23": {
     "fromSHA256": "34f37b9feee3fc693137c42821cfa7175fa93c5777e2b2465542c69216910a4d",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "d8680fcdc6aace60498ac0a3a84395e66f76288f4e67fc0b774c8b583bc00e8a",
+    "change": "joint-ends"
    }
   },
   {
@@ -13194,7 +13290,7 @@
   },
   {
    "path": "srn_body/pmo2_legr001.mdl",
-   "sha256": "0061eb301cea319c77694c53c14201b2d8c012b23852d97d796ecb5b61f12c5d",
+   "sha256": "b02b8232f3905f105b9e64381290120fb736cdbb539468de6a4baec88aaa7fd5",
    "bytes": 213744,
    "role": "body-part",
    "sourceResource": "pmo2_legr001.mdl",
@@ -13208,6 +13304,10 @@
    "largeR23": {
     "fromSHA256": "beb4cb6478a3ca6563dca9d8110b282bb77523415e6d4c4382ed0ecd1cdb771a",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "0061eb301cea319c77694c53c14201b2d8c012b23852d97d796ecb5b61f12c5d",
+    "change": "joint-ends"
    }
   },
   {
@@ -14179,7 +14279,7 @@
   },
   {
    "path": "srn_body/pfg2_chest001.mdl",
-   "sha256": "3c3b62162a827b08db98cc995d7de2da5cb9a2472e3084e6268156e4dd304094",
+   "sha256": "5a5ced78bb529abffe26b93c2e7ec88e33c28e34f0899ba02a8b2582c4b1cd07",
    "bytes": 364120,
    "role": "body-part",
    "sourceResource": "pfg2_chest001.mdl",
@@ -14197,6 +14297,10 @@
    "largeR23": {
     "fromSHA256": "efb6ae0c9e704313d434f0469a568938616294340ed050db59acf3906945afd2",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "3c3b62162a827b08db98cc995d7de2da5cb9a2472e3084e6268156e4dd304094",
+    "change": "joint-ends"
    }
   },
   {
@@ -14229,7 +14333,7 @@
   },
   {
    "path": "srn_body/pfg2_pelvis001.mdl",
-   "sha256": "cbc6fad7bc3cafcc34be6723e362ffc8dcefb8976d3a0cafcac7ba5c688ff938",
+   "sha256": "d956469ea93a4f08d778d8ffa18645c289c52665b19cb6af5ed330ba360bb6e0",
    "bytes": 653532,
    "role": "body-part",
    "sourceResource": "pfg2_pelvis001.mdl",
@@ -14243,6 +14347,10 @@
    "largeR23": {
     "fromSHA256": "3773cffabbee1d05aa7e512c6f957702da7da1ba8124d71cd118b728108dab26",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "cbc6fad7bc3cafcc34be6723e362ffc8dcefb8976d3a0cafcac7ba5c688ff938",
+    "change": "joint-ends"
    }
   },
   {
@@ -15506,7 +15614,7 @@
   },
   {
    "path": "srn_body/pmg2_chest001.mdl",
-   "sha256": "3131275b497857d689db92a04c057f6676c4dde7fe4b889e7f753e6a5d264d6b",
+   "sha256": "e34294ed7d62d28b5a56c84c08ec59fa908201c0cf3d436bd392849cbdc5cda8",
    "bytes": 367120,
    "role": "body-part",
    "sourceResource": "pmg2_chest001.mdl",
@@ -15520,6 +15628,10 @@
    "largeR23": {
     "fromSHA256": "c5c7e1d48ad316798e9d925a57fce879197e5fe9b7113f76991a765d2e1a946e",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "3131275b497857d689db92a04c057f6676c4dde7fe4b889e7f753e6a5d264d6b",
+    "change": "joint-ends"
    }
   },
   {
@@ -15814,7 +15926,7 @@
   },
   {
    "path": "srn_body/pmg2_legl001.mdl",
-   "sha256": "2d46847f97f3fbcd86686022ab389031e428c1c7ebb9e6d85d2f3bf9742e1faa",
+   "sha256": "e2600c4cdaa042a13988f155aff6b17970dc617953b667c4a1e5b5cda4b1e7a9",
    "bytes": 213984,
    "role": "body-part",
    "sourceResource": "pmg2_legl001.mdl",
@@ -15828,6 +15940,10 @@
    "largeR23": {
     "fromSHA256": "2043ce21a751ca071fb12990113639a3e26b2e31ede25de52e1a2f895897e142",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "2d46847f97f3fbcd86686022ab389031e428c1c7ebb9e6d85d2f3bf9742e1faa",
+    "change": "joint-ends"
    }
   },
   {
@@ -15868,7 +15984,7 @@
   },
   {
    "path": "srn_body/pmg2_legr001.mdl",
-   "sha256": "1674f8face5bdd0deae6c476d65695f1cd7391557fc79d301b4e1a4d9908d079",
+   "sha256": "3937176ad43dfe90332ee7b91011d78a49c49dd43dc3b02d463dc23cee264e0b",
    "bytes": 213744,
    "role": "body-part",
    "sourceResource": "pmg2_legr001.mdl",
@@ -15882,6 +15998,10 @@
    "largeR23": {
     "fromSHA256": "580044236ecfdead5f19cd9a2da19f8158710557280e6f2c76ef142fadc9d667",
     "change": "large-body-r23"
+   },
+   "motionFixes": {
+    "fromSHA256": "1674f8face5bdd0deae6c476d65695f1cd7391557fc79d301b4e1a4d9908d079",
+    "change": "joint-ends"
    }
   },
   {
@@ -16204,12 +16324,12 @@
   },
   {
    "path": "srn_body/srn_an_df_coat.mdl",
-   "sha256": "ae74f300a967b5bb772e4bf0b6c5316271f5488151a4d4bcb736e653350b44ae",
-   "bytes": 2336670,
+   "sha256": "e81da7934e686f1b754dc9c8ffd79a881e137b2c2a950115e8d2913a33dc1ca9",
+   "bytes": 2336681,
    "role": "coat-overlay",
    "sourceResource": "srn_an_df_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "ae74f300a967b5bb772e4bf0b6c5316271f5488151a4d4bcb736e653350b44ae",
+   "sourceSHA256": "e81da7934e686f1b754dc9c8ffd79a881e137b2c2a950115e8d2913a33dc1ca9",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16228,12 +16348,12 @@
   },
   {
    "path": "srn_body/srn_an_ef_coat.mdl",
-   "sha256": "c5553b6c236884d52b8cac600f72b1fdeb2a8b7c2709f8626effb6b574da8213",
-   "bytes": 2180966,
+   "sha256": "1478355fb9c2f1ca4c506704b78c569cc784334f45637060824d29fab5be37aa",
+   "bytes": 2180988,
    "role": "coat-overlay",
    "sourceResource": "srn_an_ef_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "c5553b6c236884d52b8cac600f72b1fdeb2a8b7c2709f8626effb6b574da8213",
+   "sourceSHA256": "1478355fb9c2f1ca4c506704b78c569cc784334f45637060824d29fab5be37aa",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16252,12 +16372,12 @@
   },
   {
    "path": "srn_body/srn_an_gf_coat.mdl",
-   "sha256": "734decb1dbe320cf929768ae33c484abce549e23ec2e693ad5ba25a5122bbb38",
-   "bytes": 2212901,
+   "sha256": "983bd314b01b83e368d8c4916bf984434027d187b7435f10822e48e961d3aaed",
+   "bytes": 2212902,
    "role": "coat-overlay",
    "sourceResource": "srn_an_gf_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "734decb1dbe320cf929768ae33c484abce549e23ec2e693ad5ba25a5122bbb38",
+   "sourceSHA256": "983bd314b01b83e368d8c4916bf984434027d187b7435f10822e48e961d3aaed",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16276,12 +16396,12 @@
   },
   {
    "path": "srn_body/srn_an_of_coat.mdl",
-   "sha256": "eac4ea938fbb46c3b2819193e4e5efb6a033b8c6a3120a3822494447af580bb4",
-   "bytes": 2211771,
+   "sha256": "ead4311da351ee0e5ed0c2d49eb7ea2ea4459f5594caa4cd29f15aef89462c68",
+   "bytes": 2211794,
    "role": "coat-overlay",
    "sourceResource": "srn_an_of_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "eac4ea938fbb46c3b2819193e4e5efb6a033b8c6a3120a3822494447af580bb4",
+   "sourceSHA256": "ead4311da351ee0e5ed0c2d49eb7ea2ea4459f5594caa4cd29f15aef89462c68",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -16312,24 +16432,24 @@
   },
   {
    "path": "srn_body/srn_fa_coat.mdl",
-   "sha256": "8670d198a21bc6c204acaf3cfc8334ba38b6cd7c60802f751ffe10b2dc797dc2",
-   "bytes": 8442829,
+   "sha256": "131009c74f4520ec9e88a22bf04bb32e600ef2199b7446cecb6506937176f2c0",
+   "bytes": 8419003,
    "role": "coat-overlay",
    "sourceResource": "srn_fa_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "8670d198a21bc6c204acaf3cfc8334ba38b6cd7c60802f751ffe10b2dc797dc2",
+   "sourceSHA256": "131009c74f4520ec9e88a22bf04bb32e600ef2199b7446cecb6506937176f2c0",
    "nameOnlyChanges": [],
    "supermodel": "a_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
   },
   {
    "path": "srn_body/srn_fa_h0_coat.mdl",
-   "sha256": "c9951d3315ad040e12541624a96e1c72968ac190b11b92383dc37a3f14431749",
-   "bytes": 130820,
+   "sha256": "9d2b0d22815c6d9ffd2b64ea208b6fcf0def37c30a6c05e7aeea237b8e808cb3",
+   "bytes": 154691,
    "role": "coat-overlay",
    "sourceResource": "srn_fa_h0_coat.mdl",
    "sourceArchive": null,
-   "sourceSHA256": "c9951d3315ad040e12541624a96e1c72968ac190b11b92383dc37a3f14431749",
+   "sourceSHA256": "9d2b0d22815c6d9ffd2b64ea208b6fcf0def37c30a6c05e7aeea237b8e808cb3",
    "nameOnlyChanges": [],
    "supermodel": "srn_fa_coat",
    "builder": "tools/armorkit/robe.py (python -m tools.armorkit coat-overlays)"
@@ -21094,7 +21214,8 @@
   "1.11.0 (SR_NWN EA23 sitting r2 request 2026-12-04, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl adds 15 fire_pstt clips (pistol ten-round full auto, 16 rounds a second, then a hold) for every slot and Female Large, built like fire_pstb from the shipped fire_pst and placed after each slot's fire_pstb; no events. Every other clip is byte-identical to 1.10.0. The Colt L36 part srn_weapon/wbwsl_b_051.mdl gets the matching detonate clips (docs/items/approved-weapons-v1.json).",
   "1.12.0-rc.1 proposes Large R23 across all five races. See docs/phenomorpher/large-bodies-r23.md for changes and review limits. Production approval is pending.",
   "1.12.0-rc.2 (user request 2026-12-23, docs/phenomorpher/neck-tone.md): the twenty neck001.plt skins move from shade 119 (male) and 99 (female) to their chest's 145 and 128, and the dark slit at the male nape is filled. No model, rig, UV or other texture changes. The user accepted the appearance on 2026-12-23.",
-  "1.12.0-rc.3 (user request 2026-12-24, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl refits the 30 shotgun clips (fire_sg, ready_sg) to the fore-ends of the Remington 990 and the Defiance T-250, and adds 30 clips for the Remington Roomsweeper (fire_psg, ready_psg), for every slot and Female Large. Every other clip is byte-identical to 1.11.0. The coat overlays srn_ba_coat and srn_fa_coat are rewritten to match (2026-12-25), with the firearm clips added since 1.8.0 that they lacked. No body model, rig, texture or 2DA changes."
+  "1.12.0-rc.3 (user request 2026-12-24, docs/phenomorpher/README.md): srn_body/a_ba_custom.mdl refits the 30 shotgun clips (fire_sg, ready_sg) to the fore-ends of the Remington 990 and the Defiance T-250, and adds 30 clips for the Remington Roomsweeper (fire_psg, ready_psg), for every slot and Female Large. Every other clip is byte-identical to 1.11.0. The coat overlays srn_ba_coat and srn_fa_coat are rewritten to match (2026-12-25), with the firearm clips added since 1.8.0 that they lacked. No body model, rig, texture or 2DA changes.",
+  "1.12.0-rc.4 (user request 2026-12-29, docs/phenomorpher/large-bodies-motion-audit.md): the ends of the Large bodies' hip pieces (women), thighs (men) and chests that only bending uncovers are smoothed, and the women's inner-thigh slot is closed: 25 models, same topology, UVs, rigs and sizes. The women's sit clip is solved again so that the hands rest on the thighs: srn_an_df, srn_an_ef, srn_an_of and srn_an_gf in place, srn_fa_h0 with a sit clip of its own; sitdown, which leads into it, eases its arms into the same pose (srn_fa_h0 holds its own sitdown for that), and the six coat overlays that follow them. No texture or 2DA changes. The user approved the appearance on 2026-12-29."
  ],
  "raceSelection": {
   "rows": {
