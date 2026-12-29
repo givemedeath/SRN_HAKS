@@ -84,7 +84,8 @@ def binding(vertices, bones, matrix, frames, detail, *, body=None, number=None):
         front = ramp(forward, -.055, .10)
     low = np.clip((0.21 - height) / 0.49, 0., 1.)
     share = low * front * (scale / size)
-    require(share.max() <= 1.05, 'Jacket is out of scale with the seated overlay')
+    # The Large Dwarf man's coat is 1.116 of his waist height (2026-12-29): its lowest front takes the whole lift.
+    require(share.max() <= 1.15, 'Jacket is out of scale with the seated overlay')
     share = np.minimum(share, 1.)
 
     def indices(name):

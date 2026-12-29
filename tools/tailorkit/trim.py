@@ -17,6 +17,14 @@ class Front:
         self.open = marks['open']
         if self.open:
             levels = vertices[outer & (self.edge == 0), 2]
+            # How far each rim runs: fitted over an outfit that is not the same on both sides, one can stop short of
+            # the other (the Dwarf man's left rim 9 mm under his right at the collar, 2026-12-29).
+            rim = np.flatnonzero(outer & (self.edge == 0))
+            self.rims = {side: (levels.min(), levels.max()) for side in (-1, 1)}
+            for side in (-1, 1):
+                own = vertices[rim[side * (vertices[rim, 0] - self.torso[0]) > 0], 2]
+                if len(own):
+                    self.rims[side] = (own.min(), own.max())
         else:
             # Where the zipped coat crosses the centre plane, in front of the torso.
             x = vertices[:, 0] - self.torso[0]
@@ -62,8 +70,12 @@ class Front:
         for a, b in inverse.reshape(-1, 2):
             graph.setdefault(a, []).append(b)
             graph.setdefault(b, []).append(a)
-        rim = [k for k in graph if len(graph[k]) == 1 and (self.edge[keys[k]] == 0).all()
-               and side * (xyz[k, 0] - self.torso[0]) > 0]
+        ends = [k for k in graph if len(graph[k]) == 1 and side * (xyz[k, 0] - self.torso[0]) > 0]
+        rim = [k for k in ends if (self.edge[keys[k]] == 0).all()]
+        if not rim:
+            # At its foot the rim turns into the hem: the section can leave through the corner, across an edge with
+            # one end on the rim and the other a millimetre along the hem (the Dwarf man, 2026-12-29).
+            rim = [k for k in ends if (self.edge[keys[k]] == 0).any()]
         require(rim, f'No open jacket rim on side {side} at {z:.4f} m')
         path = [max(rim, key=lambda k: xyz[k, 1])]
         while True:

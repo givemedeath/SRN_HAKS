@@ -36,8 +36,16 @@ def pocket(surface, side):
         # Anchor both ends, then keep the welt straight in front view even across baffles.
         start, end = (side * (surface.row(side, z, [distance * s])[0][0, 0] - surface.torso[0])
                       for z, distance in ((low, 0.035), (high, 0.110)))
-    rows = [surface.row(side, z, inset + across, projected=True)
-            for z, inset in zip(np.linspace(low, high, 17), np.linspace(start, end, 17))]
+    # On a slim body the open coat's front ends before the welt's top does (the Elves, 2026-12-29): the top comes in
+    # until the whole welt lies on the front. The first try is the welt as drawn.
+    for cut in np.arange(0., 0.0401, 0.0025) * s:
+        try:
+            rows = [surface.row(side, z, inset + across, projected=True)
+                    for z, inset in zip(np.linspace(low, high, 17), np.linspace(start, end - cut, 17))]
+            break
+        except ValueError:
+            if cut >= 0.04 * s or not surface.open:
+                raise
     return strip(rows, s * np.array([0.003, 0.003, 0.011, 0.010, 0.007, 0.002]), across)
 
 
@@ -99,7 +107,11 @@ def pieces(surface):
     levels = np.linspace(low, high, 62)
     if surface.open:
         for side, name in ((-1, 'leftTape'), (1, 'rightTape')):
-            yield name, TAPE, tape(surface, side, levels)
+            # Each tape as far as its own rim runs, and 2 mm short of an end that stops early: the section through
+            # the rim's last vertex is a point.
+            foot, head = surface.rims[side]
+            own = levels if foot <= low and head >= high else np.linspace(max(low, foot + 0.002 * s), min(high, head - 0.002 * s), len(levels))
+            yield name, TAPE, tape(surface, side, own)
     else:
         yield 'zip', TAPE, tape(surface, 1, levels)
     for side, name in ((-1, 'leftPocket'), (1, 'rightPocket')):
