@@ -2632,7 +2632,8 @@
     "tools/itemkit/procgun.py": [
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
-      "tools/itemkit/publish.py"
+      "tools/itemkit/publish.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/procgun_blender.py": [],
     "tools/itemkit/procgun_traced.py": [
@@ -2964,13 +2965,16 @@
       "tools/itemkit/preflight.py"
     ],
     "tools/itemkit/test_procgun.py": [
+      "docs/items/approved-weapons-v1.json",
+      "docs/items/sr4-catalog/catalog.json",
       "tools/armorkit/__init__.py",
       "tools/armorkit/client.py",
       "tools/itemkit/__init__.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
       "tools/itemkit/procgun.py",
-      "tools/itemkit/publish.py"
+      "tools/itemkit/publish.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/test_profile_mesh.py": [
       "tools/itemkit/__init__.py",
@@ -3148,10 +3152,14 @@
       "tools/headkit/textures.py"
     ],
     "tools/itemkit/traced_catalog.py": [],
+    "tools/itemkit/traced_catalog_long.py": [
+      "tools/itemkit/traced_catalog.py"
+    ],
     "tools/itemkit/traced_long.py": [],
     "tools/itemkit/traced_pistols.py": [
       "tools/itemkit/procgun.py",
       "tools/itemkit/traced_catalog.py",
+      "tools/itemkit/traced_catalog_long.py",
       "tools/itemkit/traced_long.py"
     ],
     "tools/itemkit/transfer.py": [
@@ -7646,6 +7654,9 @@
     ],
     "tools/itemkit/test_native_stack.py": [
       "srn_body"
+    ],
+    "tools/itemkit/test_procgun.py": [
+      "srn_weapon"
     ],
     "tools/itemkit/test_publish.py": [
       "srn_2da",

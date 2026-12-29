@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 from pathlib import Path
 import re
 import struct
@@ -155,6 +156,25 @@ class Model(unittest.TestCase):
                 rows = re.search(rf'(?ms)^  node emitter {name}\n.*?birthratekey (\d+)\n(.*?)endlist', body); t, v = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]).T
                 self.assertEqual(len(t), int(rows[1])); self.assertTrue((np.diff(t) > 0).all()); at = lambda x: np.interp(x, t, v); self.assertTrue(at(first) > 0 and at(last) > 0 and at(0) == at(.3) == at(.7) == at(1) == 0, (clip, name))
 
+    def test_a_flamethrower_burns_while_it_is_aimed_and_stops_before_the_kick_lifts_it(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'flame'}, 82, 'srn_torch', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text)
+        fire = {name for name, block in made.items() if 'update Fountain\n' in block}; self.assertEqual(len(fire), len(procgun.FLAME)); self.assertEqual(len(made), 2 + len(fire))
+        for clip in ('fire_pst_hm', 'fire_pstb_hm', 'fire_pstt_hm'):
+            body = re.search(rf'(?ms)^newanim {clip} .*?^doneanim', text)[0]; shots = [float(s) for s in re.findall(r'event (\S+) detonate', body)]
+            for name in fire:
+                rows = re.search(rf'(?ms)^  node emitter {name}\n.*?birthratekey (\d+)\n(.*?)endlist', body); t, v = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]).T
+                self.assertEqual(len(t), int(rows[1])); self.assertTrue((np.diff(t) > 0).all() and t[-1] <= 1, clip); self.assertTrue(all(np.interp(s, t, v) > 0 for s in shots) and np.interp(max(shots[0] - .2, .05), t, v) > 0 and np.interp(shots[-1] + .06, t, v) == 0 and v[0] == v[-1] == 0, clip)
+
+    def test_a_flare_flies_off_along_the_bore_and_leaves_smoke(self):
+        text = procgun.model(self.root, {**procgun.DESIGN, 'fires': 'flare'}, 83, 'srn_flare', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text); value = lambda block, name: re.search(rf'(?mi)^\s*{name} (.*)$', block)[1].strip()
+        star = [block for block in made.values() if float(value(block, 'velocity')) == procgun.STAR[0]]; smoke = [block for block in made.values() if value(block, 'texture') == 'fxpa_smoke01']; self.assertEqual((len(star), len(smoke), len(made)), (2, 5, 8)); self.assertEqual(len({value(block, 'orientation') for block in star + smoke}), 1)
+
+    def test_a_reel_turns_while_the_hook_is_out_and_back_to_where_it_was(self):
+        with np.load(self.root / 'parts.npz') as z: parts = {**z, **{f'reel_{c}': z[f'slide_{c}'] for c in 'pnu'}}
+        folder = self.root / 'grapple'; folder.mkdir(); np.savez(folder / 'parts.npz', **parts); text = procgun.model(folder, {**procgun.DESIGN, 'fires': 'gas', 'reelPivot': (.1, .08)}, 79, 'srn_grapple', self.old); self.assertEqual(text.split('endmodelgeom')[0].count('node trimesh reel\n'), 1)
+        clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; rows = re.search(r'(?ms)node dummy reel\n.*?orientationkey (\d+)\n(.*?)endlist', clip); turns = np.array([[float(q) for q in row.split()] for row in rows[2].splitlines() if row.strip()]); self.assertEqual(len(turns), int(rows[1]))
+        self.assertAlmostEqual(np.degrees(np.abs(turns[:, 4]).max()), procgun.REEL, delta=.5); self.assertAlmostEqual(turns[0, 4], turns[-1, 4], places=4)
+
     def test_a_launcher_blows_out_of_its_back_too_and_throws_no_case(self):
         design = {**procgun.DESIGN, 'fires': 'rocket', 'breech': procgun.DESIGN['muzzle'] - .9}; text = procgun.model(self.root, design, 't_047', 'srn_rocket', self.old); made = dict(re.findall(r'(?ms)^node emitter (\S+)\n(.*?)^endnode\n', text)); self.assertNotIn(procgun.CASE, text)
         self.assertEqual({name[:-2]: sum(n[:-2] == name[:-2] for n in made) for name in made}, {'srn_flash': 9, 'srn_blast': 9, 'srn_smoke': 5}); tip = np.array(procgun.native((0, design['muzzle'], design['boreZ']))); along = procgun.direction((0, 1., 0))
@@ -215,6 +235,22 @@ class Model(unittest.TestCase):
 
 
 class Package(unittest.TestCase):
+    def test_a_gun_that_is_no_pistol_is_not_called_one(self):
+        """Group 4's flamethrowers, grenade launcher and grapple gun were once published as pistols (review of PR 323)."""
+        from tools.itemkit import traced_pistols as T
+        text = lambda gun, title: procgun.described(T.GUNS[gun]['item'], T.GUNS[gun]['part'], title)
+        self.assertEqual([text('blazer', 'Shiawase Blazer'), text('grapple', 'Grapple Gun'), text('scout', 'Cavalier Scout'), text('ak97c', 'AK-97 Carbine')], ['Shiawase Blazer flamethrower.', 'Grapple Gun.', 'Cavalier Scout pistol.', 'AK-97 Carbine.'])
+        with self.assertRaises(ValueError): text('redline', 'Ares Redline')      # a laser whose design says no kind
+        repo = Path(procgun.__file__).resolve().parents[2]; names = {i['id']: i['name'] for i in json.loads((repo / 'docs/items/approved-weapons-v1.json').read_text(encoding='utf-8'))['items']}; kinds = {}
+        def read(x):
+            if isinstance(x, dict) and 'entryId' in x and 'catalogSubcategory' in x: kinds.setdefault(str(x['entryId']).lower()[2:], x['catalogSubcategory'])
+            for one in x.values() if isinstance(x, dict) else x if isinstance(x, list) else (): read(one)
+        read(json.loads((repo / 'docs/items/sr4-catalog/catalog.json').read_text(encoding='utf-8')))
+        for gun, d in T.CATALOG.items():
+            if gun in ('gyrojet', 'america', 'safeguard', 'protector', 'inducer', 'redline'): continue      # published with the word before `kind`; the first two are pistols
+            self.assertTrue('kind' in d or any(word in kinds.get(d['item'][-10:], '') for word in ('Pistols', 'Hold-Outs')), f'{gun}: say what kind of weapon it is')
+            if 'kind' in d and d['item'] in names: self.assertIn(text(gun, names[d['item']]).encode(), (repo / f"srn_weapon/{procgun.names(d['item'], d['part'])['blueprint']}.uti").read_bytes(), gun)
+
     ITEM = 'sr4-hammerli-620s-bc108e405c'
 
     def files(self, folder, texture='srbc108e40_053', head=bytes(4), case=b' srn_shell_pst'):
