@@ -288,6 +288,7 @@ class Fixture(unittest.TestCase):
                     [{'label': 'a', 'speed': 0}], [{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 3}]):
             with self.subTest(bad), self.assertRaises(AssertionError): fixture.views_table(bad, 1)
         fixture.views_table([{'label': 'a', 'mode': 'cut', 'speed': .08, 'hold': 6}, {'label': 'a.2'}], 1)
+        self.assertEqual(fixture.views_table([{'label': 'coat', 'outfit': 'srn_vendorjko'}]).split()[-1], b'srn_vendorjko'); self.assertIn('Dress(a,Cell("Outfit",n))', fixture.ENTER)
 
     def test_a_folder_without_packs_is_refused_before_anything_is_made(self):
         with tempfile.TemporaryDirectory() as folder:
