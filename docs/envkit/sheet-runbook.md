@@ -403,9 +403,11 @@ describes a spec. In short:
   pipe, cabinet, plant or lettering in it, since those are parts. Never straighten one out of an angled picture. A wall with no
   lettering may be shown `mirror`ed on the other side.
 - **Relief.** Read each window, door, pier and band off the finished drawing in metres and state how far it stands back or out.
-  A drawing never lands exactly where it was asked to: measure it, do not reuse the numbers in the prompt.
+  A drawing never lands exactly where it was asked to: measure it, do not reuse the numbers in the prompt. A window on a picture
+  that two walls show is stated whole on both. Keep an arch off the building's corners.
 - **Parts.** What stands on the roof or hangs on a wall is boxes, plates, round pipes, turned pieces and rails. A part that
-  touches nothing is refused.
+  touches nothing, or reaches under the ground, is refused. A turned piece is open at an end whose ring has a radius: close with
+  a ring of 0 one that is seen from below, such as a lantern's cap.
 - **Name.** Where a painted name is on the front, give the roof an `inside` picture, or it reads backwards inside the parapet.
 - **Game set.** Copy `height`, `door` (add `type` 58 and the measured `leaf`) and the `lit` boxes from `built.json`. They are on
   the finished model as the game centres it, parts included: build again and copy them again after moving a part. State
