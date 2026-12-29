@@ -120,7 +120,7 @@ last a moment and were judged on the drawings only.
 the hands lie on the thighs, not in them. All ten women were seen in both coats with the new arms. With the old ones both Human
 women's blazers and the Elf and Troll Large women's puffers are missing. The blazer's lining shows at the front edge and on the Dwarf Fit woman's
 upper arm, and the vendor's belt comes through the puffer, with the old arms too; the Dwarf Fit woman shows a little more
-lining at the front with the new ones. `sitdown` was not looked at in the client.
+lining at the front with the new ones. `sitdown` was not looked at in the client. The user accepted how the coats sit the same day.
 
 Left as they are: the Fit bodies' hip pieces, waists and thigh ends (Fit women have the same slot, faintly), the left fist against the
 thigh in the approved `pause1`, and the women's angular wrist ends in hard swings.
