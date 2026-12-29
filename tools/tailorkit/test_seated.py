@@ -12,15 +12,23 @@ from tools.tailorkit import coat_production as production, jacket, seated
 class SeatedTest(unittest.TestCase):
     def test_production_scope_and_pins(self):
         base = production.base
-        lock = base.read(production.LOCK)
-        self.assertEqual(lock['baselineSha256'], production.publish.sha(base.LOCK))
-        self.assertEqual(set(lock['resources']), set(base.BODIES))
-        self.assertEqual(set(lock['overlays']), {f'tk_lap1_{body}.mdl' for body in base.BODIES})
+        self.assertEqual(production.LOCKS['v1'], (production.LOCK, base.LOCK))  # as reviewed in the client: never rewritten
+        self.assertEqual(production.LOCKS['v2'][1], base.LOCKS['v2'])
+        for version, (path, under) in production.LOCKS.items():
+            with self.subTest(version):
+                lock = base.read(path)
+                self.assertEqual(lock['baselineSha256'], production.publish.sha(under))
+                self.assertEqual(set(lock['resources']), set(base.BODIES))
+                self.assertEqual(set(lock['overlays']), {f'tk_lap1_{body}.mdl' for body in base.BODIES})
+                for body, job in production.JOBS:
+                    self.assertEqual(set(lock['resources'][body]), set(base.OVER))
+                    self.assertEqual(set(lock['resources'][body][job]), {body + '_robe' + job[4:] + ext
+                                     for ext in ('.mdl', '.mtr', '.plt', 'n.tga', 'r.tga')})
+        self.assertNotEqual(base.read(production.LOCK)['resources'], base.read(production.LOCKS['v2'][0])['resources'])
+        self.assertEqual(base.read(production.LOCKS['v2'][0])['parents'], {name: production.publish.sha(production.BODY_PACK / name)
+                                                                         for name in base.read(production.LOCK)['parents']})
         for body, job in production.JOBS:
             number = int(job[4:])
-            self.assertEqual(set(lock['resources'][body]), set(base.OVER))
-            self.assertEqual(set(lock['resources'][body][job]), {body + '_robe' + job[4:] + ext
-                             for ext in ('.mdl', '.mtr', '.plt', 'n.tga', 'r.tga')})
             seated.check_cut(body, number, 'blazer' if number == 5010 else 'puffer jacket',
                              base.OUTFITS[base.OVER[job]], number != 4020, ('parts', 5010 if number == 5010 else 4020))
         for body, number, opened in [('pmh2', 4020, False), ('pmh0', 4021, False), ('pfh0', 5010, True)]:
