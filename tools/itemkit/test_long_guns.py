@@ -178,7 +178,7 @@ class Published(unittest.TestCase):
 
     def test_no_hollow_comes_out_of_a_sloped_edge(self):
         """The bolt's channel in the R990 once cut through its receiver's rounded top: a black hole behind the bolt."""
-        for gun, d in {**T.SHOULDERED, **{gun: {**d, 'hollows': {'body': d['hollows']['body']}} for gun, d in T.CATALOG.items() if 'areas' in d and 'body' in d.get('hollows', {})}}.items():
+        for gun, d in {**T.SHOULDERED, **{gun: {**d, 'hollows': {key: cuts for key, cuts in d['hollows'].items() if key != 'slide barrel'}} for gun, d in T.CATALOG.items() if 'areas' in d and 'hollows' in d}}.items():
             areas = {key: (half, (more or [{}])[0]) for key, _, half, _, *more in d['areas']}
             for key, cuts in d['hollows'].items():
                 half, more = (d['half'][0], d) if key == 'body' else areas[key]

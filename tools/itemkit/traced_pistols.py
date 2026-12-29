@@ -523,6 +523,17 @@ def trace(name, mask):
     return {**out, 'dip': fall} if fall else out, taken
 
 
+def slivers(body, thin=25, least=90):
+    """Strips of the housing thinner than `thin` px and longer than `least`, as boxes (x, y, x, y): what a plate's outline left beside a
+    magazine or a guard. They would be built as thick as the housing, in the picture's dark rim."""
+    from scipy import ndimage
+    lab, _ = ndimage.label(body & ~ndimage.binary_opening(body, np.ones((thin, thin)))); found = []
+    for i, (down, along) in enumerate(ndimage.find_objects(lab), 1):
+        size = max(down.stop - down.start, along.stop - along.start); inside = int((lab[down, along] == i).sum())
+        if size > least and inside > 5 * size: found.append((along.start, down.start, along.stop, down.stop))
+    return found
+
+
 def dip(d, plate, end):
     """Where the slide's top falls towards the muzzle, behind the front sight: (first column, row), None for a level one. The hollow
     under it has to go down there too, or it comes out of the top as a slit. Never as deep as the barrel."""
@@ -572,7 +583,9 @@ def main(argv=None):
     else: tail = seat(GUNS[a.gun], np.asarray(flat) > 127)
     if a.gun in SHOULDERED and abs(gap) > HOLD and 'held' not in GUNS[a.gun]: raise SystemExit(f'{a.gun}: the fore-end misses the support palm by {1000 * gap:.0f} mm, more than {1000 * HOLD:.0f}: move `hand`, or say in `held` what the hand holds instead')
     if not SEAT[0] <= tail <= SEAT[1]: raise SystemExit(f'{a.gun}: the frame\'s tail lies {1000 * tail:.0f} mm over the hand\'s origin, not {1000 * SEAT[0]:.0f} to {1000 * SEAT[1]:.0f}: move `hand` along the grip, or the thumbs cover the slide')
-    found, _ = trace(a.gun, np.asarray(flat) > 127); found['sheet'] = 1900 * procgun.sheet_width(flat.height / 1900)
+    found, taken = trace(a.gun, np.asarray(flat) > 127)
+    for box in slivers(taken['body']) if 'areas' in GUNS[a.gun] else (): print(f'{a.gun}: a thin strip of the housing is left at {box}: draw the part beside it wider')
+    found['sheet'] = 1900 * procgun.sheet_width(flat.height / 1900)
     (a.out / 'trace.json').write_text(json.dumps(found), encoding='utf-8'); print(a.gun, {k: [len(o) for o in v['outer']] for k, v in found['plates'].items()})
 
 

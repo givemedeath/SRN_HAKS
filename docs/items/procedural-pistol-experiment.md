@@ -345,6 +345,8 @@ User: "do a larger set for group 4 and show me a video of group 4 firing when it
 TZ-115 (`t_057`, `t_058`), Colt M24A3 (`t_059`), Beretta Model 70 (`t_065`), HK Urban Combat (`t_066`), SCK Model 100
 (`t_067`), Sandler TMP (`t_068`) and Ares Executive Protector (`t_069`).
 
+- `slivers` names a thin strip of the housing left beside a magazine or a guard: it would be built as thick as the housing, in
+  the picture's dark rim. The roof over a bolt is named too and is meant to be there.
 - `bolted` writes the keys of a gun whose bolt lies in a window: the bolt's cover, the space it goes back into and the
   bright chamber.
 - A `round` area is a bottle, a circle at every row (the Blazer's tank). `reel` is a part that turns about its own axle

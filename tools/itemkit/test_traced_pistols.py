@@ -95,6 +95,9 @@ class Guns(unittest.TestCase):
             (a, b), rows, half = d['hollows']['body'][0][:3]; points = next(p for key, _, _, p, *_ in d['areas'] if key == 'slide bolt'); travel = d['stroke'] / (d['length'] / 1900); left, right = min(x for x, _ in points), max(x for x, _ in points)
             self.assertTrue(a < left - travel and right < b and rows[0] < min(y for _, y in points) and max(y for _, y in points) < rows[1] and half < d['half'][0], gun)
 
+    def test_a_strip_left_beside_a_magazine_is_named(self):
+        body = np.zeros((900, 1900), bool); body[100:400, 100:1800] = True; self.assertEqual(T.slivers(body), []); body[400:800, 700:712] = True; (x0, y0, x1, y1), = T.slivers(body); self.assertEqual((x0, x1), (700, 712)); self.assertTrue(395 < y0 < 405 and y1 == 800)
+
     def test_a_round_tank_is_measured_row_by_row_and_not_cut_as_a_plate(self):
         d = T.CATALOG['blazer']; area = np.zeros((1200, 1900), bool); area[60:330, 0:1890] = True; area[262:1160, 0:345] = True; area[240:750, 480:830] = True
         found, _ = T.trace('blazer', area); self.assertNotIn('tank', found['plates']); rows = found['rounds']['tank']; self.assertGreater(len(rows), 10); self.assertTrue(all(front - back < 360 for _, back, front in rows)); self.assertLess(2 * rows[len(rows) // 2][2] * d['length'] / 1900 / 2, .085)
