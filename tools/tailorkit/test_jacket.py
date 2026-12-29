@@ -184,7 +184,7 @@ class JacketTest(unittest.TestCase):
         above = (vertices[:, 2] > 0.1) & (vertices[:, 2] < 0.55)
         np.testing.assert_allclose(radius[above], 0.18, atol=0.015)  # the chest and the room, not the foot's 0.33
 
-    def test_only_a_trolls_blazer_is_closed_in(self):
+    def test_only_the_trolls_have_a_room_of_their_own(self):  # the other bodies are drawn in by their size (`fit_room`)
         self.assertEqual(sorted(jacket.KINDS['blazer']['fit']), ['g'])
         self.assertIsNone(jacket.KINDS['puffer jacket']['fit'])
 
