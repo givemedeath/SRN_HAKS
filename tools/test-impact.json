@@ -326,6 +326,13 @@
       "tools/armorkit/poses.py",
       "tools/armorkit/registry.py"
     ],
+    "tools/armorkit/test_body_motion.py": [
+      "tools/armorkit/__init__.py",
+      "tools/armorkit/measure.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py",
+      "tools/phenomorpher/phenomorpher/engine/native_motion.py"
+    ],
     "tools/armorkit/test_bodyskin.py": [
       "tools/armorkit/bodyskin.py",
       "tools/armorkit/export.py",
@@ -575,6 +582,7 @@
       "tools/envkit/additions.py",
       "tools/envkit/bar.py",
       "tools/envkit/blocks.py",
+      "tools/envkit/building.py",
       "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
@@ -625,6 +633,14 @@
     ],
     "tools/envkit/blueprints.py": [
       "tools/envkit/placeables.py"
+    ],
+    "tools/envkit/building.py": [
+      "tools/envkit/blocks.py",
+      "tools/envkit/built.py",
+      "tools/envkit/local.py",
+      "tools/envkit/reference.py",
+      "tools/envkit/shed.py",
+      "tools/envkit/track.py"
     ],
     "tools/envkit/built.py": [
       "tools/envkit/local.py",
@@ -756,6 +772,13 @@
       "tools/envkit/sets/blocks-game.json",
       "tools/envkit/shapes.py"
     ],
+    "tools/envkit/test_building.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/building.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/glow.py",
+      "tools/envkit/sets/street-fronts-building.json"
+    ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/__main__.py",
@@ -776,6 +799,7 @@
       "tools/envkit/convert.py",
       "tools/envkit/sets/ares-depot-game.json",
       "tools/envkit/sets/denver-nexus-game.json",
+      "tools/envkit/sets/street-fronts-game.json",
       "tools/envkit/sets/union-station-game.json"
     ],
     "tools/envkit/test_checks.py": [
@@ -2626,7 +2650,8 @@
     "tools/itemkit/procgun.py": [
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
-      "tools/itemkit/publish.py"
+      "tools/itemkit/publish.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/procgun_blender.py": [],
     "tools/itemkit/procgun_traced.py": [
@@ -2958,13 +2983,16 @@
       "tools/itemkit/preflight.py"
     ],
     "tools/itemkit/test_procgun.py": [
+      "docs/items/approved-weapons-v1.json",
+      "docs/items/sr4-catalog/catalog.json",
       "tools/armorkit/__init__.py",
       "tools/armorkit/client.py",
       "tools/itemkit/__init__.py",
       "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/moving_gun_fixture.py",
       "tools/itemkit/procgun.py",
-      "tools/itemkit/publish.py"
+      "tools/itemkit/publish.py",
+      "tools/itemkit/traced_pistols.py"
     ],
     "tools/itemkit/test_profile_mesh.py": [
       "tools/itemkit/__init__.py",
@@ -3142,10 +3170,14 @@
       "tools/headkit/textures.py"
     ],
     "tools/itemkit/traced_catalog.py": [],
+    "tools/itemkit/traced_catalog_long.py": [
+      "tools/itemkit/traced_catalog.py"
+    ],
     "tools/itemkit/traced_long.py": [],
     "tools/itemkit/traced_pistols.py": [
       "tools/itemkit/procgun.py",
       "tools/itemkit/traced_catalog.py",
+      "tools/itemkit/traced_catalog_long.py",
       "tools/itemkit/traced_long.py"
     ],
     "tools/itemkit/transfer.py": [
@@ -7405,6 +7437,9 @@
     "tools/armorkit/test_bake.py": [
       "srn_body"
     ],
+    "tools/armorkit/test_body_motion.py": [
+      "srn_body"
+    ],
     "tools/armorkit/test_cli.py": [
       "srn_armor",
       "srn_body",
@@ -7637,6 +7672,9 @@
     ],
     "tools/itemkit/test_native_stack.py": [
       "srn_body"
+    ],
+    "tools/itemkit/test_procgun.py": [
+      "srn_weapon"
     ],
     "tools/itemkit/test_publish.py": [
       "srn_2da",
@@ -8122,6 +8160,7 @@
     "tools/armorkit/test_bake.py",
     "tools/armorkit/test_blueprint.py",
     "tools/armorkit/test_bodies.py",
+    "tools/armorkit/test_body_motion.py",
     "tools/armorkit/test_bodyskin.py",
     "tools/armorkit/test_brief.py",
     "tools/armorkit/test_cli.py",
@@ -8152,6 +8191,7 @@
     "tools/armorkit/test_view.py",
     "tools/envkit/test_bar.py",
     "tools/envkit/test_blocks.py",
+    "tools/envkit/test_building.py",
     "tools/envkit/test_built.py",
     "tools/envkit/test_cache.py",
     "tools/envkit/test_catalog.py",

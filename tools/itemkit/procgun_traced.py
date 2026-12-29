@@ -49,7 +49,7 @@ class Traced:
         return pb.cut(made, *(pb.extruded('c', [(s * (half - inward), top), (s * (half - inward), top + .02 * up), (s * (half + .01), top + .02 * up), (s * (half + .01), low), (s * half, low)], -.2, .5, 'y', '', 'skin') for s in (-1, 1)))
 
 
-def grip(t, rows=GRIP):
+def grip(t, rows=GRIP, name='grip'):
     around, verts = 36, []
     for row, back, front, thick, *round_off in reversed(rows):
         e = round_off[0] if round_off else 2 / 3
@@ -59,7 +59,7 @@ def grip(t, rows=GRIP):
             verts.append((thick / 1000 * math.copysign(abs(s) ** e, s), middle + reach * math.copysign(abs(c) ** e, c), z))
     n = len(rows); faces = [tuple(range(around)), tuple(range((n - 1) * around, n * around))]
     faces += [(i * around + j, i * around + (j + 1) % around, (i + 1) * around + (j + 1) % around, (i + 1) * around + j) for i in range(n - 1) for j in range(around)]
-    return pb.solid('grip', verts, faces, 'frame', 'skin')
+    return pb.solid(name, verts, faces, 'frame', 'skin')
 
 
 def hammerli(t):
@@ -209,6 +209,7 @@ def housed(t):
     round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
     d, k, plates = t.d, t.k, t.d['plates']; body, thick = (v / 1000 for v in d['half']); made = []; y = lambda x: t.at(x, 0)[0]; z = lambda row: t.at(0, row)[1]
     specs = {key: (part, half, one) for key, part, half, one in d['areas']} | {'body': ('frame', d['half'][0], {'slope': d.get('slope'), 'bevel': 1.4}), 'guard': ('frame', 1000 * d.get('guardHalf', .0085), {'bevel': 1.4}), 'trigger': ('trigger', 1000 * d.get('triggerHalf', .0052), {'bevel': 1.0})}
+    slots = [(points, min(one_half) / 1000 - .002) for key, _, one_half, one in d['areas'] if one.get('slot') for points in plates.get(key, {'outer': []})['outer']]      # what a handle on the right covers at rest: a dark slot, not the picture of itself
     def cavity(x, rows, half, off=.4):
         h, c, low, top = half / 1000, off / 1000, z(rows[1]), z(rows[0]); return pb.extruded('c', [(-h, low), (h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c)], y(x[0]), y(x[1]), 'y', '', 'inside')
     for key, (part, half, one) in specs.items():
@@ -220,6 +221,7 @@ def housed(t):
                 if one.get('slope'): t.sloped(solid, wide, wide * one['slope'][2], (one['slope'][0] - 2, one['slope'][1]))
                 if one.get('under'): t.sloped(solid, wide, wide * one['under'][2], (one['under'][0] + 2, one['under'][1]), -1)
                 for spec in d.get('hollows', {}).get(key, []): pb.cut(solid, cavity(*spec))
+                for points, depth in slots if key == 'body' else (): pb.cut(solid, t.plate('c', points, .05, '', 'inside', low=depth))
                 made.append(pb.bevel(solid, one.get('bevel', 1.0) / 1000))
     for part, row, rings, bore, *more in d.get('tubes', []):
         deep, material, sides = (*more, *(None, 'skin', 28)[len(more):]); grow = 1 / math.cos(math.pi / sides) if sides < 12 else 1.
@@ -230,6 +232,7 @@ def housed(t):
     base = lambda on: (max(specs[on][1]) if isinstance(specs[on][1], list) else specs[on][1]) / 1000 if on in specs else thick - .0004
     for x, row, r, height, on in d['knobs']: made += t.knob('knob', (x, row), r, base(on), height, specs.get(on, ('frame',))[0])
     for x, rows, height, on in d['buttons']: made += t.button('button', x, rows, base(on), height, specs.get(on, ('frame',))[0])
+    for key, rows in d.get('rounds', {}).items(): made.append(grip(t, [(row, back, front, min(specs[key][1], 500 * (front - back) * k), 1.) for row, back, front in rows], key))      # an upright bottle: a circle at every row
     made.append(grip(t, grip_rows(d, body, thick, 40)))
     return made
 
@@ -242,8 +245,9 @@ def ribs(d):
 
 def grip_rows(d, body, thick, least=90):
     """The grip starts a little under the frame's plate, inside it, and reaches its own thickness and
-    roundness 150 rows further down. `least` is how wide (px) the last row of a slanted butt may be."""
-    wide = min(90, .8 * max(row[2] - row[1] for row in d['grip'])); first = next(row for row in d['grip'] if row[2] - row[1] > wide); rows = [(row, back, front) for row, back, front in d['grip'] if row >= first[0] and front - back > least]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
+    roundness 150 rows further down. `least` is how wide (px) the last row of a slanted butt may be; `gripWide` in a design
+    is how wide its first row must be, for a grip with a narrow neck."""
+    wide = d.get('gripWide') or min(90, .8 * max(row[2] - row[1] for row in d['grip'])); first = next(row for row in d['grip'] if row[2] - row[1] > wide); rows = [(row, back, front) for row, back, front in d['grip'] if row >= first[0] and front - back > least]; rows = [(first[0] - 26, first[1], first[2]), *rows]; start = body - .0002; far = lambda row: min(1., max(0., (row - first[0]) / 150))
     return [(row, back, front, 1000 * (start + (thick - start) * far(row)), .30 + (2 / 3 - .30) * far(row)) for row, back, front in rows]
 
 
@@ -259,13 +263,16 @@ def chamber(d, k):
     return bars, tubes
 
 
+def about(place, axis, degrees): c = Matrix.Translation((0, *place)); return c @ Matrix.Rotation(math.radians(degrees), 4, axis) @ c.inverted()
+
+
 def pose(t, back=0., pull=0.):
     y, z = t.at(*t.d['triggerPivot']); turn = Matrix.Translation((0, y, z)) @ Matrix.Rotation(math.radians(-pull * t.d['triggerPull']), 4, 'X') @ Matrix.Translation((0, -y, -z))
     if 'hammerPivot' in t.d: a, b = t.at(*t.d['hammerPivot']); hammer = Matrix.Translation((0, a, b)) @ Matrix.Rotation(math.radians(back * t.d['hammerDown']), 4, 'X') @ Matrix.Translation((0, -a, -b))
     else: hammer = Matrix()
     if 'cylinder' in t.d:
         c = Matrix.Translation((0, 0, t.at(0, t.d['cylinder'][2])[1])); return {'hammer': hammer, 'frame': Matrix(), 'trigger': turn, 'cylinder': c @ Matrix.Rotation(math.radians(-30. * back), 4, 'Y') @ c.inverted()}
-    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0))}
+    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **({'reel': about(t.at(*t.d['reel']), 'X', -90. * back)} if 'reel' in t.d else {})}
 
 
 def corners(t, one):
@@ -354,6 +361,7 @@ def main():
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
         design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke', 'pumpClip') if key in t.d})
+        if 'reel' in t.d: design['reelPivot'] = t.at(*t.d['reel'])
         if 'breech' in t.d: design['breech'] = t.at(t.d['breech'], 0)[0]
         (out / 'design.json').write_text(json.dumps({'stroke': t.d['stroke'] * t.k, 'triggerPull': t.d['triggerPull'], 'barrelDrop': 0., 'barrelBack': t.d['barrelBack'], 'triggerPivot': pivot, 'boreZ': z, 'muzzle': y, 'chrome': chrome, **design}, indent=1), encoding='utf-8')
     else: (out / 'design.json').write_text(json.dumps({

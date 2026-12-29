@@ -452,9 +452,9 @@ def seam_contract(body_folder, supermodel_folders, bodies=registry.BODIES, desig
     alone through version 3; version 5 re-measures the c8 Human necks, version 6 the c8 necks of the other races,
     version 7 the bends of the 1.8.0 pistol and SMG stances, version 8 those of the 1.9.0 burst clips, version 9
     those of the 1.11.0 pistol full-auto clip, version 10 the R23 Large body contours, version 11 the bends of the
-    1.12.0-rc.3 pump gun clips)."""
+    1.12.0-rc.3 pump gun clips, version 12 the Large bodies' smoothed joint ends and the women's `sit` and `sitdown` of 1.12.0-rc.4)."""
     body_folder = Path(body_folder)
-    document = {'schemaVersion': 1, 'kind': seams.KIND, 'version': 11, 'units': 'metres', 'directions': seams.DIRECTIONS,
+    document = {'schemaVersion': 1, 'kind': seams.KIND, 'version': 12, 'units': 'metres', 'directions': seams.DIRECTIONS,
                 'tierOffsets': {str(tier): offset for tier, offset in seams.TIER_OFFSETS.items()},
                 'designBend': design_bend, 'ends': dict(seams.ENDS), 'joints': {}, 'source': {'bodies': {}, 'animation': {}}}
     for name in bodies:
