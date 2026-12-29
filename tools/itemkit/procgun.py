@@ -44,7 +44,7 @@ HULL = .0095, .054                                              # that hull's ra
 SHELLS = {'shotgun': HULL, 'rifle': (.0060, .043)}              # the published guns are about .85 of life size, their cases as large as life or a little more, to be seen
 NECK = .60, .72, .74                                            # a rifle case: where the shoulder begins and ends along it, and the neck's share of the radius
 CHROME, SHINE = 'srn_chrome', .35                               # the picture of a chamber's bright metal, and how far it lights itself
-FIRES = ('flash', 'flash only', 'gas', 'shock', 'jet', 'rocket')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning, a jet of droplets, a rocket's blast at both ends
+FIRES = ('flash', 'flash only', 'gas', 'shock', 'jet', 'rocket', 'laser', 'wave')                 # what a gun's design may fire: a flash and a spent case, a flash, a puff of gas, a taser's lightning, a jet of droplets, a rocket's blast at both ends, a red beam, rings of a microwave pulse
 SHEET = (-.08, .21, -.09, .14)                                  # procgun_blender.FRAME
 
 
@@ -270,6 +270,10 @@ GREEN, PALE = ('0.55 1 0.38', '0.38 0.85 0.26'), ('0.92 1 0.86', '0.75 1 0.6')
 JET = (*((800, speed, 1.5, .003, .024, .04, 1., .1, GREEN) for speed in (4.5, 4.65, 4.8, 4.95)), (450, 4., 2.5, .02, .022, .015, 1., .15, GREEN),
        *((350, speed, 1.5, .003, .018, .012, .9, .1, PALE) for speed in (5.4, 5.6)))      # droplets a second, speed, its spread, angle, size at the start and the end, life, weight, colours
 
+BEAM = 8, 40., .035, .16                                          # a laser's streaks: how many, the speed (m/s) of the fastest, the thickness of the red ones, how long they live
+GLOW = .12                                                       # s: a glow stays where it was lit, so it is gone before the gun kicks up
+PULSE = 2., 4., 6., 8.                                            # m/s: the rings of a microwave pulse
+
 
 def gas(flash, tip):
     """A puff of compressed gas from the mouth in place of the flash: pale smoke that swells and fades. The numbers are
@@ -310,6 +314,32 @@ def jet(flash, tip):
     return out
 
 
+def laser(flash, tip):
+    """The flash as a laser's: a red glow at the mouth and streaks of light that leave it so fast, one behind the other, that
+    they are seen as one beam along the bore."""
+    out = {}; red, hot = ('1 0.16 0.08', '1 0.02 0.02'), ('1 0.85 0.75', '1 0.25 0.15'); along = aimed(direction((0, 1., 0)))
+    def light(name, fields): out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': ' '.join(f'{v:.5f}' for v in tip), 'xgrid': 1, 'ygrid': 1, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0, 'alphaStart': 1, 'alphaEnd': 0, **fields})
+    for i, (size, colours) in enumerate(((.20, red), (.09, hot))): light(f'srn_flash{i + 1:02}', {'texture': 'fxpa_flare', 'colorStart': colours[0], 'colorEnd': colours[1], 'lifeExp': GLOW, 'sizeStart': size, 'sizeEnd': round(.4 * size, 3), 'sizeStart_y': size, 'sizeEnd_y': round(.4 * size, 3)})
+    for i in range(BEAM[0]):
+        size = BEAM[2] * (1 if i % 2 else .5); colours = red if i % 2 else hot
+        light(f'srn_flash{i + 3:02}', {'orientation': along, 'render_sel': 7, 'render': 'Motion_Blur', 'texture': 'fxpa_dot01', 'colorStart': colours[0], 'colorEnd': colours[1], 'lifeExp': BEAM[3], 'velocity': round(BEAM[1] * (i + 1) / BEAM[0], 2), 'randvel': 0, 'spread': 0, 'mass': 0,
+                                       'particleRot': 0, 'blurlength': 10, 'sizeStart': size, 'sizeEnd': size, 'sizeStart_y': size, 'sizeEnd_y': size})
+    return out
+
+
+def wave(flash, tip):
+    """The flash as a microwave pulse, which has no light of its own in the open air: pale rings square to the bore that run
+    ahead of the mouth and widen, and a faint glow on it. The rings' picture is a sheet of two by two: a grid of one draws all four."""
+    out = {}; along = aimed(direction((0, 1., 0))); place = ' '.join(f'{v:.5f}' for v in tip)
+    for i, speed in enumerate(PULSE):
+        name = f'srn_flash{i + 1:02}'
+        out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': place, 'orientation': along, 'render_sel': 3, 'render': 'Billboard_to_Local_Z', 'texture': 'fxpa_ringwave', 'xgrid': 2, 'ygrid': 2, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0,
+                                    'colorStart': '0.85 0.95 1', 'colorEnd': '0.45 0.7 1', 'alphaStart': .8, 'alphaEnd': 0, 'lifeExp': .45, 'velocity': speed, 'randvel': 0, 'spread': 0, 'mass': 0, 'particleRot': 0, 'sizeStart': .06, 'sizeEnd': round(.18 + .05 * speed, 3), 'sizeStart_y': .06, 'sizeEnd_y': round(.18 + .05 * speed, 3)})
+    name = f'srn_flash{len(PULSE) + 1:02}'; out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': place, 'texture': 'fxpa_flare', 'xgrid': 1, 'ygrid': 1, 'fps': 0, 'frameStart': 0, 'frameEnd': 0, 'random': 0, 'colorStart': '0.7 0.88 1', 'colorEnd': '0.4 0.65 1',
+                                    'alphaStart': .7, 'alphaEnd': 0, 'lifeExp': GLOW, 'sizeStart': .14, 'sizeEnd': .05, 'sizeStart_y': .14, 'sizeEnd_y': .05})
+    return out
+
+
 def rocket(flash, tip, breech):
     """The flash as a launcher's: a burst of fire at the mouth, a longer one out of the open back, `breech` m behind it, and smoke
     behind that. The numbers are those of the Striker published in weapon wave 12."""
@@ -344,6 +374,8 @@ def effects(d, root, old, **case):
     if fires == 'gas': made = gas(made['srn_flash01'], tip)
     if fires == 'shock': made = shock(made)
     if fires == 'jet': made = jet(made['srn_flash01'], tip)
+    if fires == 'laser': made = laser(made['srn_flash01'], tip)
+    if fires == 'wave': made = wave(made['srn_flash01'], tip)
     if fires == 'rocket': made = rocket(made['srn_flash01'], tip, d['muzzle'] - d['breech'])
     if fires != 'flash': made.pop('srn_casing', None)
     lift = np.array([[1, 0, 0], [0, math.cos(RAKE), -math.sin(RAKE)], [0, math.sin(RAKE), math.cos(RAKE)]])
