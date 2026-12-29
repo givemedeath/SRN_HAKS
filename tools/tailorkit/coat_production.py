@@ -106,7 +106,12 @@ def run(args):
     else:
         result = base.read(root / 'production.json')
         frozen = base.read(root / 'inputs.json')
-        require(frozen == result['snapshot'] and frozen['inputs'][pinned[0].relative_to(base.ROOT).as_posix()] == publish.sha(pinned[0])
+        # a stage records the reference it was built against; the default is v2, and a saved v1 stage names only v1's
+        key = pinned[0].relative_to(base.ROOT).as_posix()
+        built = [name for name, (path, _) in LOCKS.items() if path.relative_to(base.ROOT).as_posix() in frozen['inputs']]
+        require(key in frozen['inputs'], f'{root} was built against {" and ".join(built) or "no known reference"}, not {args.reference}'
+                + ''.join(f': verify it with --reference {name}' for name in built[:1]))
+        require(frozen == result['snapshot'] and frozen['inputs'][key] == publish.sha(pinned[0])
                 and receipts(root) == result['receipts'], 'Changed build records or reference')
 
     bakes = [check_bake(root / body / job, body, job, reference, lock, frozen['kit']) for body, job in JOBS]
