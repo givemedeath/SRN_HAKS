@@ -62,11 +62,9 @@
       "jz_sfp105",
       "pkt_starmap1",
       "snackbar",
-      "firefly7up",
       "phod_screen05",
       "jvb_armc01",
       "pkt_tat02",
-      "p_blbrd01a",
       "grafitti8h",
       "jz_yelv04",
       "sgp_trml08"
@@ -83,11 +81,7 @@
     {
      "name": "large",
      "models": [
-      "firefly",
-      "impshuttleplc",
-      "ffcargo2",
-      "jr_kc_firetruck",
-      "plc_freighter"
+      "jr_kc_firetruck"
      ],
      "lights": [
       "day"
@@ -107,8 +101,7 @@
       "tv",
       "moviescreen",
       "powerc",
-      "serverrack",
-      "jz_hvrsld01"
+      "serverrack"
      ],
      "lights": [
       "day"

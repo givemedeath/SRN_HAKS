@@ -66,6 +66,25 @@ class Pack(unittest.TestCase):
             (repo / 'srn_placeable' / 'desk.utp').write_bytes(b''); (repo / library.WRITTEN).write_text(library.record([CHAIR, {**CHAIR, 'blueprint': 'desk'}]), encoding='utf-8')
             self.assertEqual(library.wrong(repo, [CHAIR]), [f'{library.WRITTEN} does not list the blueprints of the library: run envkit library', 'desk.utp is in the placeable pack, though no entry names it: add an entry for it or delete it'])
 
+    def test_a_withdrawn_piece_leaves_a_blank_row_and_no_model(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder); (repo / 'docs/placeables').mkdir(parents=True); (repo / 'srn_2da').mkdir(); self.assertEqual(library.withdrawn(repo), [])
+            (repo / library.TREE).write_text(json.dumps({'branches': [{'branch': 'Room', 'categories': [{'id': 174, 'name': 'Seats'}]}]}), encoding='utf-8')
+            for pack, names in (('srn_placeable', ('chair.utp', 'chair.mdl', 'placeablepalstd.itp')), ('srn_envprop', ())):
+                (repo / pack).mkdir(); [(repo / pack / name).write_bytes(b'') for name in names]
+            (repo / library.WRITTEN).write_text(library.record([CHAIR]), encoding='utf-8'); table = library.relabelled(TABLE, [CHAIR]); path = repo / 'srn_2da' / 'placeables.2da'
+            path.write_bytes(table.encode('cp1252')); desk = {'model': 'desk', 'name': 'A desk', 'rows': [8], 'reason': 'no place in the setting'}
+            record = lambda *all: (repo / library.WITHDRAWN).write_text(json.dumps({'schemaVersion': 1, 'kind': library.WITHDRAWN_KIND, 'placeables': list(all)}), encoding='utf-8')
+            record(desk); self.assertEqual(library.wrong(repo, [CHAIR]), ["row 8 of the placeables table was withdrawn and is ('[mdrn]A desk', 'desk'): it stays blank"])
+            path.write_bytes(table.replace('"[mdrn]A desk"', '****').replace('desk ', '**** ', 1).encode('cp1252')); self.assertEqual(library.wrong(repo, [CHAIR]), [])
+            (repo / 'srn_envprop' / 'desk.mdl').write_bytes(b''); self.assertEqual(library.wrong(repo, [CHAIR]), ['desk was withdrawn and is in a placeable pack'])
+            (repo / 'srn_envprop' / 'desk.mdl').unlink(); record(desk, {**desk, 'model': 'chair', 'rows': []})
+            self.assertEqual(library.wrong(repo, [CHAIR]), ['chair was withdrawn and is in a placeable pack', 'Chair, Desk (Grey) is in the library, though its row or model was withdrawn'])
+            for bad, wanted in (((desk, {**desk, 'model': 'other'}), 'withdrawn twice'), (({**desk, 'rows': ['8']},), 'incomplete')):
+                record(*bad)
+                with self.assertRaisesRegex(ValueError, wanted):
+                    library.withdrawn(repo)
+
     def test_the_table_and_the_pack_are_as_the_library_says(self):
         self.assertEqual(library.wrong(REPO, library.load(REPO / library.PATH))[:5], [])
 

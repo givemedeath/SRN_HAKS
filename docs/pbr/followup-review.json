@@ -46,10 +46,7 @@
       "cqbship01",
       "cqtruck02",
       "cqhouse01",
-      "cqhouse02",
-      "jzc_lndspd01",
-      "jzc_lndspd03",
-      "plc_freighter"
+      "cqhouse02"
      ],
      "across": 3,
      "spacing": 22.0,
@@ -83,8 +80,6 @@
      "name": "glass",
      "models": [
       "plc_helicopter",
-      "ffscout",
-      "plc_awing",
       "vos_street_lamp"
      ],
      "across": 2,

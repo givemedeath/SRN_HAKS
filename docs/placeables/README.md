@@ -17,7 +17,8 @@ disagree, and on any `.utp` there that no entry names.
 
 ## Where the names come from
 
-`library.json` holds 4,286 entries in total: 4,226 `[mdrn]` rows plus 60 `[lpat]` rows. Some 3,420 of the 4,226 `[mdrn]`
+`library.json` holds 4,067 entries in total: 4,007 `[mdrn]` rows plus 60 `[lpat]` rows. It held 4,226 `[mdrn]` rows until
+219 were taken out (Props taken out, below), and the counts that follow are of those. Some 3,420 of the 4,226 `[mdrn]`
 names are those of the blueprints in the d20 Modern update module (`_mdrn_pl_*.utp`, its palette
 categories used as a hint only), with spelling put right and names that stood twice numbered. A picture sheet of 112
 rows taken at random matched their names, and so did the 400 or so pieces looked at for the srx02 rooms. The rest were
@@ -27,6 +28,22 @@ with no blueprint in that module were named from their labels and from a picture
 
 A blueprint is named as its model, with `_` for `-`; `mdrn_<row>` where that name is the game's, envkit's or another
 row's.
+
+## Props taken out
+
+218 imported pieces (220 rows) that have no place in Shadowrun's 2070 were taken out of the packs (user, 2026-12-29: "they can
+stay if they fit the setting ok enough", then "Draft it" for the 173 of the Fallout, Star Wars and film groups, and "Yes to both"
+for 45 more found among the rest): starships and space stations, hovering speeders, cars and sleds, giant walkers, characters and
+aliens, space-fantasy guns, billboards for films, and pieces that show another world's brand or emblem. `withdrawn.json` lists
+each with its rows and why.
+
+- Their rows of `srn_2da/placeables.2da` are blank (`****`) and stay so: no other row moved, and a blank row's number is not given
+  to another piece. An area that placed one would show nothing there.
+- Their models, walkmeshes and blueprints are gone from `srn_placeable`, and so is each picture and material that no other
+  model, material or table of any pack names, from `srn_placeable` and `srn_plc_pbr`. A picture another piece draws stays.
+- The import records (`docs/imports/`) and the material lists (`docs/pbr/`, `enlarged.json`, `redraw.json`, `materials.json`) say
+  what was done at the time and still name them. A material list run again must leave them out.
+- The pack test (`library.wrong`) fails if a withdrawn row is filled or a withdrawn model is back in a placeable pack.
 
 ## Walkmeshes changed since the import
 
