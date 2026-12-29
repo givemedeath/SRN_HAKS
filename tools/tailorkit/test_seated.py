@@ -31,9 +31,15 @@ class SeatedTest(unittest.TestCase):
             number = int(job[4:])
             seated.check_cut(body, number, 'blazer' if number == 5010 else 'puffer jacket',
                              base.OUTFITS[base.OVER[job]], number != 4020, ('parts', 5010 if number == 5010 else 4020))
-        for body, number, opened in [('pmh2', 4020, False), ('pmh0', 4021, False), ('pfh0', 5010, True)]:
+        for body, number, opened in [('pmx0', 4020, False), ('pmh0', 4021, False), ('pfh0', 5010, True), ('pmh0', 4010, False)]:
             with self.assertRaises(ValueError):
                 seated.check_cut(body, number, 'puffer jacket', 'street-vendor', opened, ('parts', 4020))
+        # every body of the registry sits, each on the fit of the reviewed body of its kind (user, 2026-12-29)
+        for body in production.publish.registry.BODIES:
+            seated.check_cut(body, 4020, 'puffer jacket', 'street-vendor', False, ('parts', 4020))
+            self.assertEqual((seated.tucked(body), seated.broad(body)), (body[1] == 'f', body in ('pmg0', 'pmg2')))
+            self.assertEqual(set(seated.helpers(body)), set(seated.PARENTS) | (set(seated.HEM) if body[1] == 'f' else set()))
+        self.assertEqual(set(seated.helpers(None)), set(seated.PARENTS))
         with self.assertRaisesRegex(ValueError, '--detail'):
             jacket.write(None, 'unused', 'pack', 'pmh0', 4020, 'donor', folders=['stock'], seated=True)
 
