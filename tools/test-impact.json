@@ -671,6 +671,7 @@
       "docs/placeables/categories.json",
       "docs/placeables/library-written.json",
       "docs/placeables/library.json",
+      "docs/placeables/withdrawn.json",
       "tools/envkit/catalog.py",
       "tools/envkit/placeables.py"
     ],
