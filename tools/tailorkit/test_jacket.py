@@ -21,6 +21,21 @@ def tube(rings=8, around=12, radius=0.15, height=0.6):
     return vertices, np.array(faces)
 
 
+class FitRoom(unittest.TestCase):
+    def test_coats_are_drawn_in_on_every_body_but_the_two_approved_as_they_hang(self):
+        frames = {'rootdummy': np.array([[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 1.4 * robe.WAIST_HEIGHT], [0.0, 0.0, 0.0, 1.0]])}
+        for kind, room in jacket.ALL_ROUND.items():
+            for body in ('pmh0', 'pfh0'):
+                self.assertIsNone(jacket.fit_room(kind, body, frames), (kind, body))
+            for body in ('pmh2', 'pfh2', 'pmd0', 'pfo2', 'pfe2'):
+                np.testing.assert_allclose(jacket.fit_room(kind, body, frames), [1.4 * value for value in room], err_msg=f'{kind} {body}')
+        np.testing.assert_allclose(jacket.fit_room('puffer jacket', 'pmg0', frames), [1.4 * value for value in jacket.ALL_ROUND['puffer jacket']])
+        for body in ('pmg0', 'pfg2'):  # as approved: not by the body's size
+            self.assertEqual(jacket.fit_room('blazer', body, frames), jacket.FITTED['g'])
+            self.assertEqual(jacket.fit_room('street jacket', body, frames), jacket.FITTED['g'])
+        self.assertIsNone(jacket.fit_room('street jacket', 'pfo2', frames))
+
+
 class JacketTest(unittest.TestCase):
     def test_marks_share_one_raster_without_changing_their_interpolation(self):
         vertices = np.eye(3)
