@@ -19,8 +19,11 @@ PATH = 'docs/placeables/library.json'
 WRITTEN = 'docs/placeables/library-written.json'  # the blueprints `envkit library` last wrote, so it can take back one an entry no longer names
 WRITTEN_KIND = 'srn-placeable-library-written'
 TREE = 'docs/placeables/categories.json'  # the branches of the palette the project made, {branch, categories: [{id, name}]}
+WITHDRAWN = 'docs/placeables/withdrawn.json'  # imported rows whose pieces were taken out of the packs: blank for good, and their numbers never given again
+WITHDRAWN_KIND = 'srn-placeable-withdrawn'
 KEYS = {'row', 'model', 'name', 'category', 'blueprint'}
 PREFIX = '[mdrn]'  # what the imports' labels start with, as envkit's do with theirs
+BLANK = ('****', '****')  # the label and model of a row that names no piece
 LEAD = re.compile(r'\[[a-z0-9]{2,8}\]')  # another import's lead, as an entry's `prefix` gives it
 NAME = re.compile(r'[ -!#-~]{1,60}')  # printable, and no quotation mark: a label is quoted in the table
 
@@ -60,6 +63,22 @@ def written(repo):
 def record(entries):
     """The record of written blueprints for these entries, as its file holds it."""
     return json.dumps({'schemaVersion': 1, 'kind': WRITTEN_KIND, 'blueprints': sorted(entry['blueprint'] for entry in entries)}, indent=1) + '\n'
+
+
+def withdrawn(repo):
+    """The imported pieces taken out of the packs, [{model, name, rows, reason}]; none before the first."""
+    path = Path(repo) / WITHDRAWN
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding='utf-8'))
+    require(isinstance(data, dict) and data.get('kind') == WITHDRAWN_KIND and data.get('schemaVersion') == 1 and isinstance(data.get('placeables'), list), 'Record of withdrawn placeables required: ' + str(path))
+    models, rows = set(), set()
+    for one in data['placeables']:
+        require(isinstance(one, dict) and set(one) == {'model', 'name', 'rows', 'reason'} and placeables.RESREF.fullmatch(one['model']) and isinstance(one['rows'], list)
+                and all(type(row) is int for row in one['rows']), 'A withdrawn placeable is incomplete: ' + str(one))
+        require(one['model'] not in models and not rows & set(one['rows']) and len(set(one['rows'])) == len(one['rows']), f'{one["model"]} or a row of it is withdrawn twice')
+        models.add(one['model']); rows |= set(one['rows'])
+    return data['placeables']
 
 
 def stale(repo, entries):
@@ -120,6 +139,10 @@ def wrong(repo, entries):
             out.append(f'{entry["blueprint"]}.utp is not in the placeable pack alone')
     if sorted(written(repo)) != sorted(entry['blueprint'] for entry in entries):
         out.append(f'{WRITTEN} does not list the blueprints of the library: run envkit library')
+    gone = withdrawn(repo); taken = {row for one in gone for row in one['rows']}; shipped = set.union(*({name for name in names if name.endswith('.mdl')} for names in packs))
+    out += [f'row {row} of the placeables table was withdrawn and is {table.get(row)}: it stays blank' for row in sorted(taken) if table.get(row) != BLANK]
+    out += [f'{one["model"]} was withdrawn and is in a placeable pack' for one in gone if f'{one["model"]}.mdl' in shipped]
+    out += [f'{entry["name"]} is in the library, though its row or model was withdrawn' for entry in entries if entry['row'] in taken or entry['model'] in {one['model'] for one in gone}]
     named = {f'{entry["blueprint"]}.utp' for entry in entries}
     out += [f'{one} is in the placeable pack, though no entry names it: add an entry for it or delete it' for one in sorted(name for name in packs[0] if name.endswith('.utp') and name not in named)]
     return out

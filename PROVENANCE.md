@@ -4322,3 +4322,14 @@ out and on again, with walkers sent to its door and round it, none short; and ea
 Happenstance's by night. The light at Happenstance's door was softened after its walk and seen again by night. The thin glowing lines round some windows
 were taken out the same day, and the five placeables seen again by night; Happenstance's back windows are dark glass. The corner office was then rebuilt with its
 parapet lined, so that its upper windows light to their tops, and its placeable seen by night again. Not checked: the suburb tileset, the doors' transitions, and painting in the Toolset.
+
+## Imported placeables taken out (`srn_placeable`, `srn_plc_pbr`, `srn_2da`; 2026-12-29)
+
+218 pieces of the MDRNEE placeable import that do not fit the setting were removed (the user, 2026-12-29: "they can stay if they
+fit the setting ok enough"; "Draft it" for 173 of them, "Yes to both" for the other 45). `docs/placeables/withdrawn.json` lists
+each model, its rows and why.
+
+- Removed: 218 models, their 145 walkmeshes and 219 blueprints, and 1,785 pictures, materials and texture settings that nothing
+  else in the packs names (318 files in `srn_placeable`, 1,467 in `srn_plc_pbr`; about 373 MB).
+- The 220 rows of `srn_2da/placeables.2da` are blank and keep their numbers. No other row changes.
+- This is a choice about the setting. It records no permission for, and no claim about, the pieces that stay.
