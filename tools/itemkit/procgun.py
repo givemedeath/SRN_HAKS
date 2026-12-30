@@ -369,14 +369,15 @@ def wave(flash, tip):
 
 def rocket(flash, tip, breech):
     """The flash as a launcher's: a burst of fire at the mouth, a longer one out of the open back, `breech` m behind it, and smoke
-    behind that. The numbers are those of the Striker published in weapon wave 12."""
+    behind that. The numbers are those of the Striker published in weapon wave 12, but the smoke's
+    sheet is four by four: read as eight by four, as there, it cut every puff in half and left straight edges in the air."""
     out = {}; white, amber = ('1 1 1', '1 1 1'), ('0.988235 0.858824 0', '0.968628 0.890196 0')
     def puff(name, back, size, end, colours, **more):
         out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': ' '.join(f'{v:.5f}' for v in tip + (0, 0, back)), 'xgrid': 4, 'ygrid': 4, 'fps': 40, 'frameStart': 0, 'frameEnd': 15, 'texture': 'fxpa_explode1', 'colorStart': colours[0], 'colorEnd': colours[1],
                              'alphaStart': 1, 'alphaEnd': 0, 'sizeStart': round(size, 4), 'sizeEnd': round(end, 4), 'sizeStart_y': round(size, 4), 'sizeEnd_y': round(end, 4), **more})
     for i in range(9):
         colours = amber if i in (1, 4, 5) else white; puff(f'srn_flash{i + 1:02}', -.022 * i, .132 - .009 * i, .22 - .015 * i, colours, lifeExp=.3); puff(f'srn_blast{i + 1:02}', breech + .045 * i, .15 - .01 * i, .30 - .02 * i, colours, lifeExp=.35)
-    for i in range(5): puff(f'srn_smoke{i + 1:02}', breech + .05 + .1 * i, .125 + .04 * i, .4 + .128 * i, ('0.62 0.6 0.56', '0.45 0.44 0.42'), texture='fxpa_smoke01', xgrid=8, random=1, fps=0, frameEnd=31, alphaStart=.75, lifeExp=round(1.1 + .15 * i, 2))
+    for i in range(5): puff(f'srn_smoke{i + 1:02}', breech + .05 + .1 * i, .125 + .04 * i, .4 + .128 * i, ('0.62 0.6 0.56', '0.45 0.44 0.42'), texture='fxpa_smoke01', random=1, fps=0, alphaStart=.75, lifeExp=round(1.1 + .15 * i, 2))
     return out
 
 

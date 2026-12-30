@@ -181,6 +181,7 @@ class Model(unittest.TestCase):
         self.assertEqual({name[:-2]: sum(n[:-2] == name[:-2] for n in made) for name in made}, {'srn_flash': 9, 'srn_blast': 9, 'srn_smoke': 5}); tip = np.array(procgun.native((0, design['muzzle'], design['boreZ']))); along = procgun.direction((0, 1., 0))
         far = lambda name: (np.array([float(v) for v in re.search(r'(?m)^\s*position (.*)$', made[name])[1].split()]) - tip) @ along
         self.assertAlmostEqual(far('srn_flash01'), 0, 4); self.assertGreater(far('srn_flash09'), .1); self.assertAlmostEqual(far('srn_blast01'), -.9, 4); self.assertLess(far('srn_smoke05'), far('srn_blast01') - .3)
+        for name, block in made.items(): self.assertEqual(re.findall(r'(?mi)^\s*(?:xgrid|ygrid|frameEnd) (\S+)', block), ['4', '4', '15'], f'{name}: both stock sheets are four by four')      # as 8 by 4 the smoke had straight edges (LAW, Vogeljager, Arbelast II, first film)
         clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; self.assertTrue(all(f'node emitter {name}\n' in clip for name in made))
 
     def test_a_white_line_along_the_edge_is_left_out_of_the_texture(self):
