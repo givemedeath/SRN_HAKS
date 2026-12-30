@@ -483,12 +483,15 @@ Mitsubishi Yakusoku MRL (`t_145`). `t_145` raises the part limit of base item 6 
 
 ### The guns that were on hold (built from 2026-12-30)
 
-User: "complete the on hold guns now". The catalogue has no picture of its own for any of them:
+User: "complete the on hold guns now". Only the Desert Strike has a labelled drawing of its own in the book (Arsenal):
 
-- **Ares Desert Strike** (`t_149`): the book's text and drawing say Desert Strike, its table says Desert Fox. Taken as one sniper rifle, with
-  the open stock, the shock pad, the long barrel and the scope of the text.
+- **Ares Desert Strike** (`t_149`): one sniper rifle. The text and the drawing on page 28 and the table on page 27 say Desert Strike; only the
+  table on page 176 says Desert Fox. **The version in the pack does not follow the drawing**, which shows a one-piece thumbhole stock and a
+  slim fore-end. It was made from the text alone (skeleton stock, pistol grip, slotted handguard), and its look was approved after the user
+  was told, wrongly, that the book has no drawing of it. Found in the review of PR 334.
 - **Colt Cobra TZ-118** (`t_146`): the TZ-115 of the same family without its laser.
-- **GE Vindicator Minigun** (`t_148`): the book names it but does not draw it; only "six barrels" and "batteries" are given. Our own design.
+- **GE Vindicator Minigun** (`t_148`): the text gives only "six barrels" and "batteries". Page 30 shows a minigun without a name beside the
+  rules for miniguns. Our own design.
 - **Steyr AUG-CSL Submachine Gun** (`t_147`): the family's assault rifle with a short barrel and a long magazine.
 - **Collapsible Heavy Pistol** (`84`): a table row beside the PSK-3, with other numbers. A folding pistol of our own design, not the PSK-3's.
 - **LMG**: the book lists this name only among the HK XM30's kinds. It is the published HK XM30 Light Machine Gun and gets no model of its own.
@@ -506,4 +509,3 @@ Their side views were put together from parts of the other guns' pictures and re
 - The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look of all
   five guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all five".
   All five are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v3`.
-
