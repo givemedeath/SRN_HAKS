@@ -12269,7 +12269,7 @@
    "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
    "added": "2026-12-29",
    "built": {
-    "set": "5266f7170d5fd0cc",
+    "set": "dc5f3f98d31180e7",
     "converter": "df3f5f34d0121112"
    }
   },
@@ -13515,7 +13515,7 @@
    "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
    "added": "2026-12-29",
    "built": {
-    "set": "5266f7170d5fd0cc",
+    "set": "dc5f3f98d31180e7",
     "converter": "df3f5f34d0121112"
    }
   }

@@ -4053,14 +4053,29 @@
      "fine": 1.6,
      "trim": true
     },
-    "booth": {
-     "reference": "u-booth.png",
+    "boothlow": {
+     "reference": "u-boothlow.png",
      "size": [
       2.4,
-      2.7
+      1.01
      ],
-     "fine": 1.4,
-     "trim": true
+     "fine": 1.4
+    },
+    "booth": {
+     "reference": "u-boothmid.png",
+     "size": [
+      2.4,
+      1.36
+     ],
+     "fine": 1.4
+    },
+    "boothtop": {
+     "reference": "u-boothtop.png",
+     "size": [
+      2.4,
+      0.33
+     ],
+     "fine": 1.4
     },
     "acwall": {
      "reference": "k-acwall.png",
@@ -5911,7 +5926,80 @@
         3.77,
         -4.6,
         5.67,
+        -3.59
+       ],
+       "out": [
+        -5.6,
+        -3.2
+       ],
+       "front": "boothlow",
+       "rear": "boothlow",
+       "side": "boothlow",
+       "skin": "metal",
+       "part": "booth foot"
+      },
+      {
+       "on": "front",
+       "box": [
+        3.77,
+        -3.59,
+        5.67,
+        -2.23
+       ],
+       "out": [
+        -5.6,
+        -3.2
+       ],
+       "front": "booth",
+       "rear": "booth",
+       "side": "booth",
+       "skin": "metal",
+       "glow": true,
+       "part": "booth"
+      },
+      {
+       "on": "front",
+       "box": [
+        3.77,
+        -2.23,
+        5.67,
         -1.9
+       ],
+       "out": [
+        -5.6,
+        -3.2
+       ],
+       "front": "boothtop",
+       "rear": "boothtop",
+       "side": "boothtop",
+       "skin": "metal",
+       "part": "booth head"
+      },
+      {
+       "on": "front",
+       "box": [
+        9.23,
+        -4.6,
+        11.13,
+        -3.59
+       ],
+       "out": [
+        -5.6,
+        -3.2
+       ],
+       "front": "boothlow",
+       "rear": "boothlow",
+       "side": "boothlow",
+       "skin": "metal",
+       "part": "booth foot"
+      },
+      {
+       "on": "front",
+       "box": [
+        9.23,
+        -3.59,
+        11.13,
+        -2.23
        ],
        "out": [
         -5.6,
@@ -5928,7 +6016,7 @@
        "on": "front",
        "box": [
         9.23,
-        -4.6,
+        -2.23,
         11.13,
         -1.9
        ],
@@ -5936,12 +6024,11 @@
         -5.6,
         -3.2
        ],
-       "front": "booth",
-       "rear": "booth",
-       "side": "booth",
+       "front": "boothtop",
+       "rear": "boothtop",
+       "side": "boothtop",
        "skin": "metal",
-       "glow": true,
-       "part": "booth"
+       "part": "booth head"
       },
       {
        "on": "front",
