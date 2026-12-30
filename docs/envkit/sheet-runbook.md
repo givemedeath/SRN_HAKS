@@ -417,6 +417,10 @@ describes a spec. In short:
 - **Round and cut corners.** A block with a `line` in place of a size has one wall that follows it: a curved glass wing, a round marquee, a booth
   with cut corners. Draw that wall unrolled, as long as the line. Where the block stands forward of its neighbour, carry the line back into it at the end, or one looks in
   at the open end.
+- **No two blocks in one plane.** Keep walls, parapets and roofs of blocks that meet two centimetres apart, or two pictures flicker over each other. The build refuses it where both can be
+  seen, since four shipped roofs did so (2026-12-30). A block's parapet lies inside its wall by `thick`: look there first.
+- **Room beside slanted glass and doors.** Slanted or round glass is lit in a box square to the axes, so a neighbour's wall close beside it glows too; and a door
+  needs its metre of width and a step before it free of other blocks. The build refuses both.
 - **Glowing tubes.** A tube is lit in one box round it. State one that runs round a board as a pipe for each leg.
 - **Game set.** Copy `height`, `door` (add `type` 58 and the measured `leaf`) and the `lit` boxes from `built.json`. They are on
   the finished model as the game centres it, parts included: build again and copy them again after moving a part. State

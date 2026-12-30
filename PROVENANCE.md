@@ -4354,3 +4354,5 @@ The pictures as drawn, by sha256. Nightclub: `e-bay.png` (1991 x 790) `c96f9c506
 Seen in the game client on 2026-12-30, each as a tile group by day and by night and as a placeable by day and by night: they look right, their windows, signs and lamps are lit by night, and the tile groups go dark
 when switched off. Walkers reached every target around all five and through each of the nine checkpoint lanes. Put right on the way: the white lettering of the lane signs and the nightclub's poster, which
 stayed dark; the paint of the UCAS booths, which glowed; and the sides of the clinic's entrance hall, which were a blurred plain grey. The large name boards of the checkpoints have no light of their own.
+Changed after that check, on review the same day: on the clinic and the three checkpoints a wall or roof edge of one block lay in the very plane of another block's parapet, where the two pictures would flicker. Those
+edges now stand 1.5 or 2 cm apart. Nothing one walks on moved. These four have not been seen in the client again since.

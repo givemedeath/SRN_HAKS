@@ -135,9 +135,10 @@ def _drawn(points, uvs, faces, picture, output, name, sides, scale, grid, fine, 
             report['litParts'].append({'part': region.get('part'), 'held': int(glow.inside(where, covered, region['box']).sum()), 'lit': int(shining.sum()), **_stood(where, toward, shining)})
         report['mirrors'] = _mirrors(where, covered, lit, shine.max(-1) > 0.02)
         if halo:  # where each part's glow will hang: on a card of its own just in front of it, far out on another's, or nowhere
-            card = glow.halo(shine, where, covered, toward=toward, parts=[glow.inside(where, covered, region['box']) for region in lit], **halo)
+            held = [glow.inside(where, covered, region['box']) for region in lit]; bare = [inside for region, inside in zip(lit, held) if region.get('halo') is False]  # as `convert.shape` leaves them out
+            card = glow.halo(np.where(np.any(bare, axis=0)[..., None], 0.0, shine) if bare else shine, where, covered, toward=toward, parts=held, **halo)
             for told, region in zip(report['litParts'], lit):
-                told['standOff'] = _stand_off(card.cards if card else [], where, toward, glow.glow(base, where, covered, [region]).max(-1) > 0.02)
+                told['standOff'] = None if region.get('halo') is False else _stand_off(card.cards if card else [], where, toward, glow.glow(base, where, covered, [region]).max(-1) > 0.02)
         base = np.where(shine.max(-1, keepdims=True) > 0.02, np.maximum(shine, 0.1), base * 0.35 * [0.6, 0.7, 1.0])
     extent = float(max(points.max(0) - points.min(0))); pixels = scale or max(int(1400 / extent), 1); output = Path(output); output.mkdir(parents=True, exist_ok=True)
     for side in sides:

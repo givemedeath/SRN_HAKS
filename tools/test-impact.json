@@ -777,6 +777,7 @@
       "tools/envkit/building.py",
       "tools/envkit/convert.py",
       "tools/envkit/glow.py",
+      "tools/envkit/sets/street-fronts-2-building.json",
       "tools/envkit/sets/street-fronts-building.json"
     ],
     "tools/envkit/test_built.py": [
