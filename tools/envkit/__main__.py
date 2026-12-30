@@ -349,10 +349,12 @@ def command_lengthen(args):
 
 
 def command_built(args):
-    from . import blocks, built, shed, signs
+    from . import blocks, building, built, shed, signs
     data = json.loads(Path(args.set).read_text(encoding='utf-8'))
     if isinstance(data, dict) and 'sheds' in data:  # a set of sheds (`<sheet>-shed.json`): gabled buildings, each a model folder too
         shed.run(args.set, args.references, args.output, args.prop); return
+    if isinstance(data, dict) and 'buildings' in data:  # a set of buildings with walls in relief, a sunk roof and what stands on it
+        building.run(args.set, args.references, args.output, args.prop); return
     props = data['props']
     unknown = sorted(set(args.prop) - set(props))
     require(not unknown, 'Not in the set: ' + ', '.join(unknown))
