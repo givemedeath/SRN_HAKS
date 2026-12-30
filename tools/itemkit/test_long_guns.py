@@ -289,6 +289,14 @@ class Published(unittest.TestCase):
         with mock.patch.dict(T.GUNS, {'one': gun}): taken = T.standing('one', mask)[1]
         self.assertFalse(any(area[:, 720:1281].any() for area in taken.values())); self.assertTrue(taken['body'][200, 200:700].all())
 
+    def test_turning_barrels_reach_the_muzzle_and_their_bores_leave_a_wall(self):
+        barrels = {gun: d for gun, d in T.CATALOG_LONG.items() if len(d.get('drum', ())) > 5}; self.assertIn('vindicator', barrels)
+        for gun, d in barrels.items():
+            _, end, row, radius, count, bore = d['drum']; share = np.sin(np.pi / count); size = 1000 * radius * d['length'] / 1900 * share / (1 + share); self.assertEqual((end, row), (d['muzzle'], d['bore']), gun); self.assertGreater(size, bore + 2, gun)
+            mask = np.zeros((700, 1900), bool); mask[row - radius:row + radius, d['drum'][0]:end] = True; mask[200:640, 100:900] = True; mask[430:480, 585:620] = False
+            with mock.patch.dict(T.GUNS, {'one': {**d, 'areas': [], 'hollows': {}, 'knobs': []}}): self.assertFalse(any(area[row, d['drum'][0]:end].any() for area in T.standing('one', mask)[1].values()), gun)
+            self.assertGreater(T.buried({**d, 'hand': (d['hand'][0] + 200, d['hand'][1] - 220)}), .07, 'the palm lies in the turning barrels')
+
     def test_a_bored_tube_is_open_at_its_end(self):
         for gun, d in T.SHOULDERED.items():
             for _, row, rings, bore, *more in d['tubes']:

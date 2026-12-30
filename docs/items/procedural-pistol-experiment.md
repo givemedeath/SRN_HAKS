@@ -480,3 +480,23 @@ Mitsubishi Yakusoku MRL (`t_145`). `t_145` raises the part limit of base item 6 
   filmed again, the Striker was not. Asked "Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or
   without the Striker's smoke fix, or should I change some first (tell me which)?", the user answered: "Yes and fix the smoke". All
   ten are in `srn_weapon`. The original pictures are in the archive `firearm-pictures-tga-2026-12-30-v2`.
+
+### The guns that were on hold (built from 2026-12-30)
+
+User: "complete the on hold guns now". The catalogue has no picture of its own for any of them:
+
+- **Ares Desert Strike** (`t_149`): the book's text and drawing say Desert Strike, its table says Desert Fox. Taken as one sniper rifle, with
+  the open stock, the shock pad, the long barrel and the scope of the text.
+- **Colt Cobra TZ-118** (`t_146`): the TZ-115 of the same family without its laser.
+- **GE Vindicator Minigun** (`t_148`): the book names it but does not draw it; only "six barrels" and "batteries" are given. Our own design.
+- **Steyr AUG-CSL Submachine Gun** (`t_147`): the family's assault rifle with a short barrel and a long magazine.
+- **Collapsible Heavy Pistol** (`84`): a table row beside the PSK-3, with other numbers. A folding pistol of our own design, not the PSK-3's.
+- **LMG**: the book lists this name only among the HK XM30's kinds. It is the published HK XM30 Light Machine Gun and gets no model of its own.
+
+Their side views were put together from parts of the other guns' pictures and redrawn by the local image model.
+
+- A sixth value in `drum` is a bore (mm): the ring's tubes are then barrels, open in front. The Vindicator's six turn on by one a shot between
+  two clamps, which stand still. Its front grip hangs clear of the barrels.
+- A bolt that lies in the top edge of a housing needs a housing without `slope`: a sloped edge is thinner than the bolt's channel, which then
+  shows as a gap behind the bolt.
+
