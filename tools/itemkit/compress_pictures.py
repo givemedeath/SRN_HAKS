@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -99,6 +100,8 @@ def compress(repo, folder, nwn_root, today=None, dry_run=False):
         record, as_ascii = P.load_exact(repo/P.RELEASE_VALIDATION); items = list(dict.fromkeys(r['item'] for r in rows))
         record['additions'][-1].update(items=items, payloadsByteIdenticalToNativePackages=False, note='The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change.')
         P.dump(repo/P.RELEASE_VALIDATION, record, as_ascii)
+        done = subprocess.run([sys.executable, '-B', 'tools/combat_release_manifest.py'], cwd=repo, capture_output=True, text=True)       # again: it holds the hash of the record above
+        P.require(done.returncode == 0, 'combat_release_manifest failed: ' + done.stderr[-2000:])
     except BaseException:
         restore(); raise
     return {'pictures': len(files), 'before': sum(r['bytes'] for r in rows), 'after': sum(len(d) for d, _ in made), 'worstMeanStep': round(max(s for _, s in made), 2), 'built': built}

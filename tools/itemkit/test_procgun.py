@@ -354,6 +354,12 @@ class Fixture(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r'w\.hak: sr1_053\.dds'): fixture.build(folder / 'out', gun, [53], folder, packs, folder)
             self.assertFalse((folder / 'out').exists()); (gun / 'sr1_053.dds').write_bytes(b'd'); self.assertEqual(fixture.leftovers(gun, packs.glob('*.hak')), [])
 
+    def test_a_part_the_gun_folder_has_no_model_for_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); gun, packs = folder / 'gun', folder / 'packs'; gun.mkdir(); packs.mkdir(); (packs / 'w.hak').write_bytes(b'short'); (gun / 'wbwxh_t_105.mdl').write_bytes(b'm')
+            with self.assertRaisesRegex(ValueError, r'wbwsl_b_105\.mdl.*t_105'): fixture.build(folder / 'out', gun, ['t_105', 105], folder, packs, folder)
+            self.assertFalse((folder / 'out').exists())
+
     def test_a_client_that_cannot_be_checked_is_closed(self):
         class Client:
             closed = 0

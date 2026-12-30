@@ -2427,6 +2427,7 @@
       "tools/phenomorpher/phenomorpher/engine/native_motion.py"
     ],
     "tools/itemkit/compress_pictures.py": [
+      "tools/combat_release_manifest.py",
       "tools/itemkit/dds.py",
       "tools/itemkit/native.py",
       "tools/itemkit/procgun.py",
