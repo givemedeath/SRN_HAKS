@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 312,
-      "sha256": "1660f223861f61ab1e1a42445ea1173e1e06bbc6537bbbc02e733f998c39779f",
+      "resources": 366,
+      "sha256": "e3f7bd987ac9c6f92697977d908881cde903df2cc69b59db937220eeff6af672",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 139,
-    "NPCs": 278,
+    "pairs": 166,
+    "NPCs": 332,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -277,6 +277,26 @@
       ],
       "moduleSha256": "1660f223861f61ab1e1a42445ea1173e1e06bbc6537bbbc02e733f998c39779f",
       "note": "ArmTech MGL-6, Grapple Gun, Shiawase Blazer, Aztechnology F3a, Micro Flare Launcher, Ingram Warrior-10, AK-97 Carbine, FN P93 Praetor, Ingram SuperMach 100, Colt Cobra TZ-110, Colt Cobra TZ-115, Colt M24A3 Water Carbine, Beretta Model 70, HK Urban Combat, SCK Model 100, Sandler TMP, Ares Executive Protector reviewer pairs were added (sw34_, sw35_, sw36_, sw37_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension23": {
+      "date": "2026-12-29",
+      "addedPairs": 14,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Fourteen catalogue guns (group 5) built in code, 2026-12-29, after the film of them firing: Colt M22A3, Colt M23, HK G12A3z, Sernopal vz 88V, Ares HVAR, Nitama Optimum II, HK XM30, its Carbine, Light Machine Gun, Shotgun and Sniper, and Steyr AUG-CSL Assault Rifle, Light Machine Gun and Rifle. Asked \"do you approve the look of all 14 guns and want me to add them to `srn_weapon`, or should I change some first (tell me which)?\", the user answered: \"Approve all 14\"."
+      ],
+      "moduleSha256": "a83d4eb2828d95f0a642a6233a71abf7db245d8a84e63d5b2595b0954ca5ff4e",
+      "note": "Colt M22A3, Colt M23, HK G12A3z, Sernopal vz/88V, Ares HVAR, Nitama Optimum II, HK XM30, HK XM30 Carbine, HK XM30 Light Machine Gun, HK XM30 Shotgun, HK XM30 Sniper, Steyr AUG-CSL Assault Rifle, Steyr AUG-CSL Light Machine Gun, Steyr AUG-CSL Rifle reviewer pairs were added (sw38_, sw39_, sw40_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension24": {
+      "date": "2026-12-29",
+      "addedPairs": 13,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Thirteen catalogue guns (group 6) built in code, 2026-12-29, after the film of them firing: SPAS-22, Mossberg AM-CMDT, PJSS Model 55, Auto-Assault 16, Street Sweeper, Boyd & Richards Desperado, Remington 750, Remington 950, Mannlicher Wildhüter, PJSS Elephant Rifle, Barrett Model 121, HK PSG Enforcer and Walther MA-2100. Asked \"Do you approve the look of all 13 guns and want them added to `srn_weapon`?\", the user answered: \"Approve all 13\"."
+      ],
+      "moduleSha256": "e3f7bd987ac9c6f92697977d908881cde903df2cc69b59db937220eeff6af672",
+      "note": "Franchi SPAS-22, Mossberg AM-CMDT, PJSS Model 55 shotgun, Auto-Assault 16, Street Sweeper, Boyd & Richards Desperado, Remington 750, Remington 950, Mannlicher Wildhüter, PJSS Elephant Rifle, Barrett Model 121, HK PSG Enforcer, Walther MA-2100 reviewer pairs were added (sw41_, sw42_, sw43_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }

@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sf_lonex
+texture1 ek_sf_lonex_n
+texture2 ek_sf_lonex_s
+texture3 ek_sf_lonex_r
+texture4 null
+texture5 ek_sf_lonex_i

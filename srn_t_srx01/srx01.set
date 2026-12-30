@@ -5042,7 +5042,7 @@ ChangedHeight=0
 Count=0
 
 [TILES]
-Count=2008
+Count=2048
 
 [TILE0]
 Model=dgt04_c01_01
@@ -65841,8 +65841,1278 @@ VisibilityNode=I
 VisibilityOrientation=180
 ImageMap2D=ek_dn_wing_m21
 
+[TILE2008]
+Model=ek_sf_talis_t00
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_talis_m00
+
+[TILE2009]
+Model=ek_sf_talis_t01
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_talis_m01
+
+[TILE2010]
+Model=ek_sf_talis_t10
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_talis_m10
+
+[TILE2011]
+Model=ek_sf_talis_t11
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_talis_m11
+
+[TILE2011DOOR0]
+Type=58
+X=-4.96
+Y=-0.54
+Z=0.0
+Orientation=180.0
+
+[TILE2012]
+Model=ek_sf_talis_t00
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_talis_m00
+
+[TILE2013]
+Model=ek_sf_talis_t01
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_talis_m01
+
+[TILE2014]
+Model=ek_sf_talis_t10
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_talis_m10
+
+[TILE2015]
+Model=ek_sf_talis_t11
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_talis_m11
+
+[TILE2015DOOR0]
+Type=58
+X=-4.96
+Y=-0.54
+Z=0.0
+Orientation=180.0
+
+[TILE2016]
+Model=ek_sf_casq_t00
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_casq_m00
+
+[TILE2017]
+Model=ek_sf_casq_t01
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_casq_m01
+
+[TILE2018]
+Model=ek_sf_casq_t10
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_casq_m10
+
+[TILE2018DOOR0]
+Type=58
+X=4.75
+Y=-0.29
+Z=0.0
+Orientation=180.0
+
+[TILE2019]
+Model=ek_sf_casq_t11
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_casq_m11
+
+[TILE2020]
+Model=ek_sf_casq_t00
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_casq_m00
+
+[TILE2021]
+Model=ek_sf_casq_t01
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_casq_m01
+
+[TILE2022]
+Model=ek_sf_casq_t10
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_casq_m10
+
+[TILE2022DOOR0]
+Type=58
+X=4.75
+Y=-0.29
+Z=0.0
+Orientation=180.0
+
+[TILE2023]
+Model=ek_sf_casq_t11
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_casq_m11
+
+[TILE2024]
+Model=ek_sf_focus_t00
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_focus_m00
+
+[TILE2025]
+Model=ek_sf_focus_t01
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_focus_m01
+
+[TILE2026]
+Model=ek_sf_focus_t10
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_focus_m10
+
+[TILE2026DOOR0]
+Type=58
+X=4.92
+Y=0.66
+Z=0.0
+Orientation=180.0
+
+[TILE2027]
+Model=ek_sf_focus_t11
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_focus_m11
+
+[TILE2028]
+Model=ek_sf_focus_t00
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_focus_m00
+
+[TILE2029]
+Model=ek_sf_focus_t01
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_focus_m01
+
+[TILE2030]
+Model=ek_sf_focus_t10
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_focus_m10
+
+[TILE2030DOOR0]
+Type=58
+X=4.92
+Y=0.66
+Z=0.0
+Orientation=180.0
+
+[TILE2031]
+Model=ek_sf_focus_t11
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_focus_m11
+
+[TILE2032]
+Model=ek_sf_lone_t00
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_lone_m00
+
+[TILE2033]
+Model=ek_sf_lone_t01
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_lone_m01
+
+[TILE2034]
+Model=ek_sf_lone_t10
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_lone_m10
+
+[TILE2035]
+Model=ek_sf_lone_t11
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_lone_m11
+
+[TILE2035DOOR0]
+Type=58
+X=-3.84
+Y=0.45
+Z=0.0
+Orientation=180.0
+
+[TILE2036]
+Model=ek_sf_lone_t00
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=180
+VisibilityNode=U
+VisibilityOrientation=180
+ImageMap2D=ek_sf_lone_m00
+
+[TILE2037]
+Model=ek_sf_lone_t01
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=270
+VisibilityNode=U
+VisibilityOrientation=270
+ImageMap2D=ek_sf_lone_m01
+
+[TILE2038]
+Model=ek_sf_lone_t10
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_lone_m10
+
+[TILE2039]
+Model=ek_sf_lone_t11
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_lone_m11
+
+[TILE2039DOOR0]
+Type=58
+X=-3.84
+Y=0.45
+Z=0.0
+Orientation=180.0
+
+[TILE2040]
+Model=ek_sf_happ_t00
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=V
+Orientation=180
+VisibilityNode=V
+VisibilityOrientation=180
+ImageMap2D=ek_sf_happ_m00
+
+[TILE2041]
+Model=ek_sf_happ_t01
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=V
+Orientation=0
+VisibilityNode=V
+VisibilityOrientation=0
+ImageMap2D=ek_sf_happ_m01
+
+[TILE2042]
+Model=ek_sf_happ_t10
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_happ_m10
+
+[TILE2043]
+Model=ek_sf_happ_t11
+WalkMesh=msb01
+TopLeft=Concrete
+TopLeftHeight=0
+TopRight=Concrete
+TopRightHeight=0
+BottomLeft=Concrete
+BottomLeftHeight=0
+BottomRight=Concrete
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_happ_m11
+
+[TILE2043DOOR0]
+Type=58
+X=-4.9
+Y=1.22
+Z=0.0
+Orientation=180.0
+
+[TILE2044]
+Model=ek_sf_happ_t00
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=V
+Orientation=180
+VisibilityNode=V
+VisibilityOrientation=180
+ImageMap2D=ek_sf_happ_m00
+
+[TILE2045]
+Model=ek_sf_happ_t01
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=V
+Orientation=0
+VisibilityNode=V
+VisibilityOrientation=0
+ImageMap2D=ek_sf_happ_m01
+
+[TILE2046]
+Model=ek_sf_happ_t10
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=0
+Sounds=0
+PathNode=U
+Orientation=90
+VisibilityNode=U
+VisibilityOrientation=90
+ImageMap2D=ek_sf_happ_m10
+
+[TILE2047]
+Model=ek_sf_happ_t11
+WalkMesh=msb01
+TopLeft=Asphalt
+TopLeftHeight=0
+TopRight=Asphalt
+TopRightHeight=0
+BottomLeft=Asphalt
+BottomLeftHeight=0
+BottomRight=Asphalt
+BottomRightHeight=0
+Top=
+Right=
+Bottom=
+Left=
+MainLight1=1
+MainLight2=1
+SourceLight1=0
+SourceLight2=0
+AnimLoop1=0
+AnimLoop2=0
+AnimLoop3=0
+Doors=1
+Sounds=0
+PathNode=U
+Orientation=0
+VisibilityNode=U
+VisibilityOrientation=0
+ImageMap2D=ek_sf_happ_m11
+
+[TILE2047DOOR0]
+Type=58
+X=-4.9
+Y=1.22
+Z=0.0
+Orientation=180.0
+
 [GROUPS]
-Count=229
+Count=234
 
 [GROUP0]
 Name=Stairway
@@ -66558,54 +67828,99 @@ Tile4=2000
 Tile5=2001
 
 [GROUP78]
+Name=SF_Talismonger
+Rows=2
+Columns=2
+Tile0=2008
+Tile1=2009
+Tile2=2010
+Tile3=2011
+
+[GROUP79]
+Name=SF_Casquilho
+Rows=2
+Columns=2
+Tile0=2016
+Tile1=2017
+Tile2=2018
+Tile3=2019
+
+[GROUP80]
+Name=SF_Focused
+Rows=2
+Columns=2
+Tile0=2024
+Tile1=2025
+Tile2=2026
+Tile3=2027
+
+[GROUP81]
+Name=SF_LoneStar
+Rows=2
+Columns=2
+Tile0=2032
+Tile1=2033
+Tile2=2034
+Tile3=2035
+
+[GROUP82]
+Name=SF_Happenstance
+Rows=2
+Columns=2
+Tile0=2040
+Tile1=2041
+Tile2=2042
+Tile3=2043
+
+[GROUP83]
 Name=Parking, HC
 Rows=1
 Columns=1
 Tile0=654
 
-[GROUP79]
+[GROUP84]
 Name=Parking, HC, Sidwalk
 Rows=1
 Columns=1
 Tile0=658
 
-[GROUP80]
+[GROUP85]
 Name=Road Intersection, 1 Way Stop
 Rows=1
 Columns=1
 Tile0=743
 
-[GROUP81]
+[GROUP86]
 Name=Road Streetlights
 Rows=1
 Columns=1
 Tile0=744
 
-[GROUP82]
+[GROUP87]
 Name=Mall1 Roof Entrance
 Rows=1
 Columns=1
 Tile0=748
 
-[GROUP83]
+[GROUP88]
 Name=Fence with Gate
 Rows=1
 Columns=1
 Tile0=750
 
-[GROUP84]
+[GROUP89]
 Name=Road Intersection, 3way lights
 Rows=1
 Columns=1
 Tile0=896
 
-[GROUP85]
+[GROUP90]
 Name=Road Intersection, 4way lights
 Rows=1
 Columns=1
 Tile0=897
 
-[GROUP86]
+[GROUP91]
 Name=Bridge 3x5
 Rows=3
 Columns=7
@@ -66631,13 +67946,13 @@ Tile18=909
 Tile19=908
 Tile20=915
 
-[GROUP87]
+[GROUP92]
 Name=Mall2 Roof Entrance
 Rows=1
 Columns=1
 Tile0=928
 
-[GROUP88]
+[GROUP93]
 Name=Mall1, Entry1 2x2
 Rows=2
 Columns=2
@@ -66646,7 +67961,7 @@ Tile1=929
 Tile2=934
 Tile3=933
 
-[GROUP89]
+[GROUP94]
 Name=Mall2, Entry1 2x2
 Rows=2
 Columns=2
@@ -66655,63 +67970,63 @@ Tile1=931
 Tile2=936
 Tile3=935
 
-[GROUP90]
+[GROUP95]
 Name=Mall1, Zip Entrance 1x2
 Rows=1
 Columns=2
 Tile0=938
 Tile1=937
 
-[GROUP91]
+[GROUP96]
 Name=Mall2, Zip Entrance 1x2
 Rows=1
 Columns=2
 Tile0=940
 Tile1=939
 
-[GROUP92]
+[GROUP97]
 Name=Mall1, FutureComm Entrance 1x2
 Rows=1
 Columns=2
 Tile0=942
 Tile1=941
 
-[GROUP93]
+[GROUP98]
 Name=Mall2, FutureComm Entrance 1x2
 Rows=1
 Columns=2
 Tile0=944
 Tile1=943
 
-[GROUP94]
+[GROUP99]
 Name=Mall1, WernerStr Entrance 1x2
 Rows=1
 Columns=2
 Tile0=946
 Tile1=945
 
-[GROUP95]
+[GROUP100]
 Name=Mall2, WernerStr Entrance 1x2
 Rows=1
 Columns=2
 Tile0=948
 Tile1=947
 
-[GROUP96]
+[GROUP101]
 Name=Mall1, Hillman Entrance 1x2
 Rows=1
 Columns=2
 Tile0=950
 Tile1=949
 
-[GROUP97]
+[GROUP102]
 Name=Mall2, Hillman Entrance 1x2
 Rows=1
 Columns=2
 Tile0=952
 Tile1=951
 
-[GROUP98]
+[GROUP103]
 Name=Restaurant, Chicken King 3x3
 Rows=3
 Columns=3
@@ -66725,7 +68040,7 @@ Tile6=962
 Tile7=961
 Tile8=960
 
-[GROUP99]
+[GROUP104]
 Name=Restaurant, Kebab Hut 3x3
 Rows=3
 Columns=3
@@ -66739,75 +68054,75 @@ Tile6=971
 Tile7=970
 Tile8=969
 
-[GROUP100]
+[GROUP105]
 Name=Mall1, On Target Entrance 1x2
 Rows=1
 Columns=2
 Tile0=973
 Tile1=972
 
-[GROUP101]
+[GROUP106]
 Name=Mall2, On Target Entrance 1x2
 Rows=1
 Columns=2
 Tile0=975
 Tile1=974
 
-[GROUP102]
+[GROUP107]
 Name=Mall1, Securemart Entrance 1x2
 Rows=1
 Columns=2
 Tile0=977
 Tile1=976
 
-[GROUP103]
+[GROUP108]
 Name=Mall2, Securemart Entrance 1x2
 Rows=1
 Columns=2
 Tile0=979
 Tile1=978
 
-[GROUP104]
+[GROUP109]
 Name=Mall1, Tooltown Entrance 1x2
 Rows=1
 Columns=2
 Tile0=981
 Tile1=980
 
-[GROUP105]
+[GROUP110]
 Name=Mall2, Tooltown Entrance 1x2
 Rows=1
 Columns=2
 Tile0=983
 Tile1=982
 
-[GROUP106]
+[GROUP111]
 Name=Mall1, Construx Entrance 1x2
 Rows=1
 Columns=2
 Tile0=985
 Tile1=984
 
-[GROUP107]
+[GROUP112]
 Name=Mall2, Construx Entrance 1x2
 Rows=1
 Columns=2
 Tile0=987
 Tile1=986
 
-[GROUP108]
+[GROUP113]
 Name=Mall1, Loading Dock
 Rows=1
 Columns=1
 Tile0=988
 
-[GROUP109]
+[GROUP114]
 Name=Mall2, Loading Dock
 Rows=1
 Columns=1
 Tile0=989
 
-[GROUP110]
+[GROUP115]
 Name=Gas Station 1x4
 Rows=1
 Columns=4
@@ -66816,7 +68131,7 @@ Tile1=999
 Tile2=998
 Tile3=997
 
-[GROUP111]
+[GROUP116]
 Name=School 1 4x4
 Rows=4
 Columns=4
@@ -66837,7 +68152,7 @@ Tile13=1015
 Tile14=1014
 Tile15=1013
 
-[GROUP112]
+[GROUP117]
 Name=School 3 5x5
 Rows=5
 Columns=5
@@ -66867,7 +68182,7 @@ Tile22=1039
 Tile23=1038
 Tile24=1037
 
-[GROUP113]
+[GROUP118]
 Name=School 2 4x4
 Rows=4
 Columns=4
@@ -66888,307 +68203,307 @@ Tile13=1056
 Tile14=1055
 Tile15=1054
 
-[GROUP114]
+[GROUP119]
 Name=House 1, Blue 1x2
 Rows=1
 Columns=2
 Tile0=1059
 Tile1=1058
 
-[GROUP115]
+[GROUP120]
 Name=House 2, Blue 1x2
 Rows=1
 Columns=2
 Tile0=1061
 Tile1=1060
 
-[GROUP116]
+[GROUP121]
 Name=House 3, Blue
 Rows=1
 Columns=1
 Tile0=1062
 
-[GROUP117]
+[GROUP122]
 Name=House 4, Blue 1x2
 Rows=1
 Columns=2
 Tile0=1064
 Tile1=1063
 
-[GROUP118]
+[GROUP123]
 Name=House 5, Blue 1x2
 Rows=1
 Columns=2
 Tile0=1066
 Tile1=1065
 
-[GROUP119]
+[GROUP124]
 Name=Garage 1, Blue
 Rows=1
 Columns=1
 Tile0=1067
 
-[GROUP120]
+[GROUP125]
 Name=Garage 2, Blue
 Rows=1
 Columns=1
 Tile0=1068
 
-[GROUP121]
+[GROUP126]
 Name=House 1, Grey 1x2
 Rows=1
 Columns=2
 Tile0=1074
 Tile1=1069
 
-[GROUP122]
+[GROUP127]
 Name=House 2, Grey 1x2
 Rows=1
 Columns=2
 Tile0=1084
 Tile1=1079
 
-[GROUP123]
+[GROUP128]
 Name=House 3, Grey
 Rows=1
 Columns=1
 Tile0=1089
 
-[GROUP124]
+[GROUP129]
 Name=House 4, Grey 1x2
 Rows=1
 Columns=2
 Tile0=1099
 Tile1=1094
 
-[GROUP125]
+[GROUP130]
 Name=House 5, Grey 1x2
 Rows=1
 Columns=2
 Tile0=1109
 Tile1=1104
 
-[GROUP126]
+[GROUP131]
 Name=Garage 1, Grey
 Rows=1
 Columns=1
 Tile0=1114
 
-[GROUP127]
+[GROUP132]
 Name=Garage 2, Grey
 Rows=1
 Columns=1
 Tile0=1117
 
-[GROUP128]
+[GROUP133]
 Name=House 1, Yellow 1x2
 Rows=1
 Columns=2
 Tile0=1075
 Tile1=1070
 
-[GROUP129]
+[GROUP134]
 Name=House 2, Yellow 1x2
 Rows=1
 Columns=2
 Tile0=1085
 Tile1=1080
 
-[GROUP130]
+[GROUP135]
 Name=House 3, Yellow
 Rows=1
 Columns=1
 Tile0=1090
 
-[GROUP131]
+[GROUP136]
 Name=House 4, Yellow 1x2
 Rows=1
 Columns=2
 Tile0=1100
 Tile1=1095
 
-[GROUP132]
+[GROUP137]
 Name=House 5, Yellow 1x2
 Rows=1
 Columns=2
 Tile0=1110
 Tile1=1105
 
-[GROUP133]
+[GROUP138]
 Name=Garage 1, Yellow
 Rows=1
 Columns=1
 Tile0=1115
 
-[GROUP134]
+[GROUP139]
 Name=Garage 2, Yellow
 Rows=1
 Columns=1
 Tile0=1118
 
-[GROUP135]
+[GROUP140]
 Name=House 1, Red Brick 1x2
 Rows=1
 Columns=2
 Tile0=1076
 Tile1=1071
 
-[GROUP136]
+[GROUP141]
 Name=House 2, Red Brick 1x2
 Rows=1
 Columns=2
 Tile0=1086
 Tile1=1081
 
-[GROUP137]
+[GROUP142]
 Name=House 3, Red Brick
 Rows=1
 Columns=1
 Tile0=1091
 
-[GROUP138]
+[GROUP143]
 Name=House 4, Red Brick 1x2
 Rows=1
 Columns=2
 Tile0=1101
 Tile1=1096
 
-[GROUP139]
+[GROUP144]
 Name=House 5, Red Brick 1x2
 Rows=1
 Columns=2
 Tile0=1111
 Tile1=1106
 
-[GROUP140]
+[GROUP145]
 Name=Garage 2, Red Brick
 Rows=1
 Columns=1
 Tile0=1119
 
-[GROUP141]
+[GROUP146]
 Name=House 1, Grey Brick 1x2
 Rows=1
 Columns=2
 Tile0=1077
 Tile1=1072
 
-[GROUP142]
+[GROUP147]
 Name=House 2, Grey Brick 1x2
 Rows=1
 Columns=2
 Tile0=1087
 Tile1=1082
 
-[GROUP143]
+[GROUP148]
 Name=House 3, Grey Brick
 Rows=1
 Columns=1
 Tile0=1092
 
-[GROUP144]
+[GROUP149]
 Name=House 4, Grey Brick 1x2
 Rows=1
 Columns=2
 Tile0=1102
 Tile1=1097
 
-[GROUP145]
+[GROUP150]
 Name=House 5, Grey Brick 1x2
 Rows=1
 Columns=2
 Tile0=1112
 Tile1=1107
 
-[GROUP146]
+[GROUP151]
 Name=Garage 2, Grey Brick
 Rows=1
 Columns=1
 Tile0=1120
 
-[GROUP147]
+[GROUP152]
 Name=House 1, Old 1x2
 Rows=1
 Columns=2
 Tile0=1078
 Tile1=1073
 
-[GROUP148]
+[GROUP153]
 Name=House 2, Old 1x2
 Rows=1
 Columns=2
 Tile0=1088
 Tile1=1083
 
-[GROUP149]
+[GROUP154]
 Name=House 3, Old
 Rows=1
 Columns=1
 Tile0=1093
 
-[GROUP150]
+[GROUP155]
 Name=House 4, Old 1x2
 Rows=1
 Columns=2
 Tile0=1103
 Tile1=1098
 
-[GROUP151]
+[GROUP156]
 Name=House 5, Old 1x2
 Rows=1
 Columns=2
 Tile0=1113
 Tile1=1108
 
-[GROUP152]
+[GROUP157]
 Name=Garage 1, Old
 Rows=1
 Columns=1
 Tile0=1116
 
-[GROUP153]
+[GROUP158]
 Name=Garage 2, Old
 Rows=1
 Columns=1
 Tile0=1121
 
-[GROUP154]
+[GROUP159]
 Name=Pool, Above Ground
 Rows=1
 Columns=1
 Tile0=1122
 
-[GROUP155]
+[GROUP160]
 Name=Pool, In Ground
 Rows=1
 Columns=1
 Tile0=1123
 
-[GROUP156]
+[GROUP161]
 Name=Swing Set
 Rows=1
 Columns=1
 Tile0=1124
 
-[GROUP157]
+[GROUP162]
 Name=Jungle Gym
 Rows=1
 Columns=1
 Tile0=1125
 
-[GROUP158]
+[GROUP163]
 Name=Manhole, Asphalt
 Rows=1
 Columns=1
 Tile0=1126
 
-[GROUP159]
+[GROUP164]
 Name=Manhole, Road
 Rows=1
 Columns=1
 Tile0=1127
 
-[GROUP160]
+[GROUP165]
 Name=Road Intersection, 2x2
 Rows=2
 Columns=2
@@ -67197,32 +68512,32 @@ Tile1=1128
 Tile2=1131
 Tile3=1130
 
-[GROUP161]
+[GROUP166]
 Name=Bridge Pedestrian 1x2
 Rows=1
 Columns=2
 Tile0=1133
 Tile1=1132
 
-[GROUP162]
+[GROUP167]
 Name=Fence Extended End
 Rows=1
 Columns=1
 Tile0=1135
 
-[GROUP163]
+[GROUP168]
 Name=Fence Extended End with Gate
 Rows=1
 Columns=1
 Tile0=1136
 
-[GROUP164]
+[GROUP169]
 Name=Sidewalk Extended End
 Rows=1
 Columns=1
 Tile0=1137
 
-[GROUP165]
+[GROUP170]
 Name=Tennis Court 3x2
 Rows=3
 Columns=2
@@ -67233,32 +68548,32 @@ Tile3=1140
 Tile4=1143
 Tile5=1142
 
-[GROUP166]
+[GROUP171]
 Name=Bleacher, Plain
 Rows=1
 Columns=1
 Tile0=1144
 
-[GROUP167]
+[GROUP172]
 Name=Transmission Tower
 Rows=1
 Columns=1
 Tile0=1146
 
-[GROUP168]
+[GROUP173]
 Name=Water Tower Older
 Rows=1
 Columns=1
 Tile0=1145
 
-[GROUP169]
+[GROUP174]
 Name=Water Tower Newer 1x2
 Rows=1
 Columns=2
 Tile0=1148
 Tile1=1147
 
-[GROUP170]
+[GROUP175]
 Name=Fire Station 2x4
 Rows=2
 Columns=4
@@ -67271,7 +68586,7 @@ Tile5=1155
 Tile6=1154
 Tile7=1153
 
-[GROUP171]
+[GROUP176]
 Name=Police Station 2x3
 Rows=2
 Columns=3
@@ -67282,7 +68597,7 @@ Tile3=1162
 Tile4=1161
 Tile5=1160
 
-[GROUP172]
+[GROUP177]
 Name=Church 3x2
 Rows=3
 Columns=2
@@ -67293,7 +68608,7 @@ Tile3=1165
 Tile4=1168
 Tile5=1167
 
-[GROUP173]
+[GROUP178]
 Name=Baseball Diamond 4x4
 Rows=4
 Columns=4
@@ -67314,7 +68629,7 @@ Tile13=1183
 Tile14=1182
 Tile15=1181
 
-[GROUP174]
+[GROUP179]
 Name=Hospital 3x4
 Rows=3
 Columns=4
@@ -67331,61 +68646,61 @@ Tile9=1195
 Tile10=1194
 Tile11=1193
 
-[GROUP175]
+[GROUP180]
 Name=Stripmall, Java Pit
 Rows=1
 Columns=1
 Tile0=1223
 
-[GROUP176]
+[GROUP181]
 Name=Stripmall, Coffee Oasis
 Rows=1
 Columns=1
 Tile0=1224
 
-[GROUP177]
+[GROUP182]
 Name=Stripmall, Food Saver
 Rows=1
 Columns=1
 Tile0=1225
 
-[GROUP178]
+[GROUP183]
 Name=Stripmall, Prime National
 Rows=1
 Columns=1
 Tile0=1226
 
-[GROUP179]
+[GROUP184]
 Name=Stripmall, Grocer COOP
 Rows=1
 Columns=1
 Tile0=1227
 
-[GROUP180]
+[GROUP185]
 Name=Stripmall, Titan Bank
 Rows=1
 Columns=1
 Tile0=1228
 
-[GROUP181]
+[GROUP186]
 Name=Stripmall, Morning Mart
 Rows=1
 Columns=1
 Tile0=1229
 
-[GROUP182]
+[GROUP187]
 Name=Stripmall, Convenience Plus
 Rows=1
 Columns=1
 Tile0=1230
 
-[GROUP183]
+[GROUP188]
 Name=Stripmall, Rear Entrance
 Rows=1
 Columns=1
 Tile0=1250
 
-[GROUP184]
+[GROUP189]
 Name=Tower00
 Rows=2
 Columns=2
@@ -67394,13 +68709,13 @@ Tile1=1382
 Tile2=1383
 Tile3=1384
 
-[GROUP185]
+[GROUP190]
 Name=Tower01
 Rows=1
 Columns=1
 Tile0=1385
 
-[GROUP186]
+[GROUP191]
 Name=Tower02
 Rows=3
 Columns=3
@@ -67414,7 +68729,7 @@ Tile6=1386
 Tile7=1389
 Tile8=1392
 
-[GROUP187]
+[GROUP192]
 Name=Tower03
 Rows=3
 Columns=3
@@ -67428,7 +68743,7 @@ Tile6=1395
 Tile7=1398
 Tile8=1401
 
-[GROUP188]
+[GROUP193]
 Name=Tower04
 Rows=2
 Columns=2
@@ -67437,7 +68752,7 @@ Tile1=1405
 Tile2=1406
 Tile3=1407
 
-[GROUP189]
+[GROUP194]
 Name=Tower05
 Rows=4
 Columns=3
@@ -67454,7 +68769,7 @@ Tile9=1419
 Tile10=1418
 Tile11=1417
 
-[GROUP190]
+[GROUP195]
 Name=Tower06
 Rows=3
 Columns=4
@@ -67471,7 +68786,7 @@ Tile9=1429
 Tile10=1430
 Tile11=1431
 
-[GROUP191]
+[GROUP196]
 Name=Tower07
 Rows=6
 Columns=6
@@ -67512,7 +68827,7 @@ Tile33=1465
 Tile34=1466
 Tile35=1467
 
-[GROUP192]
+[GROUP197]
 Name=d_build
 Rows=4
 Columns=3
@@ -67529,7 +68844,7 @@ Tile9=1481
 Tile10=1482
 Tile11=1483
 
-[GROUP193]
+[GROUP198]
 Name=platform1
 Rows=2
 Columns=2
@@ -67538,31 +68853,31 @@ Tile1=1485
 Tile2=1486
 Tile3=1487
 
-[GROUP194]
+[GROUP199]
 Name=d_tower
 Rows=1
 Columns=1
 Tile0=1498
 
-[GROUP195]
+[GROUP200]
 Name=b_tower
 Rows=1
 Columns=1
 Tile0=1499
 
-[GROUP196]
+[GROUP201]
 Name=d_tower02
 Rows=1
 Columns=1
 Tile0=1500
 
-[GROUP197]
+[GROUP202]
 Name=d_monum
 Rows=1
 Columns=1
 Tile0=1501
 
-[GROUP198]
+[GROUP203]
 Name=d_platform2
 Rows=5
 Columns=6
@@ -67597,7 +68912,7 @@ Tile27=1529
 Tile28=1530
 Tile29=1531
 
-[GROUP199]
+[GROUP204]
 Name=b_platform
 Rows=5
 Columns=6
@@ -67632,25 +68947,25 @@ Tile27=1559
 Tile28=1560
 Tile29=1561
 
-[GROUP200]
+[GROUP205]
 Name=b_tower02
 Rows=1
 Columns=1
 Tile0=1562
 
-[GROUP201]
+[GROUP206]
 Name=d_house01
 Rows=1
 Columns=1
 Tile0=1563
 
-[GROUP202]
+[GROUP207]
 Name=d_house02
 Rows=1
 Columns=1
 Tile0=1564
 
-[GROUP203]
+[GROUP208]
 Name=d_build02
 Rows=2
 Columns=2
@@ -67659,7 +68974,7 @@ Tile1=1566
 Tile2=1567
 Tile3=1568
 
-[GROUP204]
+[GROUP209]
 Name=d_temple
 Rows=2
 Columns=3
@@ -67670,149 +68985,149 @@ Tile3=1572
 Tile4=1573
 Tile5=1574
 
-[GROUP205]
+[GROUP210]
 Name=b_arbre
 Rows=1
 Columns=1
 Tile0=1575
 
-[GROUP206]
+[GROUP211]
 Name=b_arbre2
 Rows=1
 Columns=1
 Tile0=1576
 
-[GROUP207]
+[GROUP212]
 Name=b_herbe
 Rows=1
 Columns=1
 Tile0=1577
 
-[GROUP208]
+[GROUP213]
 Name=b_fountain
 Rows=1
 Columns=1
 Tile0=1578
 
-[GROUP209]
+[GROUP214]
 Name=b_water
 Rows=1
 Columns=1
 Tile0=1579
 
-[GROUP210]
+[GROUP215]
 Name=b_trans
 Rows=1
 Columns=1
 Tile0=1590
 
-[GROUP211]
+[GROUP216]
 Name=d_trans
 Rows=1
 Columns=1
 Tile0=1591
 
-[GROUP212]
+[GROUP217]
 Name=d_herbe
 Rows=1
 Columns=1
 Tile0=1592
 
-[GROUP213]
+[GROUP218]
 Name=d_eau
 Rows=1
 Columns=1
 Tile0=1593
 
-[GROUP214]
+[GROUP219]
 Name=b_escalier
 Rows=1
 Columns=1
 Tile0=1594
 
-[GROUP215]
+[GROUP220]
 Name=d_escalier
 Rows=1
 Columns=1
 Tile0=1595
 
-[GROUP216]
+[GROUP221]
 Name=b_wall_door
 Rows=1
 Columns=1
 Tile0=1606
 
-[GROUP217]
+[GROUP222]
 Name=d_wall_door
 Rows=1
 Columns=1
 Tile0=1607
 
-[GROUP218]
+[GROUP223]
 Name=b_road_door
 Rows=1
 Columns=1
 Tile0=1608
 
-[GROUP219]
+[GROUP224]
 Name=d_road_door
 Rows=1
 Columns=1
 Tile0=1609
 
-[GROUP220]
+[GROUP225]
 Name=b_rampe
 Rows=1
 Columns=1
 Tile0=1610
 
-[GROUP221]
+[GROUP226]
 Name=d_rampe
 Rows=1
 Columns=1
 Tile0=1611
 
-[GROUP222]
+[GROUP227]
 Name=Street_Ramp2_A_N
 Rows=1
 Columns=2
 Tile0=1879
 Tile1=1881
 
-[GROUP223]
+[GROUP228]
 Name=Street_Ramp2_A_S
 Rows=1
 Columns=2
 Tile0=1878
 Tile1=1880
 
-[GROUP224]
+[GROUP229]
 Name=Street_Ramp2_B_N
 Rows=1
 Columns=2
 Tile0=1883
 Tile1=1885
 
-[GROUP225]
+[GROUP230]
 Name=Street_Ramp2_B_S
 Rows=1
 Columns=2
 Tile0=1882
 Tile1=1884
 
-[GROUP226]
+[GROUP231]
 Name=Asphalt_Ramp
 Rows=1
 Columns=1
 Tile0=1875
 
-[GROUP227]
+[GROUP232]
 Name=Concrete_Ramp
 Rows=1
 Columns=1
 Tile0=1637
 
-[GROUP228]
+[GROUP233]
 Name=Plaza_Ramp
 Rows=1
 Columns=1

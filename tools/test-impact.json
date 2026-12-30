@@ -582,6 +582,7 @@
       "tools/envkit/additions.py",
       "tools/envkit/bar.py",
       "tools/envkit/blocks.py",
+      "tools/envkit/building.py",
       "tools/envkit/built.py",
       "tools/envkit/checks.py",
       "tools/envkit/convert.py",
@@ -633,6 +634,14 @@
     "tools/envkit/blueprints.py": [
       "tools/envkit/placeables.py"
     ],
+    "tools/envkit/building.py": [
+      "tools/envkit/blocks.py",
+      "tools/envkit/built.py",
+      "tools/envkit/local.py",
+      "tools/envkit/reference.py",
+      "tools/envkit/shed.py",
+      "tools/envkit/track.py"
+    ],
     "tools/envkit/built.py": [
       "tools/envkit/local.py",
       "tools/envkit/track.py"
@@ -678,6 +687,7 @@
       "docs/placeables/categories.json",
       "docs/placeables/library-written.json",
       "docs/placeables/library.json",
+      "docs/placeables/withdrawn.json",
       "tools/envkit/catalog.py",
       "tools/envkit/placeables.py"
     ],
@@ -762,6 +772,13 @@
       "tools/envkit/sets/blocks-game.json",
       "tools/envkit/shapes.py"
     ],
+    "tools/envkit/test_building.py": [
+      "tools/envkit/__init__.py",
+      "tools/envkit/building.py",
+      "tools/envkit/convert.py",
+      "tools/envkit/glow.py",
+      "tools/envkit/sets/street-fronts-building.json"
+    ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",
       "tools/envkit/__main__.py",
@@ -782,6 +799,7 @@
       "tools/envkit/convert.py",
       "tools/envkit/sets/ares-depot-game.json",
       "tools/envkit/sets/denver-nexus-game.json",
+      "tools/envkit/sets/street-fronts-game.json",
       "tools/envkit/sets/union-station-game.json"
     ],
     "tools/envkit/test_checks.py": [
@@ -2408,6 +2426,15 @@
       "tools/phenomorpher/phenomorpher/engine/anim_library.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py"
     ],
+    "tools/itemkit/compress_pictures.py": [
+      "tools/combat_release_manifest.py",
+      "tools/itemkit/dds.py",
+      "tools/itemkit/native.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/publish.py",
+      "tools/itemkit/traced_pistols.py",
+      "tools/phenomorpher/validation.json"
+    ],
     "tools/itemkit/conditioning.py": [
       "tools/headkit/common.py",
       "tools/headkit/reference_background.py"
@@ -2813,6 +2840,13 @@
       "docs/items/approved-weapons-v1.json",
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py"
+    ],
+    "tools/itemkit/test_compress_pictures.py": [
+      "tools/Test-Repository.ps1",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/compress_pictures.py",
+      "tools/itemkit/native.py",
+      "tools/itemkit/publish.py"
     ],
     "tools/itemkit/test_conditioning.py": [
       "tools/headkit/__init__.py",
@@ -7627,6 +7661,9 @@
       "srn_body_tex",
       "srn_weapon"
     ],
+    "tools/itemkit/compress_pictures.py": [
+      "srn_weapon"
+    ],
     "tools/itemkit/drive.py": [
       "srn_2da",
       "srn_body",
@@ -7665,6 +7702,9 @@
     ],
     "tools/itemkit/test_combat_clip_pilot.py": [
       "srn_body",
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_compress_pictures.py": [
       "srn_weapon"
     ],
     "tools/itemkit/test_firearm_clip_coverage.py": [
@@ -8212,6 +8252,7 @@
     "tools/armorkit/test_view.py",
     "tools/envkit/test_bar.py",
     "tools/envkit/test_blocks.py",
+    "tools/envkit/test_building.py",
     "tools/envkit/test_built.py",
     "tools/envkit/test_cache.py",
     "tools/envkit/test_catalog.py",
@@ -8296,6 +8337,7 @@
     "tools/itemkit/test_catalog_object.py",
     "tools/itemkit/test_chain_motion.py",
     "tools/itemkit/test_combat_clip_pilot.py",
+    "tools/itemkit/test_compress_pictures.py",
     "tools/itemkit/test_conditioning.py",
     "tools/itemkit/test_curved_caps.py",
     "tools/itemkit/test_donor.py",
