@@ -452,6 +452,7 @@ def standing(name, mask):
     else: trigger = blade = region(d['trigger'])
     free &= ~blade
     for _, row, rings, *_ in d.get('tubes', []): free &= ~((np.abs(rows - row) < max(r for _, r in rings) + 14) & (columns >= rings[0][0]) & (columns <= max(rings[-1][0], 1900 * (rings[-1][0] > 1880))))
+    if 'drum' in d: a, b, row, radius, _ = d['drum']; free &= ~((np.abs(rows - row) < radius + 14) & (columns >= a) & (columns <= b))      # nothing that stands still may fill the space it turns in
     for key, part, half, points, *more in d['areas']:
         one = more[0] if more else {}; area = region(points); taken[key] = area if one.get('over') or one.get('whole') else area & free
         if not one.get('over'): free &= ~area

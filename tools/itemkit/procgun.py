@@ -135,7 +135,7 @@ def turned(degrees, axis=(1, 0, 0)): return ' '.join(f'{v:.6g}' for v in axis) +
 
 def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
-    slide, barrel, hammer, trigger = strokes(shots); cylinder, hammer = turns(shots) if 'cylinderPivot' in d else ([], hammer); rest = places(d); moving = MOVING if parts is None else parts; pump = PUMP if shots else ((0., 0.), (1., 0.))
+    slide, barrel, hammer, trigger = strokes(shots); rest = places(d); moving = MOVING if parts is None else parts; cylinder, hers = turns(shots) if 'cylinderPivot' in d else ([], hammer); hammer = hers if 'hammer' in moving else hammer; pump = PUMP if shots else ((0., 0.), (1., 0.))
     if 'pumpStroke' in d: slide = pump      # the fore-end works the bolt
     still = [(0., 0.), (1., 0.)]; up = opened = still; drum = cylinder if 'cylinderPivot' in d else turns(shots)[0] if 'reelTurn' in d or 'beltStep' in d else []
     if 'worked' in d:      # a burst leaves no time to work it: there its bolt runs by itself and nothing else moves

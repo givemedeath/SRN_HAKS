@@ -250,6 +250,10 @@ def housed(t):
     for part, x, row, radius, out in d.get('balls', []):      # a bolt handle's: on the right alone
         y0, r = y(x), radius * k; made.append(lathe('ball', z(row), [(y0 + r * math.sin(math.radians(a)), max(.0004, r * math.cos(math.radians(a)))) for a in range(-90, 91, 20)], part, sides=16, x=out / 1000))
     for part, row, radius, x in d.get('rods', []): made.append(pb.bevel(t.tube('rod', row, radius / 1000, x, part, 'steel'), .0007))      # inside the housing at rest: the picture does not show them
+    if 'drum' in d:      # a ring of `n` tubes about its own row, side by side, over a core that shows between them
+        a, b, row, radius, n = d['drum']; share = math.sin(math.pi / n); size = radius * k * share / (1 + share); ring = radius * k - size
+        made.append(lathe('core', z(row), [(y(a) + .001, ring), (y(b) - .001, ring)], 'cylinder', 'steel', 24))
+        made += [lathe('drum', z(row) + ring * math.sin(2 * math.pi * i / n), [(y(a), size * .9), (y(a) + .002, size), (y(b) - .002, size), (y(b), size * .9)], 'cylinder', 'skin', 14, ring * math.cos(2 * math.pi * i / n)) for i in range(n)]
     base = lambda on: (max(specs[on][1]) if isinstance(specs[on][1], list) else specs[on][1]) / 1000 if on in specs else thick - .0004
     for x, row, r, height, on in d['knobs']: made += t.knob('knob', (x, row), r, base(on), height, specs.get(on, ('frame',))[0])
     for x, rows, height, on in d['buttons']: made += t.button('button', x, rows, base(on), height, specs.get(on, ('frame',))[0])
@@ -302,15 +306,15 @@ def pose(t, back=0., pull=0.):
     else: hammer = Matrix()
     if 'cylinder' in t.d:
         c = Matrix.Translation((0, 0, t.at(0, t.d['cylinder'][2])[1])); return {'hammer': hammer, 'frame': Matrix(), 'trigger': turn, 'cylinder': c @ Matrix.Rotation(math.radians(-30. * back), 4, 'Y') @ c.inverted()}
-    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **worked(t, back), **({'belt': Matrix.Translation((0, 0, pitch(t.d['belt']) * t.k * back / 2))} if 'belt' in t.d else {}), **({'reel': about(t.at(*t.d['reel']), 'X', -t.d.get('reelTurn', 180.) / 2 * back)} if 'reel' in t.d else {})}
+    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **worked(t, back), **({'belt': Matrix.Translation((0, 0, pitch(t.d['belt']) * t.k * back / 2))} if 'belt' in t.d else {}), **({'reel': about(t.at(*t.d['reel']), 'X', -t.d.get('reelTurn', 180.) / 2 * back)} if 'reel' in t.d else {}), **({'cylinder': about(t.at(0, t.d['drum'][2]), 'Y', -30. * back)} if 'drum' in t.d else {})}
 
 
 def corners(t, one):
     """Positions, normals and picture places of every triangle corner."""
     mesh = one.data; mesh.calc_normals_split(); mesh.calc_loop_triangles(); tris = mesh.loop_triangles
     p = np.array([v.co[:] for v in mesh.vertices])[np.array([x.vertices[:] for x in tris])]; n = np.array([x.split_normals for x in tris]).reshape(-1, 3, 3); names = [m.name for m in mesh.materials]
-    if one.name == 'cylinder':      # every sixth reads the picture as the one that faces the side does
-        z = t.at(0, t.d['cylinder'][2])[1]; row, a, b, *half = t.d['face']; ca, cb = t.d['cylinder'][:2]; q, m = p.copy(), n.copy(); middle = p.mean(1); six = np.round(np.degrees(np.arctan2(middle[:, 2] - z, middle[:, 0])) / 60) * 60
+    if one.name == 'cylinder':      # every sixth, or every tube of a drum, reads the picture as the one that faces the side does
+        wheel = t.d.get('cylinder') or t.d['drum']; step = 360 / t.d['drum'][4] if 'drum' in t.d else 60; z = t.at(0, wheel[2])[1]; row, a, b, *half = t.d['face']; ca, cb = wheel[:2]; q, m = p.copy(), n.copy(); middle = p.mean(1); six = np.round(np.degrees(np.arctan2(middle[:, 2] - z, middle[:, 0])) / step) * step
         c, s = (f(np.radians(-six))[:, None] for f in (np.cos, np.sin)); rows = c * (p[..., 2] - z) + s * p[..., 0]; rows = -half[0] * np.abs(rows) if half else rows; y0, y1 = t.at(ca, 0)[0], t.at(cb, 0)[0]
         u = np.stack([(a + (b - a) * np.clip((p[..., 1] - y0) / (y1 - y0), .004, .996)) / t.sheet, 1 - (row - rows / t.k) / t.sheet], -1); flat = np.abs(n[..., 1]).min(1) > .8
     else: flat = np.zeros(len(p), bool)
@@ -389,7 +393,8 @@ def main():
     if t.d.get('name'):
         design = {'barrelPivot': (0., z), 'casePort': 0. if 'cylinder' in t.d else t.at(t.d.get('eject', 950), 0)[0] if 'areas' in t.d else t.at(min(x for x, _ in t.d['port']) - .2 * t.d['stroke'] if 'port' in t.d else t.d['gap'][0] - .4 * t.d['stroke'], 0)[0], 'boreRadius': t.d['caliber'], 'shadow': shadow(t)}
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
-        if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
+        for key in ('cylinder', 'drum'):
+            if key in t.d: design['cylinderPivot'] = t.at(t.d[key][0], t.d[key][2])
         design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke', 'pumpClip', 'worked', 'boltTurn', 'leverDrop', 'reelTurn', 'barrelDrop') if key in t.d})
         if 'belt' in t.d: design['beltStep'] = pitch(t.d['belt']) * t.k
         if 'lever' in t.d: design['leverPivot'] = t.at(*t.d['lever'])

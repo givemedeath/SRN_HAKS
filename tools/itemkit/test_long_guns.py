@@ -183,6 +183,14 @@ class ByHand(unittest.TestCase):
         for clip in ('fire_rfl', 'fire_rflb', 'fire_rflt', 'fire_rfla'):      # its face looks the same after a sixth of a turn, so it jumps back, as a revolver's cylinder does
             turn = np.degrees(self.keys(f'{clip}_hm', 'reel', 'orientation')[:, 4]); self.assertEqual(np.isclose(turn, -60., atol=.01).sum(), self.clip(f'{clip}_hm').count(' detonate\n'), clip); self.assertEqual((turn[0], turn[-1]), (0., 0.))
 
+    def test_a_drum_about_the_bore_turns_on_by_whole_tubes(self):
+        with np.load(self.root / 'parts.npz') as held: data = {k: held[k] for k in held if not k.startswith('hammer_')}      # a drum launcher's hammer does not show
+        np.savez(self.root / 'parts.npz', **data, **{f'cylinder_{k}': data[f'slide_{k}'] for k in 'pnu'}); self.build(cylinderPivot=(.1, .04))
+        for clip in ('fire_rfl', 'fire_rflb', 'fire_rflt', 'fire_rfla'):
+            keys = self.keys(f'{clip}_hm', 'cylinder', 'orientation'); turn = np.degrees(keys[:, 4]); self.assertEqual(np.isclose(np.abs(turn), 60., atol=.01).sum(), self.clip(f'{clip}_hm').count(' detonate\n'), clip); self.assertEqual((turn[0], turn[-1]), (0., 0.))
+        for gun, d in T.GUNS.items():
+            if 'drum' in d: self.assertEqual(60 % (360 / d['drum'][4]), 0, f'{gun}: its drum would jump after every shot')
+
     def test_a_belt_moves_up_by_one_round_a_shot(self):
         with np.load(self.root / 'parts.npz') as held: data = dict(held)
         np.savez(self.root / 'parts.npz', **data, **{f'belt_{k}': data[f'slide_{k}'] for k in 'pnu'}); self.build(beltStep=.012)
@@ -275,6 +283,13 @@ class Published(unittest.TestCase):
         for gun, d in T.SHOULDERED.items():
             areas = {key: (more or [{}])[0] for key, _, _, _, *more in d['areas']}; self.assertIn(d.get('gripIn', 'body'), {*areas, 'body'}, gun)
             for key, one in areas.items(): self.assertIn(one.get('slot', True), {*areas, True}, f'{gun}: {key}')
+
+    def test_nothing_that_stands_still_fills_the_space_a_drum_turns_in(self):
+        mask = np.zeros((500, 1900), bool); mask[20:480, 700:1300] = True; mask[180:260, 100:1890] = True; mask[100:200, 100:700] = True; mask[260:450, 300:480] = True
+        gun = {**T.CATALOG_LONG['gl67'], 'tubes': [], 'chrome': [], 'knobs': [], 'areas': [], 'drum': (720, 1280, 250, 230, 12), 'guard': [(480, 250), (640, 250), (640, 400), (480, 400)], 'trigger': [(540, 250), (560, 250), (560, 255), (540, 255)], 'grip': [(290, 250), (490, 250), (490, 460), (290, 460)]}
+        mask[250:400, 480:640] = True; mask[262:385, 500:620] = False
+        with mock.patch.dict(T.GUNS, {'one': gun}): taken = T.standing('one', mask)[1]
+        self.assertFalse(any(area[:, 720:1281].any() for area in taken.values())); self.assertTrue(taken['body'][200, 200:700].all())
 
     def test_a_bored_tube_is_open_at_its_end(self):
         for gun, d in T.SHOULDERED.items():
