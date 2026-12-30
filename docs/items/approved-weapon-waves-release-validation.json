@@ -3,13 +3,13 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-29",
-  "weaponDesigns": 165,
-  "blueprints": 167,
-  "weaponResources": 1166,
-  "publicationPins": 977,
-  "modelsDecoded": 300,
-  "imagesChecked": 350,
+  "updated": "2026-12-30",
+  "weaponDesigns": 175,
+  "blueprints": 177,
+  "weaponResources": 1206,
+  "publicationPins": 1017,
+  "modelsDecoded": 310,
+  "imagesChecked": 360,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1166,
-      "sha256": "61d4e7e74508401f44c6bb6a3c996ce17949b85b43f91b2dd37cf03d13cc9cb4",
+      "resources": 1206,
+      "sha256": "8e01128d77939bf767d4add31d0e008c73afa5d4bac23bf29d692b5394251c31",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "71f94bccc1c00d711b8f9634422ea1d0e43a227eb4c658a9b6e5c2639d6b427e",
+      "sha256": "af11cf0575cbc514d92e56f7adaa95a20d28f3b6f73b4ac89e644fdf498499bc",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 366,
-      "sha256": "e3f7bd987ac9c6f92697977d908881cde903df2cc69b59db937220eeff6af672",
+      "resources": 386,
+      "sha256": "060b38edf480e10479c808b23a0388e41dde38d8e3cc2074ccd404b84cb87d36",
       "exactPayload": true
     }
   ],
@@ -1334,8 +1334,70 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "The drum follows the loop of the 15 fire_rfla clips (code review of PR 328, 2026-12-29): its last turn ran past the end of the clip, so it jerked once a second in full auto. Only the times of three drum keys in each of these clips changed; shape, picture and the other clips did not. Not filmed again."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ruhrmetall-sf20-a557297d88",
+        "sr4-stoner-ares-m202-ed241bfb3b",
+        "sr4-sa-nemesis-lmg-7a2bc8b6d9",
+        "sr4-fn-mag-5-d74ce259e5",
+        "sr4-ares-vigorous-assault-cannon-cfa81d30f9",
+        "sr4-stoner-ares-m107-a64d328183",
+        "sr4-rpk-hmg-38fc40b219",
+        "sr4-ultimax-hmg-2-9991dbc445",
+        "sr4-ultimax-mmg-598665e838",
+        "sr4-ares-thunderstruck-gauss-rifle-c11ceb89f3"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [
+        "sw44_m0",
+        "sw44_f0",
+        "sw44_m1",
+        "sw44_f1",
+        "sw44_m2",
+        "sw44_f2",
+        "sw44_m3",
+        "sw44_f3",
+        "sw44_m4",
+        "sw44_f4",
+        "sw45_m0",
+        "sw45_f0",
+        "sw45_m1",
+        "sw45_f1",
+        "sw45_m2",
+        "sw45_f2",
+        "sw45_m3",
+        "sw45_f3",
+        "sw45_m4",
+        "sw45_f4"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ruhrmetall-sf20-a557297d88",
+        "sr4-stoner-ares-m202-ed241bfb3b",
+        "sr4-sa-nemesis-lmg-7a2bc8b6d9",
+        "sr4-fn-mag-5-d74ce259e5",
+        "sr4-ares-vigorous-assault-cannon-cfa81d30f9",
+        "sr4-stoner-ares-m107-a64d328183",
+        "sr4-rpk-hmg-38fc40b219",
+        "sr4-ultimax-hmg-2-9991dbc445",
+        "sr4-ultimax-mmg-598665e838",
+        "sr4-ares-thunderstruck-gauss-rifle-c11ceb89f3"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
     }
   ],
   "ddsTwinsChecked": 41,
-  "compressedPicturesChecked": 117
+  "compressedPicturesChecked": 127
 }

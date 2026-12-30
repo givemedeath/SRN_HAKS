@@ -434,7 +434,7 @@ the code-built guns' own pictures into BioWare DDS files (DXT1 with a mip chain,
 - The record keeps each original's name, hash and size under `compressedFrom`. The originals of the first 117 are in the archive
   `firearm-pictures-tga-2026-12-29-v1`. Icons, shared pictures and the generated weapons' pictures stay TGAs.
 - The format stores the bottom row first. Each DDS is decoded and compared with its original (worst mean difference 1.5 of 255).
-- `srn_weapon` went to 838 MiB.
+- `srn_weapon` went to 838 MiB; with group 7 it holds 878 MiB.
 
 ## A hanging belt that moves (catalogue group 7)
 
@@ -458,4 +458,6 @@ Rifle (`t_135`). `t_135` raises the part limit of base item 6 from 125 to 135.
 - The HMG-2's redraw had the ammunition box where the left hand goes. It now hangs right in front of the trigger, as in the catalogue.
 - On the Thunderstruck the battery loses the front face that the angle showed, and the lamp sits ahead of the left hand. Its wheel
   turns by a third after every shot, and it throws no case.
-- None of the ten is in `srn_weapon` until the user has seen the film and approved the look.
+- The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look
+  of all ten guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all ten".
+  All ten are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v1`.
