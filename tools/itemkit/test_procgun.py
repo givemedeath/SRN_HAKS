@@ -301,6 +301,14 @@ class Traced(unittest.TestCase):
         d = {**procgun.DESIGN, 'shadow': [[.01, [0, .2], [0, .05], 0]]}
         self.assertEqual(len(procgun.boxes(d)), 12); self.assertAlmostEqual(float(procgun.boxes(d)[..., 1].max()), .2)
 
+    def test_a_black_slot_under_the_edge_does_not_run_up_over_it(self):
+        """The Antioch-2's rail: its bright rim was replaced by the nearest colour, which was the black of the slots 12 pixels below."""
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); picture = np.full((200, 1000, 3), 90, np.uint8); inside = np.zeros((200, 1000), bool); inside[40:160] = True; picture[~inside] = 0; picture[40:54, :] = 230; picture[54:74, 300:700] = 4
+            Image.fromarray(picture).save(folder / 'p.png'); Image.fromarray((255 * inside).astype(np.uint8)).save(folder / 'm.png')
+            sheet = np.asarray(procgun.skin(folder / 'p.png', folder / 'm.png', folder, 1000)).max(-1); self.assertGreater(sheet[1:12, 320:680].min(), 40); self.assertLess(sheet[20:28, 320:680].max(), 30)
+
     def test_the_skin_fills_the_background_from_the_nearest_inside_colour(self):
         from PIL import Image
         with tempfile.TemporaryDirectory() as folder:
