@@ -2327,6 +2327,86 @@
    "category": "Commercial",
    "display": "Commercial: Happenstance Nightclub 2x2 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_Club",
+   "was": "Nightclub 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Nightclub 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_Club",
+   "was": "Nightclub 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Nightclub 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_Clinic",
+   "was": "Sports Clinic 3x2",
+   "category": "Commercial",
+   "display": "Commercial: Sports Clinic 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_Clinic",
+   "was": "Sports Clinic 3x2",
+   "category": "Commercial",
+   "display": "Commercial: Sports Clinic 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_PCC",
+   "was": "PCC Customs 3x2",
+   "category": "Security",
+   "display": "Security: PCC Customs 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_PCC",
+   "was": "PCC Customs 3x2",
+   "category": "Security",
+   "display": "Security: PCC Customs 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_Sioux",
+   "was": "Sioux Checkpoint 3x2",
+   "category": "Security",
+   "display": "Security: Sioux Checkpoint 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_Sioux",
+   "was": "Sioux Checkpoint 3x2",
+   "category": "Security",
+   "display": "Security: Sioux Checkpoint 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "SF_UCAS",
+   "was": "UCAS Checkpoint 3x2",
+   "category": "Security",
+   "display": "Security: UCAS Checkpoint 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "SF_UCAS",
+   "was": "UCAS Checkpoint 3x2",
+   "category": "Security",
+   "display": "Security: UCAS Checkpoint 3x2 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2371,7 +2451,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 92
+    "blueprints": 97
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6049,6 +6129,31 @@
    {
     "resref": "ek_sf_happx",
     "name": "Happenstance, Nightclub",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_clubx",
+    "name": "Street Front, Nightclub",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_medicx",
+    "name": "Street Front, Sports Clinic",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_pccx",
+    "name": "PCC, Customs Station",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_siouxx",
+    "name": "Sioux, Border Checkpoint",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_sf_ucasx",
+    "name": "UCAS, Border Checkpoint",
     "to": "Shadowrun City > Building Parts"
    }
   ]

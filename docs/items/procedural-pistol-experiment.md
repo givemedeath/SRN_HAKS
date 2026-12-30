@@ -300,6 +300,9 @@ in `shot-6`. The approved Hammerli is `ham-2`, filmed in `ham-shot-2`; its publi
 - A combat round lasts six seconds: an `attack` view held for less may show no shot at all. Hold it 6.6 seconds.
 - An `attack` view throws the stock ammunition the module loads: a black sling stone or a crossbow bolt shows for a frame or
   two. It is not part of the gun; a `loop` view has none.
+- A full-auto `loop` that starts right after a gun change leaves one spent case hanging in the air behind the shooter, for
+  the views after it too. A published gun did the same, and two full-auto `attack` views right after a gun change left
+  none (tested 2026-12-30). Put a short `idle` view with the new gun before its loop: the one loop filmed so left none.
 
 ### Only the right side opens (2026-12-24)
 
@@ -431,4 +434,30 @@ the code-built guns' own pictures into BioWare DDS files (DXT1 with a mip chain,
 - The record keeps each original's name, hash and size under `compressedFrom`. The originals of the first 117 are in the archive
   `firearm-pictures-tga-2026-12-29-v1`. Icons, shared pictures and the generated weapons' pictures stay TGAs.
 - The format stores the bottom row first. Each DDS is decoded and compared with its original (worst mean difference 1.5 of 255).
-- `srn_weapon` went to 838 MiB.
+- `srn_weapon` went to 838 MiB; with group 7 it holds 878 MiB.
+
+## A hanging belt that moves (catalogue group 7)
+
+A design's `belt` lays the rounds of a belt on both sides of the gun as a part `belt`. It goes up by one round after every shot and
+jumps back, which does not show because the rounds look alike.
+
+- `x`: columns of the case's back, its neck and the bullet's tip. `rows`: first and last round's row and their number. `radius` in
+  pixels, `out` in mm from the middle.
+- `bed` (columns, rows, half width): the dark well the belt hangs in, cut into the areas named in `in`.
+- The first round goes up behind a thicker part (a feed cover). One more round than the picture shows waits under the last, behind
+  the box's lid; `spare: 0` leaves it out where nothing covers it. `test_long_guns` checks both covers for every design.
+
+### Catalogue group 7 (built from 2026-12-30)
+
+User: "once merged, start the next group". Ten guns, held in both hands and fired in the rifle clips, in `traced_catalog_long.py`:
+Ruhrmetall SF20 (`t_126`), Stoner-Ares M202 (`t_127`), SA Nemesis LMG (`t_128`), FN MAG-5 (`t_129`), Ares Vigorous Assault Cannon
+(`t_130`), Stoner-Ares M107 (`t_131`), RPK HMG (`t_132`), Ultimax HMG-2 (`t_133`), Ultimax MMG (`t_134`) and Ares Thunderstruck Gauss
+Rifle (`t_135`). `t_135` raises the part limit of base item 6 from 125 to 135.
+
+- The catalogue shows five of them at an angle. The local image model redrew those from the side, without the tripods and the sling.
+- The HMG-2's redraw had the ammunition box where the left hand goes. It now hangs right in front of the trigger, as in the catalogue.
+- On the Thunderstruck the battery loses the front face that the angle showed, and the lamp sits ahead of the left hand. Its wheel
+  turns by a third after every shot, and it throws no case.
+- The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look
+  of all ten guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all ten".
+  All ten are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v1`.

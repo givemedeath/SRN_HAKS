@@ -137,7 +137,7 @@ def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
     slide, barrel, hammer, trigger = strokes(shots); cylinder, hammer = turns(shots) if 'cylinderPivot' in d else ([], hammer); rest = places(d); moving = MOVING if parts is None else parts; pump = PUMP if shots else ((0., 0.), (1., 0.))
     if 'pumpStroke' in d: slide = pump      # the fore-end works the bolt
-    still = [(0., 0.), (1., 0.)]; up = opened = still; drum = cylinder if 'cylinderPivot' in d else turns(shots)[0] if 'reelTurn' in d else []
+    still = [(0., 0.), (1., 0.)]; up = opened = still; drum = cylinder if 'cylinderPivot' in d else turns(shots)[0] if 'reelTurn' in d or 'beltStep' in d else []
     if 'worked' in d:      # a burst leaves no time to work it: there its bolt runs by itself and nothing else moves
         if by_hand(d, shots): slide, up, hammer = worked(shots[0], d['worked']); opened = slide
         if d['worked'] == 'break': barrel = opened
@@ -151,6 +151,7 @@ def key_nodes(d, shots, root, parts=None):
               'lever': row('orientation', [(t, turned(d['leverDrop'] * v)) for t, v in opened]) if 'leverDrop' in d else '',
               'pump': row('position', [(t, at('pump', d['pumpStroke'] * v)) for t, v in pump]) if 'pumpStroke' in d else '',
               'barrel': row('position', [(t, at('barrel', d['barrelBack'] * v)) for t, v in barrel]) + row('orientation', [(t, turned(d['barrelDrop'] * v)) for t, v in barrel]),
+              'belt': row('position', [(t, ' '.join(f'{c:.6f}' for c in rest['belt'] + direction((0, 0, d['beltStep'] * v)))) for t, v in drum]) if 'beltStep' in d else '',      # up by one round after every shot; it looks as it did, so it jumps back
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
               'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger]),
               'cylinder': row('orientation', [(t, turned(-60. * v, direction((0, 1, 0)))) for t, v in cylinder]),
@@ -161,7 +162,7 @@ def key_nodes(d, shots, root, parts=None):
 def by_hand(d, shots): return 'worked' in d and len(shots) == 1
 
 
-def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder', 'reel', 'lever') if f'{part}Pivot' in d}, **({'pump': (0, 0, d['boreZ'])} if 'pumpStroke' in d else {})}
+def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder', 'reel', 'lever') if f'{part}Pivot' in d}, **({'pump': (0, 0, d['boreZ'])} if 'pumpStroke' in d else {}), **({'belt': (0, 0, d['boreZ'])} if 'beltStep' in d else {})}
 def places(d): return {part: native(at) for part, at in pivots(d).items()}
 
 
@@ -455,7 +456,7 @@ def model(baked, d, part, bitmap, old, **case):
 def _model(baked, d, part, bitmap, old, **case):
     from . import firearm_fx_pilot as fx
     root = resref(part); data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
-    moving = [name for name in (*MOVING, 'cylinder', 'pump', 'reel', 'lever') if f'{name}_p' in data]                         # a striker-fired design has no hammer
+    moving = [name for name in (*MOVING, 'cylinder', 'pump', 'reel', 'lever', 'belt') if f'{name}_p' in data]                         # a striker-fired design has no hammer
     for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
         nodes += mesh_node('gun' if name == 'frame' else name, root, p, n, data[f'{name}_u'], bitmap, at[name], turned(d['hammerCocked']) if name == 'hammer' else '0 0 0 0')
