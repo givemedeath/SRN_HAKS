@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "743b70ae633703f39210fd99f002f4ff42948b386acc36ce35eefed4a99affdb",
-    "docs/items/approved-weapon-waves-release-validation.json": "dc129e489762f9d047b98bf86595969b326263d3682001ce5472fdb351620440",
+    "docs/items/approved-weapons-v1.json": "af89e2dd4d731b218a59a11a9d27f0e34bd102f84778448e39e96144f378669b",
+    "docs/items/approved-weapon-waves-release-validation.json": "e1c2691cf7eb3b3ab7d6efe1fb7b2c8a1fafb0fd5af1257e2beffc668d853305",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -19358,7 +19358,7 @@
       "type": "tga",
       "resourceType": 3,
       "bytes": 32812,
-      "sha256": "c0aa13e8f4d0dd223bc0b794f14a71a66143c64025a1cab77abb41b07bd07129",
+      "sha256": "58008a5cc700749292c5eb9525314ee80cd837337b0fc83d11980a3feb500c52",
       "pack": "srn_weapon",
       "item": "sr4-ares-desert-strike-f6d113523a",
       "publicationSha256Match": true,
@@ -28233,7 +28233,7 @@
       "type": "dds",
       "resourceType": 2033,
       "bytes": 2796236,
-      "sha256": "a0651147b4edef5598e2fb721c3a1b88003cf89a9bb7fd0bed23434cf7781ea3",
+      "sha256": "91d892788719ca5d008892ec558a44a21e49e8467d8739f88b14a5a7e3d6cd1c",
       "pack": "srn_weapon",
       "item": "sr4-ares-desert-strike-f6d113523a",
       "publicationSha256Match": true,
@@ -31793,8 +31793,8 @@
       "resRef": "wbwxh_t_149",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 1212558,
-      "sha256": "8e3d096c8c2c2b907bfa51bf4f21daf68e7e2f5a1b6d9be89c9c2127c6851382",
+      "bytes": 1135352,
+      "sha256": "ed01f79bbd37cc8223758da8037af32dbe92be2f130d91ee9df2956f4f1f9002",
       "pack": "srn_weapon",
       "item": "sr4-ares-desert-strike-f6d113523a",
       "publicationSha256Match": true,
@@ -34614,7 +34614,8 @@
         "Ten catalogue guns (group 7) built in code, 2026-12-30, after the film of them firing: Ruhrmetall SF20, Stoner-Ares M202, SA Nemesis LMG, FN MAG-5, Ares Vigorous Assault Cannon, Stoner-Ares M107, RPK HMG, Ultimax HMG-2, Ultimax MMG and Ares Thunderstruck Gauss Rifle. Asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, or should I change any of them first?\", the user answered: \"Approve all ten\".",
         "Ten catalogue guns (group 8, the last) built in code, 2026-12-30, after the film of them firing: SA Retiarius Net Gun (Large), Ares Screech Sonic Rifle, Ares MP Laser 3, AquaDyne Harpoon Gun, M79B1 LAW, Ares Antioch-2, Enfield GL-67 Grenade Launcher, Mitsubishi Yakusoku MRL, Phalanx Vogeljager and Arbelast II MAW. Asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or without the Striker's smoke fix, or should I change some first (tell me which)?\", the user answered: \"Yes and fix the smoke\".",
         "Replacement of the published Aztechnology Striker with the same model and whole puffs of smoke, 2026-12-30. Told that the published launcher was built with the same faulty smoke setting and asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or without the Striker's smoke fix, or should I change some first (tell me which)?\", the user answered: \"Yes and fix the smoke\".",
-        "Five guns that were on hold built in code, 2026-12-30, after the film of them firing: Colt Cobra TZ-118, Steyr AUG-CSL Submachine Gun, GE Vindicator Minigun, Ares Desert Strike and Collapsible Heavy Pistol. Asked \"Do you approve the look of all five guns and want me to add them to `srn_weapon`, or should I change any of them first?\", the user answered: \"Approve all five\"."
+        "Five guns that were on hold built in code, 2026-12-30, after the film of them firing: Colt Cobra TZ-118, Steyr AUG-CSL Submachine Gun, GE Vindicator Minigun, Ares Desert Strike and Collapsible Heavy Pistol. Asked \"Do you approve the look of all five guns and want me to add them to `srn_weapon`, or should I change any of them first?\", the user answered: \"Approve all five\".",
+        "The Ares Desert Strike drawn again after the book's labelled drawing (Arsenal p. 28), 2026-12-30, after the film of it firing. Asked \"Do you approve the new Desert Strike's look, and want me to replace the old one in `srn_weapon` and push it to PR 334 once the tests pass?\", the user answered: \"Approve, replace it and push to PR 334\"."
       ]
     },
     "productionDeploymentPerformed": false,

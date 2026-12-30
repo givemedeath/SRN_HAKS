@@ -398,7 +398,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwxh_t_146.tga` | sr4-colt-cobra-tz-118-8bbb4170f1 | 32812 | `d7ce2c6666842bf6428055c990c6551d9f78d265f1cc888d9bdfcadd0612ea76` |  | yes |
 | `srn_weapon/iwbwxh_t_147.tga` | sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee | 32812 | `187f1f65b07bd3f9a5b8568d974829afb51332a730d81f33dbf744e2e313c7f5` |  | yes |
 | `srn_weapon/iwbwxh_t_148.tga` | sr4-ge-vindicator-minigun-4c3c151584 | 32812 | `31bb3a6e4a779ec9147310392bc49e9505d6fd7a185a0995ff45366e93b2af0a` |  | yes |
-| `srn_weapon/iwbwxh_t_149.tga` | sr4-ares-desert-strike-f6d113523a | 32812 | `c0aa13e8f4d0dd223bc0b794f14a71a66143c64025a1cab77abb41b07bd07129` |  | yes |
+| `srn_weapon/iwbwxh_t_149.tga` | sr4-ares-desert-strike-f6d113523a | 32812 | `58008a5cc700749292c5eb9525314ee80cd837337b0fc83d11980a3feb500c52` |  | yes |
 | `srn_weapon/iwdbqs_b_061.tga` | sr4-staff-dc4c1668ea | 16428 | `efed297a5a64a38777453ba87b746c204e2bd2ce3ec816f7509f5b43e12ff474` |  | yes |
 | `srn_weapon/iwdbqs_b_071.tga` | sr4-spear-2febc2a88a | 16428 | `cc7ac4b97556187ce06d4fefaf337002200b488935551078a11ab038b75aaa6e` |  | yes |
 | `srn_weapon/iwdbqs_b_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `d809c315e5b27807b329aae63960c3dffde6fa01e50f6e39ba931435879be35d` |  | yes |
@@ -1123,7 +1123,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/srf4b100c8_6.uti` | sr4-walther-palm-pistol-f4b100c8c1 | 749 | `3b07010ce97be4afd8e29171739697b312eb93b777305a945c8fdd162575ca8b` |  | yes |
 | `srn_weapon/srf6c99e99_142.dds` | sr4-enfield-gl-67-grenade-launcher-f6c99e992f | 2796236 | `d8dc29785dfd9bca30dcde369d3764eb6ae74aee755b1e80300ec07e1b81d63f` |  | yes |
 | `srn_weapon/srf6c99e99_2.uti` | sr4-enfield-gl-67-grenade-launcher-f6c99e992f | 758 | `eb635df346ba1a41164a144e39b69df0fd3e00cb53e09615d6872280f3e91a75` |  | yes |
-| `srn_weapon/srf6d11352_149.dds` | sr4-ares-desert-strike-f6d113523a | 2796236 | `a0651147b4edef5598e2fb721c3a1b88003cf89a9bb7fd0bed23434cf7781ea3` |  | yes |
+| `srn_weapon/srf6d11352_149.dds` | sr4-ares-desert-strike-f6d113523a | 2796236 | `91d892788719ca5d008892ec558a44a21e49e8467d8739f88b14a5a7e3d6cd1c` |  | yes |
 | `srn_weapon/srf6d11352_9.uti` | sr4-ares-desert-strike-f6d113523a | 734 | `cc86cba79e7376512e880a39ccd1654761a12d4100db045577b04e1761efccd3` |  | yes |
 | `srn_weapon/srf7ac8ec.uti` | sr4-katana-f7ac8ecfb3 | 730 | `cf0bcf1715b6ae17f463b2fb1f83b046308add5fa47b641bf59556f5734c7678` |  | yes |
 | `srn_weapon/srf7ac8ec_06.dds` | sr4-katana-f7ac8ecfb3 | 699192 | `0c74449d14fc04117583a031ea518d8f31d913d3b0da3702b5186283665ba860` |  | **NO** |
@@ -1342,7 +1342,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwxh_t_146.mdl` | sr4-colt-cobra-tz-118-8bbb4170f1 | 1283886 | `d19a9405014c1b4195a4b668cd66b418b912244eeaf4eff8584ed3ae030727f5` | sr8bbb4170_146, srn_chrome, srn_shell_pst | yes |
 | `srn_weapon/wbwxh_t_147.mdl` | sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee | 954102 | `8aa22f6d4ad61b487388dc6e5df3be290848534704d5f5d3b315b9068460c5d6` | sr3bdcd4f7_147, srn_chrome, srn_shell_rfl | yes |
 | `srn_weapon/wbwxh_t_148.mdl` | sr4-ge-vindicator-minigun-4c3c151584 | 1173684 | `bcc149084717a48530e6b704f0f6b0bbfe265a27e1f860224f3a22b0e8d3a5dc` | sr4c3c1515_148, srn_chrome, srn_shell_rfl | yes |
-| `srn_weapon/wbwxh_t_149.mdl` | sr4-ares-desert-strike-f6d113523a | 1212558 | `8e3d096c8c2c2b907bfa51bf4f21daf68e7e2f5a1b6d9be89c9c2127c6851382` | srf6d11352_149, srn_chrome, srn_shell_rfl | yes |
+| `srn_weapon/wbwxh_t_149.mdl` | sr4-ares-desert-strike-f6d113523a | 1135352 | `ed01f79bbd37cc8223758da8037af32dbe92be2f130d91ee9df2956f4f1f9002` | srf6d11352_149, srn_chrome, srn_shell_rfl | yes |
 | `srn_weapon/wdbqs_b_061.mdl` | sr4-staff-dc4c1668ea | 191108 | `a20fe05a26dc5d318bd6833e371b4ecfa83a726ffbc4786be1ebe1c76b3a3acd` | srdc4c1668_06 | yes |
 | `srn_weapon/wdbqs_b_071.mdl` | sr4-spear-2febc2a88a | 147736 | `2a5d3746c02346940e2323d8c5b0220e22327806225cc88aa5f2e85f370b418f` | sr2febc2a8_07 | yes |
 | `srn_weapon/wdbqs_b_081.mdl` | sr4-stun-staff-00af501c83 | 321240 | `6ba491cfce7d5c185b863245d463fa04c2a576a6e5a0a07eaa5cccd6bc83f2e5` | sr05afd23e_08 | yes |

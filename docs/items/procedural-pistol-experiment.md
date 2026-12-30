@@ -486,9 +486,11 @@ Mitsubishi Yakusoku MRL (`t_145`). `t_145` raises the part limit of base item 6 
 User: "complete the on hold guns now". Only the Desert Strike has a labelled drawing of its own in the book (Arsenal):
 
 - **Ares Desert Strike** (`t_149`): one sniper rifle. The text and the drawing on page 28 and the table on page 27 say Desert Strike; only the
-  table on page 176 says Desert Fox. **The version in the pack does not follow the drawing**, which shows a one-piece thumbhole stock and a
-  slim fore-end. It was made from the text alone (skeleton stock, pistol grip, slotted handguard), and its look was approved after the user
-  was told, wrongly, that the book has no drawing of it. Found in the review of PR 334.
+  table on page 176 says Desert Fox. The first version was made from the text alone (skeleton stock, pistol grip, slotted handguard) and
+  approved after the user was told, wrongly, that the book has no drawing of it. The review of PR 334 found this. User: "Redraw it". The
+  second version follows the drawing (one-piece thumbhole stock, slim fore-end, small magazine, scope, muzzle brake) in the first one's
+  tan. Asked "Do you approve the new Desert Strike's look, and want me to replace the old one in `srn_weapon` and push it to PR 334 once
+  the tests pass?", the user answered: "Approve, replace it and push to PR 334".
 - **Colt Cobra TZ-118** (`t_146`): the TZ-115 of the same family without its laser.
 - **GE Vindicator Minigun** (`t_148`): the text gives only "six barrels" and "batteries". Page 30 shows a minigun without a name beside the
   rules for miniguns. Our own design.
@@ -496,7 +498,9 @@ User: "complete the on hold guns now". Only the Desert Strike has a labelled dra
 - **Collapsible Heavy Pistol** (`84`): a table row beside the PSK-3, with other numbers. A folding pistol of our own design, not the PSK-3's.
 - **LMG**: the book lists this name only among the HK XM30's kinds. It is the published HK XM30 Light Machine Gun and gets no model of its own.
 
-Their side views were put together from parts of the other guns' pictures and redrawn by the local image model.
+Their side views were put together from parts of the other guns' pictures and redrawn by the local image model; the second Desert Strike's
+is the book's drawing itself, cut out, tinted and redrawn. `traced_pistols` now prints what the catalogue says about a gun's drawing before
+it traces the gun: read that page first.
 
 - A sixth value in `drum` is a bore (mm): the ring's tubes are then barrels, open in front. The Vindicator's six turn on by one a shot between
   two clamps, which stand still. Its front grip hangs clear of the barrels.
@@ -509,3 +513,4 @@ Their side views were put together from parts of the other guns' pictures and re
 - The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look of all
   five guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all five".
   All five are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v3`.
+  The second Desert Strike's is in `firearm-pictures-tga-2026-12-30-v4`.
