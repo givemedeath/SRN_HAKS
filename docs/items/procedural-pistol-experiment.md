@@ -434,7 +434,7 @@ the code-built guns' own pictures into BioWare DDS files (DXT1 with a mip chain,
 - The record keeps each original's name, hash and size under `compressedFrom`. The originals of the first 117 are in the archive
   `firearm-pictures-tga-2026-12-29-v1`. Icons, shared pictures and the generated weapons' pictures stay TGAs.
 - The format stores the bottom row first. Each DDS is decoded and compared with its original (worst mean difference 1.5 of 255).
-- `srn_weapon` went to 838 MiB; with group 7 it held 878 MiB, with group 8 it holds 916 MiB.
+- `srn_weapon` went to 838 MiB; with group 7 it held 878 MiB, with group 8 it held 916 MiB, with the five guns that were on hold it holds 931 MiB.
 
 ## A hanging belt that moves (catalogue group 7)
 
@@ -499,4 +499,11 @@ Their side views were put together from parts of the other guns' pictures and re
   two clamps, which stand still. Its front grip hangs clear of the barrels.
 - A bolt that lies in the top edge of a housing needs a housing without `slope`: a sloped edge is thinner than the bolt's channel, which then
   shows as a gap behind the bolt.
+- The core between turning barrels is dark and lies no higher than where the barrels touch. A bright one that stood out glinted between them
+  as a broken line.
+- `t_149` raises the part limit of base item 6 from 145 to 149. The four long guns fire in the rifle clips; the TZ-118 also has the
+  submachine gun clips for its bursts.
+- The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look of all
+  five guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all five".
+  All five are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v3`.
 
