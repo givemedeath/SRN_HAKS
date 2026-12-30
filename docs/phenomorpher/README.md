@@ -18,6 +18,7 @@ The [R23 Large body candidate](large-bodies-r23.md) updates the ten Large bodies
 Candidate 1.12.0-rc.2 brings the neck skin to the chest's shade on all twenty bodies (see [neck-tone.md](neck-tone.md)).
 Candidate 1.12.0-rc.3 puts the left hand on the pump guns' fore-ends (see [Candidate 1.12.0-rc.3](#candidate-1120-rc3-pump-guns)).
 Candidate 1.12.0-rc.4 smooths the Large bodies' joint ends and rests the women's hands on their thighs in `sit` (see [the motion audit](large-bodies-motion-audit.md#what-was-changed)).
+Candidate 1.12.0-rc.5 adds the twenty seated overlays (`tk_lap1_<body>.mdl`) the detailed TailorKit coats sit with (see [the coats' publication](../tailorkit/coat-production.md#published)). No body model, texture or 2DA changes.
 Use [game-ready-assets.json](game-ready-assets.json) as the current resource and
 target contract. Previous Human delivery manifests remain historical records.
 
