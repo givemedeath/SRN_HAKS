@@ -300,6 +300,9 @@ in `shot-6`. The approved Hammerli is `ham-2`, filmed in `ham-shot-2`; its publi
 - A combat round lasts six seconds: an `attack` view held for less may show no shot at all. Hold it 6.6 seconds.
 - An `attack` view throws the stock ammunition the module loads: a black sling stone or a crossbow bolt shows for a frame or
   two. It is not part of the gun; a `loop` view has none.
+- A full-auto `loop` that starts right after a gun change leaves one spent case hanging in the air behind the shooter, for
+  the views after it too. A published gun did the same, and two full-auto `attack` views right after a gun change left
+  none (tested 2026-12-30). Put a short `idle` view with the new gun before its loop: the one loop filmed so left none.
 
 ### Only the right side opens (2026-12-24)
 
