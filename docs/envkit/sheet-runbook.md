@@ -417,6 +417,12 @@ describes a spec. In short:
 - **Round and cut corners.** A block with a `line` in place of a size has one wall that follows it: a curved glass wing, a round marquee, a booth
   with cut corners. Draw that wall unrolled, as long as the line. Where the block stands forward of its neighbour, carry the line back into it at the end, or one looks in
   at the open end.
+- **Leaning walls and domes.** `lean` on a block draws its walls in by that many metres at the top, or out if negative: a battered tower or
+  pier, a control cabin whose windows slant. Glass on a leaning wall asks for a block with a `line`. A turned part with `sides` and `wraps`
+  shows its picture that many times round: one drawn bay makes a glass dome.
+- **Ground under a canopy, as a placeable.** State `"walkUnder": true`. Wings that meet in an L still count as one shape, and its hull shuts the
+  bay in their crook: the clinic's ambulance bay was shut that way (2026-12-30). State its `blocks` instead, one for each wing and pillar.
+  `test_building` measures the open ground a building shuts, and a walk in the client shows it.
 - **No two blocks in one plane.** Keep walls, parapets and roofs of blocks that meet two centimetres apart, or two pictures flicker over each other. The build refuses it where both can be
   seen, since four shipped roofs did so (2026-12-30). A block's parapet lies inside its wall by `thick`: look there first.
 - **Room beside slanted glass and doors.** Slanted or round glass is lit in a box square to the axes, so a neighbour's wall close beside it glows too; and a door
@@ -429,7 +435,8 @@ describes a spec. In short:
   edge of its tiles.
 - **Light.** Each glowing part has a patch of the maps to itself, so each can be lit apart. A picture's own lamps and coloured
   goods light at a `saturation` of 0.3 and a `value` of 0.55; a pale office behind glass shows only its monitors at that and
-  takes 0 and 0.4. Look at each with `view --lit`. State a tile `lamps` entry at the lamps over the front and by the back door,
+  takes 0 and 0.4. Tubes and letters drawn with a white core light only at their rims under those limits: give them a `saturation` of 0. Look at each with `view --lit`.
+  Give long rows of small lights `"halo": false`: a placeable holds 31 meshes, and each halo is one (the Hub's gate failed to compile with 26 halos). State a tile `lamps` entry at the lamps over the front and by the back door,
   or the ground before a lit shop stays dark.
 
 ### A gabled shed, built

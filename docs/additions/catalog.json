@@ -10916,6 +10916,101 @@
    "added": "2026-12-29",
    "blueprint": "ek_sf_ucasx",
    "category": 217
+  },
+  {
+   "row": 23497,
+   "model": "ek_fz_ghostx",
+   "label": "[envkit]Ghostwalker, Liaison Compound",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_fz_ghostx",
+    "out": "ek_fz_ghostx_o",
+    "glow": "ek_fz_ghostx_i",
+    "halo": "ek_fz_ghostx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_ghostx",
+   "category": 217
+  },
+  {
+   "row": 23498,
+   "model": "ek_fz_evox",
+   "label": "[envkit]Evo, Clinic",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_fz_evox",
+    "out": "ek_fz_evox_o",
+    "glow": "ek_fz_evox_i",
+    "halo": "ek_fz_evox_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_evox",
+   "category": 217
+  },
+  {
+   "row": 23499,
+   "model": "ek_fz_gatex",
+   "label": "[envkit]The Hub, Gate",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_fz_gatex",
+    "out": "ek_fz_gatex_o",
+    "glow": "ek_fz_gatex_i",
+    "halo": "ek_fz_gatex_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_gatex",
+   "category": 217
+  },
+  {
+   "row": 23500,
+   "model": "ek_fz_casx",
+   "label": "[envkit]CAS, Border Checkpoint",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_fz_casx",
+    "out": "ek_fz_casx_o",
+    "glow": "ek_fz_casx_i",
+    "halo": "ek_fz_casx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_casx",
+   "category": 217
+  },
+  {
+   "row": 23501,
+   "model": "ek_fz_towerx",
+   "label": "[envkit]The Hub, Watch Tower",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_fz_towerx",
+    "out": "ek_fz_towerx_o",
+    "glow": "ek_fz_towerx_i",
+    "halo": "ek_fz_towerx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_towerx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -12274,6 +12369,212 @@
    }
   },
   {
+   "tileset": "dgt04",
+   "group": 88,
+   "name": "FZ_Ghostwalker",
+   "label": "Ghostwalker Compound 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695
+   ],
+   "models": [
+    "ek_fz_ghost_t00",
+    "ek_fz_ghost_t01",
+    "ek_fz_ghost_t02",
+    "ek_fz_ghost_t03",
+    "ek_fz_ghost_t10",
+    "ek_fz_ghost_t11",
+    "ek_fz_ghost_t12",
+    "ek_fz_ghost_t13",
+    "ek_fz_ghost_t20",
+    "ek_fz_ghost_t21",
+    "ek_fz_ghost_t22",
+    "ek_fz_ghost_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_ghost",
+    "out": "ek_fz_ghost_o",
+    "glow": "ek_fz_ghost_i",
+    "halo": "ek_fz_ghost_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "c09027f139edb560",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 89,
+   "name": "FZ_Evo",
+   "label": "Evo Clinic 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    696,
+    697,
+    698,
+    699
+   ],
+   "models": [
+    "ek_fz_evo_t00",
+    "ek_fz_evo_t01",
+    "ek_fz_evo_t10",
+    "ek_fz_evo_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_evo",
+    "out": "ek_fz_evo_o",
+    "glow": "ek_fz_evo_i",
+    "halo": "ek_fz_evo_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "6d98a28f84005311",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 90,
+   "name": "FZ_HubGate",
+   "label": "Hub Gate 4x2",
+   "rows": 2,
+   "columns": 4,
+   "tiles": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707
+   ],
+   "models": [
+    "ek_fz_gate_t00",
+    "ek_fz_gate_t01",
+    "ek_fz_gate_t02",
+    "ek_fz_gate_t03",
+    "ek_fz_gate_t10",
+    "ek_fz_gate_t11",
+    "ek_fz_gate_t12",
+    "ek_fz_gate_t13"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_gate",
+    "out": "ek_fz_gate_o",
+    "glow": "ek_fz_gate_i",
+    "halo": "ek_fz_gate_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "7be6e13d5de7595f",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 91,
+   "name": "FZ_CAS",
+   "label": "CAS Checkpoint 4x2",
+   "rows": 2,
+   "columns": 4,
+   "tiles": [
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715
+   ],
+   "models": [
+    "ek_fz_cas_t00",
+    "ek_fz_cas_t01",
+    "ek_fz_cas_t02",
+    "ek_fz_cas_t03",
+    "ek_fz_cas_t10",
+    "ek_fz_cas_t11",
+    "ek_fz_cas_t12",
+    "ek_fz_cas_t13"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_cas",
+    "out": "ek_fz_cas_o",
+    "glow": "ek_fz_cas_i",
+    "halo": "ek_fz_cas_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "67354852414aff3a",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 92,
+   "name": "FZ_HubTower",
+   "label": "Hub Watch Tower 1x1",
+   "rows": 1,
+   "columns": 1,
+   "tiles": [
+    716
+   ],
+   "models": [
+    "ek_fz_tower_t00"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_tower",
+    "out": "ek_fz_tower_o",
+    "glow": "ek_fz_tower_i",
+    "halo": "ek_fz_tower_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "c262abc60a495196",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -13516,6 +13817,212 @@
    "added": "2026-12-29",
    "built": {
     "set": "dc5f3f98d31180e7",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 136,
+   "name": "FZ_Ghostwalker",
+   "label": "Ghostwalker Compound 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918
+   ],
+   "models": [
+    "ek_fz_ghost_t00",
+    "ek_fz_ghost_t01",
+    "ek_fz_ghost_t02",
+    "ek_fz_ghost_t03",
+    "ek_fz_ghost_t10",
+    "ek_fz_ghost_t11",
+    "ek_fz_ghost_t12",
+    "ek_fz_ghost_t13",
+    "ek_fz_ghost_t20",
+    "ek_fz_ghost_t21",
+    "ek_fz_ghost_t22",
+    "ek_fz_ghost_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_ghost",
+    "out": "ek_fz_ghost_o",
+    "glow": "ek_fz_ghost_i",
+    "halo": "ek_fz_ghost_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "c09027f139edb560",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 137,
+   "name": "FZ_Evo",
+   "label": "Evo Clinic 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    919,
+    920,
+    921,
+    922
+   ],
+   "models": [
+    "ek_fz_evo_t00",
+    "ek_fz_evo_t01",
+    "ek_fz_evo_t10",
+    "ek_fz_evo_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_evo",
+    "out": "ek_fz_evo_o",
+    "glow": "ek_fz_evo_i",
+    "halo": "ek_fz_evo_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "6d98a28f84005311",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 138,
+   "name": "FZ_HubGate",
+   "label": "Hub Gate 4x2",
+   "rows": 2,
+   "columns": 4,
+   "tiles": [
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930
+   ],
+   "models": [
+    "ek_fz_gate_t00",
+    "ek_fz_gate_t01",
+    "ek_fz_gate_t02",
+    "ek_fz_gate_t03",
+    "ek_fz_gate_t10",
+    "ek_fz_gate_t11",
+    "ek_fz_gate_t12",
+    "ek_fz_gate_t13"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_gate",
+    "out": "ek_fz_gate_o",
+    "glow": "ek_fz_gate_i",
+    "halo": "ek_fz_gate_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "7be6e13d5de7595f",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 139,
+   "name": "FZ_CAS",
+   "label": "CAS Checkpoint 4x2",
+   "rows": 2,
+   "columns": 4,
+   "tiles": [
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938
+   ],
+   "models": [
+    "ek_fz_cas_t00",
+    "ek_fz_cas_t01",
+    "ek_fz_cas_t02",
+    "ek_fz_cas_t03",
+    "ek_fz_cas_t10",
+    "ek_fz_cas_t11",
+    "ek_fz_cas_t12",
+    "ek_fz_cas_t13"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_cas",
+    "out": "ek_fz_cas_o",
+    "glow": "ek_fz_cas_i",
+    "halo": "ek_fz_cas_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "67354852414aff3a",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 140,
+   "name": "FZ_HubTower",
+   "label": "Hub Watch Tower 1x1",
+   "rows": 1,
+   "columns": 1,
+   "tiles": [
+    939
+   ],
+   "models": [
+    "ek_fz_tower_t00"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_tower",
+    "out": "ek_fz_tower_o",
+    "glow": "ek_fz_tower_i",
+    "halo": "ek_fz_tower_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-game.json",
+   "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "c262abc60a495196",
     "converter": "df3f5f34d0121112"
    }
   }

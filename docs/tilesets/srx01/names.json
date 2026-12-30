@@ -2407,6 +2407,86 @@
    "category": "Security",
    "display": "Security: UCAS Checkpoint 3x2 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Ghostwalker",
+   "was": "Ghostwalker Compound 4x3",
+   "category": "Civic",
+   "display": "Civic: Ghostwalker Compound 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Ghostwalker",
+   "was": "Ghostwalker Compound 4x3",
+   "category": "Civic",
+   "display": "Civic: Ghostwalker Compound 4x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Evo",
+   "was": "Evo Clinic 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Evo Clinic 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Evo",
+   "was": "Evo Clinic 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Evo Clinic 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_HubGate",
+   "was": "Hub Gate 4x2",
+   "category": "Security",
+   "display": "Security: Hub Gate 4x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_HubGate",
+   "was": "Hub Gate 4x2",
+   "category": "Security",
+   "display": "Security: Hub Gate 4x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CAS",
+   "was": "CAS Checkpoint 4x2",
+   "category": "Security",
+   "display": "Security: CAS Checkpoint 4x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CAS",
+   "was": "CAS Checkpoint 4x2",
+   "category": "Security",
+   "display": "Security: CAS Checkpoint 4x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_HubTower",
+   "was": "Hub Watch Tower 1x1",
+   "category": "Security",
+   "display": "Security: Hub Watch Tower 1x1",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_HubTower",
+   "was": "Hub Watch Tower 1x1",
+   "category": "Security",
+   "display": "Security: Hub Watch Tower 1x1 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2451,7 +2531,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 97
+    "blueprints": 102
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6154,6 +6234,31 @@
    {
     "resref": "ek_sf_ucasx",
     "name": "UCAS, Border Checkpoint",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_ghostx",
+    "name": "Ghostwalker, Liaison Compound",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_evox",
+    "name": "Evo, Clinic",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_gatex",
+    "name": "The Hub, Gate",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_casx",
+    "name": "CAS, Border Checkpoint",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_towerx",
+    "name": "The Hub, Watch Tower",
     "to": "Shadowrun City > Building Parts"
    }
   ]
