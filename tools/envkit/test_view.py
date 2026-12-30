@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from PIL import Image
@@ -73,6 +74,11 @@ class ViewTests(unittest.TestCase):
         self.models['ek_wall']['halo'] = {'reach': 0.2, 'strength': 0.5}
         (told,) = view.elevations(self.models, self.root, 'ek_wall', self.root / 'lit', fine=128, lit=True)['litParts']
         self.assertEqual(told['standOff'], 0.0)
+        # A part that states none has no card in the game, and none here: with it left out, nothing is left to spread.
+        self.models['ek_wall']['lit'] = [{**one, 'halo': False} for one in self.models['ek_wall']['lit']]
+        with mock.patch.object(view.glow, 'halo', wraps=view.glow.halo) as spread:
+            (told,) = view.elevations(self.models, self.root, 'ek_wall', self.root / 'lit', fine=128, lit=True)['litParts']
+        self.assertIsNone(told['standOff']); self.assertGreater(told['lit'], 0); self.assertEqual(float(spread.call_args.args[0].max()), 0.0)
 
     def test_a_game_set_model_is_drawn_as_it_will_ship(self):
         told = view.elevations(self.models, self.root, 'ek_wall', self.root / 'views', fine=128)

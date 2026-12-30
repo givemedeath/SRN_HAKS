@@ -2410,7 +2410,8 @@ def load_models(path):
     along x], top, back}, metres on the finished model) draws a railway car's trucks in to standard gauge, `back` being
     where the backs of its wheels stand either side of its middle as generated (`gauged`); a car lifted by the track's
     height (`track.HEIGHT`) stands on the rails. `source` is the generated
-    model's folder under the set's output root (never a machine path); `lit` boxes are in metres on the finished model;
+    model's folder under the set's output root (never a machine path); `lit` boxes are in metres on the finished model, and one
+    with `halo` false has no halo of its own (glass round a curve: a halo's cards face straight ahead or straight to a side);
     `tiles` makes the model a tile group too: its ground texture, its group name and palette label, the terrain its
     corners stand on in each tileset ({tileset: terrain}), and optionally `fade`, the height above which the game may
     hide it, and `door` ({at: [x, y, z], facing, type, leaf}: the middle of the foot of a door on the finished model, the
@@ -2608,8 +2609,9 @@ def load_models(path):
         require(not source.is_absolute() and '..' not in source.parts and ':' not in model['source'], 'Model source is a folder under the output root: ' + name)
         require(model['height'] > 0 and model.get('colour', 1024) in (512, 1024, 2048, 4096), 'Model height or colour size is out of range: ' + name)
         for region in model.get('lit', []):
-            require(isinstance(region, dict) and 'box' in region and set(region) <= {'part', 'box', 'gain', 'saturation', 'value', 'hue', 'reach'}
+            require(isinstance(region, dict) and 'box' in region and set(region) <= {'part', 'box', 'gain', 'saturation', 'value', 'hue', 'reach', 'halo'}
                     and np.asarray(region['box'], float).shape == (2, 3), 'A lit part needs a box of two corners: ' + name)
+            require(region.get('halo') in (None, False), 'A lit part has the halo of its model, or `halo`: false for none: ' + name)
             require(('hue' in region or 'reach' not in region) and ('hue' not in region or (isinstance(region['hue'], list) and len(region['hue']) == 3
                     and all(type(part) is int and 0 <= part <= 255 for part in region['hue']) and max(region['hue']) > min(region['hue'])
                     and number(region.get('reach', 30)) and 1 <= region.get('reach', 30) <= 90)),
@@ -2954,7 +2956,11 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
             base = np.asarray((shown if shown is not None else picture).convert('RGB').resize((size, size)), float) / 255
         where, covered, toward = placed; shine = glow.glow(base, where, covered, lit)
         illumination = Image.fromarray((shine * 255).round().astype(np.uint8))
-        card = glow.halo(shine, where, covered, toward=toward, parts=[glow.inside(where, covered, part['box']) for part in lit], **halo) if halo else None
+        card = None
+        if halo:
+            held = [glow.inside(where, covered, part['box']) for part in lit]; bare = [inside for part, inside in zip(lit, held) if not part.get('halo', True)]
+            spread = np.where(np.any(bare, axis=0)[..., None], 0.0, shine) if bare else shine  # a part with no halo of its own
+            card = glow.halo(spread, where, covered, toward=toward, parts=held, **halo)
     if built:  # after the pictures: a built member takes one place of the picture, which no retouching or glow should read as its
         vertices, normals, uvs, faces = with_built(vertices, normals, uvs, faces, built)
     panes = glazed(glass) if glass else None
