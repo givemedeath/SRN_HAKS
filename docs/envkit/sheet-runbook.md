@@ -411,6 +411,16 @@ describes a spec. In short:
 - **Name and high windows.** Where a painted name is on the front, give the roof an `inside` picture, or it reads backwards inside the
   parapet. A window that reaches the parapet's depth needs one too, and is refused without it: the lining would show the window
   again and leave its top dark, as on the corner office until 2026-12-29. A plain wall's picture will do.
+- **More than one box.** A building of several states `blocks`, each with its place, size, walls, roof and parts: a taller hall
+  between two wings, an office with a canopy beside it. A block that stands off the ground is open under it: a checkpoint's lanes are a
+  raised block on pillars, and the walkmesh leaves them open. Keep a lane 3.5 metres wide between its pillars, and look at the walk picture before the drawings are made.
+- **Round and cut corners.** A block with a `line` in place of a size has one wall that follows it: a curved glass wing, a round marquee, a booth
+  with cut corners. Draw that wall unrolled, as long as the line. Where the block stands forward of its neighbour, carry the line back into it at the end, or one looks in
+  at the open end.
+- **No two blocks in one plane.** Keep walls, parapets and roofs of blocks that meet two centimetres apart, or two pictures flicker over each other. The build refuses it where both can be
+  seen, since four shipped roofs did so (2026-12-30). A block's parapet lies inside its wall by `thick`: look there first.
+- **Room beside slanted glass and doors.** Slanted or round glass is lit in a box square to the axes, so a neighbour's wall close beside it glows too; and a door
+  needs its metre of width and a step before it free of other blocks. The build refuses both.
 - **Glowing tubes.** A tube is lit in one box round it. State one that runs round a board as a pipe for each leg.
 - **Game set.** Copy `height`, `door` (add `type` 58 and the measured `leaf`) and the `lit` boxes from `built.json`. They are on
   the finished model as the game centres it, parts included: build again and copy them again after moving a part. State
@@ -1303,6 +1313,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   that cards of each part's own would have left without a glow). The measure is what the part shows on the
   upright side it lights most, not its whole light: a lamp that shines mostly downward shows little on any side,
   and the Pulse Tech repair bench's lamp lens had no card until it was (2026-11-15).
+  A card faces straight ahead or straight to a side, so on glass round a curve or across a corner it stands clear of the glass, one card for
+  every strip: state `"halo": false` on those parts. A model also takes 31 mesh nodes at most, and each card is one (the nightclub's 58 cards were
+  refused, 2026-12-29).
   For a model with a halo, `litParts` also gives each part's `standOff`: how far in front of its light the card
   that spreads it stands. About nothing is a card of its own; 0.3 metres or more is another part's card, and the
   glow will hang in front of the part and slide off it from a slant; `null` is no card, a part that only glows on

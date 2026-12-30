@@ -38,6 +38,190 @@ def small():
     return mock.patch.object(building, 'SIZE', 512)
 
 
+def joined(**changes):
+    """A hall with a round glass front before it, and a deck raised over a lane beside it, on a pier."""
+    return copy.deepcopy({
+        'shape': 'building', 'pictures': {**spec()['pictures'], 'drum': {'colour': [60, 40, 90], 'size': [12.0, 3.0]}, 'deck': {'colour': [160, 150, 130], 'size': [8.0, 1.2]}, 'lamp': {'colour': [255, 220, 150], 'size': [0.4, 0.4]}},
+        'blocks': {'hall': {'at': [0, 2, 0], 'size': [9.0, 8.0, 4.6], 'walls': spec()['walls'], 'roof': spec()['roof']},
+                   'drum': {'at': [2, 0, 0], 'line': [[0, 2.5], [0, 0], [5, 0], [5, 2.5]], 'round': 2.4, 'high': 3.0, 'wall': 'drum', 'relief': [{'at': [1, 0.5, 6, 2.2], 'out': -0.1, 'glass': True, 'part': 'round window'}, {'at': [0, 2.6, 8.0, 3.0], 'out': 0.1}], 'roof': {'picture': 'tar', 'deep': 0.3, 'thick': 0.2}},
+                   'deck': {'at': [8.8, 3, 3.0], 'size': [6.0, 6.0, 1.2], 'under': 'tar', 'walls': {wall: 'deck' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.3, 'thick': 0.2},
+                            'parts': [{'on': 'front', 'box': [1, -0.3, 2, 0.1], 'out': [-2, -1.6], 'skin': 'lamp', 'glow': True, 'part': 'lane lamp'}]},
+                   'pier': {'at': [14.0, 3, 0], 'size': [0.8, 6.0, 3.1], 'walls': {wall: {'picture': 'side', 'from': 0.0} for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.1, 'thick': 0.1}}},
+        'door': {'block': 'hall', 'on': 'front', 'at': 0.9}, **changes})
+
+
+class JoinedTests(unittest.TestCase):
+    def setUp(self):
+        self.spec = joined(); self.spec['pictures']['pier'] = {'colour': [120, 110, 100], 'size': [6.0, 3.1]}; self.spec['blocks']['pier']['walls'] = {wall: 'pier' for wall in building.WALLS}
+
+    def test_blocks_stand_where_they_are_told(self):
+        building.check('gate', self.spec); vertices, normals, uvs, faces, spans = building.mesh(self.spec)
+        self.assertTrue(np.allclose(vertices.min(0), [-14.8, -10, 0], atol=0.02) and np.allclose(vertices.max(0), [0, 0.1, 4.6], atol=0.02)); self.assertEqual(building.loose(self.spec, vertices, spans), [])
+        across = vertices[faces]; way = np.cross(across[:, 1] - across[:, 0], across[:, 2] - across[:, 0]); self.assertTrue((np.einsum('ij,ij->i', way, normals[faces].sum(axis=1)) > 0).all()); self.assertTrue((uvs >= 0).all() and (uvs <= 1).all())
+        lane = ((across.max(1) > [-13.9, -8.9, 0.1]) & (across.min(1) < [-9.1, -3.1, 2.6])).all(1); self.assertFalse(lane.any())  # nothing stands in the lane under the deck
+        found = building.told(self.spec, vertices, faces, spans); middle = (vertices.min(0) + vertices.max(0)) / 2; self.assertTrue(np.allclose(found['door']['at'][:2], [-0.9 - middle[0], -2 - middle[1]], atol=0.002))
+
+    def test_a_rounded_wall_keeps_its_radius_and_looks_outward(self):
+        block = building.blocks(self.spec)[1][1]; line = building._Line(block); self.assertAlmostEqual(block['size'][0], 10 - 4 * 2.4 + np.pi * 2.4, delta=0.03)
+        round_ = [one for one in line.path if one[1] > -2.39 and one[0] > -2.39]; self.assertTrue(np.allclose(np.linalg.norm(np.array(round_) + 2.4, axis=1), 2.4))
+        self.assertTrue((line.out[:, 1] > -1e-9).all() and line.out[0][0] > 0.99 and line.out[-1][0] < -0.99); u, off = line.reach(np.array([line.place(4.0, 0.5)[:2], line.place(4.0, -0.5)[:2], [-2.5, -3.0]])); self.assertTrue(np.allclose(u[:2], 4.0, atol=0.02)); self.assertTrue(np.allclose(off, [0.5, -0.5, 0.5], atol=0.02))
+
+    def test_the_steps_of_a_rounded_wall_are_closed(self):
+        block = building.blocks(self.spec)[1][1]; made = building._Made(self.spec); building._bowed(block, made); building._bowed_roof(block, made); vertices, _, _, faces = made.arrays()
+        places, index = np.unique(np.round(vertices, 4), axis=0, return_inverse=True); index = index.ravel(); edges = Counter(tuple(sorted((index[face[i]], index[face[(i + 1) % 3]]))) for face in faces for i in range(3))
+        open_ = [(places[a], places[b]) for (a, b), count in edges.items() if count != 2]; ends = lambda one: one[1] < -2.4; floor = lambda one: abs(one[2] - 2.7) < 1e-3
+        self.assertEqual([one for one in open_ if not (one[0][2] == one[1][2] == 0) and not all(map(ends, one)) and not all(map(floor, one))], [])
+
+    def test_glass_round_a_corner_is_lit_strip_by_strip(self):
+        vertices, _, _, faces, spans = building.mesh(self.spec); lit = [one['box'] for one in building.told(self.spec, vertices, faces, spans)['lit'] if one['part'] == 'round window']; self.assertGreater(len(lit), 6)
+        self.assertTrue(all(np.prod(np.subtract(high, low)[:2]) < 0.45 for low, high in lit)); middle = (vertices.min(0) + vertices.max(0)) / 2; block = building.blocks(self.spec)[1]; line = building._Line(block[1])
+        held = lambda u, off, z: any((np.asarray(low) <= line.place(u, off, z) + block[2] - [middle[0], middle[1], 0]).all() and (line.place(u, off, z) + block[2] - [middle[0], middle[1], 0] <= np.asarray(high)).all() for low, high in lit)
+        self.assertTrue(all(held(u, -0.1, 1.5) for u in np.linspace(1.05, 5.95, 40))); self.assertFalse(any(held(u, 0, 1.5) for u in (0.85, 6.15)) or held(3, 0, 2.4))
+
+    def test_a_raised_block_hangs_on_something_and_has_an_underside(self):
+        spec_ = self.spec; spec_['blocks']['deck']['at'] = [9.5, 3, 3.0]; del spec_['blocks']['pier']; vertices, *_, spans = building.mesh(spec_); self.assertEqual(sorted(map(str, building.loose(spec_, vertices, spans))), ['0', 'deck'])
+        del spec_['blocks']['deck']['under']
+        with self.assertRaisesRegex(ValueError, 'names the picture under it'):
+            building.check('gate', spec_)
+
+    def test_glass_belongs_to_one_block(self):
+        self.spec['blocks']['deck']['walls']['rear'] = {'picture': 'drum'}; self.spec['pictures']['drum']['size'] = [12.0, 3.0]; self.spec['blocks']['deck']['size'][2] = 3.0; self.spec['pictures']['deck']['size'] = [8.0, 3.0]
+        with self.assertRaisesRegex(ValueError, 'shown by more than one block'):
+            building.check('gate', self.spec)
+
+    def test_a_line_bulges_outward_and_its_corners_fit(self):
+        for line, message in (([[0, 2], [0, 0], [2, 1], [5, 0], [5, 2]], 'bulges outward'), ([[0, 1], [0, 0], [5, 0], [5, 2.5]], 'rounder than its legs')):
+            self.spec['blocks']['drum']['line'] = line; self.spec['blocks']['drum']['round'] = 0.0 if 'bulges' in message else 2.4
+            with self.assertRaisesRegex(ValueError, message):
+                building.check('gate', self.spec)
+        self.spec['blocks']['drum'] |= {'line': [[0, 2.5], [0, 0], [5, 0], [5, 2.5]], 'round': 0.3, 'strips': 1, 'roof': {'picture': 'tar', 'deep': 0.3, 'thick': 0.9}}
+        with self.assertRaisesRegex(ValueError, 'too tight'):
+            building.check('gate', self.spec)
+
+    def test_a_closed_line_meets_itself(self):
+        block = self.spec['blocks']['drum']; block |= {'line': [[2.5, 5], [0, 5], [0, 0], [5, 0], [5, 5], [2.5, 5]], 'round': 2.4}; self.spec['pictures']['drum']['size'] = [18.0, 3.0]; building.check('gate', self.spec); own = building.blocks(self.spec)[1][1]
+        made = building._Made(self.spec); building._bowed(own, made); vertices, _, _, faces = made.arrays(); places, index = np.unique(np.round(vertices, 4), axis=0, return_inverse=True); index = index.ravel(); edges = Counter(tuple(sorted((index[face[i]], index[face[(i + 1) % 3]]))) for face in faces for i in range(3))
+        self.assertEqual([one for one, count in edges.items() if count != 2 and not (places[one[0]][2] == places[one[1]][2] and places[one[0]][2] in (0, 3))], [])
+
+    def test_a_mirrored_line_wall_reads_its_picture_backwards(self):
+        drum = self.spec['blocks']['drum']; self.spec['pictures']['drum']['size'] = [12.0, 3.0]; laid = {}
+        for mirror in (False, True):
+            drum['wall'] = {'picture': 'drum', 'from': 1.0, 'mirror': mirror}; building.check('gate', self.spec); block = building.blocks(self.spec)[1][1]; made = building._Made(self.spec); building._bowed(block, made); building._bowed_roof(block, made)
+            vertices, _, uvs, _ = made.arrays(); left, right = made.uv('drum', 1.0, 0)[0], made.uv('drum', 1.0 + block['size'][0], 0)[0]; laid[mirror] = vertices, uvs
+        shown = (laid[False][1][:, 0] >= left - 1e-6) & (laid[False][1][:, 0] <= right + 1e-6) & (laid[False][1][:, 1] == laid[True][1][:, 1]); self.assertTrue(np.array_equal(laid[False][0], laid[True][0]))
+        walls = shown & (laid[False][0][:, 2] < 2.6 - 1e-6); self.assertTrue(walls.any()); self.assertTrue(np.allclose(laid[False][1][walls, 0] + laid[True][1][walls, 0], left + right, atol=1e-5))
+        rim = shown & (np.abs(laid[False][0][:, 2] - 3.0) < 1e-6); self.assertTrue(rim.any()); self.assertTrue(np.allclose(laid[False][1][rim, 0] + laid[True][1][rim, 0], left + right, atol=1e-5))
+
+    def test_a_plate_on_a_line_wall_looks_as_the_line_does(self):
+        self.spec['pictures']['sign'] = {'reference': 'sign.png', 'size': [1.0, 0.6], 'trim': True}; board = Image.new('RGB', (100, 60), 'white'); board.paste('navy', (5, 5, 95, 55)); drum = self.spec['blocks']['drum']; long = building.blocks(self.spec)[1][1]['size'][0]
+        for middle in (long / 2, long / 4, 0.05 + 0.5, long - 0.55):  # before it, round its corner, and at either end, which look sideways
+            with self.subTest(middle=middle):
+                drum['parts'] = [{'on': 'front', 'plate': [middle - 0.5, 1.0, middle + 0.5, 1.6], 'out': [0.0, 0.1], 'front': 'sign'}]; building.check('gate', self.spec); block = building.blocks(self.spec)[1][1]; line = building._Line(block); made = building._Made(self.spec); building._part(block, block['parts'][0], made, {'sign': board})
+                vertices, normals, _, faces = made.arrays(); corners = vertices[faces]; way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]); way /= np.linalg.norm(way, axis=1, keepdims=True)
+                self.assertTrue(((way * normals[faces[:, 0]]).sum(1) > 0.99).all()); u, off = line.reach(corners.mean(1)[:, :2]); outer, inner = off > 0.09, off < 0.01; self.assertTrue(outer.any() and inner.any())
+                out = np.array([line.out[line.strip(one)] for one in u]); self.assertTrue(((way[:, :2] * out).sum(1)[outer] > 0.9).all() and ((way[:, :2] * out).sum(1)[inner] < -0.9).all())
+
+    def test_a_round_pillar_holds_a_wide_deck(self):
+        blocks = self.spec['blocks']; del blocks['pier']; self.spec['pictures'] |= {'pillar': {'colour': [120, 110, 100], 'size': [4.0, 3.1]}, 'deck': {'colour': [160, 150, 130], 'size': [16.0, 1.2]}}; blocks['deck'] |= {'at': [9.8, 3, 3.0], 'size': [16.0, 12.0, 1.2]}
+        blocks['pillar'] = {'at': [15, 8, 0], 'line': [[0.3, 0.6], [0, 0.6], [0, 0], [0.6, 0], [0.6, 0.6], [0.3, 0.6]], 'round': 0.28, 'high': 3.1, 'wall': 'pillar', 'roof': {'picture': 'tar', 'deep': 0.1, 'thick': 0.05}}
+        for at, high, adrift in (([15, 8, 0], 3.1, []), ([17.37, 9.91, 0], 3.1, []), ([15, 8, 0], 2.9, ['0', 'deck']), ([27, 8, 0], 3.1, ['0', 'deck'])):  # under it wherever it stands; too short; beside it
+            with self.subTest(at=at, high=high):
+                blocks['pillar'] |= {'at': at, 'high': high}; self.spec['pictures']['pillar']['size'] = [4.0, high]; building.check('gate', self.spec); vertices, *_, spans = building.mesh(self.spec); self.assertEqual(sorted(map(str, building.loose(self.spec, vertices, spans))), adrift)
+
+    def test_a_block_whose_empty_corner_alone_meets_another_hangs_in_the_air(self):
+        blocks = self.spec['blocks']; del blocks['pier'], blocks['deck']; self.spec['pictures']['three'] = {'colour': [160, 150, 130], 'size': [12.0, 1.0]}
+        for at, adrift in (([-5.2, -3, 3.2], ['three']), ([-2.0, 0.5, 3.2], [])):  # its slanted side misses the hall; it runs into it
+            with self.subTest(at=at):
+                blocks['three'] = {'at': at, 'under': 'tar', 'line': [[0, 6], [0, 0], [6, 0]], 'high': 1.0, 'wall': 'three', 'roof': {'picture': 'tar', 'deep': 0.2, 'thick': 0.1}}
+                building.check('gate', self.spec); vertices, *_, spans = building.mesh(self.spec); self.assertEqual(building.loose(self.spec, vertices, spans), adrift)
+
+    def test_a_pipe_and_a_rail_on_a_line_wall_follow_it(self):
+        drum = self.spec['blocks']['drum']; drum['relief'] = []
+        for places in ([[1, 1, 0.1], [7, 1, 0.1]], [[7, 1, 0.1], [1, 1, 0.1]], [[0.5, 0.5, 0.1], [4, 2, 0.1], [7.5, 0.5, 0.1]]):
+            for part in ({'pipe': places, 'thick': 0.05}, {'rail': [[one[0], one[2]] for one in places], 'high': 1.0, 'thick': 0.05}):
+                with self.subTest(part=part):
+                    drum['parts'] = [{'on': 'front', 'skin': 'steel', **part}]; building.check('gate', self.spec); block = building.blocks(self.spec)[1][1]; made = building._Made(self.spec); building._part(block, block['parts'][0], made, {}); vertices, _, _, faces = made.arrays()
+                    u, off = building._Line(block).reach(vertices[faces].mean(1)[:, :2]); self.assertTrue((off > 0.05).all() and (off < 0.15).all()); self.assertTrue(np.allclose([u.min(), u.max()], [min(one[0] for one in places), max(one[0] for one in places)], atol=0.05))
+
+    def test_an_unlit_part_before_slanted_glass_is_refused(self):
+        blocks = self.spec['blocks']; drum = blocks['drum']; blocks['hall']['at'] = [0, 3, 0]; drum |= {'line': [[0, 3], [3, 0], [6, 0]], 'round': 0.0, 'relief': [{'at': [0.5, 0.5, 3.7, 2.2], 'out': -0.1, 'glass': True, 'part': 'slanted window'}]}
+        for out, found in ((0, [('slanted window', 0)]), (2.0, [])):
+            drum['parts'] = [{'on': 'front', 'box': [2, 0, 2.2, 2.1], 'out': [out, out + 0.3], 'skin': 'steel', 'part': 'post'}]; building.check('gate', self.spec); vertices, _, _, faces, spans = building.mesh(self.spec); self.assertEqual(building._before(self.spec, vertices, faces, spans), found)
+        drum['parts'][0]['out'] = [0, 0.3]; self.spec['pictures'] |= {key: {'colour': [120, 110, 100], 'size': one['size']} for key, one in self.spec['pictures'].items() if 'reference' in one}
+        with tempfile.TemporaryDirectory() as root, self.assertRaisesRegex(ValueError, r'part drum 0 \(post\) in slanted window'):
+            building.build('gate', self.spec, root, Path(root) / 'gate')
+
+    def test_a_long_lamp_on_a_slanted_wall_is_refused_where_it_lights_the_wall(self):
+        blocks = self.spec['blocks']; drum = blocks['drum']; blocks['hall']['at'] = [0, 3, 0]; drum |= {'line': [[0, 3], [3, 0], [6, 0]], 'round': 0.0, 'relief': []}; lamp = {'on': 'front', 'skin': 'lamp', 'glow': True, 'part': 'lamp'}
+        for box, out, more, found in (([1.5, 1, 3, 1.4], [0.1, 0.25], [], [(0, -1)]), ([1.5, 1, 3, 1.4], [0, 0.15], [], []), ([4.6, 1, 6, 1.4], [0.1, 0.25], [], []),  # off the slanted wall; on it, which hides what it lights; off the straight one
+                                      ([1.5, 1, 3, 1.4], [0, 0.15], [{'on': 'front', 'box': [2.0, 0.9, 2.4, 1.5], 'out': [0.2, 0.4], 'skin': 'steel'}], [(0, 1)])):  # a post before it
+            with self.subTest(box=box, out=out):
+                drum['parts'] = [{**lamp, 'box': box, 'out': out}, *more]; self.spec['blocks']['deck']['parts'] = []; building.check('gate', self.spec); vertices, _, _, faces, spans = building.mesh(self.spec); self.assertEqual(building._spilt(self.spec, vertices, faces, spans), found)
+
+    def test_a_door_can_be_reached(self):
+        for door, message in (({'block': 'deck', 'on': 'front', 'at': 3.0}, 'stands off the ground'), ({'block': 'hall', 'on': 'front', 'at': 4.5}, 'the door opens into drum')):
+            with self.subTest(door=door), self.assertRaisesRegex(ValueError, message):
+                building.check('gate', {**self.spec, 'door': door})
+        building.check('gate', {**self.spec, 'door': {'block': 'hall', 'on': 'right', 'at': 2.0}})  # under the raised deck
+        with self.assertRaisesRegex(ValueError, 'the door opens into drum'):  # half of its leaf
+            building.check('gate', {**self.spec, 'door': {'block': 'hall', 'on': 'front', 'at': 1.7}})
+        self.spec['blocks']['wall'] = {'at': [0, 1.35, 0], 'size': [1.8, 0.5, 3.1], 'walls': {wall: 'pier' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.1, 'thick': 0.1}}
+        with self.assertRaisesRegex(ValueError, 'the door opens into wall'):  # 15 cm before it
+            building.check('gate', self.spec)
+        self.spec['blocks']['wall']['at'][1] = 0.6; building.check('gate', self.spec)
+        self.assertEqual(building.HEAD, convert.OVERHEAD); del self.spec['blocks']['wall'], self.spec['blocks']['drum']; self.spec['door']['at'] = 4.5; self.spec['pictures']['porch'] = {'colour': [120, 110, 100], 'size': [5.0, 0.5]}
+        for foot, shut in ((1.5, True), (1.9, True), (2.15, True), (2.2, False), (2.6, False)):  # a porch across its leaf, and one that is walked under
+            with self.subTest(foot=foot):
+                self.spec['blocks']['porch'] = {'at': [2, 0.5, foot], 'size': [5.0, 1.5, 0.5], 'under': 'tar', 'walls': {wall: 'porch' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.1, 'thick': 0.1}}
+                if shut:
+                    with self.assertRaisesRegex(ValueError, 'the door opens into porch'):
+                        building.check('gate', self.spec)
+                else:
+                    building.check('gate', self.spec)
+
+    def test_a_block_beside_slanted_glass_is_refused_where_it_would_be_lit(self):
+        pale = {'walls': {wall: 'pale' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.4, 'thick': 0.25}}; lamp = {'on': 'front', 'box': [3.6, 1, 6.9, 1.4], 'out': [0, 0.15], 'skin': 'lamp', 'glow': True, 'part': 'lamp'}; glass = {'at': [3.6, 0.4, 6.9, 3.2], 'out': -0.1, 'glass': True, 'part': 'corner window'}
+        spec_ = {'shape': 'building', 'pictures': {'wing': {'colour': [90, 110, 120], 'size': [11.0, 4.0]}, 'pale': {'colour': [225, 220, 210], 'size': [4.0, 4.3]}, 'tar': {'colour': [60, 60, 60], 'size': [4.0, 4.0]}, 'lamp': {'colour': [255, 220, 150], 'size': [0.4, 0.4]}},
+                 'blocks': {'wing': {'at': [0, 0, 0], 'line': [[0, 6], [0, 2.5], [2.5, 0], [6, 0]], 'high': 4.0, 'wall': 'wing', 'roof': {'picture': 'tar', 'deep': 0.4, 'thick': 0.25}}, 'annex': {'at': [-3.4, 0.9, 0], 'size': [4.0, 4.0, 4.3], **pale}}}
+        for own, at, found in (({'relief': [glass]}, [-3.4, 0.9, 0], [('corner window', 'annex')]), ({'parts': [lamp]}, [-3.4, 0.9, 0], [('part wing 0 (lamp)', 'annex')]), ({'relief': [glass]}, [-3.9, 2.6, 0], []), ({'relief': [glass]}, [1.8, 1.5, 0], [])):  # across the corner; beside it; inside the wing
+            with self.subTest(own=own, at=at):
+                one = copy.deepcopy(spec_); one['blocks']['wing'] |= own; one['blocks']['annex']['at'] = at; building.check('gate', one); self.assertEqual(building._glare(one), found)
+                if found:
+                    with tempfile.TemporaryDirectory() as root, self.assertRaisesRegex(ValueError, 'annex in '):
+                        building.build('gate', one, root, Path(root) / 'gate')
+
+    def test_two_blocks_do_not_show_a_wall_in_one_plane(self):
+        blocks = self.spec['blocks']; del blocks['drum'], blocks['pier']; blocks['deck'] |= {'at': [8.8, 3, 3.0]}; self.assertEqual([one[:2] for one in building._flush(self.spec)], [('hall', 'deck')])  # the hall's right wall and the inner face of the deck's parapet
+        blocks['deck']['roof']['thick'] = 0.25; self.assertEqual(building._flush(self.spec), [])
+        blocks['deck']['at'][1] = 2; self.assertEqual([one[:2] for one in building._flush(self.spec)], [('hall', 'deck')])  # their fronts
+        blocks['deck']['at'][1] = 3; blocks['deck']['at'][2] = 0.2; blocks['deck']['size'][0] = 6.0; blocks['beam'] = {'at': [9.5, 3.5, 0.2], 'size': [2.0, 2.0, 0.5], 'under': 'tar', 'walls': {wall: 'deck' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.1, 'thick': 0.1}}; self.assertEqual([one[:2] for one in building._flush(self.spec)], [('deck', 'beam')])  # two undersides
+        blocks['deck']['at'][2] = 0.0; del blocks['deck']['under']; blocks['beam']['at'][2] = 0.05; self.assertEqual(building._flush(self.spec), [])  # inside it, where none is seen
+
+    def test_the_shipped_buildings_of_blocks_are_sound(self):
+        every = json.loads((SETS / 'street-fronts-2-building.json').read_text(encoding='utf-8'))['buildings']; self.assertEqual(len(every), 5)
+        board = Image.new('RGB', (100, 100), 'white'); board.paste('navy', (5, 5, 95, 95))
+        for name, one in every.items():
+            with self.subTest(name):
+                building.check(name, one); self.assertEqual((building._flush(one), building._glare(one)), ([], [])); vertices, _, _, faces, spans = building.mesh(one, {part['front']: board for part in building._parts(one) if 'plate' in part}); self.assertGreaterEqual(vertices[:, 2].min(), -1e-3)
+                self.assertEqual((building.loose(one, vertices, spans), building._spilt(one, vertices, faces, spans), building._before(one, vertices, faces, spans)), ([], [], []))
+
+    def test_no_shipped_building_blocks_the_ground_under_its_overhang(self):
+        # User, 2026-12-30, asked after the open areas: the nightclub's placeable shut the ground under its marquee. As `test_blocks` holds the props to it.
+        board = Image.new('RGB', (100, 100), 'white'); board.paste('navy', (5, 5, 95, 95)); found = {}
+        for built_, game in (('street-fronts-building.json', 'street-fronts-game.json'), ('street-fronts-2-building.json', 'street-fronts-2-game.json')):  # in full: the test map follows the names of files to tell what a change of one has to run
+            every = json.loads((SETS / built_).read_text(encoding='utf-8'))['buildings']
+            for name, model in json.loads((SETS / game).read_text(encoding='utf-8'))['models'].items():
+                if 'placeable' in model:
+                    spec_ = every[model['source'].split('/', 1)[1]]; vertices, _, _, faces, _ = building.mesh(spec_, {part['front']: board for part in building._parts(spec_) if 'plate' in part}); low = vertices[faces][vertices[faces][:, :, 2].min(1) < convert.OVERHEAD].reshape(-1, 3)
+                    found[name] = max(float((low.min(0) - vertices.min(0))[:2].max()), float((vertices.max(0) - low.max(0))[:2].max())) >= 0.5 or any(block['at'][2] >= convert.OVERHEAD for block in spec_.get('blocks', {}).values()), 'walkUnder' in model or 'blocks' in model
+        self.assertEqual({name for name, (over, open_) in found.items() if over and not open_}, set()); self.assertEqual({name for name, (over, _) in found.items() if over}, {'ek_sf_clubx', 'ek_sf_ucasx', 'ek_sf_pccx', 'ek_sf_siouxx'}); self.assertEqual(len(found), 10)
+
+    def test_a_line_stands_on_a_block(self):
+        drum = {key: value for key, value in self.spec['blocks']['drum'].items() if key not in ('at', 'relief')}
+        with self.assertRaisesRegex(ValueError, 'is told on a block'):
+            building.check('drum', {'shape': 'building', 'pictures': self.spec['pictures'], **drum, 'size': [9.0, 2.5, 3.0], 'walls': {'front': 'drum'}})
+
+
 class BuildingTests(unittest.TestCase):
     def test_walls_with_a_relief_are_closed_and_look_outward(self):
         building.check('shop', spec()); vertices, normals, uvs, faces, _ = building.mesh(spec())

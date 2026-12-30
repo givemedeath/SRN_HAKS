@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_sf_medicx
+texture1 ek_sf_medicx_n
+texture2 ek_sf_medicx_s
+texture3 ek_sf_medicx_r
+texture4 null
+texture5 null
