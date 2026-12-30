@@ -154,7 +154,7 @@ def key_nodes(d, shots, root, parts=None):
               'belt': row('position', [(t, ' '.join(f'{c:.6f}' for c in rest['belt'] + direction((0, 0, d['beltStep'] * v)))) for t, v in drum]) if 'beltStep' in d else '',      # up by one round after every shot; it looks as it did, so it jumps back
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
               'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger]),
-              'cylinder': row('orientation', [(t, turned(-60. * v, direction((0, 1, 0)))) for t, v in cylinder]),
+              'cylinder': row('orientation', [(t, turned(-d.get('cylinderTurn', 60.) * v, direction((0, 1, 0)))) for t, v in cylinder]),
               'reel': row('orientation', [(t, turned(-d['reelTurn'] * v)) for t, v in drum] if 'reelTurn' in d else [(t, turned(-REEL * v)) for t, v in slide])}
     return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in moving)
 

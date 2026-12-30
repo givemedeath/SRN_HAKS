@@ -306,7 +306,7 @@ def pose(t, back=0., pull=0.):
     else: hammer = Matrix()
     if 'cylinder' in t.d:
         c = Matrix.Translation((0, 0, t.at(0, t.d['cylinder'][2])[1])); return {'hammer': hammer, 'frame': Matrix(), 'trigger': turn, 'cylinder': c @ Matrix.Rotation(math.radians(-30. * back), 4, 'Y') @ c.inverted()}
-    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **worked(t, back), **({'belt': Matrix.Translation((0, 0, pitch(t.d['belt']) * t.k * back / 2))} if 'belt' in t.d else {}), **({'reel': about(t.at(*t.d['reel']), 'X', -t.d.get('reelTurn', 180.) / 2 * back)} if 'reel' in t.d else {}), **({'cylinder': about(t.at(0, t.d['drum'][2]), 'Y', -30. * back)} if 'drum' in t.d else {})}
+    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **worked(t, back), **({'belt': Matrix.Translation((0, 0, pitch(t.d['belt']) * t.k * back / 2))} if 'belt' in t.d else {}), **({'reel': about(t.at(*t.d['reel']), 'X', -t.d.get('reelTurn', 180.) / 2 * back)} if 'reel' in t.d else {}), **({'cylinder': about(t.at(0, t.d['drum'][2]), 'Y', -180. / t.d['drum'][4] * back)} if 'drum' in t.d else {})}
 
 
 def corners(t, one):
@@ -395,6 +395,7 @@ def main():
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         for key in ('cylinder', 'drum'):
             if key in t.d: design['cylinderPivot'] = t.at(t.d[key][0], t.d[key][2])
+        if 'drum' in t.d: design['cylinderTurn'] = 360 / t.d['drum'][4]
         design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke', 'pumpClip', 'worked', 'boltTurn', 'leverDrop', 'reelTurn', 'barrelDrop') if key in t.d})
         if 'belt' in t.d: design['beltStep'] = pitch(t.d['belt']) * t.k
         if 'lever' in t.d: design['leverPivot'] = t.at(*t.d['lever'])
