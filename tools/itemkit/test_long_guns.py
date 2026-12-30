@@ -312,6 +312,7 @@ class Hold(unittest.TestCase):
         """The Retiarius Large's first film: the left hand was inside the barrel and two fingertips came out of its side."""
         for gun, d in T.CATALOG_LONG.items(): self.assertLessEqual(T.buried(d), T.BURIED, gun)
         self.assertGreater(T.buried({**T.CATALOG_LONG['retlarge'], 'hand': (235, 480)}), T.BURIED)
+        gun = T.CATALOG_LONG['gl67']; self.assertGreater(T.buried({**gun, 'hand': (gun['hand'][0] - 200, gun['hand'][1])}), .07, 'the palm lies in the drum')
 
     def test_a_pumps_fore_end_lies_under_the_palm_and_has_room_behind_it(self):
         pumps = {gun: d for gun, d in T.LONG.items() if 'pumpStroke' in d}; self.assertTrue(pumps); self.assertEqual({d['clips'] for d in pumps.values()}, {'fire_sg'})

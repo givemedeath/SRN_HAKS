@@ -566,6 +566,8 @@ def buried(d):
         if np.max(half) >= WIDE: low += [y0 + (column - x0) * (y1 - y0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(points, [*points[1:], points[0]]) if min(x0, x1) <= column < max(x0, x1)]
     for _, middle, rings, *_ in d['tubes']:
         xs, radii = zip(*((x, r) for x, r, *_ in rings)); radius = np.interp(column, xs, radii, left=0, right=0); low += [middle + radius] if 1000 * radius * k >= WIDE else []
+    if 'drum' in d:
+        a, b, middle, radius, _ = d['drum']; low += [middle + radius] if a <= column <= b and 1000 * radius * k >= WIDE else []
     return float(max(low) - row) * k
 
 
