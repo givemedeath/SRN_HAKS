@@ -54,6 +54,12 @@ class ParserTests(unittest.TestCase):
         custom = crm.strref_status(str(crm.TLK_CUSTOM_BASE + 5), {5})
         self.assertEqual((custom['source'], custom['entry'], custom['resolved']), ('srn.tlk', 5, True))
 
+    def test_presence_is_told_for_more_paths_than_one_command_line_holds(self):
+        many = [f'srn_weapon/not_in_the_repository_{n:05d}.tga' for n in range(2000)]
+        found = crm.pinned_paths('HEAD', ['tools/combat_release_manifest.py', *many])
+        self.assertEqual([p for p, there in found.items() if there], ['tools/combat_release_manifest.py'])
+        self.assertEqual(len(found), 2001)
+
     def test_expected_resources_for_multipart_blueprint(self):
         bp = {'modelType': '2', 'itemClass': 'WBwSl',
               'modelParts': {'ModelPart1': 51, 'ModelPart2': 11, 'ModelPart3': 11}}

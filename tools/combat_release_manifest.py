@@ -164,9 +164,10 @@ def git_available(commit: str) -> bool:
 
 
 def pinned_paths(commit: str, paths: list[str]) -> dict[str, bool]:
-    out = subprocess.run(['git', 'ls-tree', '-r', '--name-only', commit, '--', *paths], cwd=ROOT,
-                         capture_output=True, text=True, check=True).stdout.split()
-    present = set(out)
+    # The whole tree: the published paths as arguments passed Windows' 32,767 character limit on 2026-12-29.
+    out = subprocess.run(['git', 'ls-tree', '-r', '-z', '--name-only', commit], cwd=ROOT,
+                         capture_output=True, check=True).stdout.decode('utf-8')
+    present = set(out.split('\0'))
     return {p: p in present for p in paths}
 
 
