@@ -4355,4 +4355,6 @@ Seen in the game client on 2026-12-30, each as a tile group by day and by night 
 when switched off. Walkers reached every target around all five and through each of the nine checkpoint lanes. Put right on the way: the white lettering of the lane signs and the nightclub's poster, which
 stayed dark; the paint of the UCAS booths, which glowed; and the sides of the clinic's entrance hall, which were a blurred plain grey. The large name boards of the checkpoints have no light of their own.
 Changed after that check, on review the same day: on the clinic and the three checkpoints a wall or roof edge of one block lay in the very plane of another block's parapet, where the two pictures would flicker. Those
-edges now stand 1.5 or 2 cm apart. Nothing one walks on moved. These four have not been seen in the client again since.
+edges now stand 1.5 or 2 cm apart. Nothing one walks on moved. The four were seen in the client again the same day, by day and by night, as tile groups and as placeables from above: the edges are clean and the lights work. The nightclub's
+placeable had shut the ground under its marquee; now only its walls and the marquee's two columns block. Walkers then went under that marquee to its doors, and through all nine lanes of the checkpoints' placeables. One of them,
+sent to the UCAS checkpoint's far lane from the other end of the building, took a neighbouring lane and stopped at the booth between: the game's route-finding, for the lane is open, and walkers sent straight in went through.
