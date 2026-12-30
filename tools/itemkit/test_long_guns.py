@@ -180,8 +180,15 @@ class ByHand(unittest.TestCase):
 
     def test_a_drum_turns_on_by_one_shell_a_shot(self):
         self.build(reelTurn=60.)
-        for clip in ('fire_rfl', 'fire_rflb', 'fire_rflt'):      # its face looks the same after a sixth of a turn, so it jumps back, as a revolver's cylinder does
+        for clip in ('fire_rfl', 'fire_rflb', 'fire_rflt', 'fire_rfla'):      # its face looks the same after a sixth of a turn, so it jumps back, as a revolver's cylinder does
             turn = np.degrees(self.keys(f'{clip}_hm', 'reel', 'orientation')[:, 4]); self.assertEqual(np.isclose(turn, -60., atol=.01).sum(), self.clip(f'{clip}_hm').count(' detonate\n'), clip); self.assertEqual((turn[0], turn[-1]), (0., 0.))
+
+    def test_keys_that_run_back_or_past_the_clip_are_refused(self):
+        """The Auto-Assault 16's drum had keys at 1.15 s and then one at 1 s in full auto, and jerked at the loop's seam."""
+        d = {**procgun.DESIGN, 'reelTurn': 60., 'reelPivot': (.1, .06)}; turn = procgun.turns(fx.KICK_TIMES['fire_rfla'])[0]
+        self.assertLess(turn[-2][0], 1.); self.assertEqual((turn[-3][1], turn[-1]), (1., (1., 0.))); self.assertIn('orientationkey', procgun.key_nodes(d, fx.KICK_TIMES['fire_rfla'], 'x', ('reel',)))
+        for keys in ([(0., 0.), (1.15, 1.), (1., 0.)], [(0., 0.), (1.2, 0.)]):
+            with mock.patch.object(procgun, 'turns', return_value=(keys, [])), self.assertRaisesRegex(ValueError, 'run forward'): procgun.key_nodes(d, [.5], 'x', ('reel',))
 
     def test_every_design_that_is_worked_by_hand_has_what_moves(self):
         worked = {gun: d for gun, d in T.SHOULDERED.items() if 'worked' in d}; self.assertEqual({d['worked'] for d in worked.values()}, {*procgun.BY_HAND})

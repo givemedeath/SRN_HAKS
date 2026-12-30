@@ -111,10 +111,11 @@ def looped(shots, length):
 def turns(shots, length=1.):
     """(cylinder keys in chambers 0..1, hammer keys) of a revolver. The hammer goes back before each shot and falls on it;
     after a shot it comes back again while the cylinder turns by one chamber, slowly enough to be seen after a lone shot.
-    The turned cylinder looks as it did, so it jumps back to 0 and every shot turns it anew."""
-    cylinder, hammer = [(0., 0.)], [(0., 'cocked')]
+    The turned cylinder looks as it did, so it jumps back to 0 and every shot turns it anew. In a clip that plays round and
+    round (`looped`) the first shot of the next round follows the last one."""
+    cylinder, hammer = [(0., 0.)], [(0., 'cocked')]; again = [length + shots[0]] if shots and shots[0] < .014 else []
     for index, t in enumerate(shots):
-        following = shots[index + 1] if index + 1 < len(shots) else None; quick = following is not None and following - t < .40
+        following = [*shots, *again][index + 1] if index + 1 < len(shots) + len(again) else None; quick = following is not None and following - t < .40
         if not index or t - shots[index - 1] >= .40: hammer += [(max(.001, t - .110), 'cocked'), (t - .030, 'down')]
         hammer += [(t - .0135, 'down'), (t - .0065, 'fallen')]; start, end = (t + .004, following - .018) if quick else (t + .030, t + .250)
         cylinder += [(start, 0.), (end, 1.), (end + .0005, 0.)]; hammer += [(start, 'fallen'), (end - .003, 'down')] + ([] if quick else [(end + .030, 'down'), (min(length - .001, end + .130), 'cocked')])
@@ -140,7 +141,10 @@ def key_nodes(d, shots, root, parts=None):
     if 'worked' in d:      # a burst leaves no time to work it: there its bolt runs by itself and nothing else moves
         if by_hand(d, shots): slide, up, hammer = worked(shots[0], d['worked']); opened = slide
         if d['worked'] == 'break': barrel = opened
-    row = lambda kind, keys: f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
+    def row(kind, keys):
+        times = [round(t, 4) for t, _ in keys]
+        if times and (times[0] < 0 or times[-1] > 1) or any(b <= a for a, b in zip(times, times[1:])): raise ValueError(f'{kind} keys that do not run forward inside the clip: {times}')      # the drum's did not in full auto (2026-12-29)
+        return f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
     at = lambda part, back: ' '.join(f'{v:.6f}' for v in rest[part] + direction((0, -back, 0)))
     turn = {'cocked': d['hammerCocked'], 'fallen': 0., 'down': d['hammerDown']}
     tracks = {'slide': row('position', [(t, at('slide', d['stroke'] * v)) for t, v in slide]) + (row('orientation', [(t, turned(-d['boltTurn'] * v, direction((0, 1, 0)))) for t, v in up]) if 'boltTurn' in d else ''),

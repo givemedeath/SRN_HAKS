@@ -19,7 +19,7 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 1166,
-      "sha256": "e098fa9dec42f229b8dde729b5a77cf6895828e5ca1a17b1f02a62befe0160c4",
+      "sha256": "61d4e7e74508401f44c6bb6a3c996ce17949b85b43f91b2dd37cf03d13cc9cb4",
       "exactPayload": true
     },
     {
@@ -1322,6 +1322,18 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        "sr4-auto-assault-16-8692336be3"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The drum follows the loop of the 15 fire_rfla clips (code review of PR 328, 2026-12-29): its last turn ran past the end of the clip, so it jerked once a second in full auto. Only the times of three drum keys in each of these clips changed; shape, picture and the other clips did not. Not filmed again."
     }
   ],
   "ddsTwinsChecked": 41,

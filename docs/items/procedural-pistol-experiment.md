@@ -398,7 +398,8 @@ A design's `worked` says what the shooter does after a single shot. The clips' s
 - `break`: the part `barrel` slides forward by `barrelBack` (negative) and its muzzle drops by `barrelDrop` (negative) about `hinge`.
 - The case flies when the breech is open, not at the shot, as with a pump gun (`racked`).
 - `reelTurn`: a part `reel` turns by that many degrees after every shot and jumps back. Its face must look the same after the
-  turn: the Auto-Assault 16's drum has six arms and turns by 60.
+  turn: the Auto-Assault 16's drum has six arms and turns by 60. In a clip that loops, the last turn ends before the
+  next round's first shot. Keys that run back or past the clip's end are refused (the drum's did in full auto until 2026-12-29).
 - A rifle with a wooden stock has its `receiver` as a part of its own, because the housing takes one half width only.
 - `gripIn` names the area a wooden stock's grip belongs to, so that both are one piece. A handle's `slot` may name the area it
   lies on (`'stock'`); `True` still means the housing.

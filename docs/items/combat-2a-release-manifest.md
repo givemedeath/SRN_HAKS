@@ -1208,7 +1208,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwxh_t_098.mdl` | sr4-franchi-spas-22-001217d47e | 1086430 | `e9c85d65e5fe9f096a873d62d733abaa2b7e4bc2fbeb7aa9d3a6a1644f9146c7` | sr001217d4_098, srn_chrome, srn_shell_sg | yes |
 | `srn_weapon/wbwxh_t_099.mdl` | sr4-mossberg-am-cmdt-a8b29d37d5 | 1024566 | `13e35251d1ad5ae4dc8efe8c952bb2aa733816628391a52cf7b8256f71bb4ddb` | sra8b29d37_099, srn_chrome, srn_shell_sg | yes |
 | `srn_weapon/wbwxh_t_105.mdl` | sr4-pjss-model-55-shotgun-d237876387 | 742108 | `42a0eb6457066b8616a4945ac1c40e34a7475f04f5836fb4882b27e7d55d2123` | srd2378763_105, srn_chrome, srn_shell_sg | yes |
-| `srn_weapon/wbwxh_t_106.mdl` | sr4-auto-assault-16-8692336be3 | 1164938 | `004b7e78020b6418f26e8a088bfae91c07d86590a8c15f1a4c8ac6f876249b36` | sr8692336b_106, srn_chrome, srn_shell_sg | yes |
+| `srn_weapon/wbwxh_t_106.mdl` | sr4-auto-assault-16-8692336be3 | 1164938 | `1897cae05f95b116adf099a688567b6ce03c45270a0467583389f56081bfe5ed` | sr8692336b_106, srn_chrome, srn_shell_sg | yes |
 | `srn_weapon/wbwxh_t_107.mdl` | sr4-street-sweeper-e6d92b73e3 | 934436 | `8766ba73524839a6d45fd6689ef16a0a8b6d5b4ab92d7fddf26ccbbc354f416e` | sre6d92b73_107, srn_chrome, srn_shell_sg | yes |
 | `srn_weapon/wbwxh_t_108.mdl` | sr4-boyd-richards-desperado-e91711d7df | 1057772 | `f5f28827e0f0785859a13de0cd622b947f4e9fe5040887e3a6725395b00cf048` | sre91711d7_108, srn_chrome, srn_shell_sg | yes |
 | `srn_weapon/wbwxh_t_109.mdl` | sr4-remington-750-e257cd2d09 | 974914 | `6ba34121a86cd5f2823f93ffb2736eaaa8d8a34bd17fd5e70f6564de4362b86b` | sre257cd2d_109, srn_chrome, srn_shell_rfl | yes |
