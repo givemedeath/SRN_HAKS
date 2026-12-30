@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 386,
-      "sha256": "060b38edf480e10479c808b23a0388e41dde38d8e3cc2074ccd404b84cb87d36",
+      "resources": 406,
+      "sha256": "ff0fe04e47ad0220f3f5ea99fb71017f5de45faf3bcb4f4fe31d171409f2deb9",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 176,
-    "NPCs": 352,
+    "pairs": 186,
+    "NPCs": 372,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -307,6 +307,16 @@
       ],
       "moduleSha256": "060b38edf480e10479c808b23a0388e41dde38d8e3cc2074ccd404b84cb87d36",
       "note": "Ruhrmetall SF20, Stoner-Ares M202, SA Nemesis LMG, FN MAG-5, Ares Vigorous Assault Cannon, Stoner-Ares M107, RPK HMG, Ultimax HMG-2, Ultimax MMG, Ares Thunderstruck Gauss Rifle reviewer pairs were added (sw44_, sw45_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension26": {
+      "date": "2026-12-30",
+      "addedPairs": 10,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Ten catalogue guns (group 8, the last) built in code, 2026-12-30, after the film of them firing: SA Retiarius Net Gun (Large), Ares Screech Sonic Rifle, Ares MP Laser 3, AquaDyne Harpoon Gun, M79B1 LAW, Ares Antioch-2, Enfield GL-67 Grenade Launcher, Mitsubishi Yakusoku MRL, Phalanx Vogeljager and Arbelast II MAW. Asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or without the Striker's smoke fix, or should I change some first (tell me which)?\", the user answered: \"Yes and fix the smoke\"."
+      ],
+      "moduleSha256": "ff0fe04e47ad0220f3f5ea99fb71017f5de45faf3bcb4f4fe31d171409f2deb9",
+      "note": "SA Retiarius Net Gun Large, Ares Screech Sonic Rifle, Ares MP Laser 3, AquaDyne Harpoon Gun, M79B1 LAW, Ares Antioch-2, Enfield GL-67 Grenade Launcher, Mitsubishi Yakusoku MRL, Phalanx Vogeljager, Arbelast II MAW reviewer pairs were added (sw46_, sw47_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
