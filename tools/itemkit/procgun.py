@@ -135,7 +135,7 @@ def turned(degrees, axis=(1, 0, 0)): return ' '.join(f'{v:.6g}' for v in axis) +
 
 def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
-    slide, barrel, hammer, trigger = strokes(shots); cylinder, hammer = turns(shots) if 'cylinderPivot' in d else ([], hammer); rest = places(d); moving = MOVING if parts is None else parts; pump = PUMP if shots else ((0., 0.), (1., 0.))
+    slide, barrel, hammer, trigger = strokes(shots); rest = places(d); moving = MOVING if parts is None else parts; cylinder, hers = turns(shots) if 'cylinderPivot' in d else ([], hammer); hammer = hers if 'hammer' in moving else hammer; pump = PUMP if shots else ((0., 0.), (1., 0.))
     if 'pumpStroke' in d: slide = pump      # the fore-end works the bolt
     still = [(0., 0.), (1., 0.)]; up = opened = still; drum = cylinder if 'cylinderPivot' in d else turns(shots)[0] if 'reelTurn' in d or 'beltStep' in d else []
     if 'worked' in d:      # a burst leaves no time to work it: there its bolt runs by itself and nothing else moves
@@ -154,7 +154,7 @@ def key_nodes(d, shots, root, parts=None):
               'belt': row('position', [(t, ' '.join(f'{c:.6f}' for c in rest['belt'] + direction((0, 0, d['beltStep'] * v)))) for t, v in drum]) if 'beltStep' in d else '',      # up by one round after every shot; it looks as it did, so it jumps back
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
               'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger]),
-              'cylinder': row('orientation', [(t, turned(-60. * v, direction((0, 1, 0)))) for t, v in cylinder]),
+              'cylinder': row('orientation', [(t, turned(-d.get('cylinderTurn', 60.) * v, direction((0, 1, 0)))) for t, v in cylinder]),
               'reel': row('orientation', [(t, turned(-d['reelTurn'] * v)) for t, v in drum] if 'reelTurn' in d else [(t, turned(-REEL * v)) for t, v in slide])}
     return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in moving)
 
@@ -369,14 +369,15 @@ def wave(flash, tip):
 
 def rocket(flash, tip, breech):
     """The flash as a launcher's: a burst of fire at the mouth, a longer one out of the open back, `breech` m behind it, and smoke
-    behind that. The numbers are those of the Striker published in weapon wave 12."""
+    behind that. The numbers are those of the Striker published in weapon wave 12, but the smoke's
+    sheet is four by four: read as eight by four, as there, it cut every puff in half and left straight edges in the air."""
     out = {}; white, amber = ('1 1 1', '1 1 1'), ('0.988235 0.858824 0', '0.968628 0.890196 0')
     def puff(name, back, size, end, colours, **more):
         out[name] = dressed(flash.replace('node emitter srn_flash01\n', f'node emitter {name}\n'), {'position': ' '.join(f'{v:.5f}' for v in tip + (0, 0, back)), 'xgrid': 4, 'ygrid': 4, 'fps': 40, 'frameStart': 0, 'frameEnd': 15, 'texture': 'fxpa_explode1', 'colorStart': colours[0], 'colorEnd': colours[1],
                              'alphaStart': 1, 'alphaEnd': 0, 'sizeStart': round(size, 4), 'sizeEnd': round(end, 4), 'sizeStart_y': round(size, 4), 'sizeEnd_y': round(end, 4), **more})
     for i in range(9):
         colours = amber if i in (1, 4, 5) else white; puff(f'srn_flash{i + 1:02}', -.022 * i, .132 - .009 * i, .22 - .015 * i, colours, lifeExp=.3); puff(f'srn_blast{i + 1:02}', breech + .045 * i, .15 - .01 * i, .30 - .02 * i, colours, lifeExp=.35)
-    for i in range(5): puff(f'srn_smoke{i + 1:02}', breech + .05 + .1 * i, .125 + .04 * i, .4 + .128 * i, ('0.62 0.6 0.56', '0.45 0.44 0.42'), texture='fxpa_smoke01', xgrid=8, random=1, fps=0, frameEnd=31, alphaStart=.75, lifeExp=round(1.1 + .15 * i, 2))
+    for i in range(5): puff(f'srn_smoke{i + 1:02}', breech + .05 + .1 * i, .125 + .04 * i, .4 + .128 * i, ('0.62 0.6 0.56', '0.45 0.44 0.42'), texture='fxpa_smoke01', random=1, fps=0, alphaStart=.75, lifeExp=round(1.1 + .15 * i, 2))
     return out
 
 
@@ -535,6 +536,9 @@ def rim(picture, inside, wide=14):
     behind = ndimage.gaussian_filter(value * far, sigma) / np.maximum(ndimage.gaussian_filter(far, sigma), 1e-3); return ndimage.binary_dilation(inside & (deep <= wide) & (value > 1.5 * behind) & (value > 90) & (behind > 0), iterations=2)
 
 
+BLACK = 16                                                     # a picture's openings are darker than this in every channel; blackened steel is not
+
+
 def skin(picture, mask, out, size=2048):
     """The catalogue picture as a traced gun's texture: its foreground from edge to edge, the outside filled with the
     nearest inside colour, and five plain squares for what the picture does not show (procgun_traced.SWATCH). A gun
@@ -545,7 +549,8 @@ def skin(picture, mask, out, size=2048):
     rows, columns = np.flatnonzero(inside.any(1)), np.flatnonzero(inside.any(0)); box = np.s_[rows[0]:rows[-1] + 1, columns[0]:columns[-1] + 1]
     tall = (rows[-1] + 1 - rows[0]) / (columns[-1] + 1 - columns[0])
     solid = ndimage.binary_erosion(inside, iterations=5) & ~rim(picture, inside)      # the outermost pixels are the picture's bright or black rim
-    nearest = ndimage.distance_transform_edt(~solid, return_distances=False, return_indices=True); filled = picture[tuple(nearest)][box]
+    source = solid & ~ndimage.binary_dilation(solid & (picture.max(-1) < BLACK), iterations=4); source = source if source.any() else solid      # a black slot close under the edge is not the edge's colour: the Antioch-2's ran up over its rail
+    nearest = ndimage.distance_transform_edt(~source, return_distances=False, return_indices=True); filled = np.where(solid[..., None], picture, picture[tuple(nearest)])[box]
     value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
     filled = Image.fromarray(filled).resize((round(size / sheet_width(tall)), round(size * tall / sheet_width(tall))), Image.LANCZOS)
     rng = np.random.default_rng(3); sheet = np.zeros((size, size, 3)); fifth = size // 5; grain = ndimage.gaussian_filter1d(rng.normal(0, 1, (size, size)), 9, axis=1) * 3

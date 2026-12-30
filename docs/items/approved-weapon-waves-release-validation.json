@@ -4,12 +4,12 @@
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
   "updated": "2026-12-30",
-  "weaponDesigns": 175,
-  "blueprints": 177,
-  "weaponResources": 1206,
-  "publicationPins": 1017,
-  "modelsDecoded": 310,
-  "imagesChecked": 360,
+  "weaponDesigns": 185,
+  "blueprints": 187,
+  "weaponResources": 1246,
+  "publicationPins": 1057,
+  "modelsDecoded": 320,
+  "imagesChecked": 370,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1206,
-      "sha256": "8e01128d77939bf767d4add31d0e008c73afa5d4bac23bf29d692b5394251c31",
+      "resources": 1246,
+      "sha256": "a561bf6d63b185cc30bf64d1acc693b406594dd15581f6ddc8a4a5f34fd6e5ed",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "af11cf0575cbc514d92e56f7adaa95a20d28f3b6f73b4ac89e644fdf498499bc",
+      "sha256": "d19ea3134503a42ec1e4e24d42246e92b175598b60474d3c80d45dad4dd51f32",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 386,
-      "sha256": "060b38edf480e10479c808b23a0388e41dde38d8e3cc2074ccd404b84cb87d36",
+      "resources": 406,
+      "sha256": "ff0fe04e47ad0220f3f5ea99fb71017f5de45faf3bcb4f4fe31d171409f2deb9",
       "exactPayload": true
     }
   ],
@@ -117,7 +117,7 @@
     "6": {
       "MaxRange": [
         "100",
-        "135"
+        "145"
       ]
     }
   },
@@ -1396,8 +1396,83 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-sa-retiarius-net-gun-large-5f8a612869",
+        "sr4-ares-screech-sonic-rifle-f497ccc140",
+        "sr4-ares-mp-laser-3-947b7c6660",
+        "sr4-aquadyne-harpoon-gun-71afa41db3",
+        "sr4-m79b1-law-20b85ab8e7",
+        "sr4-ares-antioch-2-a23076be6c",
+        "sr4-enfield-gl-67-grenade-launcher-f6c99e992f",
+        "sr4-mitsubishi-yakusoku-mrl-9e62ecc7e9",
+        "sr4-phalanx-vogeljager-50d3c033d8",
+        "sr4-arbelast-ii-maw-3e140e8059"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": true,
+      "comparisonReviewers": [
+        "sw46_m0",
+        "sw46_f0",
+        "sw46_m1",
+        "sw46_f1",
+        "sw46_m2",
+        "sw46_f2",
+        "sw46_m3",
+        "sw46_f3",
+        "sw46_m4",
+        "sw46_f4",
+        "sw47_m0",
+        "sw47_f0",
+        "sw47_m1",
+        "sw47_f1",
+        "sw47_m2",
+        "sw47_f2",
+        "sw47_m3",
+        "sw47_f3",
+        "sw47_m4",
+        "sw47_f4"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-aztechnology-striker-8b2058e3f9"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-sa-retiarius-net-gun-large-5f8a612869",
+        "sr4-ares-screech-sonic-rifle-f497ccc140",
+        "sr4-ares-mp-laser-3-947b7c6660",
+        "sr4-aquadyne-harpoon-gun-71afa41db3",
+        "sr4-m79b1-law-20b85ab8e7",
+        "sr4-ares-antioch-2-a23076be6c",
+        "sr4-enfield-gl-67-grenade-launcher-f6c99e992f",
+        "sr4-mitsubishi-yakusoku-mrl-9e62ecc7e9",
+        "sr4-phalanx-vogeljager-50d3c033d8",
+        "sr4-arbelast-ii-maw-3e140e8059",
+        "sr4-aztechnology-striker-8b2058e3f9"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
     }
   ],
   "ddsTwinsChecked": 41,
-  "compressedPicturesChecked": 127
+  "compressedPicturesChecked": 137
 }

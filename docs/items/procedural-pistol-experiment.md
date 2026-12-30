@@ -434,7 +434,7 @@ the code-built guns' own pictures into BioWare DDS files (DXT1 with a mip chain,
 - The record keeps each original's name, hash and size under `compressedFrom`. The originals of the first 117 are in the archive
   `firearm-pictures-tga-2026-12-29-v1`. Icons, shared pictures and the generated weapons' pictures stay TGAs.
 - The format stores the bottom row first. Each DDS is decoded and compared with its original (worst mean difference 1.5 of 255).
-- `srn_weapon` went to 838 MiB; with group 7 it holds 878 MiB.
+- `srn_weapon` went to 838 MiB; with group 7 it held 878 MiB, with group 8 it holds 916 MiB.
 
 ## A hanging belt that moves (catalogue group 7)
 
@@ -461,3 +461,22 @@ Rifle (`t_135`). `t_135` raises the part limit of base item 6 from 125 to 135.
 - The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look
   of all ten guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all ten".
   All ten are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v1`.
+
+### Catalogue group 8, the last (built from 2026-12-30)
+
+User: "once merged, start the next group". Ten guns, held in both hands and fired in the rifle clips, in `traced_catalog_long.py`:
+SA Retiarius Net Gun Large (`t_136`), Ares Screech Sonic Rifle (`t_137`), Ares MP Laser 3 (`t_138`), AquaDyne Harpoon Gun (`t_139`),
+M79B1 LAW (`t_140`), Ares Antioch-2 (`t_141`), Enfield GL-67 (`t_142`), Phalanx Vogeljager (`t_143`), Arbelast II MAW (`t_144`) and
+Mitsubishi Yakusoku MRL (`t_145`). `t_145` raises the part limit of base item 6 from 135 to 145.
+
+- `drum: (a, b, row, radius, n)` lays `n` tubes about the bore between columns `a` and `b`; `face: (row, a, b)` is the picture's row
+  that faces the viewer, from which every tube takes its look. The drum turns on by one tube a shot (GL-67: nine tubes, 40 degrees).
+- `buried` refuses a design whose support palm lies more than 20 mm deep in a part wider than the hand. In the first film the
+  Retiarius Large's left hand was inside the barrel. The right hand now holds the middle of the grip, not its top.
+- The stock smoke sheet `fxpa_smoke01` is four by four pictures. `rocket` read it as eight by four, as the Striker of weapon wave 12
+  did, which cut every puff in half and left straight edges in the air. The published Striker is replaced; only its smoke changed.
+- `skin` no longer takes the colour of a black slot close under the edge for the edge itself (the Antioch-2's top rail).
+- The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. The four corrected guns were
+  filmed again, the Striker was not. Asked "Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or
+  without the Striker's smoke fix, or should I change some first (tell me which)?", the user answered: "Yes and fix the smoke". All
+  ten are in `srn_weapon`. The original pictures are in the archive `firearm-pictures-tga-2026-12-30-v2`.

@@ -181,6 +181,7 @@ class Model(unittest.TestCase):
         self.assertEqual({name[:-2]: sum(n[:-2] == name[:-2] for n in made) for name in made}, {'srn_flash': 9, 'srn_blast': 9, 'srn_smoke': 5}); tip = np.array(procgun.native((0, design['muzzle'], design['boreZ']))); along = procgun.direction((0, 1., 0))
         far = lambda name: (np.array([float(v) for v in re.search(r'(?m)^\s*position (.*)$', made[name])[1].split()]) - tip) @ along
         self.assertAlmostEqual(far('srn_flash01'), 0, 4); self.assertGreater(far('srn_flash09'), .1); self.assertAlmostEqual(far('srn_blast01'), -.9, 4); self.assertLess(far('srn_smoke05'), far('srn_blast01') - .3)
+        for name, block in made.items(): self.assertEqual(re.findall(r'(?mi)^\s*(?:xgrid|ygrid|frameEnd) (\S+)', block), ['15', '4', '4'], f'{name}: both stock sheets are four by four')      # as 8 by 4 the smoke had straight edges (LAW, Vogeljager, Arbelast II, first film)
         clip = re.search(r'(?ms)^newanim fire_pst_hm .*?^doneanim', text)[0]; self.assertTrue(all(f'node emitter {name}\n' in clip for name in made))
 
     def test_a_white_line_along_the_edge_is_left_out_of_the_texture(self):
@@ -300,6 +301,14 @@ class Traced(unittest.TestCase):
     def test_a_designs_own_shadow_boxes_are_used(self):
         d = {**procgun.DESIGN, 'shadow': [[.01, [0, .2], [0, .05], 0]]}
         self.assertEqual(len(procgun.boxes(d)), 12); self.assertAlmostEqual(float(procgun.boxes(d)[..., 1].max()), .2)
+
+    def test_a_black_slot_under_the_edge_does_not_run_up_over_it(self):
+        """The Antioch-2's rail: its bright rim was replaced by the nearest colour, which was the black of the slots 12 pixels below."""
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder); picture = np.full((200, 1000, 3), 90, np.uint8); inside = np.zeros((200, 1000), bool); inside[40:160] = True; picture[~inside] = 0; picture[40:54, :] = 230; picture[54:74, 300:700] = 4
+            Image.fromarray(picture).save(folder / 'p.png'); Image.fromarray((255 * inside).astype(np.uint8)).save(folder / 'm.png')
+            sheet = np.asarray(procgun.skin(folder / 'p.png', folder / 'm.png', folder, 1000)).max(-1); self.assertGreater(sheet[1:12, 320:680].min(), 40); self.assertLess(sheet[20:28, 320:680].max(), 30)
 
     def test_the_skin_fills_the_background_from_the_nearest_inside_colour(self):
         from PIL import Image
