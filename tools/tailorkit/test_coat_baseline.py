@@ -51,15 +51,19 @@ class CoatBaselineTest(unittest.TestCase):
                 baseline.main(argv)
             self.assertIn('pins', said.getvalue())
 
-    def test_a_coat_the_kit_no_longer_builds_is_refused_before_the_run_starts(self):
+    def test_a_coat_the_kit_no_longer_builds_is_left_out_of_a_build_and_refused_alone(self):
         import contextlib, io
         runtime = ['out', '--build', '--inputs', 'i', '--blender', 'b', '--xatlas', 'x']
         self.assertEqual(baseline.UNBUILT, {'v2': (('pmg0', 'coat4020'), ('pmg0', 'coat4021'))})
-        for more, said in ((['--nwn-root', 'n'], 'no longer builds pmg0/coat4020, pmg0/coat4021 of reference v2'),
-                           (['--reuse-outfits', 'o', '--body', 'pmg0'], 'no longer builds pmg0/coat4020, pmg0/coat4021'),
-                           (['--reuse-outfits', 'o', '--body', 'pmg0', '--job', 'coat4021'], 'no longer builds pmg0/coat4021 of'),
-                           # what it still builds goes on to the next check: the output folder
-                           (['--nwn-root', 'n', '--body', 'pmh0'], 'new folder under .tmp'),
+        puffers = [('pmg0', 'coat4020'), ('pmg0', 'coat4021')]
+        self.assertEqual(baseline.left_out('v2', baseline.BODIES, baseline.JOBS), puffers)  # his outfits and his blazer are built
+        self.assertEqual(baseline.left_out('v2', ('pmg0',), ('coat4021', 'coat5010')), puffers[1:])
+        self.assertEqual((baseline.left_out('v2', ('pmh0', 'pfh0'), baseline.JOBS), baseline.left_out('v3', baseline.BODIES, baseline.JOBS)), ([], []))
+        for more, said in ((['--reuse-outfits', 'o', '--body', 'pmg0', '--job', 'coat4021'], 'no longer builds pmg0/coat4021 of reference v2'),
+                           (['--reuse-outfits', 'o', '--body', 'pmg0', '--job', 'coat4020', '--job', 'coat4021'], 'no longer builds pmg0/coat4020, pmg0/coat4021'),
+                           # a run with anything else in it goes on to the next check, the output folder
+                           (['--nwn-root', 'n'], 'new folder under .tmp'), (['--nwn-root', 'n', '--body', 'pmg0'], 'new folder under .tmp'),
+                           (['--reuse-outfits', 'o', '--body', 'pmg0'], 'new folder under .tmp'),
                            (['--reuse-outfits', 'o', '--body', 'pmg0', '--job', 'coat5010'], 'new folder under .tmp')):
             with self.subTest(more), contextlib.redirect_stderr(io.StringIO()) as heard, self.assertRaises(SystemExit):
                 baseline.main(runtime + more)

@@ -97,6 +97,10 @@ def run(args):
             'Wrong production or Blender baseline lock')
     jobs = jobs_of(reference)
     if args.build:
+        # a stage is whole or nothing: found six coats in, the mismatch cost a quarter of an hour (review of PR 329, 2026-12-30)
+        gone = base.left_out(args.reference, base.bodies_of(reference), base.OVER)
+        require(not gone, f'The kit no longer builds {", ".join("/".join(pair) for pair in gone)} of reference {args.reference}: '
+                          'a saved stage of it still verifies, and v3 is built')
         require(Path.cwd() == base.ROOT and base.ROOT / '.tmp' in root.resolve().parents and not root.exists(),
                 'Build from the repository root into a new folder under .tmp')
         frozen = snapshot(args, reference, lock, pinned)

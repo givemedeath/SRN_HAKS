@@ -15,8 +15,8 @@ LOCK = ROOT / 'docs/tailorkit/coat-baseline-v1.json'  # the reference the nine s
 LOCKS = {'v1': LOCK, 'v2': ROOT / 'docs/tailorkit/coat-baseline-v2.json', 'v3': ROOT / 'docs/tailorkit/coat-baseline-v3.json'}
 BODIES = ('pmh0', 'pfh0', 'pmg0')  # the bodies the fits were made on: a reference's, unless it names its own (`bodies_of`)
 # What the kit no longer builds of a reference it still verifies: since v3 a puffer is drawn in to the body on every body
-# but the Fit Human man and woman (`jacket.fit_room`), so the Troll man's are no longer v2's bytes. Refused before the run
-# starts: found at the end of it, the mismatch cost forty minutes (review of PR 329, 2026-12-30).
+# but the Fit Human man and woman (`jacket.fit_room`), so the Troll man's are no longer v2's bytes. A build leaves them
+# out and says so (`left_out`): found at the end of a run, the mismatch cost forty minutes (review of PR 329, 2026-12-30).
 UNBUILT = {'v2': (('pmg0', 'coat4020'), ('pmg0', 'coat4021'))}
 OUTFITS = {'vendor': 'street-vendor', 'office': 'office'}
 OVER = {'coat4020': 'vendor', 'coat4021': 'vendor', 'coat5010': 'office'}
@@ -36,6 +36,11 @@ def bodies_of(lock):
 def jobs_of(lock):
     """The builds a reference pins on each of its bodies."""
     return tuple(job for job in JOBS if job in lock.get('builds', JOBS))
+
+
+def left_out(reference, bodies, jobs):
+    """(body, job) of what the kit no longer builds of `reference` among these bodies' jobs."""
+    return [(body, job) for body, job in UNBUILT.get(reference, ()) if body in bodies and job in jobs]
 
 
 def check_files(folder, expected, *, exact=False):
@@ -127,6 +132,7 @@ def main(argv=None):
         parser.error(f'reference {args.reference} pins {", ".join(known)} on {", ".join(bodies_of(lock))}')
     bodies = (args.body,) if args.body else bodies_of(lock)
     jobs = tuple(dict.fromkeys(args.job)) if args.job else known
+    skipped = []
     if args.build:
         if not set(OVER) <= set(known):
             parser.error(f'reference {args.reference} pins published outfits alone: verify them here, and build the coats over them with coat_production')
@@ -135,10 +141,10 @@ def main(argv=None):
         if args.job and (not args.reuse_outfits or not set(jobs).issubset(OVER)):
             parser.error('select individual builds with --reuse-outfits and --job coatNUMBER')
         asked = tuple(OVER) if args.reuse_outfits and not args.job else jobs
-        gone = [f'{body}/{job}' for body, job in UNBUILT.get(args.reference, ()) if body in bodies and job in asked]
-        if gone:
-            parser.error(f'the kit no longer builds {", ".join(gone)} of reference {args.reference}: a puffer is now drawn in to the body. '
-                         'Saved builds still verify; build the other bodies with --body, and the blazer with --reuse-outfits and --job coat5010')
+        skipped = left_out(args.reference, bodies, asked)
+        if len(skipped) == len(bodies) * len(asked):  # nothing else was asked for
+            parser.error(f'the kit no longer builds {", ".join("/".join(pair) for pair in skipped)} of reference {args.reference}: '
+                         'a puffer is now drawn in to the body. Saved builds still verify')
         if Path.cwd() != ROOT or ROOT / '.tmp' not in args.root.resolve().parents or args.root.exists():
             parser.error('build from the repository root into a new folder under .tmp')
         from tools.tailorkit.tailor import source_digest
@@ -152,6 +158,9 @@ def main(argv=None):
     count = 0
     for body in bodies:
         for job in jobs:
+            if (body, job) in skipped:
+                print(f'{body}/{job} left out: the kit no longer builds it of reference {args.reference}; a saved build still verifies', flush=True)
+                continue
             folder = args.root / body / job
             if args.build:
                 run_job(args, folder, body, job)
@@ -160,7 +169,7 @@ def main(argv=None):
         check_inputs(args, bodies, lock)
         if source_digest() != source:
             raise ValueError('Kit source changed during the run')
-    print(f'{count} resources match the Blender {lock["blender"]["version"]} reference')
+    print(f'{count} resources match the Blender {lock["blender"]["version"]} reference' + (f'; {len(skipped)} builds left out' if skipped else ''))
 
 
 if __name__ == '__main__':

@@ -22,8 +22,9 @@ with the repository's `srn_robe`, `srn_body` and records, and `--build` packs th
 `--apply` writes the repository. The command exits 1 when a gate fails.
 
 A release grants no approval: the user approves the rollout and the publication before `--apply` (the look of the
-nine of reference v2 was approved on 2026-12-29; v3's sixty were reviewed in the client from a trial release and
-their publication approved on 2026-12-30: docs/tailorkit/coat-production.md, Published).
+nine of reference v2 was approved on 2026-12-29; fifty-five of v3's sixty were shot in the client from a trial
+release, the five that are v2's own bytes in the v2 check, and the publication was approved on 2026-12-30:
+docs/tailorkit/coat-production.md, Published).
 """
 import argparse
 import json

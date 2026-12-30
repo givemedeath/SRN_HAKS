@@ -61,7 +61,8 @@ v3](coat-baseline-v3.json), which pins both outfits as published on every body.
   views of all twenty on 2026-12-29 ("They look right"), from offline drawings.
 - The Human man's and woman's coats and overlays are v2's own bytes, and so is the
   Troll man's blazer. The Troll man's two puffers changed, so v2 is no longer built by
-  the kit: a saved v2 stage verifies with `--reference v2`.
+  the kit: a saved v2 stage verifies with `--reference v2`, and a `--build` against v2 is
+  refused before it starts.
 - The 60 pass their gates (9,827 to 21,229 triangles). The stage was built four coats
   at a time on `4a954889e`, 36 minutes, byte for byte the coats built singly before it.
 - Not reviewed in the client: the seventeen new bodies, and the Troll man's puffers as
@@ -164,9 +165,13 @@ records, and `--build` packs the two for a client check. A release grants no app
 ## Published
 
 v3 is published: the detailed coats replace the plain ones of robes 4020, 4021 and 5010
-on all twenty bodies. A trial release passed every gate, and each of the sixty coats was
-shot in the client from its packs, standing, walking and sitting, in review colours. The
-user saw those sheets and approved the publication on 2026-12-30 ("Publish and open PR").
+on all twenty bodies. A trial release passed every gate, and fifty-five of the sixty coats
+were shot in the client from its packs, standing, walking and sitting, in review colours.
+The other five are v2's own bytes and were shot in the v2 check on 2026-12-29, not from the
+trial: the Human man's three, the Human woman's open puffer and the Troll man's blazer. Of
+those, the Human woman's open puffer has not been shot seated since her seated overlay was
+renewed for body contract 1.12.0-rc.4; her other two coats, which share it, were. The
+user saw the sheets and approved the publication on 2026-12-30 ("Publish and open PR").
 `coat_release --apply` then replaced the 300 robe files (246 differ from the plain coats'),
 drew the six icons again and added the twenty seated overlays to `srn_body`, listed by
 body contract 1.12.0-rc.5 (role `coat-overlay`).

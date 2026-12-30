@@ -41,6 +41,12 @@ class CoatProductionTest(unittest.TestCase):
         for job in ('coat4020', 'coat4021'):
             self.assertNotEqual(v3['resources']['pmg0'][job]['pmg0_robe' + job[4:] + '.mdl'], v2['resources']['pmg0'][job]['pmg0_robe' + job[4:] + '.mdl'])
 
+    def test_a_stage_the_kit_no_longer_builds_whole_is_refused_before_it_starts(self):
+        import argparse
+        with self.assertRaisesRegex(ValueError, 'no longer builds pmg0/coat4020, pmg0/coat4021 of reference v2'):
+            production.run(argparse.Namespace(root=Path('unused'), build=True, reference='v2'))
+        self.assertEqual(baseline.left_out('v3', baseline.bodies_of(baseline.read(production.LOCKS['v3'][1])), baseline.OVER), [])
+
     def test_receipts_are_of_the_coats_asked_for(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(publish, 'sha', side_effect=lambda path: Path(path).name):
             root = Path(tmp)
