@@ -1309,6 +1309,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   that cards of each part's own would have left without a glow). The measure is what the part shows on the
   upright side it lights most, not its whole light: a lamp that shines mostly downward shows little on any side,
   and the Pulse Tech repair bench's lamp lens had no card until it was (2026-11-15).
+  A card faces straight ahead or straight to a side, so on glass round a curve or across a corner it stands clear of the glass, one card for
+  every strip: state `"halo": false` on those parts. A model also takes 31 mesh nodes at most, and each card is one (the nightclub's 58 cards were
+  refused, 2026-12-29).
   For a model with a halo, `litParts` also gives each part's `standOff`: how far in front of its light the card
   that spreads it stands. About nothing is a card of its own; 0.3 metres or more is another part's card, and the
   glow will hang in front of the part and slide off it from a slant; `null` is no card, a part that only glows on

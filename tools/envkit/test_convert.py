@@ -494,6 +494,12 @@ class ConvertTests(unittest.TestCase):
         shine = np.asarray(made['illumination']); self.assertEqual(shine.shape[:2], (512, 512))
         self.assertGreater(int(shine[:200].min()), 200); self.assertEqual(int(shine[300:].max()), 0)  # dark by night too
         self.assertEqual(placed.call_count, 1)  # the glow's map of places serves the retouching: both are 512 texels across
+        # A lit part may go without a halo: it shines as before, and only the others have cards.
+        low, high = [{'box': [[-0.6, -0.1, foot], [0.6, 0.1, head]]} for foot, head in ((-0.1, 0.8), (1.2, 2.1))]; spread = {'reach': 0.1, 'strength': 0.4}
+        both = convert.shape(model, maps, height=2.0, lit=[low, high], halo=spread); one = convert.shape(model, maps, height=2.0, lit=[{**low, 'halo': False}, high], halo=spread)
+        np.testing.assert_array_equal(np.asarray(both['illumination']), np.asarray(one['illumination']))
+        feet = lambda made: sorted({round(min(place[2] for place, _ in card), 1) for card in made['card'].cards}); self.assertEqual(len(feet(both)), 2); self.assertEqual(feet(one), feet(both)[1:])
+        self.assertIsNone(convert.shape(model, maps, height=2.0, lit=[{**low, 'halo': False}], halo=spread)['card'])
         sheet = {'from': [-0.5, 0.0], 'to': [0.5, 0.0], 'z': [0.5, 1.5], 'pitch': 0.09, 'wire': 0.016}
         self.assertGreater(len(convert.shape(model, maps, height=2.0, fence=[sheet])['wire']['faces']), 0)
         # A frame's steel is toned from the picture as it ships: a model toned down has its fence toned down with it.
@@ -1201,7 +1207,7 @@ class ConvertTests(unittest.TestCase):
         for stated, told in (({'depth': 0}, 'A depth is 0 to 100 metres'), ({'depth': '0.6'}, 'A depth is 0 to 100 metres'),
                              ({'lit': [{**lit, 'hue': [120, 120, 120]}]}, 'A lit part of one hue'),  # a grey has no hue
                              ({'lit': [{**lit, 'hue': [150, 70]}]}, 'A lit part of one hue'), ({'lit': [{**lit, 'hue': [150.0, 70, 230]}]}, 'A lit part of one hue'),
-                             ({'lit': [{**lit, 'reach': 45}]}, 'A lit part of one hue'),  # a reach of no hue
+                             ({'lit': [{**lit, 'reach': 45}]}, 'A lit part of one hue'), ({'lit': [{**lit, 'halo': 0.2}]}, 'A lit part has the halo of its model'),  # a reach of no hue
                              ({'lit': [{**lit, 'hue': [150, 70, 230], 'reach': 120}]}, 'A lit part of one hue')):
             with self.assertRaisesRegex(ValueError, told):
                 load(**stated)
