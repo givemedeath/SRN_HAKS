@@ -37,7 +37,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tools.itemkit.fixture import field
-from tools.itemkit.procgun import base_item, part_name
+from tools.itemkit.procgun import base_item, part_name, resref
 from tools.itemkit.publish import Tools
 
 REPO = Path(__file__).resolve().parents[2]
@@ -179,6 +179,8 @@ def build(out, gun, parts, template, packs, nwn_root, repo=REPO, outfits=()):
     if not packs: raise ValueError('The packs folder holds no HAK: the bodies would have no clips to fire with')
     old = leftovers(gun, packs)
     if old: raise ValueError(f'The game would show these in place of the tested guns\' own pictures; film with a copy of the pack that lacks them: {old}')
+    absent = [f'{resref(part)}.mdl' for part in parts if not (Path(gun) / f'{resref(part)}.mdl').is_file()]
+    if absent: raise ValueError(f'The gun folder has no {absent}: the game would show its loot bag. A two-handed gun is t_105, not 105')      # filmed so on 2026-12-29
     out = Path(out).resolve(); out.mkdir(parents=True); tools = Tools(repo, nwn_root); user = out / 'userdir'
     for name in ('hak', 'modules', 'override'): (user / name).mkdir(parents=True)
     staged = out / 'module-resources'; shutil.copytree(template, staged)

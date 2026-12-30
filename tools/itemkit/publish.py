@@ -34,6 +34,9 @@ with several blueprints (the Colt L36's two finishes, the AK-98 with its launche
 what its other blueprints show stays, so each finish needs its own package and run. A shared
 file (srn_chrome) may change too, when every published gun that uses it is replaced in the same run.
 
+The code-built guns' pictures ship as DDS files (user, 2026-12-29): run `python -m tools.itemkit.compress_pictures` after a
+publication, which adds TGAs. A package that would take srn_weapon over its size limit is refused before anything is written.
+
 Publishing grants no production acceptance. The user's own words go in --statement; the client-review sentence in --review.
 """
 import argparse
@@ -68,6 +71,7 @@ MODULE_ROOT = Path('test-modules/weapon-waves')
 MODULE = MODULE_ROOT/'module'
 MODULE_ARCHIVE = 'sw_weapon_w2.mod'
 BUILT = Path('output')
+PACK_LIMIT = 1900 * 2**20      # bytes a pack folder may hold: $packLimit of tools/Test-Repository.ps1 (group 6 of the code-built guns passed it unseen, 2026-12-29)
 MODULE_BUILT = Path('output/weapon-waves-test')/MODULE_ARCHIVE
 PAIRS_INCLUDE = 'sw_pairs.nss'
 SCRIPTS = ('c.nss', 'sw_review.nss', 'sw2_enter.nss')
@@ -283,10 +287,17 @@ def material_textures(path):
     return {re.sub(r'\.(dds|tga)$', '', m[1].lower()) + '.dds' for m in re.finditer(r'(?mi)^\s*texture\d+\s+(\S+)', Path(path).read_text(encoding='latin-1'))}
 
 
-def folder_dds_problems(folder):
+def compressed_pictures(pub):
+    """{name: (width, height)} of the pictures that ship as a DDS alone (compress_pictures.py): the record names their originals."""
+    return {Path(r['path']).name: tuple(r['compressedFrom']['size']) for r in pub['resources'] if 'compressedFrom' in r}
+
+
+def folder_dds_problems(folder, compressed=None):
     """(DDS names, dds_problems) for every DDS in a pack folder: each DDS read in full (its length is checked), only
     the 18-byte header of its TGA, both matched by name in any case. A DDS that a material (.mtr) in the folder names
-    is a PBR map (the PBR upfit's standard DDS, its TGA kept as the fallback), not a twin, and is left out."""
+    is a PBR map (the PBR upfit's standard DDS, its TGA kept as the fallback), not a twin, and is left out. One in
+    `compressed` (compressed_pictures) ships alone: it is checked against its original's recorded size, and must have no TGA."""
+    from tools.itemkit.dds import bioware_dds
     files = {p.name.lower(): p for p in Path(folder).iterdir() if p.is_file()}
     materials = set()
     for n, path in files.items():
@@ -295,7 +306,14 @@ def folder_dds_problems(folder):
     def header(path):
         with open(path, 'rb') as f: return f.read(18)
     tgas = {n[:-4]+'.tga': header(files[n[:-4]+'.tga']) for n in dds if n[:-4]+'.tga' in files}
-    return sorted(dds), dds_problems({**dds, **tgas})
+    alone = {n.lower(): size for n, size in (compressed or {}).items()}; bad = dds_problems({n: b for n, b in {**dds, **tgas}.items() if n not in alone})
+    for n, size in alone.items():
+        if n not in dds: bad[n] = 'recorded as a compressed picture and not in the folder'; continue
+        try: found = bioware_dds(dds[n])[:2]
+        except ValueError as error: bad[n] = str(error); continue
+        if found != size: bad[n] = f'{found[0]}x{found[1]} differs from its original {size[0]}x{size[1]}'
+        elif n[:-4]+'.tga' in files: bad[n] = 'a compressed picture with a TGA beside it'
+    return sorted(dds), bad
 
 
 def stock_names(nwn_root):
@@ -602,14 +620,15 @@ def update_records(repo, packages, needs, statements, tags, total, today, replac
         require(exact, f'{archive.name} does not carry exactly the files of {folder}')
         built[archive.name] = {'resources': count, 'sha256': sha(archive.read_bytes())}
     pub, _ = load_exact(repo/PUBLICATION)
-    dds, bad = folder_dds_problems(weapons)
+    compressed = compressed_pictures(pub); dds, bad = folder_dds_problems(weapons, compressed)
     require(not bad, f'srn_weapon holds DDS twins that are not sound BioWare DDS copies of their TGA: {bad}')
     path = repo/RELEASE_VALIDATION; rv, ascii_only = load_exact(path)
     rv.update(weaponDesigns=len(pub['items']), blueprints=sum(len(i['blueprints']) for i in pub['items']),
               weaponResources=built['srn_weapon.hak']['resources'], publicationPins=len(pub['resources']),
               modelsDecoded=len(list(weapons.glob('*.mdl'))), imagesChecked=len(list(weapons.glob('*.tga'))))
     # TGAs are counted as before; each DDS twin's header, whole mip chain and size against its TGA are checked above.
-    if dds or 'ddsTwinsChecked' in rv: rv['ddsTwinsChecked'] = len(dds)
+    if dds or 'ddsTwinsChecked' in rv: rv['ddsTwinsChecked'] = len(dds) - len(compressed)
+    if compressed or 'compressedPicturesChecked' in rv: rv['compressedPicturesChecked'] = len(compressed)
     if 'updated' not in rv:
         items = list(rv.items()); at = [k for k, _ in items].index('date') + 1; rv = dict(items[:at] + [('updated', today)] + items[at:])
     rv['updated'] = today
@@ -749,14 +768,17 @@ def plan(repo, items, stock=None, replace=False):
     changed = share_cases(repo, packages, replace)
     published = {f.name.lower() for f in (repo/WEAPONS).iterdir()}
     # A DDS already in srn_weapon that fails its twin check would fail the post-rebuild check: refuse before any write.
-    _, broken = folder_dds_problems(repo/WEAPONS)
-    require(not broken, f'srn_weapon already holds DDS twins that are not sound BioWare DDS copies of their TGA: {broken}')
     pub, _ = load_exact(repo/PUBLICATION)
+    _, broken = folder_dds_problems(repo/WEAPONS, compressed_pictures(pub))
+    require(not broken, f'srn_weapon already holds DDS twins that are not sound BioWare DDS copies of their TGA: {broken}')
     known = {i['id'] for i in pub['items']}
     names = [n for p in packages for n in p.files]
     replaced = {n for p in packages for n in replaced_files(repo, pub, p)[0]} | changed if replace else set()
     clashes = sorted({n for n in names if n in published - replaced} | {n for n in names if names.count(n) > 1})
     require(not clashes, f'Already in srn_weapon or listed twice: {clashes}')
+    leaving = {n for p in packages for n in replaced_files(repo, pub, p)[1]} if replace else set(); stays = sum(f.stat().st_size for f in (repo/WEAPONS).iterdir() if f.is_file() and f.name not in replaced | leaving)
+    size = stays + sum(len(p.effects.get(n, body)) for p in packages for n, (body, _) in p.files.items())
+    require(size <= PACK_LIMIT, f'srn_weapon would hold {size/2**20:,.0f} MiB; tools/Test-Repository.ps1 keeps a pack under {PACK_LIMIT/2**20:,.0f} MiB. Compress the guns\' pictures first: python -m tools.itemkit.compress_pictures')
     require(replace or not known & {p.item for p in packages}, f'Already published: {sorted(known & {p.item for p in packages})}')
     unshipped = sorted({(p.item, f) for p in packages for n in p.shared for f in (n + '.mdl', 'i' + n + '.tga')
                         if f not in published and f not in names})   # the inventory icon is built from every part's icon

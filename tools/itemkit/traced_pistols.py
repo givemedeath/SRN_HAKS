@@ -466,6 +466,7 @@ def standing(name, mask):
         if part != 'frame' and not (more and more[0].get('over')): held |= taken[key]
     grown = {key: ndimage.binary_dilation(area, iterations=7) & mask & ~held if key in ('guard', 'body') else area for key, area in taken.items()}
     for points in d.get('windows', []): grown['body'] = grown['body'] & ~region(points)
+    if 'gripIn' in d: grown[d['gripIn']] = ndimage.binary_closing(np.pad(grown[d['gripIn']] | taken['grip'], 9), iterations=4)[9:-9, 9:-9] & mask      # a wooden stock and its grip are one piece
     grown['trigger'] = trigger; known = [key for key, *_ in d['areas']]
     order = [*(key for key, *_, one in ((a if len(a) > 4 else (*a, {})) for a in d['areas']) if one.get('over')), *(key for key in taken if key in known), 'grip', 'guard', 'body']      # the plate on top
     on = lambda x, y: next((key for key in order if key in taken and taken[key][int(y), int(x)]), 'body')

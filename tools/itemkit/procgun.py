@@ -36,6 +36,7 @@ TURN = turning(RAKE)
 MOVING = ('slide', 'barrel', 'hammer', 'trigger')
 PUMP = ((0., .83), (.103, .56), (.17, .41), (.237, .27), (.303, .14), (.37, .02), (.45, 0.), (.87, 0.), (.937, 1.), (1., .83))      # how far back the left hand of `fire_sg` holds the fore-end: it goes home, the shot falls at .5, and it is pulled back again
 RACK = .905                                                      # the open breech throws the hull
+BY_HAND = {'bolt': (.565, .625, .70, .80, .885, .945), 'lever': (.57, .57, .69, .77, .90, .90), 'break': (.57, .57, .69, .80, .92, .92)}      # a gun worked after each shot (`worked` in a design), its shot at .5: the bolt's handle turns up, it opens, stands open, shuts, the handle turns down
 DESIGN = {'stroke': .052, 'hammerCocked': 52., 'hammerDown': 80., 'triggerPull': 16., 'barrelDrop': 1.6, 'barrelBack': .004,
           'triggerPivot': (.056, .070), 'hammerPivot': (-.053, .0800), 'barrelPivot': (.07, .09), 'boreZ': .100, 'muzzle': .1985, 'boreRadius': .0062}
 CASE = 'srn_shell_pst'                                          # the thrown model; its picture has the same name
@@ -110,14 +111,23 @@ def looped(shots, length):
 def turns(shots, length=1.):
     """(cylinder keys in chambers 0..1, hammer keys) of a revolver. The hammer goes back before each shot and falls on it;
     after a shot it comes back again while the cylinder turns by one chamber, slowly enough to be seen after a lone shot.
-    The turned cylinder looks as it did, so it jumps back to 0 and every shot turns it anew."""
-    cylinder, hammer = [(0., 0.)], [(0., 'cocked')]
+    The turned cylinder looks as it did, so it jumps back to 0 and every shot turns it anew. In a clip that plays round and
+    round (`looped`) the first shot of the next round follows the last one."""
+    cylinder, hammer = [(0., 0.)], [(0., 'cocked')]; again = [length + shots[0]] if shots and shots[0] < .014 else []
     for index, t in enumerate(shots):
-        following = shots[index + 1] if index + 1 < len(shots) else None; quick = following is not None and following - t < .40
+        following = [*shots, *again][index + 1] if index + 1 < len(shots) + len(again) else None; quick = following is not None and following - t < .40
         if not index or t - shots[index - 1] >= .40: hammer += [(max(.001, t - .110), 'cocked'), (t - .030, 'down')]
         hammer += [(t - .0135, 'down'), (t - .0065, 'fallen')]; start, end = (t + .004, following - .018) if quick else (t + .030, t + .250)
         cylinder += [(start, 0.), (end, 1.), (end + .0005, 0.)]; hammer += [(start, 'fallen'), (end - .003, 'down')] + ([] if quick else [(end + .030, 'down'), (min(length - .001, end + .130), 'cocked')])
     return [keys + [(length, keys[-1][1])] for keys in (cylinder, hammer)]
+
+
+def worked(shot, how):
+    """(how far open 0..1, how far the bolt's handle is up 0..1, hammer keys) of a gun worked by hand after its one shot. The hammer is
+    cocked before the shot and stays down after it."""
+    up, start, opened, shut, home, down = (shot - .5 + t for t in BY_HAND[how])
+    return ([(0., 0.), (start, 0.), (opened, 1.), (shut, 1.), (home, 0.), (1., 0.)], [(0., 0.), (up, 0.), (start, 1.), (home, 1.), (down, 0.), (1., 0.)] if how == 'bolt' else [(0., 0.), (1., 0.)],
+            [(0., 'cocked'), (shot - .22, 'cocked'), (shot - .09, 'down'), (shot - .0135, 'down'), (shot - .0065, 'fallen'), (1., 'cocked')])
 
 
 def turned(degrees, axis=(1, 0, 0)): return ' '.join(f'{v:.6g}' for v in axis) + f' {math.radians(degrees):.6f}'
@@ -127,20 +137,31 @@ def key_nodes(d, shots, root, parts=None):
     """The moving parts' nodes of one clip."""
     slide, barrel, hammer, trigger = strokes(shots); cylinder, hammer = turns(shots) if 'cylinderPivot' in d else ([], hammer); rest = places(d); moving = MOVING if parts is None else parts; pump = PUMP if shots else ((0., 0.), (1., 0.))
     if 'pumpStroke' in d: slide = pump      # the fore-end works the bolt
-    row = lambda kind, keys: f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
+    still = [(0., 0.), (1., 0.)]; up = opened = still; drum = cylinder if 'cylinderPivot' in d else turns(shots)[0] if 'reelTurn' in d else []
+    if 'worked' in d:      # a burst leaves no time to work it: there its bolt runs by itself and nothing else moves
+        if by_hand(d, shots): slide, up, hammer = worked(shots[0], d['worked']); opened = slide
+        if d['worked'] == 'break': barrel = opened
+    def row(kind, keys):
+        times = [round(t, 4) for t, _ in keys]
+        if times and (times[0] < 0 or times[-1] > 1) or any(b <= a for a, b in zip(times, times[1:])): raise ValueError(f'{kind} keys that do not run forward inside the clip: {times}')      # the drum's did not in full auto (2026-12-29)
+        return f'    {kind}key {len(keys)}\n' + ''.join(f'      {t:.4f} {value}\n' for t, value in keys) + '    endlist\n'
     at = lambda part, back: ' '.join(f'{v:.6f}' for v in rest[part] + direction((0, -back, 0)))
     turn = {'cocked': d['hammerCocked'], 'fallen': 0., 'down': d['hammerDown']}
-    tracks = {'slide': row('position', [(t, at('slide', d['stroke'] * v)) for t, v in slide]),
+    tracks = {'slide': row('position', [(t, at('slide', d['stroke'] * v)) for t, v in slide]) + (row('orientation', [(t, turned(-d['boltTurn'] * v, direction((0, 1, 0)))) for t, v in up]) if 'boltTurn' in d else ''),
+              'lever': row('orientation', [(t, turned(d['leverDrop'] * v)) for t, v in opened]) if 'leverDrop' in d else '',
               'pump': row('position', [(t, at('pump', d['pumpStroke'] * v)) for t, v in pump]) if 'pumpStroke' in d else '',
               'barrel': row('position', [(t, at('barrel', d['barrelBack'] * v)) for t, v in barrel]) + row('orientation', [(t, turned(d['barrelDrop'] * v)) for t, v in barrel]),
               'hammer': row('orientation', [(t, turned(turn[v])) for t, v in hammer]),
               'trigger': row('orientation', [(t, turned(-d['triggerPull'] * v)) for t, v in trigger]),
               'cylinder': row('orientation', [(t, turned(-60. * v, direction((0, 1, 0)))) for t, v in cylinder]),
-              'reel': row('orientation', [(t, turned(-REEL * v)) for t, v in slide])}
+              'reel': row('orientation', [(t, turned(-d['reelTurn'] * v)) for t, v in drum] if 'reelTurn' in d else [(t, turned(-REEL * v)) for t, v in slide])}
     return ''.join(f'  node dummy {part}\n    parent {root}\n{tracks[part]}  endnode\n' for part in moving)
 
 
-def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder', 'reel') if f'{part}Pivot' in d}, **({'pump': (0, 0, d['boreZ'])} if 'pumpStroke' in d else {})}
+def by_hand(d, shots): return 'worked' in d and len(shots) == 1
+
+
+def pivots(d): return {'frame': (0, 0, 0), 'slide': (0, 0, d['boreZ']), **{part: (0, *d[f'{part}Pivot']) for part in ('barrel', 'hammer', 'trigger', 'cylinder', 'reel', 'lever') if f'{part}Pivot' in d}, **({'pump': (0, 0, d['boreZ'])} if 'pumpStroke' in d else {})}
 def places(d): return {part: native(at) for part, at in pivots(d).items()}
 
 
@@ -415,11 +436,11 @@ def effects(d, root, old, **case):
     return made
 
 
-def racked(clip, text):
-    """A pump gun's fire clip: the flash burns at the shot, and the hull flies when the fore-end comes back. An event sets off every
+def racked(clip, text, rack=RACK):
+    """A pump gun's fire clip, or one of a gun worked by hand: the flash burns at the shot, and the case flies when the breech is opened, at `rack`. An event sets off every
     emitter of the clip, so the ones it does not mean have no particle to give at that time."""
     if ' detonate\n' not in clip: return clip
-    shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; turn = (shots[-1] + RACK) / 2; last = clip.rindex(' detonate\n') + len(' detonate\n'); clip = f'{clip[:last]}  event {RACK} detonate\n{clip[last:]}'
+    shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', clip)]; turn = (shots[-1] + rack) / 2; last = clip.rindex(' detonate\n') + len(' detonate\n'); clip = f'{clip[:last]}  event {rack:g} detonate\n{clip[last:]}'
     def keyed(m):
         block = re.search(rf'(?ms)^node emitter {re.escape(m[1])}\n.*?^endnode', text)[0]; rate = float(re.search(r'(?mi)^\s*birthrate (\S+)', block)[1]); a, b = (0., rate) if m[1] == 'srn_casing' else (rate, 0.)
         return m[0].replace('  endnode', f'    birthratekey 4\n      0 {a:g}\n      {turn:.4f} {a:g}\n      {turn + .002:.4f} {b:g}\n      1 {b:g}\n    endlist\n  endnode')
@@ -434,7 +455,7 @@ def model(baked, d, part, bitmap, old, **case):
 def _model(baked, d, part, bitmap, old, **case):
     from . import firearm_fx_pilot as fx
     root = resref(part); data = np.load(Path(baked) / 'parts.npz'); at = places(d); nodes = ''
-    moving = [name for name in (*MOVING, 'cylinder', 'pump', 'reel') if f'{name}_p' in data]                         # a striker-fired design has no hammer
+    moving = [name for name in (*MOVING, 'cylinder', 'pump', 'reel', 'lever') if f'{name}_p' in data]                         # a striker-fired design has no hammer
     for name in ('frame', *moving):
         pivot = np.array(pivots(d)[name]); p = direction(data[f'{name}_p'] - pivot); n = direction(data[f'{name}_n'])
         nodes += mesh_node('gun' if name == 'frame' else name, root, p, n, data[f'{name}_u'], bitmap, at[name], turned(d['hammerCocked']) if name == 'hammer' else '0 0 0 0')
@@ -446,7 +467,8 @@ def _model(baked, d, part, bitmap, old, **case):
     finally: fx.muzzle = muzzle
     pumps = lambda clip: 'pumpStroke' in d or 'pumpClip' in d and clip.startswith(f"newanim {d['pumpClip']}_")      # a pistol's pump gun is pumped in a clip of its own and only kicks in the pistol's
     def keyed(m): one = d if 'pumpStroke' in d or not pumps(m[0]) else {**d, 'pumpStroke': d['stroke']}; return m[0].replace('doneanim', key_nodes(one, [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])], root, moving) + 'doneanim', 1)
-    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', (lambda m: racked(keyed(m), text) if pumps(m[0]) else keyed(m)) if 'pumpStroke' in d or 'pumpClip' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else (lambda m: sprayed(keyed(m), FLAME, *BURN)) if d.get('fires') == 'flame' else keyed, text)
+    def handled(m): shots = [float(t) for t in re.findall(r'(?m)^  event (\S+) detonate', m[0])]; return racked(keyed(m), text, round(shots[0] - .5 + BY_HAND[d['worked']][2], 4)) if by_hand(d, shots) and 'srn_casing' in fx_nodes else keyed(m)
+    text = re.sub(r'(?ms)^newanim .*?^doneanim[^\n]*\n', handled if 'worked' in d else (lambda m: racked(keyed(m), text) if pumps(m[0]) else keyed(m)) if 'pumpStroke' in d or 'pumpClip' in d else (lambda m: sprayed(keyed(m))) if d.get('fires') == 'jet' else (lambda m: sprayed(keyed(m), FLAME, *BURN)) if d.get('fires') == 'flame' else keyed, text)
     return text if text.rstrip().endswith(f'donemodel {root}') else text.rstrip('\n') + f'\ndonemodel {root}\n'
 
 
