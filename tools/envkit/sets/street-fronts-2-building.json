@@ -2166,17 +2166,12 @@
      "fine": 0.9
     },
     "flank": {
-     "colour": [
-      146,
-      145,
-      140
-     ],
+     "reference": "m-flank.png",
      "size": [
       12.8,
       7.0
      ],
-     "fine": 0.3,
-     "wear": 2.0
+     "fine": 0.7
     },
     "acwall": {
      "reference": "k-acwall.png",
@@ -2206,6 +2201,19 @@
      ],
      "size": [
       32.6,
+      1.0
+     ],
+     "fine": 0.3,
+     "wear": 2.0
+    },
+    "halllining": {
+     "colour": [
+      146,
+      145,
+      140
+     ],
+     "size": [
+      12.8,
       1.0
      ],
      "fine": 0.3,
@@ -2313,7 +2321,7 @@
       "picture": "tar",
       "deep": 0.5,
       "thick": 0.3,
-      "inside": "flank"
+      "inside": "halllining"
      },
      "relief": {
       "front": [
