@@ -402,3 +402,20 @@ A design's `worked` says what the shooter does after a single shot. The clips' s
 - A rifle with a wooden stock has its `receiver` as a part of its own, because the housing takes one half width only.
 - `gripIn` names the area a wooden stock's grip belongs to, so that both are one piece. A handle's `slot` may name the area it
   lies on (`'stock'`); `True` still means the housing.
+
+### Catalogue group 6 (built from 2026-12-29)
+
+User: "Merge once green and start the next group", then "show me the video of group 6 firing when it's ready". Thirteen guns, all held
+in both hands and fired in the rifle clips, in `traced_catalog_long.py`. Six shotguns: Franchi SPAS-22 (`t_098`), Mossberg AM-CMDT
+(`t_099`), PJSS Model 55 (`t_105`), Auto-Assault 16 (`t_106`), Street Sweeper (`t_107`) and Boyd & Richards Desperado (`t_108`). Four
+sport rifles: Remington 750 (`t_109`), Remington 950 (`t_115`), Mannlicher Wildhüter (`t_116`) and PJSS Elephant Rifle (`t_117`).
+Three sniper rifles: Barrett Model 121 (`t_118`), HK PSG Enforcer (`t_119`) and Walther MA-2100 (`t_125`).
+
+- The left palm lies about 245 mm ahead of the right hand, whatever the gun. Where it held the receiver the gun was too long:
+  a shorter one brings the palm onto the fore-end. The Model 55, Elephant Rifle and Desperado are 7 to 11 % shorter for that.
+- The hands stay on the gun in the rifle clips: bolts, lever and barrels move by themselves.
+- `t_125` raises the part limit of base item 6 from 100 to 125, so `srn_2da` ships with `srn_weapon`.
+- With their files the weapon paths no longer fit on one Windows command line; the release manifest asks git for the whole tree.
+
+The user saw the film of all thirteen on 2026-12-29. Asked "Do you approve the look of all 13 guns and want them added to
+`srn_weapon`?": "Approve all 13". All thirteen are in `srn_weapon`.

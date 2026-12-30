@@ -4,12 +4,12 @@
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
   "updated": "2026-12-29",
-  "weaponDesigns": 152,
-  "blueprints": 154,
-  "weaponResources": 1114,
-  "publicationPins": 925,
-  "modelsDecoded": 287,
-  "imagesChecked": 441,
+  "weaponDesigns": 165,
+  "blueprints": 167,
+  "weaponResources": 1166,
+  "publicationPins": 977,
+  "modelsDecoded": 300,
+  "imagesChecked": 467,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1114,
-      "sha256": "9f1ca52125bf7a14633fc2ee637a6beacfdfa5472b0d6c4d00a9c9179a36daa3",
+      "resources": 1166,
+      "sha256": "b2a25e1fa8720c963524f20c6a62258f7bf079457d80819ca1328bf8080cc959",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "caf24ee4ef583e7e51bbe612495bb50ddf917d0a8c0febcbf8edeb4d883b0213",
+      "sha256": "71f94bccc1c00d711b8f9634422ea1d0e43a227eb4c658a9b6e5c2639d6b427e",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 340,
-      "sha256": "a83d4eb2828d95f0a642a6233a71abf7db245d8a84e63d5b2595b0954ca5ff4e",
+      "resources": 366,
+      "sha256": "e3f7bd987ac9c6f92697977d908881cde903df2cc69b59db937220eeff6af672",
       "exactPayload": true
     }
   ],
@@ -112,6 +112,12 @@
       "MaxRange": [
         "100",
         "101"
+      ]
+    },
+    "6": {
+      "MaxRange": [
+        "100",
+        "125"
       ]
     }
   },
@@ -1137,6 +1143,56 @@
         "sw40_f2",
         "sw40_m3",
         "sw40_f3"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-29",
+      "items": [
+        "sr4-franchi-spas-22-001217d47e",
+        "sr4-mossberg-am-cmdt-a8b29d37d5",
+        "sr4-pjss-model-55-shotgun-d237876387",
+        "sr4-auto-assault-16-8692336be3",
+        "sr4-street-sweeper-e6d92b73e3",
+        "sr4-boyd-richards-desperado-e91711d7df",
+        "sr4-remington-750-e257cd2d09",
+        "sr4-remington-950-43b9517798",
+        "sr4-mannlicher-wildh-ter-686ddebcb7",
+        "sr4-pjss-elephant-rifle-189310ab58",
+        "sr4-barrett-model-121-36238b6743",
+        "sr4-hk-psg-enforcer-55ca5d4c7d",
+        "sr4-walther-ma-2100-2400ee0ce9"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": true,
+      "comparisonReviewers": [
+        "sw41_m0",
+        "sw41_f0",
+        "sw41_m1",
+        "sw41_f1",
+        "sw41_m2",
+        "sw41_f2",
+        "sw41_m3",
+        "sw41_f3",
+        "sw41_m4",
+        "sw41_f4",
+        "sw42_m0",
+        "sw42_f0",
+        "sw42_m1",
+        "sw42_f1",
+        "sw42_m2",
+        "sw42_f2",
+        "sw42_m3",
+        "sw42_f3",
+        "sw42_m4",
+        "sw42_f4",
+        "sw43_m0",
+        "sw43_f0",
+        "sw43_m1",
+        "sw43_f1",
+        "sw43_m2",
+        "sw43_f2"
       ],
       "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
     }
