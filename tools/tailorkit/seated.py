@@ -35,11 +35,24 @@ HEM = {'coat_hemlt': ('torso_g', -1), 'coat_hemrt': ('torso_g', 1),
        'coat_hemlp': ('pelvis_g', -1), 'coat_hemrp': ('pelvis_g', 1)}
 HEM_TRAVEL = .050
 INSET = {5010: .049, 4020: .034, 4021: .052}
+# The fits were made on Human male, Human female and Troll male (`coat_baseline.BODIES`) and reviewed in the client
+# there. The other seventeen bodies take the fit of the reviewed body of their kind as a start (user, 2026-12-29:
+# "All twenty first"): each is reviewed seated before it ships.
+
+
+def tucked(body):
+    """Whether the hem is drawn in at the hips as the body sits: the women, fitted on the Human woman."""
+    return bool(body) and body[1] == 'f'
+
+
+def broad(body):
+    """Whether the blazer's side waist stays down: the Troll men, fitted on the Fit one."""
+    return bool(body) and body[:3] == 'pmg'
 
 
 def helpers(body):
     parents = dict(PARENTS)
-    if body == 'pfh0':
+    if tucked(body):
         parents.update({key: parent for key, (parent, _) in HEM.items()})
     return {key: {'parent': parent, 'controls': {}} for key, parent in parents.items()}
 
@@ -61,17 +74,18 @@ def binding(vertices, bones, matrix, frames, detail, *, body=None, number=None):
     # Distribute the shortening across the front from lower ribs to hem.
     # Fade smoothly at the sides so the back still hangs behind the seat.
     front = ramp(forward, -.15, .115)
-    if body == 'pmg0' and number == 5010:
+    if broad(body) and number == 5010:
         # Lifting the side waist exposes the Troll's shirt above the flaps.
         # Keep the wider lift only at the bottom where the thighs need it.
         waist = ramp(height, -.22, -.085)
         front += waist * (ramp(forward, -.015, .16) - front)
-    if body == 'pfh0':
+    if tucked(body):
         require(number in INSET, 'No seated hem fit for this jacket')
         front = ramp(forward, -.055, .10)
     low = np.clip((0.21 - height) / 0.49, 0., 1.)
     share = low * front * (scale / size)
-    require(share.max() <= 1.05, 'Jacket is out of scale with the seated overlay')
+    # The Large Dwarf man's coat is 1.116 of his waist height (2026-12-29): its lowest front takes the whole lift.
+    require(share.max() <= 1.15, 'Jacket is out of scale with the seated overlay')
     share = np.minimum(share, 1.)
 
     def indices(name):
@@ -123,7 +137,7 @@ def seated_clip(name, data, size, body):
     nodes = dict(data['nodes'])
     tracks = {key: np.column_stack((np.zeros(len(times)), offsets))
               for key, offsets in (('coat_lapt', chest), ('coat_lapp', hips))}
-    if body == 'pfh0':
+    if tucked(body):
         inward = np.asarray(hips)[:, 1] / .22 * HEM_TRAVEL
         for helper, (_, side) in HEM.items():
             tracks[helper] = np.outer(inward, [-side, 0., 0.])
@@ -154,10 +168,11 @@ def overlay(body, plays, frames):
 
 
 def check_cut(body, number, kind, model, open_front, outfit):
-    """Keep the fitted lap and hem settings on the cuts and rigs they were reviewed on."""
-    from .coat_baseline import BODIES, OVER, OUTFITS
+    """Keep the fitted lap and hem settings on the cuts they were made for, on a body of the registry."""
+    from tools.armorkit.registry import BODIES
+    from .coat_baseline import OVER, OUTFITS
     job = f'coat{number}'
-    require(body in BODIES and job in OVER, 'Unreviewed seated body or robe number')
+    require(body in BODIES and job in OVER, 'Unknown seated body or robe number')
     require(model == OUTFITS[OVER[job]] and kind == ('blazer' if number == 5010 else 'puffer jacket')
             and open_front == (number != 4020) and outfit and outfit[1] == (5010 if number == 5010 else 4020),
             'Seated cut, opening or underlying outfit does not match the robe number')

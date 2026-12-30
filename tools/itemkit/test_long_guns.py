@@ -183,6 +183,21 @@ class ByHand(unittest.TestCase):
         for clip in ('fire_rfl', 'fire_rflb', 'fire_rflt', 'fire_rfla'):      # its face looks the same after a sixth of a turn, so it jumps back, as a revolver's cylinder does
             turn = np.degrees(self.keys(f'{clip}_hm', 'reel', 'orientation')[:, 4]); self.assertEqual(np.isclose(turn, -60., atol=.01).sum(), self.clip(f'{clip}_hm').count(' detonate\n'), clip); self.assertEqual((turn[0], turn[-1]), (0., 0.))
 
+    def test_a_belt_moves_up_by_one_round_a_shot(self):
+        with np.load(self.root / 'parts.npz') as held: data = dict(held)
+        np.savez(self.root / 'parts.npz', **data, **{f'belt_{k}': data[f'slide_{k}'] for k in 'pnu'}); self.build(beltStep=.012)
+        for clip in ('fire_rfl', 'fire_rflb', 'fire_rflt', 'fire_rfla'):      # one round looks like the next, so it jumps back
+            at = self.keys(f'{clip}_hm', 'belt', 'position')[:, 1:]; moved = at - at[0]; up = np.isclose(moved, procgun.direction((0, 0, .012)), atol=2e-6).all(1); self.assertEqual(up.sum(), self.clip(f'{clip}_hm').count(' detonate\n'), clip); np.testing.assert_allclose(at[-1], at[0])
+
+    def test_every_belt_hangs_in_a_well_whose_upper_end_is_covered(self):
+        """The first round goes up behind a thicker part, and the one that waits under the last has a part in front of it."""
+        belts = {gun: d for gun, d in T.SHOULDERED.items() if 'belt' in d}; self.assertEqual(len(belts), 6)
+        for gun, d in belts.items():
+            belt = d['belt']; first, last, count = belt['rows']; step = (last - first) / (count - 1); r, (x0, x1, top, low, _) = belt['radius'], belt['bed']; k = 1000 * d['length'] / 1900; half = {key: h for key, _, h, *_ in d['areas']}
+            self.assertLess(2 * r, 1.45 * step, gun); self.assertLessEqual(x0, belt['x'][0], gun); self.assertGreaterEqual(x1, belt['x'][2], gun); self.assertGreaterEqual(low, last + r, gun); self.assertLess(top, first - .6 * r, gun)
+            cover = [(min(y for _, y in points), max(y for _, y in points)) for key, _, h, points, *_ in d['areas'] if not isinstance(h, tuple) and h > max(half[key] for key in belt['in']) and h > belt['out'] + r * k and min(x for x, _ in points) <= belt['x'][0] and max(x for x, _ in points) >= belt['x'][2] - 1]
+            for row in (first - step, *([last + step] if belt.get('spare', 1) else [])): self.assertTrue(any(a <= row <= b for a, b in cover), (gun, row, cover))
+
     def test_keys_that_run_back_or_past_the_clip_are_refused(self):
         """The Auto-Assault 16's drum had keys at 1.15 s and then one at 1 s in full auto, and jerked at the loop's seam."""
         d = {**procgun.DESIGN, 'reelTurn': 60., 'reelPivot': (.1, .06)}; turn = procgun.turns(fx.KICK_TIMES['fire_rfla'])[0]

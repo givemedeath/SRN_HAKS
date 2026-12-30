@@ -195,6 +195,27 @@ FITTED = {'g': (0.03, 0.10)}  # (`closed_in`) by the body's race letter, a smoot
 # The Trolls alone (user, 2026-12-17: "some of the chests and upper arms look like balloons. is that the troll?", then
 # "Slim the Troll first"): sized round the chest's depth, the donor's back stood 15 to 18 cm behind a Troll's shirt
 # from the hem to the collar, a smooth barrel; the other bodies' blazers stay as approved.
+# A puffer is the donor's coat scaled to enclose the body, and nothing drew it in again: its front stood 19 cm off a
+# Large Ork or Troll woman's belly and its back 11 to 14 cm behind a Troll man's, where the Human man's stands 5 to 8
+# (per metre of the body's size; user, 2026-12-29, of the side views: "these three don't look right", then "Yes, pull it
+# in"). It is drawn in as a Troll's blazer is (`closed_in`): metres per metre of the body's size it stands outside the
+# outfit at the most all round, plumb below the bust and the shoulder blades, and over which it is eased in below the
+# neck. A blazer likewise, where `FITTED` names no room for the body's race: it stood 13 to 14 cm off a Large Human, Elf
+# or Ork woman's belly, 3 to 5 off the Human man's. Not on the Human man and woman, whose coats the user approved in
+# the client as they hang (2026-12-29); the Trolls' blazers keep `FITTED`, approved there too.
+ALL_ROUND = {'puffer jacket': (0.045, 0.10), 'blazer': (0.03, 0.10)}
+AS_APPROVED = ('pmh0', 'pfh0')
+
+
+def fit_room(kind, body, frames):
+    """The room `closed_in` draws a `kind` of jacket's trunk in to on `body`, or None where it hangs as fitted."""
+    fit = (KINDS[kind]['fit'] or {}).get(body[2:3])
+    if fit is not None or kind not in ALL_ROUND or body in AS_APPROVED:
+        return fit
+    size = float(np.asarray(frames['rootdummy'], float)[2, 3]) / robe.WAIST_HEIGHT
+    return tuple(value * size for value in ALL_ROUND[kind])
+
+
 KINDS = {'puffer jacket': {'puff': PUFF, 'open': OPEN, 'collar': None, 'press': None, 'skirt': None, 'fit': None, 'channels': ('cloth1', 'cloth2', 'metal1')},
          'blazer': {'puff': (0.004, 0.0), 'open': (0.075, 0.10), 'collar': COLLAR_FLAT, 'press': PRESSED, 'skirt': SKIRT, 'fit': FITTED,
                     'channels': ('cloth1', 'cloth2', 'leather1')},
@@ -2068,7 +2089,7 @@ def made(base_mesh, body_pack, body, outfit=None, open_front=False, *, folders, 
     drawn = cuffed(fitted, frames, arms)
     surface = boxed(drawn, faces, frames, np.maximum(arms['l'], arms['r']))
     surface = sides_in(surface, faces, frames, under, np.maximum(arms['l'], arms['r']))
-    fit = (cut_as['fit'] or {}).get(body[2:3])
+    fit = fit_room(kind, body, frames)
     if fit is not None:
         surface = closed_in(surface, faces, frames, under, np.maximum(arms['l'], arms['r']), fit)
     surface = shoulders_in(surface, frames, bones, matrix, bind)
