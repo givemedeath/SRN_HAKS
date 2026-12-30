@@ -122,7 +122,8 @@ published handoff or packs. The existing ArmorKit publisher adds new registry
 parts and requires the complete body set, so it cannot put these in place: the
 three numbers are published on all twenty bodies. Compare against the shipped
 outfits and obtain rollout and publication approval before releasing. For v2 the
-look is approved. For v3 the client review, the rollout and the publication are open.
+look is approved. v3 was reviewed in the client and published on 2026-12-30
+([Published](#published)).
 
 ## Release
 
@@ -159,3 +160,24 @@ and build the stage again.
 
 `--trial` writes a new scratch folder holding copies of `srn_robe`, `srn_body` and the
 records, and `--build` packs the two for a client check. A release grants no approval.
+
+## Published
+
+v3 is published: the detailed coats replace the plain ones of robes 4020, 4021 and 5010
+on all twenty bodies. A trial release passed every gate, and each of the sixty coats was
+shot in the client from its packs, standing, walking and sitting, in review colours. The
+user saw those sheets and approved the publication on 2026-12-30 ("Publish and open PR").
+`coat_release --apply` then replaced the 300 robe files (246 differ from the plain coats'),
+drew the six icons again and added the twenty seated overlays to `srn_body`, listed by
+body contract 1.12.0-rc.5 (role `coat-overlay`).
+
+Faults seen in the client and published as they are:
+
+- Seated, the trousers show through the back hem of the blazer on both Troll women, and
+  in small spots on both Ork women and the Large Human woman. The user, shown the Large
+  Troll and Large Ork women's: "the known faults are acceptable".
+- On the Fit Dwarf man a small corner of the shirt shows through each coat at the upper
+  arm while walking.
+- The vendor's apron, a belt accessory, lies over the puffers' front when seated, most on
+  the Dwarf men. Belt accessories may clip.
+- The Dwarf women's puffers stand off at the hem, as in the side views the user accepted.

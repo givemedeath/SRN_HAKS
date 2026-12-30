@@ -1,0 +1,1115 @@
+#MAXMODEL ASCII
+newmodel tk_lap1_pmg0
+setsupermodel tk_lap1_pmg0 srn_an_gm_coat
+classification character
+setanimationscale 1
+beginmodelgeom tk_lap1_pmg0
+node dummy tk_lap1_pmg0
+  parent NULL
+endnode
+node dummy rootdummy
+  parent tk_lap1_pmg0
+  position -0.000651 0.032127 1.703334
+  orientation 0 0 0 0
+endnode
+node dummy torso_g
+  parent rootdummy
+  position 0.000651 0.017389 0.000301
+  orientation 0 0 0 0
+endnode
+node dummy wings
+  parent torso_g
+  position -0.020081 -0.192943 0.363455
+  orientation 0 0 0 0
+endnode
+node dummy neck_g
+  parent torso_g
+  position 0 -0.130153 0.685205
+  orientation 0 0 0 0
+endnode
+node dummy head_g
+  parent neck_g
+  position 0 0.030028 0.112093
+  orientation 0 0 0 0
+endnode
+node dummy head
+  parent head_g
+  position 0 -0.000449 0.28149
+  orientation 0 0 0 0
+endnode
+node dummy lbicep_g
+  parent torso_g
+  position -0.322771 -0.127644 0.51138
+  orientation 0 0 0 0
+endnode
+node dummy lshoulder_g
+  parent lbicep_g
+  position 0 0 0
+  orientation 0 0 0 0
+endnode
+node dummy lforearm_g
+  parent lbicep_g
+  position -0.069149 0.037589 -0.48667
+  orientation 0 0 0 0
+endnode
+node dummy lforearm
+  parent lforearm_g
+  position -0.048842 0 -0.275398
+  orientation -0.000002 1 0.00005 0.069811
+endnode
+node dummy lhand_g
+  parent lforearm_g
+  position -0.053546 0.037047 -0.429606
+  orientation 0 0 0 0
+endnode
+node dummy lhand
+  parent lhand_g
+  position -0.024626 0 -0.138104
+  orientation 0 0 0 0
+endnode
+node dummy rbicep_g
+  parent torso_g
+  position 0.322779 -0.127644 0.511381
+  orientation 0 0 0 0
+endnode
+node dummy rshoulder_g
+  parent rbicep_g
+  position 0 0 0
+  orientation 0 0 0 0
+endnode
+node dummy rforearm_g
+  parent rbicep_g
+  position 0.069141 0.037589 -0.48667
+  orientation 0 0 0 0
+endnode
+node dummy rhand_g
+  parent rforearm_g
+  position 0.053546 0.037047 -0.429606
+  orientation 0 0 0 0
+endnode
+node dummy rhand
+  parent rhand_g
+  position 0.017773 0 -0.140457
+  orientation 0 0 0 0
+endnode
+node dummy impact
+  parent torso_g
+  position -0.020081 0.170936 0.390254
+  orientation 0 0 0 0
+endnode
+node dummy cloak_g
+  parent torso_g
+  position 0.00475 -0.168063 0.639286
+  orientation 0 0 0 0
+endnode
+node dummy cl1_fg
+  parent cloak_g
+  position -0.36933 0.006143 0.046922
+  orientation 0 0 0 0
+endnode
+node dummy cr1_fg
+  parent cloak_g
+  position 0.36933 0.006143 0.046922
+  orientation 0 0 0 0
+endnode
+node dummy cloak_shl
+  parent cloak_g
+  position -0.16379 0 0.065855
+  orientation 0 0 0 0
+endnode
+node dummy cloak_shr
+  parent cloak_g
+  position 0.16379 0 0.065855
+  orientation 0 0 0 0
+endnode
+node dummy cl1_g
+  parent cloak_g
+  position -0.36933 0.006143 0.019098
+  orientation 0 0 0 0
+endnode
+node dummy cl2_g
+  parent cl1_g
+  position -0.032116 -0.15404 -0.641736
+  orientation 0 0 0 0
+endnode
+node dummy cl3_g
+  parent cl2_g
+  position -0.024087 -0.014567 -0.473412
+  orientation 0 0 0 0
+endnode
+node dummy cl4_g
+  parent cl3_g
+  position -0.040145 -0.028904 -0.664092
+  orientation 0 0 0 0
+endnode
+node dummy cm1_g
+  parent cloak_g
+  position 0 -0.160295 -0.071718
+  orientation 0 0 0 0
+endnode
+node dummy cm2_g
+  parent cm1_g
+  position 0 -0.010992 -0.579727
+  orientation 0 0 0 0
+endnode
+node dummy cm3_g
+  parent cm2_g
+  position 0 -0.038344 -0.460262
+  orientation 0 0 0 0
+endnode
+node dummy cm4_g
+  parent cm3_g
+  position 0 -0.041748 -0.663291
+  orientation 0 0 0 0
+endnode
+node dummy cr1_g
+  parent cloak_g
+  position 0.36933 0.006143 0.019098
+  orientation 0 0 0 0
+endnode
+node dummy cr2_g
+  parent cr1_g
+  position 0.032116 -0.15404 -0.641736
+  orientation 0 0 0 0
+endnode
+node dummy cr3_g
+  parent cr2_g
+  position 0.024087 -0.014568 -0.473412
+  orientation 0 0 0 0
+endnode
+node dummy cr4_g
+  parent cr3_g
+  position 0.040145 -0.028904 -0.664092
+  orientation 0 0 0 0
+endnode
+node dummy pelvis_g
+  parent rootdummy
+  position 0.000651 0.017389 0.000301
+  orientation 0 0 0 0
+endnode
+node dummy tail
+  parent pelvis_g
+  position 0.000815 -0.270345 -0.262301
+  orientation 0 0 0 0
+endnode
+node dummy lthigh_g
+  parent pelvis_g
+  position -0.173535 -0.037644 -0.266573
+  orientation -0.966181 -0.010133 0.257665 0.015982
+endnode
+node dummy lshin_g
+  parent lthigh_g
+  position 0.049181 -0.027478 -0.673549
+  orientation 0.910998 0.384008 -0.1504 0.03362
+endnode
+node dummy lfoot_g
+  parent lshin_g
+  position 0.028726 -0.095171 -0.560307
+  orientation -0.653979 -0.751619 0.085911 0.022821
+endnode
+node dummy rthigh_g
+  parent pelvis_g
+  position 0.173537 -0.037644 -0.266573
+  orientation -0.977657 0.20934 0.019056 0.048087
+endnode
+node dummy rshin_g
+  parent rthigh_g
+  position -0.049839 -0.029571 -0.673806
+  orientation 0.998101 0.026021 -0.055828 0.069198
+endnode
+node dummy rfoot_g
+  parent rshin_g
+  position -0.030099 -0.09479 -0.560325
+  orientation -0.995722 0.085832 0.034215 0.021335
+endnode
+node dummy belt_g1
+  parent rootdummy
+  position 0.005717 0.016601 0.000302
+  orientation 0 0 0 0
+endnode
+node dummy belt_g
+  parent belt_g1
+  position 0 0 0
+  orientation 0 0 0 0
+endnode
+node dummy fb1_g01
+  parent belt_g1
+  position -0.005383 -0.264697 -0.143822
+  orientation 0 0 0 0
+endnode
+node dummy fb2_g01
+  parent fb1_g01
+  position 0 -0.025087 -0.303337
+  orientation 0 0 0 0
+endnode
+node dummy fb4_g01
+  parent fb2_g01
+  position 0 -0.01115 -0.390628
+  orientation 0 0 0 0
+endnode
+node dummy tf1_g
+  parent belt_g1
+  position -0.005383 0.17649 -0.143101
+  orientation 0 0 0 0
+endnode
+node dummy tf1l_g
+  parent tf1_g
+  position 0 0 0
+  orientation 0 0 0 0
+endnode
+node dummy tf2_g
+  parent tf1_g
+  position 0 0.014085 -0.466363
+  orientation 0 0 0 0
+endnode
+node dummy tf3_g01
+  parent tf2_g
+  position 0 -0.0367 -0.23426
+  orientation 0 0 0 0
+endnode
+node dummy tf1r_g
+  parent tf1_g
+  position 0 0 0
+  orientation 0 0 0 0
+endnode
+node dummy handconjure
+  parent tk_lap1_pmg0
+  position 0.011454 0.635462 2.156962
+  orientation 0 0 0 0
+endnode
+node dummy headconjure
+  parent tk_lap1_pmg0
+  position -0.000147 -0.237133 3.443707
+  orientation 0 0 0 0
+endnode
+node dummy coat_root
+  parent rootdummy
+endnode
+node dummy coat_FL1
+  parent coat_root
+endnode
+node dummy coat_FL1a
+  parent coat_FL1
+endnode
+node dummy coat_FL2
+  parent coat_FL1a
+endnode
+node dummy coat_FR1
+  parent coat_root
+endnode
+node dummy coat_FR1a
+  parent coat_FR1
+endnode
+node dummy coat_FR2
+  parent coat_FR1a
+endnode
+node dummy coat_BL1
+  parent coat_root
+endnode
+node dummy coat_BL1a
+  parent coat_BL1
+endnode
+node dummy coat_BL2
+  parent coat_BL1a
+endnode
+node dummy coat_BR1
+  parent coat_root
+endnode
+node dummy coat_BR1a
+  parent coat_BR1
+endnode
+node dummy coat_BR2
+  parent coat_BR1a
+endnode
+node dummy srn_lshoulder
+  parent torso_g
+endnode
+node dummy srn_rshoulder
+  parent torso_g
+endnode
+node dummy coat_LApt
+  parent torso_g
+endnode
+node dummy coat_LApp
+  parent pelvis_g
+endnode
+endmodelgeom tk_lap1_pmg0
+newanim sit tk_lap1_pmg0
+  length 2
+  transtime 0.6
+  animroot rootdummy
+  node dummy tk_lap1_pmg0
+    parent NULL
+  endnode
+  node dummy rootdummy
+    parent tk_lap1_pmg0
+    positionkey
+      0 -0.004914 -0.11454 1.049405
+      0.4 -0.004914 -0.11454 1.049405
+      0.833333 -0.004914 -0.11454 1.049405
+      1.06667 -0.004914 -0.11454 1.049405
+      1.4 -0.004914 -0.11454 1.049405
+      1.73333 -0.004914 -0.11454 1.049405
+      2 -0.004914 -0.11454 1.049405
+    endlist
+    orientationkey
+      0 0 0 0 0
+      2 0 0 0 0
+    endlist
+  endnode
+  node dummy torso_g
+    parent rootdummy
+    orientationkey
+      0 -0.984052 -0.01522 0.177226 0.130899
+      2 -0.984053 -0.01522 0.177225 0.1309
+    endlist
+  endnode
+  node dummy lbicep_g
+    parent torso_g
+    orientationkey
+      0 -0.466 0.024162 -0.884455 0.37375
+      0.833333 -0.48114 0.037411 -0.875845 0.369861
+      2 -0.466 0.024161 -0.884455 0.373749
+    endlist
+  endnode
+  node dummy lforearm_g
+    parent lbicep_g
+    orientationkey
+      0 1 0 0 1.38784
+      0.833333 1 0 0 1.40657
+      2 1 0 0 1.38784
+    endlist
+  endnode
+  node dummy lhand_g
+    parent lforearm_g
+    orientationkey
+      0 0.230717 0.198602 -0.952537 1.44236
+      0.833333 0.244446 0.211444 -0.946328 1.44219
+      2 0.230717 0.198602 -0.952537 1.44236
+    endlist
+  endnode
+  node dummy rbicep_g
+    parent torso_g
+    orientationkey
+      0 -0.634637 -0.07564 0.7691 0.325307
+      0.833333 -0.64102 -0.088836 0.762365 0.326695
+      2 -0.634637 -0.07564 0.7691 0.325307
+    endlist
+  endnode
+  node dummy rforearm_g
+    parent rbicep_g
+    orientationkey
+      0 0.999998 0.001389 0.001629 1.41252
+      0.833333 0.999998 0.001389 0.001597 1.43183
+      2 0.999998 0.001389 0.001629 1.41215
+    endlist
+  endnode
+  node dummy rhand_g
+    parent rforearm_g
+    orientationkey
+      0 0.224931 -0.222696 0.948584 1.35467
+      0.833333 0.234135 -0.23418 0.943579 1.35973
+      2 0.224931 -0.222696 0.948584 1.35467
+    endlist
+  endnode
+  node dummy pelvis_g
+    parent rootdummy
+    orientationkey
+      0 0.819487 0.143974 -0.554718 0.109641
+      2 0.819487 0.143974 -0.554719 0.109641
+    endlist
+  endnode
+  node dummy lthigh_g
+    parent pelvis_g
+    orientationkey
+      0 0.977957 0.146438 0.148847 1.446045
+      0.833333 0.976238 0.144556 0.161442 1.447543
+      2 0.977957 0.146438 0.148847 1.446045
+    endlist
+  endnode
+  node dummy lshin_g
+    parent lthigh_g
+    orientationkey
+      0 -0.993726 0.057811 0.095741 1.00939
+      0.833333 -0.993715 0.057818 0.095853 1.00829
+      2 -0.993726 0.057811 0.095741 1.00939
+    endlist
+  endnode
+  node dummy lfoot_g
+    parent lshin_g
+    orientationkey
+      0 -0.991939 -0.002571 -0.126689 0.521223
+      0.833333 -0.988227 0.018276 -0.151901 0.521564
+      2 -0.991939 -0.002571 -0.126688 0.521223
+    endlist
+  endnode
+  node dummy rthigh_g
+    parent pelvis_g
+    orientationkey
+      0 0.983916 -0.134333 -0.117743 1.436593
+      0.833333 0.983916 -0.134333 -0.117743 1.436593
+      2 0.983916 -0.134333 -0.117743 1.436593
+    endlist
+  endnode
+  node dummy rshin_g
+    parent rthigh_g
+    orientationkey
+      0 -0.999991 0.003589 -0.002355 1.038881
+      0.833333 -0.999991 0.003589 -0.002355 1.038881
+      2 -0.999991 0.003589 -0.002355 1.038881
+    endlist
+  endnode
+  node dummy rfoot_g
+    parent rshin_g
+    orientationkey
+      0 -0.990094 -0.021101 0.138814 0.47232
+      0.833333 -0.990094 -0.021101 0.138814 0.47232
+      2 -0.990094 -0.021101 0.138814 0.47232
+    endlist
+  endnode
+  node dummy coat_root
+    parent rootdummy
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FL1
+    parent coat_root
+    orientationkey
+      0 0.976397 0.215983 0 1.138071
+      0.833333 0.974326 0.225143 0 1.136524
+      2 0.976397 0.215983 0 1.138071
+    endlist
+  endnode
+  node dummy coat_FL1a
+    parent coat_FL1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FL2
+    parent coat_FL1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FR1
+    parent coat_root
+    orientationkey
+      0 0.956802 -0.29074 0 1.130234
+      0.833333 0.956802 -0.29074 0 1.130234
+      2 0.956802 -0.29074 0 1.130234
+    endlist
+  endnode
+  node dummy coat_FR1a
+    parent coat_FR1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FR2
+    parent coat_FR1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BL1
+    parent coat_root
+    orientationkey
+      0 0 1 0 0.163037
+      0.833333 0 1 0 0.170051
+      2 0 1 0 0.163037
+    endlist
+  endnode
+  node dummy coat_BL1a
+    parent coat_BL1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BL2
+    parent coat_BL1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BR1
+    parent coat_root
+    orientationkey
+      0 0 -1 0 0.220786
+      0.833333 0 -1 0 0.220786
+      2 0 -1 0 0.220786
+    endlist
+  endnode
+  node dummy coat_BR1a
+    parent coat_BR1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BR2
+    parent coat_BR1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy srn_lshoulder
+    parent torso_g
+    orientationkey
+      0 -0.481018 -0.860924 0.165628 0.168967
+      0.833333 -0.493385 -0.853059 0.169886 0.167655
+      2 -0.481017 -0.860924 0.165627 0.168967
+    endlist
+  endnode
+  node dummy srn_rshoulder
+    parent torso_g
+    orientationkey
+      0 -0.560341 0.805476 -0.192941 0.171921
+      0.833333 -0.570756 0.797254 -0.196527 0.170724
+      2 -0.560341 0.805476 -0.192941 0.171921
+    endlist
+  endnode
+  node dummy coat_LApt
+    parent torso_g
+    positionkey
+      0 0 0.02822 0.310415
+      2 0 0.02822 0.310415
+    endlist
+  endnode
+  node dummy coat_LApp
+    parent pelvis_g
+    positionkey
+      0 0 0.056439 0.27373
+      2 0 0.056439 0.27373
+    endlist
+  endnode
+doneanim sit tk_lap1_pmg0
+newanim sitdown tk_lap1_pmg0
+  length 1.16667
+  transtime 0.3
+  animroot rootdummy
+  event 0.2 snd_footstep
+  event 0.2 snd_footstep
+  event 0.466667 snd_footstep
+  event 0.466667 snd_footstep
+  node dummy tk_lap1_pmg0
+    parent NULL
+  endnode
+  node dummy rootdummy
+    parent tk_lap1_pmg0
+    positionkey
+      0 0.107464 -0.035222 1.667954
+      0.133333 0.012028 0.272212 1.675873
+      0.266667 0.025261 0.524057 1.653167
+      0.3 0.025297 0.587017 1.656717
+      0.333333 0.025333 0.649977 1.660268
+      0.366667 0.025369 0.712939 1.663819
+      0.4 0.015275 0.762151 1.656289
+      0.466667 -0.004914 0.860577 1.641229
+      0.533333 -0.004914 0.847872 1.640236
+      0.566667 -0.004914 0.818187 1.633025
+      0.6 -0.004914 0.788504 1.625814
+      0.666667 -0.004914 0.668458 1.586641
+      0.733333 -0.004914 0.515399 1.511859
+      0.8 -0.004914 0.349178 1.402624
+      0.866667 -0.004914 0.185732 1.284593
+      0.9 -0.004914 0.108811 1.223479
+      0.933333 -0.004914 0.03189 1.16236
+      1 -0.004914 -0.079092 1.067961
+      1.03333 -0.004914 -0.106314 1.026356
+      1.1 -0.004914 -0.113485 1.042256
+      1.16667 -0.004914 -0.114678 1.047556
+    endlist
+    orientationkey
+      0 0 0 0 0
+      0.466667 0 0 0 0
+      0.666667 -1 0 0 0.091631
+      0.733333 -1 0 0 0.152717
+      0.8 -1 0 0 0.160353
+      0.866667 -1 0 0 0.114538
+      1.03333 0 0 0 0
+      1.1 0 0 0 0
+      1.16667 0 0 0 0
+    endlist
+  endnode
+  node dummy torso_g
+    parent rootdummy
+    orientationkey
+      0 -0.982391 -0.146811 0.115563 0.13232
+      0.133333 -0.987819 0.142322 0.062914 0.146551
+      0.3 -0.978935 -0.028449 -0.202181 0.157661
+      0.4 -0.993988 -0.027532 0.10597 0.174957
+      0.466667 -0.991831 -0.014235 0.126762 0.182661
+      0.566667 -0.997039 -0.013213 0.075748 0.303766
+      0.666667 -0.987901 -0.038061 -0.150345 0.434442
+      0.866667 -0.942753 -0.06896 -0.326285 0.740823
+      1.16667 -0.984052 -0.01522 0.17723 0.130899
+    endlist
+  endnode
+  node dummy lbicep_g
+    parent torso_g
+    orientationkey
+      0 -0.597775 0.763272 0.245116 0.212436
+      0.133333 -0.232136 0.904031 0.358944 0.115476
+      0.3 0.581923 0.80131 0.138806 0.248068
+      0.366667 0.323427 0.894028 -0.310015 0.250335
+      0.4 0.055267 0.996282 -0.066085 0.195706
+      0.466667 -0.602196 0.775167 0.190986 0.211194
+      0.533333 -0.421787 0.877917 0.226621 0.178874
+      0.6 -0.64504 0.728742 -0.229911 0.21807
+      0.666667 -0.722485 0.535936 -0.436793 0.327462
+      0.8 -0.608641 0.383072 -0.694847 0.474805
+      0.866667 -0.835214 0.230849 -0.499125 0.490761
+      0.933333 -0.847491 0.141722 -0.511541 0.489723
+      1 -0.83141 0.061112 -0.552289 0.458245
+      1.03333 -0.824614 0.034822 -0.564623 0.444369
+      1.1 -0.684773 0.09158 -0.722979 0.423207
+      1.16667 -0.535685 0.149483 -0.831081 0.433676
+    endlist
+  endnode
+  node dummy lforearm_g
+    parent lbicep_g
+    orientationkey
+      0 0.921821 -0.256474 0.290633 0.298363
+      0.133333 0.760146 -0.394738 0.516101 0.177566
+      0.3 0.918968 -0.260096 0.296392 0.293244
+      0.366667 0.966191 -0.185554 0.17901 0.450699
+      0.4 0.974734 -0.16632 0.149101 0.521737
+      0.466667 0.977006 -0.160601 0.140237 0.547214
+      0.533333 0.965436 -0.187115 0.181444 0.445752
+      0.6 0.98729 -0.111061 0.113687 0.628112
+      0.666667 0.996439 -0.062229 0.056897 0.984685
+      0.8 0.999589 -0.022129 0.018224 1.47406
+      0.866667 0.999783 -0.017604 0.011106 1.69514
+      0.933333 0.99987 -0.013853 0.008257 1.70455
+      1 0.999931 -0.010149 0.005867 1.6675
+      1.03333 0.999955 -0.008273 0.00467 1.64188
+      1.1 0.999987 -0.004427 0.002471 1.51545
+      1.16667 1 0 0 1.38704
+    endlist
+  endnode
+  node dummy lhand_g
+    parent lforearm_g
+    orientationkey
+      0 0.846506 -0.137674 0.514269 0.012117
+      0.133333 0.071829 0.966969 -0.244563 0.053783
+      0.3 0.52396 -0.755655 0.393002 0.023413
+      0.366667 -0.164641 0.084762 0.982705 0.15041
+      0.4 -0.736329 -0.030441 0.675939 0.136352
+      0.466667 -0.936261 -0.119484 0.330363 0.121929
+      0.533333 -0.913642 -0.12272 0.387555 0.072298
+      0.6 0.23133 0.408978 -0.882736 0.317944
+      0.666667 0.183972 0.386833 -0.903612 0.640109
+      0.8 0.205601 0.375255 -0.903832 1.32694
+      0.866667 0.239731 0.384866 -0.891295 1.54538
+      0.933333 0.255436 0.339849 -0.905127 1.61188
+      1 0.255459 0.27428 -0.927098 1.63577
+      1.03333 0.262139 0.253188 -0.931224 1.62829
+      1.1 0.233192 0.218843 -0.947486 1.53382
+      1.16667 0.231377 0.210874 -0.949735 1.42657
+    endlist
+  endnode
+  node dummy rbicep_g
+    parent torso_g
+    orientationkey
+      0 -0.052318 -0.91928 -0.390111 0.124781
+      0.133333 -0.692314 -0.71683 -0.082806 0.268171
+      0.266667 -0.74787 -0.65544 -0.105303 0.239332
+      0.3 -0.692231 -0.676252 -0.251992 0.223456
+      0.333333 -0.602133 -0.684879 -0.410337 0.211174
+      0.466667 -0.49183 -0.782173 0.382504 0.206626
+      0.533333 0.824088 -0.55753 -0.100195 0.234642
+      0.8 0.088554 -0.364909 0.926822 0.642783
+      0.866667 -0.032413 -0.386867 0.921566 0.673832
+      0.933333 -0.213355 -0.382918 0.898807 0.662576
+      1 -0.367042 -0.319044 0.87378 0.587289
+      1.03333 -0.447499 -0.293152 0.844871 0.554877
+      1.1 -0.515377 -0.25713 0.817478 0.469565
+      1.16667 -0.629717 -0.211913 0.747362 0.399168
+    endlist
+  endnode
+  node dummy rforearm_g
+    parent rbicep_g
+    orientationkey
+      0 0.913742 0.395522 0.092939 0.14341
+      0.133333 0.979338 0.192887 0.060765 0.290923
+      0.266667 0.981012 0.184685 0.059222 0.303475
+      0.3 0.966829 0.245921 0.069032 0.229289
+      0.333333 0.933979 0.347069 0.085011 0.16322
+      0.466667 0.990353 0.12916 0.050186 0.428582
+      0.533333 0.98844 0.142308 0.052293 0.390553
+      0.8 0.999688 0.023393 0.008808 1.14051
+      0.866667 0.999902 0.012724 0.00576 1.42241
+      0.933333 0.999943 0.009566 0.004807 1.53151
+      1 0.999968 0.007065 0.003877 1.57073
+      1.03333 0.999977 0.005871 0.003427 1.578
+      1.1 0.99999 0.003741 0.002573 1.48475
+      1.16667 0.999998 0.001389 0.001629 1.41212
+    endlist
+  endnode
+  node dummy rhand_g
+    parent rforearm_g
+    orientationkey
+      0 -0.893753 0.426154 -0.139992 0.098947
+      0.133333 0.15464 0.8905 -0.427898 0.096617
+      0.266667 -0.535788 0.741195 -0.404428 0.068911
+      0.3 -0.351556 0.926589 0.133573 0.053854
+      0.333333 0.099211 0.769383 0.631036 0.062916
+      0.466667 -0.85834 0.175703 -0.48206 0.29384
+      0.533333 -0.808284 0.426495 -0.40593 0.107009
+      0.8 0.21967 -0.285404 0.932893 1.17465
+      0.866667 0.198267 -0.313053 0.92881 1.33599
+      0.933333 0.17966 -0.346645 0.92063 1.41202
+      1 0.184939 -0.318696 0.92964 1.46934
+      1.03333 0.188952 -0.314186 0.930368 1.47356
+      1.1 0.208233 -0.274206 0.938856 1.39678
+      1.16667 0.223577 -0.236106 0.945657 1.34075
+    endlist
+  endnode
+  node dummy pelvis_g
+    parent rootdummy
+    orientationkey
+      0 -0.072602 -0.378155 -0.922891 0.150262
+      0.133333 -0.551777 -0.65119 -0.521051 0.055164
+      0.266667 -0.941876 -0.264046 0.207723 0.054945
+      0.466667 -0.80289 0.199471 -0.561764 0.105402
+      0.666667 -0.95865 0.112108 -0.261575 0.221137
+      1.03333 0.304213 0.271344 -0.913141 0.06594
+      1.1 0.65841 0.226951 -0.717628 0.083466
+      1.16667 0.819489 0.143973 -0.554716 0.109641
+    endlist
+  endnode
+  node dummy lthigh_g
+    parent pelvis_g
+    orientationkey
+      0 0.69635 0.619476 0.362417 0.484588
+      0.133333 0.71895 0.692878 0.055049 0.256852
+      0.266667 -0.010184 0.822899 0.568097 0.236873
+      0.4 0.881043 0.423693 0.210352 0.466841
+      0.466667 0.883265 0.325445 0.337533 0.463421
+      0.533333 0.890148 0.266754 0.369432 0.495324
+      0.6 0.916976 0.201771 0.344156 0.649999
+      0.666667 0.945227 0.147345 0.291264 0.868409
+      0.733333 0.962897 0.127787 0.237697 1.089064
+      0.8 0.975856 0.124748 0.179287 1.280853
+      0.866667 0.980168 0.12657 0.152482 1.403369
+      0.933333 0.981827 0.125263 0.142565 1.495214
+      1 0.983472 0.12922 0.126826 1.521834
+      1.03333 0.982492 0.131732 0.131744 1.535739
+      1.1 0.981711 0.138465 0.130659 1.478525
+      1.16667 0.977221 0.14559 0.154412 1.44621
+    endlist
+  endnode
+  node dummy lshin_g
+    parent lthigh_g
+    orientationkey
+      0 -0.972522 0.220623 -0.074339 0.209653
+      0.133333 -0.985937 0.166845 -0.009495 0.28512
+      0.266667 -0.974447 0.218147 0.053529 0.218601
+      0.4 -0.997729 0.065137 0.017171 0.858099
+      0.466667 -0.995688 0.083401 0.040609 0.643057
+      0.533333 -0.989208 0.118586 0.086049 0.430224
+      0.6 -0.989673 0.109934 0.091986 0.472707
+      0.666667 -0.991205 0.097512 0.089471 0.553783
+      0.733333 -0.993403 0.083215 0.078902 0.696129
+      0.8 -0.994812 0.073252 0.070598 0.85127
+      0.866667 -0.995274 0.068199 0.069125 0.953622
+      0.933333 -0.995104 0.065836 0.073715 0.985545
+      1 -0.994616 0.064109 0.081417 0.979639
+      1.03333 -0.994714 0.062326 0.081612 1.015377
+      1.1 -0.994081 0.0604 0.090304 0.996117
+      1.16667 -0.993712 0.057819 0.095883 1.00801
+    endlist
+  endnode
+  node dummy lfoot_g
+    parent lshin_g
+    orientationkey
+      0 -0.460595 -0.68723 0.561754 0.377647
+      0.133333 0.258371 -0.619994 0.740845 0.362463
+      0.266667 0.59272 -0.754461 0.281909 0.350981
+      0.4 0.663231 -0.726688 0.179023 0.306066
+      0.466667 0.792663 -0.590146 0.153015 0.372228
+      0.533333 0.461207 -0.847863 0.261564 0.237712
+      0.6 0.349655 -0.931905 0.096411 0.200619
+      0.666667 0.007326 -0.997229 -0.074026 0.161564
+      0.733333 -0.416251 -0.892617 -0.173119 0.150803
+      0.8 -0.772509 -0.630689 -0.073899 0.183401
+      0.866667 -0.939944 -0.335545 -0.062573 0.266825
+      0.933333 -0.988922 -0.12971 -0.072175 0.400269
+      1 -0.996992 -0.060205 -0.048811 0.518756
+      1.03333 -0.996783 -0.030011 -0.074318 0.537749
+      1.1 -0.996709 -0.032761 -0.074143 0.536037
+      1.16667 -0.990476 0.006635 -0.137522 0.521728
+    endlist
+  endnode
+  node dummy rthigh_g
+    parent pelvis_g
+    orientationkey
+      0 -0.317417 -0.14384 -0.937314 0.303643
+      0.133333 0.806016 -0.115598 -0.580496 0.57784
+      0.266667 0.896718 -0.298831 -0.326491 0.421262
+      0.366667 0.851009 -0.511116 -0.120597 0.28099
+      0.466667 0.620758 -0.769773 -0.148691 0.271417
+      0.533333 0.78812 -0.607048 -0.101784 0.337885
+      0.6 0.897163 -0.420727 -0.13449 0.494672
+      0.666667 0.950689 -0.282328 -0.128376 0.74008
+      0.733333 0.969686 -0.213682 -0.118529 0.988092
+      0.8 0.978869 -0.182822 -0.09161 1.209432
+      0.866667 0.982412 -0.171501 -0.073851 1.363827
+      0.933333 0.984968 -0.160451 -0.063986 1.493818
+      1 0.985781 -0.155646 -0.063324 1.557238
+      1.03333 0.984755 -0.157679 -0.073446 1.573246
+      1.1 0.984831 -0.143437 -0.09764 1.519021
+      1.16667 0.983998 -0.127129 -0.124846 1.479854
+    endlist
+  endnode
+  node dummy rshin_g
+    parent rthigh_g
+    orientationkey
+      0 -0.998215 0.028965 -0.052234 0.07136
+      0.133333 -0.951159 -0.067598 0.301208 0.909632
+      0.266667 -0.998707 0.031651 -0.039787 0.352981
+      0.366667 -0.99614 0.061303 -0.062828 0.316731
+      0.466667 -0.994283 0.079302 -0.0715 0.352657
+      0.533333 -0.992154 0.09585 -0.080273 0.354676
+      0.6 -0.993366 0.087988 -0.074045 0.445996
+      0.666667 -0.995313 0.072232 -0.064301 0.60384
+      0.733333 -0.996696 0.058145 -0.056715 0.808468
+      0.8 -0.997424 0.04907 -0.052321 1.017207
+      0.866667 -0.997666 0.045842 -0.050604 1.170385
+      0.933333 -0.997626 0.046988 -0.050335 1.253391
+      1 -0.99743 0.050766 -0.05056 1.287082
+      1.03333 -0.997399 0.051523 -0.050411 1.322606
+      1.1 -0.999268 0.027866 -0.026211 1.300441
+      1.16667 -0.999994 0.003166 -0.001524 1.303089
+    endlist
+  endnode
+  node dummy rfoot_g
+    parent rshin_g
+    orientationkey
+      0 0.564393 0.533354 -0.630074 0.247505
+      0.133333 0.844196 0.533432 0.052755 0.216474
+      0.266667 0.054843 0.849068 -0.525429 0.143337
+      0.366667 0.537821 0.628339 -0.562084 0.237742
+      0.466667 0.762882 0.606191 -0.22482 0.324101
+      0.533333 0.733989 0.620588 -0.275917 0.304801
+      0.6 0.747301 0.641482 -0.17333 0.279715
+      0.666667 0.744716 0.665062 -0.055584 0.240641
+      0.733333 0.737183 0.666803 0.109248 0.200158
+      0.8 0.647371 0.729319 0.221367 0.148952
+      0.866667 0.07762 0.895264 0.438723 0.090017
+      0.933333 -0.900371 0.333694 0.27925 0.141237
+      1 -0.983719 0.061232 0.168958 0.246975
+      1.03333 -0.976642 -0.02065 0.213877 0.271425
+      1.1 -0.971128 -0.024251 0.237322 0.268759
+      1.16667 -0.960142 -0.030626 0.277831 0.258007
+    endlist
+  endnode
+  node dummy coat_root
+    parent rootdummy
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FL1
+    parent coat_root
+    orientationkey
+      0 0.826093 0.563533 0 0.304369
+      0.133333 0.750793 0.660538 0 0.157285
+      0.266667 -0.35813 0.933672 0 0.144048
+      0.4 0.846207 0.532855 0 0.297905
+      0.466667 0.874027 0.485878 0 0.277261
+      0.533333 0.878196 0.4783 0 0.26537
+      0.6 0.914809 0.403887 0 0.344477
+      0.666667 0.946205 0.323567 0 0.475238
+      0.733333 0.96576 0.259436 0 0.672743
+      0.8 0.97556 0.219733 0 0.853637
+      0.866667 0.978738 0.205114 0 0.979034
+      0.933333 0.979669 0.200621 0 1.079091
+      1 0.981634 0.190776 0 1.132178
+      1.03333 0.980045 0.198776 0 1.156937
+      1.1 0.980216 0.197931 0 1.14057
+      1.16667 0.975512 0.219945 0 1.13705
+    endlist
+  endnode
+  node dummy coat_FL1a
+    parent coat_FL1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FL2
+    parent coat_FL1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FR1
+    parent coat_root
+    orientationkey
+      0 -0.859736 -0.510739 0 0.10403
+      0.133333 0.90819 -0.418558 0 0.339728
+      0.266667 0.892626 -0.450797 0 0.267604
+      0.366667 0.743839 -0.668359 0 0.166729
+      0.466667 0.327311 -0.944917 0 0.156817
+      0.533333 0.535234 -0.844704 0 0.175269
+      0.6 0.764107 -0.64509 0 0.25145
+      0.666667 0.886414 -0.462892 0 0.396848
+      0.733333 0.934359 -0.356333 0 0.608994
+      0.8 0.951376 -0.308032 0 0.806134
+      0.866667 0.957545 -0.288285 0 0.953592
+      0.933333 0.961222 -0.275776 0 1.082441
+      1 0.961427 -0.275059 0 1.160789
+      1.03333 0.957502 -0.288425 0 1.186926
+      1.1 0.956574 -0.29149 0 1.168494
+      1.16667 0.955243 -0.295823 0 1.160964
+    endlist
+  endnode
+  node dummy coat_FR1a
+    parent coat_FR1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_FR2
+    parent coat_FR1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BL1
+    parent coat_root
+    orientationkey
+      0 0 1 0 0.16826
+      0.133333 0 1 0 0.103461
+      0.266667 -0.3562 0.934102 -0.02397 0.143835
+      0.4 0 1 0 0.155715
+      0.466667 0 1 0 0.132354
+      0.533333 0 1 0 0.124871
+      0.6 0 1 0 0.135017
+      0.666667 0 1 0 0.14458
+      0.733333 0 1 0 0.153114
+      0.8 0 1 0 0.150628
+      0.866667 0 1 0 0.149436
+      0.933333 0 1 0 0.150158
+      1 0 1 0 0.143692
+      1.03333 0 1 0 0.150021
+      1.1 0 1 0 0.149245
+      1.16667 0 1 0 0.166066
+    endlist
+  endnode
+  node dummy coat_BL1a
+    parent coat_BL1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BL2
+    parent coat_BL1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BR1
+    parent coat_root
+    orientationkey
+      0 -0.859953 -0.509864 0.022797 0.103892
+      0.133333 0 -1 0 0.138163
+      0.266667 0 -1 0 0.118585
+      0.366667 0 -1 0 0.110923
+      0.466667 0 -1 0 0.148061
+      0.533333 0 -1 0 0.147658
+      0.6 0 -1 0 0.160406
+      0.666667 0 -1 0 0.17688
+      0.733333 0 -1 0 0.196161
+      0.8 0 -1 0 0.205761
+      0.866667 0 -1 0 0.209305
+      0.933333 0 -1 0 0.207801
+      1 0 -1 0 0.208931
+      1.03333 0 -1 0 0.219421
+      1.1 0 -1 0 0.22182
+      1.16667 0 -1 0 0.225177
+    endlist
+  endnode
+  node dummy coat_BR1a
+    parent coat_BR1
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy coat_BR2
+    parent coat_BR1a
+    orientationkey
+      0 0 0 0 0
+    endlist
+  endnode
+  node dummy srn_lshoulder
+    parent torso_g
+    orientationkey
+      0 -0.575793 -0.793193 0.198261 0.107768
+      0.133333 -0.120112 -0.991898 0.041358 0.114786
+      0.3 0.69805 -0.674503 -0.240358 0.095032
+      0.366667 0.593955 -0.778068 -0.204515 0.070887
+      0.4 0.082972 -0.996142 -0.02857 0.068612
+      0.466667 -0.578678 -0.790841 0.199255 0.106625
+      0.533333 -0.38695 -0.912424 0.133238 0.096157
+      0.6 -0.598391 -0.774257 0.206043 0.107955
+      0.666667 -0.809538 -0.516671 0.278746 0.129899
+      0.8 -0.88079 -0.363635 0.30328 0.135186
+      0.866667 -0.881594 -0.361448 0.303557 0.209907
+      0.933333 -0.853389 -0.430559 0.293846 0.223487
+      1 -0.797662 -0.536934 0.274657 0.223267
+      1.03333 -0.774275 -0.573951 0.266604 0.222557
+      1.1 -0.719239 -0.649125 0.247654 0.18522
+      1.16667 -0.661907 -0.714097 0.227913 0.155033
+    endlist
+  endnode
+  node dummy srn_rshoulder
+    parent torso_g
+    orientationkey
+      0 -0.040785 0.999069 -0.014043 0.10865
+      0.133333 -0.761922 0.592155 -0.262351 0.116181
+      0.266667 -0.682995 0.691528 -0.235174 0.125386
+      0.3 -0.62216 0.75301 -0.214227 0.120959
+      0.333333 -0.542629 0.818928 -0.186842 0.11645
+      0.466667 -0.471897 0.866551 -0.162487 0.095288
+      0.533333 0.665125 0.710744 0.229021 0.136795
+      0.8 0.656231 0.719933 0.225958 0.087309
+      0.866667 0.551168 0.812525 0.189782 0.049571
+      0.933333 -0.7108 0.65944 -0.244748 0.038897
+      1 -0.809171 0.517313 -0.27862 0.092054
+      1.03333 -0.823714 0.490968 -0.283628 0.114995
+      1.1 -0.751401 0.607005 -0.258728 0.134012
+      1.16667 -0.714373 0.655108 -0.245978 0.156256
+    endlist
+  endnode
+  node dummy coat_LApt
+    parent torso_g
+    positionkey
+      0 0 0 0
+      0.145834 0 0.018343 0.021165
+      0.291667 0 0.022576 0.035274
+      0.437501 0 0.022576 0.070549
+      0.583335 0 0.036685 0.134043
+      0.729169 0 0.042329 0.253976
+      0.875002 0 0 0.430349
+      1.020836 0 0 0.426116
+      1.16667 0 0.02822 0.310415
+    endlist
+  endnode
+  node dummy coat_LApp
+    parent pelvis_g
+    positionkey
+      0 0 0 0
+      0.145834 0 0.018343 0.016932
+      0.291667 0 0.022576 0.02822
+      0.437501 0 0.016932 0.056439
+      0.583335 0 0.02822 0.105823
+      0.729169 0 0.056439 0.183427
+      0.875002 0 0.070549 0.296306
+      1.020836 0 0.042329 0.309004
+      1.16667 0 0.056439 0.27373
+    endlist
+  endnode
+doneanim sitdown tk_lap1_pmg0
+donemodel tk_lap1_pmg0
