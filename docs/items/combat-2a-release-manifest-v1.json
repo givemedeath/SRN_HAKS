@@ -10,7 +10,7 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "28fa14eeb7c4f181bb5a6d18fa1180714a8899f5bd1e5e18e7539dcea5b87594",
+    "docs/items/approved-weapons-v1.json": "e19786231c3983123dd1e604f0350a3a5312fc9b59098db77bd9b51f0f8f2f91",
     "docs/items/approved-weapon-waves-release-validation.json": "e725bd12a08a565adaf2c25b9e30e514c8fc492f8d04762801934abb97cb4c7f",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
@@ -31824,7 +31824,7 @@
       "resource": "srn_2da/baseitems.2da",
       "pack": "srn_2da",
       "sha256": "fec81044f3adf4484c8b7b6f668eb5c9309ef213b4feee10dde6671a4c576149",
-      "matchesPublicationOverride": false,
+      "matchesPublicationOverride": true,
       "installedGameOriginalSha256": "3fbdcd012b55f0b869c6324cc7d4ece44ed63a78f00e7889e7acefac28c8fdf4",
       "rows": [
         {

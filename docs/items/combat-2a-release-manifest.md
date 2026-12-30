@@ -1407,7 +1407,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 
 ## Tables
 
-`srn_2da/baseitems.2da` (srn_2da) SHA-256 `fec81044f3adf4484c8b7b6f668eb5c9309ef213b4feee10dde6671a4c576149`; matches the reviewed override: **no**.
+`srn_2da/baseitems.2da` (srn_2da) SHA-256 `fec81044f3adf4484c8b7b6f668eb5c9309ef213b4feee10dde6671a4c576149`; matches the reviewed override: yes.
 
 | Row | Label | Role | ModelType | ItemClass | Range | WeaponType | Ranged | Ammo | Dice | Name StrRef | Modified |
 |---:|---|---|---|---|---|---|---|---|---|---|---|

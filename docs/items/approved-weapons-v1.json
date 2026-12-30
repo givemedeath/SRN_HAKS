@@ -4534,7 +4534,7 @@
     },
     {
       "path": "srn_2da/baseitems.2da",
-      "sha256": "1d04ae2f21aa37e1abd1fe01168e7b402cec4e85340103557c989e75828d2f1f",
+      "sha256": "fec81044f3adf4484c8b7b6f668eb5c9309ef213b4feee10dde6671a4c576149",
       "bytes": 133484,
       "resourceType": 2017,
       "item": "colt-l36-pistol",
@@ -14995,7 +14995,7 @@
     },
     "intentionalOverride": true,
     "originalSha256": "3fbdcd012b55f0b869c6324cc7d4ece44ed63a78f00e7889e7acefac28c8fdf4",
-    "overrideSha256": "1d04ae2f21aa37e1abd1fe01168e7b402cec4e85340103557c989e75828d2f1f",
+    "overrideSha256": "fec81044f3adf4484c8b7b6f668eb5c9309ef213b4feee10dde6671a4c576149",
     "resource": "baseitems.2da",
     "unrelatedBytesPreserved": true,
     "ordinarySlingCompatibility": "Not newly client-qualified; changes the whole Sling family"
