@@ -31,6 +31,7 @@ from .traced_long import LONG
 STROKE, WALL = .036, .0020                                                   # metres the slides travel, as the approved Hammerli's; the slides' wall
 LEVEL = 14.                                                    # degrees: the rake at which the rifle, shotgun and SMG clips hold a long gun level (combat_clip_pilot.weapon_marks of the AK-98: 13.97)
 SUPPORT, HOLD = (-.22, .084), .014                              # m: the underside the left palm was solved against (the same marks between front and rear, the clearance of 15 mm added), and how far a gun may miss it
+WIDE, BURIED = 30., .020                                        # mm: half the width of a part that swallows the fist; m: how deep the palm may lie in one (the Retiarius Large's first film: 33 mm, only fingertips came out of the barrel)
 PUMP_HOLD = (-.345, .077), .048                                   # m: the same for the pump guns' own fire_sg, solved on the Remington's and the Defiance's fore-ends, and how far the hand pulls it. The published fire_sg still stands on the AK-98: it reaches -.30 and pulls .12, into their receivers
 SEAT = .073, .082                                               # m: seat() of every gun, about halfway between the two Human hands' thumb webs (user, 2026-12-23: "are they sitting too low in the male hands?")
 PISTOLS = {
@@ -452,6 +453,7 @@ def standing(name, mask):
     else: trigger = blade = region(d['trigger'])
     free &= ~blade
     for _, row, rings, *_ in d.get('tubes', []): free &= ~((np.abs(rows - row) < max(r for _, r in rings) + 14) & (columns >= rings[0][0]) & (columns <= max(rings[-1][0], 1900 * (rings[-1][0] > 1880))))
+    if 'drum' in d: a, b, row, radius, _ = d['drum']; free &= ~((np.abs(rows - row) < radius + 14) & (columns >= a) & (columns <= b))      # nothing that stands still may fill the space it turns in
     for key, part, half, points, *more in d['areas']:
         one = more[0] if more else {}; area = region(points); taken[key] = area if one.get('over') or one.get('whole') else area & free
         if not one.get('over'): free &= ~area
@@ -557,6 +559,18 @@ def hold(d, mask):
     return float(np.median(ends) - row) * d['length'] / 1900 if ends else float("-inf")      # a short gun ends before the hand
 
 
+def buried(d):
+    """How deep (m) the support palm lies inside parts wider than the hand's reach on either side: nothing of the hand but its fingertips would show."""
+    k = d['length'] / 1900; column, row = palm(d); low = [row]
+    for _, _, half, points, *_ in d['areas']:
+        if np.max(half) >= WIDE: low += [y0 + (column - x0) * (y1 - y0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(points, [*points[1:], points[0]]) if min(x0, x1) <= column < max(x0, x1)]
+    for _, middle, rings, *_ in d['tubes']:
+        xs, radii = zip(*((x, r) for x, r, *_ in rings)); radius = np.interp(column, xs, radii, left=0, right=0); low += [middle + radius] if 1000 * radius * k >= WIDE else []
+    if 'drum' in d:
+        a, b, middle, radius, _ = d['drum']; low += [middle + radius] if a <= column <= b and 1000 * radius * k >= WIDE else []
+    return float(max(low) - row) * k
+
+
 def seat(d, mask):
     """How high (m) the frame's tail lies over the hand's origin: its underside 12 mm behind the notch at the top of the
     grip's back. The thumb web of the Human male's hand reaches .087 there, the female's .064, and both hold a gun at the
@@ -582,6 +596,7 @@ def main(argv=None):
     box = mask.getbbox(); flat = mask.crop(box); flat = flat.resize((1900, round(1900 * flat.height / flat.width)), Image.LANCZOS)
     if a.gun in SHOULDERED: gap = hold(GUNS[a.gun], np.asarray(flat) > 127); print(f'{a.gun}: the fore-end lies {1000 * gap:.0f} mm below the support palm'); tail = SEAT[0]
     else: tail = seat(GUNS[a.gun], np.asarray(flat) > 127)
+    if a.gun in CATALOG_LONG and buried(GUNS[a.gun]) > BURIED: raise SystemExit(f'{a.gun}: the support palm lies {1000 * buried(GUNS[a.gun]):.0f} mm deep in a part wider than the hand, more than {1000 * BURIED:.0f}: move `hand` down the grip')
     if a.gun in SHOULDERED and abs(gap) > HOLD and 'held' not in GUNS[a.gun]: raise SystemExit(f'{a.gun}: the fore-end misses the support palm by {1000 * gap:.0f} mm, more than {1000 * HOLD:.0f}: move `hand`, or say in `held` what the hand holds instead')
     if not SEAT[0] <= tail <= SEAT[1]: raise SystemExit(f'{a.gun}: the frame\'s tail lies {1000 * tail:.0f} mm over the hand\'s origin, not {1000 * SEAT[0]:.0f} to {1000 * SEAT[1]:.0f}: move `hand` along the grip, or the thumbs cover the slide')
     found, taken = trace(a.gun, np.asarray(flat) > 127)
