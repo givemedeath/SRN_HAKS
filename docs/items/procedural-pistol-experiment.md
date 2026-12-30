@@ -506,6 +506,8 @@ it traces the gun: read that page first.
   two clamps, which stand still. Its front grip hangs clear of the barrels.
 - A bolt that lies in the top edge of a housing needs a housing without `slope`: a sloped edge is thinner than the bolt's channel, which then
   shows as a gap behind the bolt.
+- A `whole` area also takes the trigger that shows through its guard: give it a `holes` outline round the opening. Without one a fixed copy of
+  the second Desert Strike's trigger stood round the moving one.
 - The core between turning barrels is dark and lies no higher than where the barrels touch. A bright one that stood out glinted between them
   as a broken line.
 - `t_149` raises the part limit of base item 6 from 145 to 149. The four long guns fire in the rifle clips; the TZ-118 also has the
