@@ -778,7 +778,9 @@
       "tools/envkit/convert.py",
       "tools/envkit/glow.py",
       "tools/envkit/sets/street-fronts-2-building.json",
-      "tools/envkit/sets/street-fronts-building.json"
+      "tools/envkit/sets/street-fronts-2-game.json",
+      "tools/envkit/sets/street-fronts-building.json",
+      "tools/envkit/sets/street-fronts-game.json"
     ],
     "tools/envkit/test_built.py": [
       "tools/envkit/__init__.py",

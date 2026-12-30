@@ -169,6 +169,15 @@ class JoinedTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'the door opens into wall'):  # 15 cm before it
             building.check('gate', self.spec)
         self.spec['blocks']['wall']['at'][1] = 0.6; building.check('gate', self.spec)
+        self.assertEqual(building.HEAD, convert.OVERHEAD); del self.spec['blocks']['wall'], self.spec['blocks']['drum']; self.spec['door']['at'] = 4.5; self.spec['pictures']['porch'] = {'colour': [120, 110, 100], 'size': [5.0, 0.5]}
+        for foot, shut in ((1.5, True), (1.9, True), (2.15, True), (2.2, False), (2.6, False)):  # a porch across its leaf, and one that is walked under
+            with self.subTest(foot=foot):
+                self.spec['blocks']['porch'] = {'at': [2, 0.5, foot], 'size': [5.0, 1.5, 0.5], 'under': 'tar', 'walls': {wall: 'porch' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.1, 'thick': 0.1}}
+                if shut:
+                    with self.assertRaisesRegex(ValueError, 'the door opens into porch'):
+                        building.check('gate', self.spec)
+                else:
+                    building.check('gate', self.spec)
 
     def test_a_block_beside_slanted_glass_is_refused_where_it_would_be_lit(self):
         pale = {'walls': {wall: 'pale' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.4, 'thick': 0.25}}; lamp = {'on': 'front', 'box': [3.6, 1, 6.9, 1.4], 'out': [0, 0.15], 'skin': 'lamp', 'glow': True, 'part': 'lamp'}; glass = {'at': [3.6, 0.4, 6.9, 3.2], 'out': -0.1, 'glass': True, 'part': 'corner window'}
@@ -199,9 +208,9 @@ class JoinedTests(unittest.TestCase):
     def test_no_shipped_building_blocks_the_ground_under_its_overhang(self):
         # User, 2026-12-30, asked after the open areas: the nightclub's placeable shut the ground under its marquee. As `test_blocks` holds the props to it.
         board = Image.new('RGB', (100, 100), 'white'); board.paste('navy', (5, 5, 95, 95)); found = {}
-        for one in ('street-fronts', 'street-fronts-2'):
-            every = json.loads((SETS / f'{one}-building.json').read_text(encoding='utf-8'))['buildings']
-            for name, model in json.loads((SETS / f'{one}-game.json').read_text(encoding='utf-8'))['models'].items():
+        for built_, game in (('street-fronts-building.json', 'street-fronts-game.json'), ('street-fronts-2-building.json', 'street-fronts-2-game.json')):  # in full: the test map follows the names of files to tell what a change of one has to run
+            every = json.loads((SETS / built_).read_text(encoding='utf-8'))['buildings']
+            for name, model in json.loads((SETS / game).read_text(encoding='utf-8'))['models'].items():
                 if 'placeable' in model:
                     spec_ = every[model['source'].split('/', 1)[1]]; vertices, _, _, faces, _ = building.mesh(spec_, {part['front']: board for part in building._parts(spec_) if 'plate' in part}); low = vertices[faces][vertices[faces][:, :, 2].min(1) < convert.OVERHEAD].reshape(-1, 3)
                     found[name] = max(float((low.min(0) - vertices.min(0))[:2].max()), float((vertices.max(0) - low.max(0))[:2].max())) >= 0.5 or any(block['at'][2] >= convert.OVERHEAD for block in spec_.get('blocks', {}).values()), 'walkUnder' in model or 'blocks' in model

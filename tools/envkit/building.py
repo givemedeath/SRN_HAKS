@@ -64,7 +64,7 @@ A building of more than one box states `blocks` in place of its size, walls, rel
 
 `at` is where a block's front left corner stands as one faces the front: metres right of the building's left end, back from its foremost line and up. One
 that stands off the ground is walked under (open lanes under a canopy need nothing else) and names the picture `under` it; it has to rest on something.
-Blocks may run into each other, and a wall that stops at another block ends inside it; where both are seen in one plane they flicker, and are refused. The door is on a block that stands on the ground, with no other in the metre it is wide or the step before it. Places on a block are its own, and parts may stand well out from it.
+Blocks may run into each other, and a wall that stops at another block ends inside it; where both are seen in one plane they flicker, and are refused. The door is on a block that stands on the ground, with no other in the metre it is wide or the step before it, up to 2.2 metres. Places on a block are its own, and parts may stand well out from it.
 
 A block with a `line` has one wall, along that line: [across, back] places from left to right as one faces it, which bulges outward everywhere. `round` is the
 radius of its corners, or of each between its ends, in strips of 15 degrees or as many as `strips` says (1 cuts the corner off). A line that ends where it
@@ -96,6 +96,7 @@ LOOSE = 0.03
 END = 0.1  # metres a relief may be told past the end of a line, whose length is the sum of its strips'
 TURN = np.radians(15)  # the most a rounded corner turns in one flat strip
 DOOR, STEP = 1.0, 0.8  # metres of a door's leaf, and of the free ground before it
+HEAD = 2.2  # metres: what hangs at least this high before a door is walked under, as `convert.OVERHEAD` has it
 NEAR = 0.02  # metres two walls' statements of one window may differ by
 FLUSH = 0.004  # metres two walls that look the same way are apart at least, or they flicker
 KEEP = 0.002  # metres the light of a tube or a cut-out keeps off what it lies on
@@ -995,7 +996,7 @@ def _check_joined(name, spec):
     require(door is None or isinstance(door, dict) and set(door) == {'block', 'on', 'at'} and door['block'] in boxes and door['on'] in WALLS and number(door['at']) and 0 < door['at'] < length(every[door['block']]['size'], door['on']), f'{name}: the door states the block and the wall it is on and its middle along it; a line has none')
     if door is not None:
         require(every[door['block']]['at'][2] == 0, f"{name}: the door is on {door['block']}, which stands off the ground")
-        block, shift = next((block, shift) for key, block, shift, _ in blocks(spec) if key == door['block']); origin, along, outward = _axes(block['size'], door['on']); spots = np.array([origin + shift + along * (door['at'] + aside) + outward * out + [0, 0, up] for aside in (-DOOR / 2, DOOR / 2) for out in (0.05, STEP) for up in (0.3, 1.8)])
+        block, shift = next((block, shift) for key, block, shift, _ in blocks(spec) if key == door['block']); origin, along, outward = _axes(block['size'], door['on']); spots = np.array([origin + shift + along * (door['at'] + aside) + outward * out + [0, 0, up] for aside in (-DOOR / 2, DOOR / 2) for out in (0.05, STEP) for up in (0.3, HEAD - LOOSE - 0.01)])
         shut = [key for key, other, place, _ in blocks(spec) if key != door['block'] and _against(other)(((spots - place).min(0), (spots - place).max(0)))]; require(not shut, f'{name}: the door opens into ' + ', '.join(shut))
 
 
