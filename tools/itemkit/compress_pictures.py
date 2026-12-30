@@ -25,7 +25,7 @@ from types import SimpleNamespace
 from . import publish as P
 from .dds import bioware_dds, tga_size
 
-MEAN_STEP = 3.0      # of 255: the mean difference between a picture and its DDS; the worst of the 117 had 1.6, an upside-down one has tens
+MEAN_STEP = 3.0      # of 255: the mean difference between a picture and its DDS; the worst of the first 117 had 1.5, an upside-down one has tens
 
 
 def gun_pictures(repo, pub):
