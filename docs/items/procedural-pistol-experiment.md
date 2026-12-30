@@ -386,3 +386,49 @@ as one group, and "show me the video of group 5 firing when it's ready". Fourtee
 
 The user saw the film of all fourteen on 2026-12-29. Asked "do you approve the look of all 14 guns and want me to add them to `srn_weapon`, or
 should I change some first (tell me which)?": "Approve all 14". All fourteen are in `srn_weapon`.
+
+## Guns worked by hand, and a turning drum (catalogue group 6)
+
+A design's `worked` says what the shooter does after a single shot. The clips' shot falls at .5 s and the times are in
+`procgun.BY_HAND`. A burst leaves no time for it, so there a bolt runs by itself and a lever or barrels stay shut.
+
+- `bolt`: the part `slide` turns about the bore by `boltTurn` degrees, opens, shuts and turns back. Its raised handle is on
+  the right only, with a ball from `balls` (part, column, row, radius in pixels, distance from the middle in mm).
+- `lever`: the part `lever` turns about the point `lever` by `leverDrop` degrees while the bolt opens.
+- `break`: the part `barrel` slides forward by `barrelBack` (negative) and its muzzle drops by `barrelDrop` (negative) about `hinge`.
+- The case flies when the breech is open, not at the shot, as with a pump gun (`racked`).
+- `reelTurn`: a part `reel` turns by that many degrees after every shot and jumps back. Its face must look the same after the
+  turn: the Auto-Assault 16's drum has six arms and turns by 60. In a clip that loops, the last turn ends before the
+  next round's first shot. Keys that run back or past the clip's end are refused (the drum's did in full auto until 2026-12-29).
+- A rifle with a wooden stock has its `receiver` as a part of its own, because the housing takes one half width only.
+- `gripIn` names the area a wooden stock's grip belongs to, so that both are one piece. A handle's `slot` may name the area it
+  lies on (`'stock'`); `True` still means the housing.
+
+### Catalogue group 6 (built from 2026-12-29)
+
+User: "Merge once green and start the next group", then "show me the video of group 6 firing when it's ready". Thirteen guns, all held
+in both hands and fired in the rifle clips, in `traced_catalog_long.py`. Six shotguns: Franchi SPAS-22 (`t_098`), Mossberg AM-CMDT
+(`t_099`), PJSS Model 55 (`t_105`), Auto-Assault 16 (`t_106`), Street Sweeper (`t_107`) and Boyd & Richards Desperado (`t_108`). Four
+sport rifles: Remington 750 (`t_109`), Remington 950 (`t_115`), Mannlicher Wildhüter (`t_116`) and PJSS Elephant Rifle (`t_117`).
+Three sniper rifles: Barrett Model 121 (`t_118`), HK PSG Enforcer (`t_119`) and Walther MA-2100 (`t_125`).
+
+- The left palm lies about 245 mm ahead of the right hand, whatever the gun. Where it held the receiver the gun was too long:
+  a shorter one brings the palm onto the fore-end. The Model 55, Elephant Rifle and Desperado are 7 to 11 % shorter for that.
+- The hands stay on the gun in the rifle clips: bolts, lever and barrels move by themselves.
+- `t_125` raises the part limit of base item 6 from 100 to 125, so `srn_2da` ships with `srn_weapon`.
+- With their files the weapon paths no longer fit on one Windows command line; the release manifest asks git for the whole tree.
+
+The user saw the film of all thirteen on 2026-12-29. Asked "Do you approve the look of all 13 guns and want them added to
+`srn_weapon`?": "Approve all 13". All thirteen are in `srn_weapon`.
+
+## Pictures ship compressed (2026-12-29)
+
+A 2048 px TGA is 12 MiB. With group 6 `srn_weapon` held 1,927 MiB, over the 1,900 MiB that `tools/Test-Repository.ps1` allows.
+The user chose "Compress them" over a second pack. `python -m tools.itemkit.compress_pictures --archive NEW_FOLDER --nwn-root DIR` turns
+the code-built guns' own pictures into BioWare DDS files (DXT1 with a mip chain, 2.7 MiB) and removes the TGAs from the pack.
+
+- Run it after every `publish`, which adds TGAs. `publish` refuses a run that would overfill the pack.
+- The record keeps each original's name, hash and size under `compressedFrom`. The originals of the first 117 are in the archive
+  `firearm-pictures-tga-2026-12-29-v1`. Icons, shared pictures and the generated weapons' pictures stay TGAs.
+- The format stores the bottom row first. Each DDS is decoded and compared with its original (worst mean difference 1.5 of 255).
+- `srn_weapon` went to 838 MiB.

@@ -206,6 +206,17 @@ class ReplacementTests(unittest.TestCase):
         self.repo.joinpath(P.WEAPONS, 'wbwsl_b_044.mdl').write_bytes(b'another gun srn_chrome')
         with self.assertRaisesRegex(P.PublishError, 'guns outside this run use it'): P.share_cases(self.repo, [self.gun(), other(None)], True)       # in the run, but approved without the new picture
 
+    def test_a_package_that_overfills_the_pack_is_refused(self):
+        gun = self.gun(); after = sum(p.stat().st_size for p in (self.repo/P.WEAPONS).iterdir()) - sum(map(len, (self.OLD[n] for n in ('wbwsl_b_076.mdl', 'iwbwsl_b_076.tga', 'srgun_076.tga', 'srgun_076.dds', 'srgun_6.uti')))) + sum(len(b) for b, _ in gun.files.values())
+        with mock.patch.object(P, 'PACK_LIMIT', after): self.plan(self.gun(), replace=True)
+        with mock.patch.object(P, 'PACK_LIMIT', after - 1), self.assertRaisesRegex(P.PublishError, 'Compress the guns'): self.plan(self.gun(), replace=True)
+
+    def test_a_gun_whose_picture_was_compressed_is_replaced_by_one_with_a_new_picture(self):
+        pub, ascii_only = P.load_exact(self.repo/P.PUBLICATION); (self.repo/P.WEAPONS/'srgun_076.tga').unlink(); pub['resources'] = [r for r in pub['resources'] if r['sourceResource'] != 'srgun_076.tga']
+        next(r for r in pub['resources'] if r['sourceResource'] == 'srgun_076.dds').update(sourceResource='srgun_076.tga', compressedFrom={'size': [64, 64]}); P.dump(self.repo/P.PUBLICATION, pub, ascii_only)
+        gun = self.gun(); self.plan(gun, replace=True); self.assertEqual(P.replaced_files(self.repo, pub, gun)[1], {'srgun_076.dds'})
+        record = P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-30'); self.assertEqual(P.compressed_pictures(record), {}); self.assertIn('srn_weapon/srgun_076.tga', {r['path'] for r in record['resources']})
+
     def test_a_failed_replacement_puts_the_old_gun_back(self):
         def fail(*_): raise RuntimeError('compile failed')
         before = {p.name: p.read_bytes() for p in (self.repo/P.WEAPONS).iterdir()}; gun = self.gun()
