@@ -204,12 +204,28 @@ def solids(key, part, one, inner, outer, raised):
     return [(0., outer, part), (-outer, 0., 'frame')] if right else [(inner, outer, part)]
 
 
+def pitch(belt): first, last, count = belt['rows']; return (last - first) / (count - 1)
+
+
+def rounds(t):
+    """A hanging `belt` on both sides: (case's back, its neck, the tip), rows (first, last, count), radius in pixels, `out` mm from the middle.
+    One more round, that the picture does not show, waits under the last one behind a thicker part (`spare`: 0 where there is none); the first goes up behind another one."""
+    belt = t.d['belt']; (back, neck, tip), r, made = belt['x'], belt['radius'], []; y = lambda x: t.at(x, 0)[0]; step = pitch(belt)
+    for i in range(belt['rows'][2] + belt.get('spare', 1)):
+        z = t.at(0, belt['rows'][0] + i * step)[1]; skins = ('skin', 'skin') if i < belt['rows'][2] else ('brass', 'copper')
+        for s in (-1, 1):
+            x = s * belt['out'] / 1000; made.append(lathe('round', z, [(y(back), r * t.k), (y(neck), r * t.k), (y(neck + .15 * (tip - neck)), .72 * r * t.k)], 'belt', skins[0], 12, x))
+            made.append(lathe('bullet', z, [(y(neck + .1 * (tip - neck)), .66 * r * t.k), (y(neck + .55 * (tip - neck)), .6 * r * t.k), (y(tip), .15 * r * t.k)], 'belt', skins[1], 10, x))
+    return made
+
+
 def housed(t):
     """A gun of traced_pistols whose housing stands still: plates over its areas, hollowed where something moves in them, and
     round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
     d, k, plates = t.d, t.k, t.d['plates']; body, thick = (v / 1000 for v in d['half']); made = []; y = lambda x: t.at(x, 0)[0]; z = lambda row: t.at(0, row)[1]
     specs = {key: (part, half, one) for key, part, half, one in d['areas']} | {'body': ('frame', d['half'][0], {'slope': d.get('slope'), 'bevel': 1.4}), 'guard': ('frame', 1000 * d.get('guardHalf', .0085), {'bevel': 1.4}), 'trigger': ('trigger', 1000 * d.get('triggerHalf', .0052), {'bevel': 1.0})}
     slots = [(points, min(one_half) / 1000 - .002, one['slot'] if isinstance(one['slot'], str) else 'body') for key, _, one_half, one in d['areas'] if one.get('slot') for points in plates.get(key, {'outer': []})['outer']]      # what a handle on the right covers at rest: a dark slot, not the picture of itself
+    bed = d.get('belt', {}).get('bed'); beds = [] if bed is None else [(low, high) for low, high in ((bed[4] / 1000, .05), (-.05, -bed[4] / 1000))]      # (columns, rows, half width) of the dark well the belt hangs in
     def cavity(x, rows, half, off=.4):
         h, c, low, top = half / 1000, off / 1000, z(rows[1]), z(rows[0]); return pb.extruded('c', [(-h, low), (h, low), (h, top - c), (h - c, top), (c - h, top), (-h, top - c)], y(x[0]), y(x[1]), 'y', '', 'inside')
     for key, (part, half, one) in specs.items():
@@ -222,7 +238,10 @@ def housed(t):
                 if one.get('under'): t.sloped(solid, wide, wide * one['under'][2], (one['under'][0] + 2, one['under'][1]), -1)
                 for spec in d.get('hollows', {}).get(key, []): pb.cut(solid, cavity(*spec))
                 for points, depth in (slot[:2] for slot in slots if slot[2] == key): pb.cut(solid, t.plate('c', points, .05, '', 'inside', low=depth))
+                if key in d.get('belt', {}).get('in', ()):
+                    for low, high in beds: pb.cut(solid, t.plate('c', [(bed[0], bed[2]), (bed[1], bed[2]), (bed[1], bed[3]), (bed[0], bed[3])], high, '', 'inside', low=low))
                 made.append(pb.bevel(solid, one.get('bevel', 1.0) / 1000))
+    if 'belt' in d: made += rounds(t)
     for part, row, rings, bore, *more in d.get('tubes', []):
         deep, material, sides = (*more, *(None, 'skin', 28)[len(more):]); grow = 1 / math.cos(math.pi / sides) if sides < 12 else 1.
         solid = lathe('tube', z(row), [(y(x), r * k * grow) for x, r in rings], part, material, sides, start=180 / sides if sides < 12 else 0.)
@@ -283,7 +302,7 @@ def pose(t, back=0., pull=0.):
     else: hammer = Matrix()
     if 'cylinder' in t.d:
         c = Matrix.Translation((0, 0, t.at(0, t.d['cylinder'][2])[1])); return {'hammer': hammer, 'frame': Matrix(), 'trigger': turn, 'cylinder': c @ Matrix.Rotation(math.radians(-30. * back), 4, 'Y') @ c.inverted()}
-    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **worked(t, back), **({'reel': about(t.at(*t.d['reel']), 'X', -t.d.get('reelTurn', 180.) / 2 * back)} if 'reel' in t.d else {})}
+    return {'hammer': hammer, 'frame': Matrix(), 'slide': Matrix.Translation((0, -t.d['stroke'] * t.k * back, 0)), 'barrel': Matrix.Translation((0, -t.d['barrelBack'] * min(1., back * 6), 0)), 'trigger': turn, 'pump': Matrix.Translation((0, -t.d.get('pumpStroke', 0.) * back, 0)), **worked(t, back), **({'belt': Matrix.Translation((0, 0, pitch(t.d['belt']) * t.k * back / 2))} if 'belt' in t.d else {}), **({'reel': about(t.at(*t.d['reel']), 'X', -t.d.get('reelTurn', 180.) / 2 * back)} if 'reel' in t.d else {})}
 
 
 def corners(t, one):
@@ -372,6 +391,7 @@ def main():
         if 'hammerPivot' in t.d: design.update(hammerPivot=t.at(*t.d['hammerPivot']), hammerCocked=0., hammerDown=t.d['hammerDown'])
         if 'cylinder' in t.d: design['cylinderPivot'] = t.at(t.d['cylinder'][0], t.d['cylinder'][2])
         design.update({key: t.d[key] for key in ('fires', 'clips', 'case', 'pitch', 'pumpStroke', 'pumpClip', 'worked', 'boltTurn', 'leverDrop', 'reelTurn', 'barrelDrop') if key in t.d})
+        if 'belt' in t.d: design['beltStep'] = pitch(t.d['belt']) * t.k
         if 'lever' in t.d: design['leverPivot'] = t.at(*t.d['lever'])
         if 'hinge' in t.d: design['barrelPivot'] = t.at(*t.d['hinge'])
         if 'reel' in t.d: design['reelPivot'] = t.at(*t.d['reel'])
