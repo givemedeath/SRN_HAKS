@@ -586,10 +586,18 @@ def seat(d, mask):
     return float(np.median([(d['hand'][1] - rows[-1]) * k for rows in under if len(rows)]))
 
 
+def drawing(item):
+    """What the catalogue's audit of the rule book says about a gun's own drawing, or None. A design follows the drawing if there is one: the first Desert Strike was made from the text beside its drawing (2026-12-30)."""
+    row = next((r for r in json.loads((Path(__file__).parents[2] / 'docs/items/sr4-catalog/catalog.json').read_text(encoding='utf-8'))['rows'] if r.get('designId') == item), {})
+    note = (row.get('sourceEvidence') or {}).get('artworkAvailability')
+    return note if note is None or isinstance(note, str) else json.dumps(note, ensure_ascii=False)
+
+
 def main(argv=None):
     from PIL import Image, ImageOps
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('gun', choices=sorted(GUNS)); p.add_argument('picture', type=Path); p.add_argument('mask', type=Path)
     p.add_argument('out', type=Path); p.add_argument('--left', action='store_true'); a = p.parse_args(argv); a.out.mkdir(parents=True, exist_ok=True)
+    print(f'{a.gun}: its drawing in the book, as the catalogue has it: {drawing(GUNS[a.gun]["item"]) or "not recorded, look at the page"}')
     picture, mask = Image.open(a.picture).convert('RGB'), Image.open(a.mask).convert('L').point(lambda v: 255 * (v > 127))
     if a.left: picture, mask = ImageOps.mirror(picture), ImageOps.mirror(mask)
     picture.save(a.out / 'picture.png'); mask.save(a.out / 'picture-mask.png'); procgun.skin(a.out / 'picture.png', a.out / 'picture-mask.png', a.out)

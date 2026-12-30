@@ -259,6 +259,9 @@ class Published(unittest.TestCase):
             self.assertEqual(d['item'] in items, (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), f'{gun}: its part is not free, or it is published under another')
             if d['case'] == 'pistol' or gun in ('ak97c', 'm24a3'): self.assertLessEqual({'fire_smgs', 'fire_smgb', 'fire_smgt'}, {*fx.EXTRA_CLIPS.get(procgun.resref(d['part']), ())}, f'{gun}: without a flash in the SMG clips')      # machine pistols and carbines; a full rifle fires in the rifle clips only
 
+    def test_a_guns_own_drawing_is_named_before_it_is_traced(self):
+        self.assertIn('printed28', T.drawing(T.GUNS['desert']['item'])); self.assertIn('no-own-art', T.drawing(T.GUNS['collapse']['item'])); self.assertIsNone(T.drawing('no such gun'))
+
     def test_the_picture_is_cut_in_whole_areas(self):
         for gun, d in T.SHOULDERED.items():
             keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d.get('hollows', {})}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = (d['barrelBack'] if d.get('worked') == 'break' else d['stroke']) / k      # barrels that break open go forward
