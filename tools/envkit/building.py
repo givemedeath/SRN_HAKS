@@ -366,8 +366,8 @@ def _arch(made, name, one, face, point, read):
 
 def _bowed(spec, made):
     """The wall along a line, laid as `_walls` lays the others: the sides of its steps first."""
-    line = _Line(spec); across, heights, out = grid(spec); edges, cells = across['front'], out['front']; long, name = spec['size'][0], _wall(spec, 'front')['picture']; start = _wall(spec, 'front')['from']; fronts = []
-    read = lambda u, z: (start + min(max(u, 0), long), z)
+    line = _Line(spec); across, heights, out = grid(spec); edges, cells = across['front'], out['front']; shown = _wall(spec, 'front'); long, name = spec['size'][0], shown['picture']; fronts = []
+    read = lambda u, z: (shown['from'] + (long - min(max(u, 0), long) if shown['mirror'] else min(max(u, 0), long)), z)
     for column in range(len(edges) - 1):
         u0, u1 = edges[column], edges[column + 1]; strip = line.strip((u0 + u1) / 2); point = lambda u, off, z: line.place(u, off, z, strip); way = np.array([*line.along[strip], 0.0])
         for row in range(len(heights) - 1):
@@ -408,8 +408,8 @@ def _floor(made, name, outline, z, up):
 
 
 def _bowed_roof(spec, made):
-    line = _Line(spec); roof = spec['roof']; thick, deep = roof['thick'], roof['deep']; top = spec['size'][2]; across, _, out = grid(spec); edges, cells = across['front'], out['front'][:, -1]; shown = _wall(spec, 'front'); own = 'cap' in roof; cap = roof.get('cap', shown['picture'])
-    lining = roof.get('inside', cap); tall = made.pictures[cap]['size'][1]; read = lambda u, down: (u if own else shown['from'] + u, (tall if own else top) - down); reads = (lambda u, down: (u, made.pictures[lining]['size'][1] - down)) if 'inside' in roof else read
+    line = _Line(spec); roof = spec['roof']; thick, deep = roof['thick'], roof['deep']; top = spec['size'][2]; across, _, out = grid(spec); edges, cells = across['front'], out['front'][:, -1]; shown = _wall(spec, 'front'); own = 'cap' in roof; cap = roof.get('cap', shown['picture']); long = spec['size'][0]
+    lining = roof.get('inside', cap); tall = made.pictures[cap]['size'][1]; read = lambda u, down: (u if own else shown['from'] + (long - u if shown['mirror'] else u), (tall if own else top) - down); reads = (lambda u, down: (u, made.pictures[lining]['size'][1] - down)) if 'inside' in roof else read
     for u0, u1, off in zip(edges, edges[1:], cells):
         strip = line.strip((u0 + u1) / 2); point = lambda u, off, z: line.place(u, off, z, strip)
         made.face(cap, [point(u0, off, top), point(u1, off, top), point(u1, -thick, top), point(u0, -thick, top)], [read(u0, 0), read(u1, 0), read(u1, thick), read(u0, thick)], (0, 0, 1))
@@ -526,16 +526,18 @@ def _part(spec, part, made, images):
         made.face(part.get('under', skin), [c(left, foot, near), c(right, foot, near), c(right, foot, far), c(left, foot, far)], whole(part.get('under', skin), wide, deep), -up)
     elif 'plate' in part:
         left, foot, right, top = part['plate']; near, far = part['out']; name = part['front']; tops, feet = _profile(images[name]); high, wide = top - foot, right - left; w, h = size(name)
-        a = np.linspace(left, right, PROFILE + 1); u = np.linspace(0, w, PROFILE + 1); hi, lo = top - tops * high, top - feet * high; v, l = h * (1 - tops), h * (1 - feet)
+        a = np.linspace(left, right, PROFILE + 1); u = np.linspace(0, w, PROFILE + 1); hi, lo = top - tops * high, top - feet * high; v, l = h * (1 - tops), h * (1 - feet); ways = [(along, outward)] * PROFILE
+        if 'line' in spec and part['on'] != 'roof':  # it follows the line, and each strip of it looks as the line does there
+            stands = np.array([put((one, 0, far)) for one in a]); steps = np.diff(stands, axis=0); ways = [(way, np.array([way[1], -way[0], 0.0])) for way in steps / np.linalg.norm(steps, axis=1, keepdims=True)]
         for k in range(PROFILE):
-            j = k + 1; spots = lambda out: [put((a[k], lo[k], out)), put((a[j], lo[j], out)), put((a[j], hi[j], out)), put((a[k], hi[k], out))]
+            along, outward = ways[k]; j = k + 1; spots = lambda out: [put((a[k], lo[k], out)), put((a[j], lo[j], out)), put((a[j], hi[j], out)), put((a[k], hi[k], out))]
             made.face(name, spots(far), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])], outward)
             made.face(skin or name, spots(near), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])] if not skin else [(0.1, 0.1), (0.2, 0.1), (0.2, 0.3), (0.1, 0.3)], -outward)
             for level, edge, inner, sign in ((hi, v, -0.02, 1), (lo, l, 0.02, -1)):
                 ends = [put((a[k], level[k], far)), put((a[j], level[j], far)), put((a[j], level[j], near)), put((a[k], level[k], near))]
                 made.face(name, ends, [(u[k], edge[k]), (u[j], edge[j]), (u[j], edge[j] + inner * h), (u[k], edge[k] + inner * h)], sign * (up * (a[j] - a[k]) - along * (level[j] - level[k])))
         for k, sign, inner in ((0, -1, 0.02), (PROFILE, 1, -0.02)):
-            made.face(name, [put((a[k], lo[k], near)), put((a[k], lo[k], far)), put((a[k], hi[k], far)), put((a[k], hi[k], near))], [(u[k] + inner * w, l[k]), (u[k], l[k]), (u[k], v[k]), (u[k] + inner * w, v[k])], sign * along)
+            made.face(name, [put((a[k], lo[k], near)), put((a[k], lo[k], far)), put((a[k], hi[k], far)), put((a[k], hi[k], near))], [(u[k] + inner * w, l[k]), (u[k], l[k]), (u[k], v[k]), (u[k] + inner * w, v[k])], sign * ways[min(k, PROFILE - 1)][0])
     elif 'pipe' in part:
         _tube(made, skin, _round([put(one) for one in part['pipe']], part.get('bend', 2 * part['thick'])), part['thick'] / 2)
     elif 'turned' in part:

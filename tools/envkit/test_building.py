@@ -103,6 +103,24 @@ class JoinedTests(unittest.TestCase):
         made = building._Made(self.spec); building._bowed(own, made); vertices, _, _, faces = made.arrays(); places, index = np.unique(np.round(vertices, 4), axis=0, return_inverse=True); index = index.ravel(); edges = Counter(tuple(sorted((index[face[i]], index[face[(i + 1) % 3]]))) for face in faces for i in range(3))
         self.assertEqual([one for one, count in edges.items() if count != 2 and not (places[one[0]][2] == places[one[1]][2] and places[one[0]][2] in (0, 3))], [])
 
+    def test_a_mirrored_line_wall_reads_its_picture_backwards(self):
+        drum = self.spec['blocks']['drum']; self.spec['pictures']['drum']['size'] = [12.0, 3.0]; laid = {}
+        for mirror in (False, True):
+            drum['wall'] = {'picture': 'drum', 'from': 1.0, 'mirror': mirror}; building.check('gate', self.spec); block = building.blocks(self.spec)[1][1]; made = building._Made(self.spec); building._bowed(block, made); building._bowed_roof(block, made)
+            vertices, _, uvs, _ = made.arrays(); left, right = made.uv('drum', 1.0, 0)[0], made.uv('drum', 1.0 + block['size'][0], 0)[0]; laid[mirror] = vertices, uvs
+        shown = (laid[False][1][:, 0] >= left - 1e-6) & (laid[False][1][:, 0] <= right + 1e-6) & (laid[False][1][:, 1] == laid[True][1][:, 1]); self.assertTrue(np.array_equal(laid[False][0], laid[True][0]))
+        walls = shown & (laid[False][0][:, 2] < 2.6 - 1e-6); self.assertTrue(walls.any()); self.assertTrue(np.allclose(laid[False][1][walls, 0] + laid[True][1][walls, 0], left + right, atol=1e-5))
+        rim = shown & (np.abs(laid[False][0][:, 2] - 3.0) < 1e-6); self.assertTrue(rim.any()); self.assertTrue(np.allclose(laid[False][1][rim, 0] + laid[True][1][rim, 0], left + right, atol=1e-5))
+
+    def test_a_plate_on_a_line_wall_looks_as_the_line_does(self):
+        self.spec['pictures']['sign'] = {'reference': 'sign.png', 'size': [1.0, 0.6], 'trim': True}; board = Image.new('RGB', (100, 60), 'white'); board.paste('navy', (5, 5, 95, 55)); drum = self.spec['blocks']['drum']; long = building.blocks(self.spec)[1][1]['size'][0]
+        for middle in (long / 2, long / 4, 0.05 + 0.5, long - 0.55):  # before it, round its corner, and at either end, which look sideways
+            with self.subTest(middle=middle):
+                drum['parts'] = [{'on': 'front', 'plate': [middle - 0.5, 1.0, middle + 0.5, 1.6], 'out': [0.0, 0.1], 'front': 'sign'}]; building.check('gate', self.spec); block = building.blocks(self.spec)[1][1]; line = building._Line(block); made = building._Made(self.spec); building._part(block, block['parts'][0], made, {'sign': board})
+                vertices, normals, _, faces = made.arrays(); corners = vertices[faces]; way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]); way /= np.linalg.norm(way, axis=1, keepdims=True)
+                self.assertTrue(((way * normals[faces[:, 0]]).sum(1) > 0.99).all()); u, off = line.reach(corners.mean(1)[:, :2]); outer, inner = off > 0.09, off < 0.01; self.assertTrue(outer.any() and inner.any())
+                out = np.array([line.out[line.strip(one)] for one in u]); self.assertTrue(((way[:, :2] * out).sum(1)[outer] > 0.9).all() and ((way[:, :2] * out).sum(1)[inner] < -0.9).all())
+
 
 class BuildingTests(unittest.TestCase):
     def test_walls_with_a_relief_are_closed_and_look_outward(self):
