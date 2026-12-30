@@ -10821,6 +10821,101 @@
    "added": "2026-12-29",
    "blueprint": "ek_sf_happx",
    "category": 217
+  },
+  {
+   "row": 23492,
+   "model": "ek_sf_clubx",
+   "label": "[envkit]Street Front, Nightclub",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_clubx",
+    "out": "ek_sf_clubx_o",
+    "glow": "ek_sf_clubx_i",
+    "halo": "ek_sf_clubx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_clubx",
+   "category": 217
+  },
+  {
+   "row": 23493,
+   "model": "ek_sf_medicx",
+   "label": "[envkit]Street Front, Sports Clinic",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_medicx",
+    "out": "ek_sf_medicx_o",
+    "glow": "ek_sf_medicx_i",
+    "halo": "ek_sf_medicx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_medicx",
+   "category": 217
+  },
+  {
+   "row": 23494,
+   "model": "ek_sf_pccx",
+   "label": "[envkit]PCC, Customs Station",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_pccx",
+    "out": "ek_sf_pccx_o",
+    "glow": "ek_sf_pccx_i",
+    "halo": "ek_sf_pccx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_pccx",
+   "category": 217
+  },
+  {
+   "row": 23495,
+   "model": "ek_sf_siouxx",
+   "label": "[envkit]Sioux, Border Checkpoint",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_siouxx",
+    "out": "ek_sf_siouxx_o",
+    "glow": "ek_sf_siouxx_i",
+    "halo": "ek_sf_siouxx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_siouxx",
+   "category": 217
+  },
+  {
+   "row": 23496,
+   "model": "ek_sf_ucasx",
+   "label": "[envkit]UCAS, Border Checkpoint",
+   "pack": "srn_envprop",
+   "lights": {
+    "lit": "ek_sf_ucasx",
+    "out": "ek_sf_ucasx_o",
+    "glow": "ek_sf_ucasx_i",
+    "halo": "ek_sf_ucasx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "blueprint": "ek_sf_ucasx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -11983,6 +12078,202 @@
    }
   },
   {
+   "tileset": "dgt04",
+   "group": 83,
+   "name": "SF_Club",
+   "label": "Nightclub 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    656,
+    657,
+    658,
+    659
+   ],
+   "models": [
+    "ek_sf_club_t00",
+    "ek_sf_club_t01",
+    "ek_sf_club_t10",
+    "ek_sf_club_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_club",
+    "out": "ek_sf_club_o",
+    "glow": "ek_sf_club_i",
+    "halo": "ek_sf_club_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "cd5785b4688eda85",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 84,
+   "name": "SF_Clinic",
+   "label": "Sports Clinic 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    660,
+    661,
+    662,
+    663,
+    664,
+    665
+   ],
+   "models": [
+    "ek_sf_medic_t00",
+    "ek_sf_medic_t01",
+    "ek_sf_medic_t02",
+    "ek_sf_medic_t10",
+    "ek_sf_medic_t11",
+    "ek_sf_medic_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_medic",
+    "out": "ek_sf_medic_o",
+    "glow": "ek_sf_medic_i",
+    "halo": "ek_sf_medic_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "a2e110fd5a3e82d5",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 85,
+   "name": "SF_PCC",
+   "label": "PCC Customs 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    666,
+    667,
+    668,
+    669,
+    670,
+    671
+   ],
+   "models": [
+    "ek_sf_pcc_t00",
+    "ek_sf_pcc_t01",
+    "ek_sf_pcc_t02",
+    "ek_sf_pcc_t10",
+    "ek_sf_pcc_t11",
+    "ek_sf_pcc_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_pcc",
+    "out": "ek_sf_pcc_o",
+    "glow": "ek_sf_pcc_i",
+    "halo": "ek_sf_pcc_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "2324d8a9349a6fb9",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 86,
+   "name": "SF_Sioux",
+   "label": "Sioux Checkpoint 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    672,
+    673,
+    674,
+    675,
+    676,
+    677
+   ],
+   "models": [
+    "ek_sf_sioux_t00",
+    "ek_sf_sioux_t01",
+    "ek_sf_sioux_t02",
+    "ek_sf_sioux_t10",
+    "ek_sf_sioux_t11",
+    "ek_sf_sioux_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_sioux",
+    "out": "ek_sf_sioux_o",
+    "glow": "ek_sf_sioux_i",
+    "halo": "ek_sf_sioux_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "57c922d16c2093a8",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 87,
+   "name": "SF_UCAS",
+   "label": "UCAS Checkpoint 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    678,
+    679,
+    680,
+    681,
+    682,
+    683
+   ],
+   "models": [
+    "ek_sf_ucas_t00",
+    "ek_sf_ucas_t01",
+    "ek_sf_ucas_t02",
+    "ek_sf_ucas_t10",
+    "ek_sf_ucas_t11",
+    "ek_sf_ucas_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_ucas",
+    "out": "ek_sf_ucas_o",
+    "glow": "ek_sf_ucas_i",
+    "halo": "ek_sf_ucas_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5266f7170d5fd0cc",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -13030,6 +13321,202 @@
    "built": {
     "set": "a6f48aa4c55ca32d",
     "converter": "d5347e80ec02f41d"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 131,
+   "name": "SF_Club",
+   "label": "Nightclub 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    879,
+    880,
+    881,
+    882
+   ],
+   "models": [
+    "ek_sf_club_t00",
+    "ek_sf_club_t01",
+    "ek_sf_club_t10",
+    "ek_sf_club_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_club",
+    "out": "ek_sf_club_o",
+    "glow": "ek_sf_club_i",
+    "halo": "ek_sf_club_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "cd5785b4688eda85",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 132,
+   "name": "SF_Clinic",
+   "label": "Sports Clinic 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    883,
+    884,
+    885,
+    886,
+    887,
+    888
+   ],
+   "models": [
+    "ek_sf_medic_t00",
+    "ek_sf_medic_t01",
+    "ek_sf_medic_t02",
+    "ek_sf_medic_t10",
+    "ek_sf_medic_t11",
+    "ek_sf_medic_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_medic",
+    "out": "ek_sf_medic_o",
+    "glow": "ek_sf_medic_i",
+    "halo": "ek_sf_medic_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "a2e110fd5a3e82d5",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 133,
+   "name": "SF_PCC",
+   "label": "PCC Customs 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    889,
+    890,
+    891,
+    892,
+    893,
+    894
+   ],
+   "models": [
+    "ek_sf_pcc_t00",
+    "ek_sf_pcc_t01",
+    "ek_sf_pcc_t02",
+    "ek_sf_pcc_t10",
+    "ek_sf_pcc_t11",
+    "ek_sf_pcc_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_pcc",
+    "out": "ek_sf_pcc_o",
+    "glow": "ek_sf_pcc_i",
+    "halo": "ek_sf_pcc_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "2324d8a9349a6fb9",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 134,
+   "name": "SF_Sioux",
+   "label": "Sioux Checkpoint 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    895,
+    896,
+    897,
+    898,
+    899,
+    900
+   ],
+   "models": [
+    "ek_sf_sioux_t00",
+    "ek_sf_sioux_t01",
+    "ek_sf_sioux_t02",
+    "ek_sf_sioux_t10",
+    "ek_sf_sioux_t11",
+    "ek_sf_sioux_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_sioux",
+    "out": "ek_sf_sioux_o",
+    "glow": "ek_sf_sioux_i",
+    "halo": "ek_sf_sioux_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "57c922d16c2093a8",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 135,
+   "name": "SF_UCAS",
+   "label": "UCAS Checkpoint 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    901,
+    902,
+    903,
+    904,
+    905,
+    906
+   ],
+   "models": [
+    "ek_sf_ucas_t00",
+    "ek_sf_ucas_t01",
+    "ek_sf_ucas_t02",
+    "ek_sf_ucas_t10",
+    "ek_sf_ucas_t11",
+    "ek_sf_ucas_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_sf_ucas",
+    "out": "ek_sf_ucas_o",
+    "glow": "ek_sf_ucas_i",
+    "halo": "ek_sf_ucas_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/street-fronts-2-game.json",
+   "provenance": "Five more buildings built in code: three checkpoints, a clinic and a nightclub (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-29)",
+   "added": "2026-12-29",
+   "built": {
+    "set": "5266f7170d5fd0cc",
+    "converter": "df3f5f34d0121112"
    }
   }
  ],

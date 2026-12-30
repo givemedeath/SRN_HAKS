@@ -222,7 +222,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -240,7 +240,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -258,7 +258,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -276,7 +276,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -294,7 +294,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -312,7 +312,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -330,7 +330,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -348,7 +348,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -366,7 +366,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "marquee light",
@@ -618,7 +618,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -636,7 +636,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -654,7 +654,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -672,7 +672,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -690,7 +690,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -708,7 +708,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -726,7 +726,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -744,7 +744,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -762,7 +762,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -780,7 +780,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -798,7 +798,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -816,7 +816,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -834,7 +834,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "poster case",
@@ -850,8 +850,8 @@
        2.52
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "column light",
@@ -1361,7 +1361,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1379,7 +1379,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1397,7 +1397,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1415,7 +1415,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1433,7 +1433,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1451,7 +1451,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1469,7 +1469,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1487,7 +1487,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "club windows, above",
@@ -1505,7 +1505,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.45
     },
     {
      "part": "marquee light",
@@ -1757,7 +1757,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1775,7 +1775,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1793,7 +1793,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1811,7 +1811,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1829,7 +1829,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1847,7 +1847,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1865,7 +1865,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1883,7 +1883,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1901,7 +1901,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1919,7 +1919,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1937,7 +1937,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1955,7 +1955,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "marquee windows",
@@ -1973,7 +1973,7 @@
      ],
      "halo": false,
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.3
     },
     {
      "part": "poster case",
@@ -1989,8 +1989,8 @@
        2.52
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "column light",
@@ -3201,7 +3201,7 @@
       ]
      ],
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.35
     },
     {
      "part": "side window",
@@ -3268,6 +3268,7 @@
        11.55
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -3285,6 +3286,7 @@
        11.15
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -3336,6 +3338,7 @@
        3.26
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -3370,8 +3373,8 @@
        3.73
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lamp",
@@ -3438,8 +3441,8 @@
        4.71
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -3455,8 +3458,8 @@
        4.71
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -3472,8 +3475,8 @@
        4.71
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "booth",
@@ -3627,6 +3630,7 @@
        8.25
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -3644,6 +3648,7 @@
        8.65
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -3712,6 +3717,7 @@
        7.15
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -3729,6 +3735,7 @@
        3.66
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     }
@@ -3921,7 +3928,7 @@
       ]
      ],
      "saturation": 0.3,
-     "value": 0.55
+     "value": 0.35
     },
     {
      "part": "side window",
@@ -3988,6 +3995,7 @@
        11.55
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -4005,6 +4013,7 @@
        11.15
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -4056,6 +4065,7 @@
        3.26
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -4090,8 +4100,8 @@
        3.73
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lamp",
@@ -4158,8 +4168,8 @@
        4.71
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -4175,8 +4185,8 @@
        4.71
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -4192,8 +4202,8 @@
        4.71
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "booth",
@@ -4347,6 +4357,7 @@
        8.25
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -4364,6 +4375,7 @@
        8.65
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -4432,6 +4444,7 @@
        7.15
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     },
@@ -4449,6 +4462,7 @@
        3.66
       ]
      ],
+     "halo": false,
      "saturation": 0.3,
      "value": 0.55
     }
@@ -4715,8 +4729,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -4732,8 +4746,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -4749,8 +4763,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "ceiling lamp",
@@ -5319,8 +5333,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -5336,8 +5350,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -5353,8 +5367,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "ceiling lamp",
@@ -5806,8 +5820,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -5823,8 +5837,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -5840,8 +5854,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "ceiling lamp",
@@ -6410,8 +6424,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -6427,8 +6441,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "lane sign",
@@ -6444,8 +6458,8 @@
        4.32
       ]
      ],
-     "saturation": 0.3,
-     "value": 0.55
+     "saturation": 0,
+     "value": 0.6
     },
     {
      "part": "ceiling lamp",
