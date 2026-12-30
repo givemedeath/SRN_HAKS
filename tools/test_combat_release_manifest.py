@@ -84,6 +84,18 @@ class RepositoryManifestTests(unittest.TestCase):
         self.assertEqual(pins, [publication['displayTable']['overrideSha256']])
         self.assertEqual(pins[0], crm.sha256(crm.read(crm.BASEITEMS)))
 
+    def test_recorded_part_limits_are_the_tables(self):
+        """A table raised by hand before publishing left the old limit in both records (PR 331, 2026-12-30)."""
+        publication = crm.load_json(crm.PUBLICATION); _, rows = crm.parse_2da(crm.read(crm.BASEITEMS).decode('latin-1'))
+        limits = {r['baseItem']: r['changes']['MaxRange']['after'] for r in [publication['displayTable'], *publication['additionalDisplayRows']] if 'MaxRange' in r['changes']}
+        self.assertEqual(limits, {row: rows[row]['MaxRange'] for row in limits})
+        validation = json.loads((crm.ROOT / 'docs/items/approved-weapon-waves-release-validation.json').read_text(encoding='utf-8'))
+        self.assertEqual({int(row): c['MaxRange'][1] for row, c in validation['baseitemTableChanges'].items() if 'MaxRange' in c}, limits)
+
+    def test_the_test_module_pins_the_current_publication(self):
+        pin = json.loads((crm.ROOT / 'test-modules/weapon-waves/manifest.json').read_text(encoding='utf-8'))['releasePublication']
+        self.assertEqual(pin['sha256'], crm.sha256((crm.ROOT / pin['path']).read_bytes()))
+
     def test_item_closures_are_complete_and_owned(self):
         for item in self.manifest['items']:
             self.assertEqual(item['closureMissing'], [], item['id'])

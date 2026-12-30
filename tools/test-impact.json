@@ -6642,6 +6642,8 @@
       "docs/shared-tool-validation.json"
     ],
     "tools/test_combat_release_manifest.py": [
+      "docs/items/approved-weapon-waves-release-validation.json",
+      "test-modules/weapon-waves/manifest.json",
       "tools/combat_release_manifest.py",
       "tools/itemkit/__init__.py",
       "tools/itemkit/publish.py"

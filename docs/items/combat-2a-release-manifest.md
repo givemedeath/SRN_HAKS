@@ -1412,7 +1412,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | Row | Label | Role | ModelType | ItemClass | Range | WeaponType | Ranged | Ammo | Dice | Name StrRef | Modified |
 |---:|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | longsword | weapon family host row | 2 | WSwLs | 10-241 | 3 | **** | **** | 1d8 | 166 (base-game dialog.tlk) | MaxRange 100->241 |
-| 6 | heavycrossbow | weapon family host row | 2 | WBwXh | 10-135 | 1 | 25 | 2 | 1d10 | 173 (base-game dialog.tlk) | MaxRange 100->125 |
+| 6 | heavycrossbow | weapon family host row | 2 | WBwXh | 10-135 | 1 | 25 | 2 | 1d10 | 173 (base-game dialog.tlk) | MaxRange 100->135 |
 | 8 | longbow | weapon family host row | 2 | WBwLn | 10-200 | 1 | 20 | 1 | 1d8 | 170 (base-game dialog.tlk) | no |
 | 13 | greatsword | weapon family host row | 2 | WSwGs | 10-111 | 3 | **** | **** | 2d6 | 167 (base-game dialog.tlk) | MaxRange 100->111 |
 | 22 | dagger | weapon family host row | 2 | WSwDg | 10-171 | 1 | **** | **** | 1d4 | 191 (base-game dialog.tlk) | MaxRange 100->171 |

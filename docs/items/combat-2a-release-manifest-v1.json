@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "e19786231c3983123dd1e604f0350a3a5312fc9b59098db77bd9b51f0f8f2f91",
-    "docs/items/approved-weapon-waves-release-validation.json": "e725bd12a08a565adaf2c25b9e30e514c8fc492f8d04762801934abb97cb4c7f",
+    "docs/items/approved-weapons-v1.json": "482ad82b9eb449bc16a3096589dd97204c541c2b3653ba931081d89949ab7222",
+    "docs/items/approved-weapon-waves-release-validation.json": "435a181320c6aedbc8c2f01f69d3c395ca11eccde91b93013cb98f111898ec69",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -31928,7 +31928,7 @@
           "changes": {
             "MaxRange": {
               "before": "100",
-              "after": "125"
+              "after": "135"
             }
           },
           "role": "weapon family host row"
