@@ -196,6 +196,17 @@ class JoinedTests(unittest.TestCase):
                 building.check(name, one); self.assertEqual((building._flush(one), building._glare(one)), ([], [])); vertices, _, _, faces, spans = building.mesh(one, {part['front']: board for part in building._parts(one) if 'plate' in part}); self.assertGreaterEqual(vertices[:, 2].min(), -1e-3)
                 self.assertEqual((building.loose(one, vertices, spans), building._spilt(one, vertices, faces, spans), building._before(one, vertices, faces, spans)), ([], [], []))
 
+    def test_no_shipped_building_blocks_the_ground_under_its_overhang(self):
+        # User, 2026-12-30, asked after the open areas: the nightclub's placeable shut the ground under its marquee. As `test_blocks` holds the props to it.
+        board = Image.new('RGB', (100, 100), 'white'); board.paste('navy', (5, 5, 95, 95)); found = {}
+        for one in ('street-fronts', 'street-fronts-2'):
+            every = json.loads((SETS / f'{one}-building.json').read_text(encoding='utf-8'))['buildings']
+            for name, model in json.loads((SETS / f'{one}-game.json').read_text(encoding='utf-8'))['models'].items():
+                if 'placeable' in model:
+                    spec_ = every[model['source'].split('/', 1)[1]]; vertices, _, _, faces, _ = building.mesh(spec_, {part['front']: board for part in building._parts(spec_) if 'plate' in part}); low = vertices[faces][vertices[faces][:, :, 2].min(1) < convert.OVERHEAD].reshape(-1, 3)
+                    found[name] = max(float((low.min(0) - vertices.min(0))[:2].max()), float((vertices.max(0) - low.max(0))[:2].max())) >= 0.5 or any(block['at'][2] >= convert.OVERHEAD for block in spec_.get('blocks', {}).values()), 'walkUnder' in model or 'blocks' in model
+        self.assertEqual({name for name, (over, open_) in found.items() if over and not open_}, set()); self.assertEqual({name for name, (over, _) in found.items() if over}, {'ek_sf_clubx', 'ek_sf_ucasx', 'ek_sf_pccx', 'ek_sf_siouxx'}); self.assertEqual(len(found), 10)
+
     def test_a_line_stands_on_a_block(self):
         drum = {key: value for key, value in self.spec['blocks']['drum'].items() if key not in ('at', 'relief')}
         with self.assertRaisesRegex(ValueError, 'is told on a block'):
