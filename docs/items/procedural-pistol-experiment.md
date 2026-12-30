@@ -419,3 +419,15 @@ Three sniper rifles: Barrett Model 121 (`t_118`), HK PSG Enforcer (`t_119`) and 
 
 The user saw the film of all thirteen on 2026-12-29. Asked "Do you approve the look of all 13 guns and want them added to
 `srn_weapon`?": "Approve all 13". All thirteen are in `srn_weapon`.
+
+## Pictures ship compressed (2026-12-29)
+
+A 2048 px TGA is 12 MiB. With group 6 `srn_weapon` held 1,927 MiB, over the 1,900 MiB that `tools/Test-Repository.ps1` allows.
+The user chose "Compress them" over a second pack. `python -m tools.itemkit.compress_pictures --archive NEW_FOLDER --nwn-root DIR` turns
+the code-built guns' own pictures into BioWare DDS files (DXT1 with a mip chain, 2.7 MiB) and removes the TGAs from the pack.
+
+- Run it after every `publish`, which adds TGAs. `publish` refuses a run that would overfill the pack.
+- The record keeps each original's name, hash and size under `compressedFrom`. The originals of the first 117 are in the archive
+  `firearm-pictures-tga-2026-12-29-v1`. Icons, shared pictures and the generated weapons' pictures stay TGAs.
+- The format stores the bottom row first. Each DDS is decoded and compared with its original (worst mean difference 1.5 of 255).
+- `srn_weapon` went to 838 MiB.

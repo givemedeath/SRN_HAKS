@@ -2426,6 +2426,14 @@
       "tools/phenomorpher/phenomorpher/engine/anim_library.py",
       "tools/phenomorpher/phenomorpher/engine/native_motion.py"
     ],
+    "tools/itemkit/compress_pictures.py": [
+      "tools/itemkit/dds.py",
+      "tools/itemkit/native.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/publish.py",
+      "tools/itemkit/traced_pistols.py",
+      "tools/phenomorpher/validation.json"
+    ],
     "tools/itemkit/conditioning.py": [
       "tools/headkit/common.py",
       "tools/headkit/reference_background.py"
@@ -2831,6 +2839,13 @@
       "docs/items/approved-weapons-v1.json",
       "tools/itemkit/__init__.py",
       "tools/itemkit/combat_clip_pilot.py"
+    ],
+    "tools/itemkit/test_compress_pictures.py": [
+      "tools/Test-Repository.ps1",
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/compress_pictures.py",
+      "tools/itemkit/native.py",
+      "tools/itemkit/publish.py"
     ],
     "tools/itemkit/test_conditioning.py": [
       "tools/headkit/__init__.py",
@@ -7614,6 +7629,9 @@
       "srn_body_tex",
       "srn_weapon"
     ],
+    "tools/itemkit/compress_pictures.py": [
+      "srn_weapon"
+    ],
     "tools/itemkit/drive.py": [
       "srn_2da",
       "srn_body",
@@ -7652,6 +7670,9 @@
     ],
     "tools/itemkit/test_combat_clip_pilot.py": [
       "srn_body",
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_compress_pictures.py": [
       "srn_weapon"
     ],
     "tools/itemkit/test_firearm_clip_coverage.py": [
@@ -8276,6 +8297,7 @@
     "tools/itemkit/test_catalog_object.py",
     "tools/itemkit/test_chain_motion.py",
     "tools/itemkit/test_combat_clip_pilot.py",
+    "tools/itemkit/test_compress_pictures.py",
     "tools/itemkit/test_conditioning.py",
     "tools/itemkit/test_curved_caps.py",
     "tools/itemkit/test_donor.py",
