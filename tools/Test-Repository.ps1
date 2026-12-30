@@ -566,7 +566,8 @@ if ((Test-Path -LiteralPath $partsRegistryPath -PathType Leaf) -or (Test-Path -L
             foreach ($file in @(Get-ChildItem -LiteralPath $robePackPath -File -Filter '*.mdl')) {
                 $chained = Get-AsciiSupermodel $file.FullName
                 $seen = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-                while ($chained.StartsWith('srn_') -and $seen.Add($chained)) {
+                # A detailed coat's own seated layer (tk_lap1_<body>, tools/tailorkit/coat_release.py) is srn_body's too, over the coat overlays.
+                while (($chained.StartsWith('srn_') -or $chained.StartsWith('tk_lap')) -and $seen.Add($chained)) {
                     if (-not $overlaySupers.ContainsKey($chained)) {
                         $overlayPath = Join-Path $bodyPackPath "$chained.mdl"
                         $overlaySupers[$chained] = if (Test-Path -LiteralPath $overlayPath -PathType Leaf) { Get-AsciiSupermodel $overlayPath } else { $null }

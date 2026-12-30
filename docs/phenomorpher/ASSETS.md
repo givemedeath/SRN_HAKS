@@ -1,6 +1,6 @@
 # PhenoMorpher runtime file inventory
 
-This index lists all 952 selected runtime resources for the [R23 Large body candidate](large-bodies-r23.md), including four new thigh normal maps. The [full hash manifest](game-ready-assets.json) and [appearance table](../../srn_2da/appearance.2da) remain available as files.
+This index lists all 972 selected runtime resources for the [R23 Large body candidate](large-bodies-r23.md), including four new thigh normal maps. The [full hash manifest](game-ready-assets.json) and [appearance table](../../srn_2da/appearance.2da) remain available as files.
 
 Contract 1.3.0 publishes the race bodies sized to canon lore and the c7 Human lock; the [release receipt](race-sizing/release-1.3.0.json) lists every changed resource with its 1.2.0 hash. Contract 1.6.0 publishes the c8 Human necks; its [release receipt](neck-c8/release-1.6.0.json) lists every changed resource with its 1.5.0 hash. Contract 1.7.0 puts the c8 neck on the other races; its [release receipt](race-necks/release-1.7.0.json) lists every changed resource with its 1.6.0 hash. Contract 1.10.0 moves the 11 robe coat overlays into srn_body. Contract 1.11.0 updates `srn_body/a_ba_custom.mdl` with the 15 pistol full-auto clips (`fire_pstt`).
 
@@ -14,7 +14,7 @@ Review the [race routing](../../srn_2da/racialtypes.2da), [phenotype routing](..
 | [phenotype.2da](../../srn_2da/phenotype.2da) |
 | [racialtypes.2da](../../srn_2da/racialtypes.2da) |
 
-## srn_body (678 files)
+## srn_body (698 files)
 
 | Resource |
 |---|
@@ -696,6 +696,26 @@ Review the [race routing](../../srn_2da/racialtypes.2da), [phenotype routing](..
 | [srn_fa_coat.mdl](../../srn_body/srn_fa_coat.mdl) |
 | [srn_fa_h0.mdl](../../srn_body/srn_fa_h0.mdl) |
 | [srn_fa_h0_coat.mdl](../../srn_body/srn_fa_h0_coat.mdl) |
+| [tk_lap1_pfd0.mdl](../../srn_body/tk_lap1_pfd0.mdl) |
+| [tk_lap1_pfd2.mdl](../../srn_body/tk_lap1_pfd2.mdl) |
+| [tk_lap1_pfe0.mdl](../../srn_body/tk_lap1_pfe0.mdl) |
+| [tk_lap1_pfe2.mdl](../../srn_body/tk_lap1_pfe2.mdl) |
+| [tk_lap1_pfg0.mdl](../../srn_body/tk_lap1_pfg0.mdl) |
+| [tk_lap1_pfg2.mdl](../../srn_body/tk_lap1_pfg2.mdl) |
+| [tk_lap1_pfh0.mdl](../../srn_body/tk_lap1_pfh0.mdl) |
+| [tk_lap1_pfh2.mdl](../../srn_body/tk_lap1_pfh2.mdl) |
+| [tk_lap1_pfo0.mdl](../../srn_body/tk_lap1_pfo0.mdl) |
+| [tk_lap1_pfo2.mdl](../../srn_body/tk_lap1_pfo2.mdl) |
+| [tk_lap1_pmd0.mdl](../../srn_body/tk_lap1_pmd0.mdl) |
+| [tk_lap1_pmd2.mdl](../../srn_body/tk_lap1_pmd2.mdl) |
+| [tk_lap1_pme0.mdl](../../srn_body/tk_lap1_pme0.mdl) |
+| [tk_lap1_pme2.mdl](../../srn_body/tk_lap1_pme2.mdl) |
+| [tk_lap1_pmg0.mdl](../../srn_body/tk_lap1_pmg0.mdl) |
+| [tk_lap1_pmg2.mdl](../../srn_body/tk_lap1_pmg2.mdl) |
+| [tk_lap1_pmh0.mdl](../../srn_body/tk_lap1_pmh0.mdl) |
+| [tk_lap1_pmh2.mdl](../../srn_body/tk_lap1_pmh2.mdl) |
+| [tk_lap1_pmo0.mdl](../../srn_body/tk_lap1_pmo0.mdl) |
+| [tk_lap1_pmo2.mdl](../../srn_body/tk_lap1_pmo2.mdl) |
 
 ## srn_body_tex (271 files)
 

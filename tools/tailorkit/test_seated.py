@@ -18,22 +18,31 @@ class SeatedTest(unittest.TestCase):
             with self.subTest(version):
                 lock = base.read(path)
                 self.assertEqual(lock['baselineSha256'], production.publish.sha(under))
-                self.assertEqual(set(lock['resources']), set(base.BODIES))
-                self.assertEqual(set(lock['overlays']), {f'tk_lap1_{body}.mdl' for body in base.BODIES})
-                for body, job in production.JOBS:
+                bodies = base.bodies_of(base.read(under))  # v1's and v2's three, v3's twenty
+                self.assertEqual(set(lock['resources']), set(bodies))
+                self.assertEqual(set(lock['overlays']), {f'tk_lap1_{body}.mdl' for body in bodies})
+                for body, job in production.jobs_of(base.read(under)):
                     self.assertEqual(set(lock['resources'][body]), set(base.OVER))
                     self.assertEqual(set(lock['resources'][body][job]), {body + '_robe' + job[4:] + ext
                                      for ext in ('.mdl', '.mtr', '.plt', 'n.tga', 'r.tga')})
         self.assertNotEqual(base.read(production.LOCK)['resources'], base.read(production.LOCKS['v2'][0])['resources'])
         self.assertEqual(base.read(production.LOCKS['v2'][0])['parents'], {name: production.publish.sha(production.BODY_PACK / name)
                                                                          for name in base.read(production.LOCK)['parents']})
+        current = base.read(production.LOCKS['v3'][0])['parents']  # every body's coat clips, as the bodies' pack holds them
+        self.assertEqual(current, {name: production.publish.sha(production.BODY_PACK / name) for name in current})
         for body, job in production.JOBS:
             number = int(job[4:])
             seated.check_cut(body, number, 'blazer' if number == 5010 else 'puffer jacket',
                              base.OUTFITS[base.OVER[job]], number != 4020, ('parts', 5010 if number == 5010 else 4020))
-        for body, number, opened in [('pmh2', 4020, False), ('pmh0', 4021, False), ('pfh0', 5010, True)]:
+        for body, number, opened in [('pmx0', 4020, False), ('pmh0', 4021, False), ('pfh0', 5010, True), ('pmh0', 4010, False)]:
             with self.assertRaises(ValueError):
                 seated.check_cut(body, number, 'puffer jacket', 'street-vendor', opened, ('parts', 4020))
+        # every body of the registry sits, each on the fit of the reviewed body of its kind (user, 2026-12-29)
+        for body in production.publish.registry.BODIES:
+            seated.check_cut(body, 4020, 'puffer jacket', 'street-vendor', False, ('parts', 4020))
+            self.assertEqual((seated.tucked(body), seated.broad(body)), (body[1] == 'f', body in ('pmg0', 'pmg2')))
+            self.assertEqual(set(seated.helpers(body)), set(seated.PARENTS) | (set(seated.HEM) if body[1] == 'f' else set()))
+        self.assertEqual(set(seated.helpers(None)), set(seated.PARENTS))
         with self.assertRaisesRegex(ValueError, '--detail'):
             jacket.write(None, 'unused', 'pack', 'pmh0', 4020, 'donor', folders=['stock'], seated=True)
 
