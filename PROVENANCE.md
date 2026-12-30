@@ -3725,6 +3725,9 @@ standing out with its cuff. Nothing was generated and no third-party file added;
 above. The part numbers, blueprints and table rows are unchanged. The history record is the new build ledger
 (`vendor-r23/ledger.json` in `docs/armorkit/parts-handoff.json`).
 
+Its two puffer jackets were published again on 2026-12-30 with modelled detail, and sit with seated overlays in
+`srn_body`: see the last paragraph of the office worker's entry below.
+
 ## Bartender (`srn_vendor`, `srn_parts`, `srn_2da`; 2026-12-09)
 
 The dive bar bartender's outfit (set `bartender`, model `bartender`, number 4010) on all 20 SRN bodies: a dark work
@@ -3798,6 +3801,19 @@ one pack only (`publish.shared_maps`). Published in one run on 2026-12-24, the t
 `srn_vendor` and `srn_office`, so 202 material files of `srn_vendor` named a map in `srn_office` and 97 of `srn_office`
 maps in `srn_vendor`. Those 299 material files now name a map of their own pack, and six maps are added for them (five in
 `srn_office`, one in `srn_vendor`). No model, tint texture, icon, blueprint or table row changed.
+
+The three coats of the robe slot, the street vendor's puffer jacket zipped and open (robes 4020 and 4021) and the office
+worker's blazer (robe 5010), were published again on 2026-12-30 (user: "Publish and open PR") on all 20 bodies, from the
+stage built in code at commit `4a954889e` (`docs/tailorkit/coat-production.md`). Their detail is modelled where it was
+painted: zip tapes and pulls, pocket welts and flaps, cuffs, lapels and buttons. On every body but the Fit Human man and
+woman the trunk is drawn in to the body. 300 files of `srn_robe` were replaced under their own names (246 differ) and the
+six inventory icons drawn again. Nothing was generated and no third-party file added; the donor is the one named above.
+The part numbers, blueprints and table rows are unchanged. With them `srn_body` gains 20 seated overlays,
+`tk_lap1_<body>.mdl` (body contract 1.12.0-rc.5), which the coats name as their supermodel: animation-only models that
+hold the `sitdown` and `sit` clips of the coat's lap and hem, derived from the body's own coat overlay, their parent, and
+so installed-game derivatives like the 11 coat overlays above. Hashes: `docs/armorkit/parts-handoff.json` for the robe
+files, with the stage's ledgers and `production.json` as the history record, and
+`docs/phenomorpher/game-ready-assets.json` for the overlays.
 
 ## Firearm wave 1: Fichetti Security 600, Yamaha Pulsar, HK MP-5 TX, AK-97, Defiance T-250 (srn_weapon, srn_2da; 2026-11-17)
 

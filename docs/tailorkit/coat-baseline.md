@@ -36,6 +36,11 @@ held to the hashes the parts handoff records (materials apart, which publication
 bodies v2 covers wear v2's own bytes. It pins no plain coat, and its outfits are verified, not built:
 `coat_baseline <root> --reference v3`. The donor, clips, Blender and runtime pins are v2's.
 
+Since the same day a puffer is drawn in to the body on every body but the Fit Human man and woman (`jacket.fit_room`),
+so the kit no longer makes v2's bytes for the Troll man's two puffers (`pmg0` `coat4020` and `coat4021`). Their saved
+builds still verify. A `--build` that would make them is refused before it starts (`coat_baseline.UNBUILT`): build the
+Human bodies with `--body`, and the Troll's blazer with `--reuse-outfits` and `--job coat5010` over his saved outfits.
+
 ## Reproduce or verify
 
 Work from the repository root. Use the bundled Python 3.12.14, shared `itemkit-python-v1` on `PYTHONPATH`,
@@ -67,7 +72,8 @@ $runtime = @('--inputs', $inputs, '--blender', $blender, '--xatlas', (Join-Path 
 & $python -B -m tools.tailorkit.coat_baseline "$inputs/loop" --build @runtime --body pmh0 --reuse-outfits "$inputs/base"
 ```
 
-The full run builds vendor, office, closed puffer, open puffer and blazer serially for each body. It passes
+The full run built vendor, office, closed puffer, open puffer and blazer serially for each body; against v2 it is now
+refused for the Troll's puffers (above), so add `--body pmh0` or `--body pfh0` to it. It passes
 `srn_parts` and `srn_robe` to the compiler. Adding an already published outfit pack trips the duplicate-name
 gate. The short run checks both outfits before and after reusing them. To isolate the blazer, add
 `--job coat5010` to that build. To verify a coat-only output directory, omit `--build` and specify the
