@@ -301,6 +301,9 @@ def build(check_git: bool = True) -> dict:
     texture_names = {Path(n).stem.lower() for n in [p.name for p in weapon_files] + list(published_weapon)
                      if Path(n).suffix.lower() in TEXTURE_SUFFIXES}
 
+    # Pictures that ship as a DDS alone (itemkit compress_pictures): the record names the original TGA.
+    compressed = {n.lower() for n, r in published_weapon.items() if 'compressedFrom' in r}
+
     # A model that throws another one (a gun's spent case, named by its emitter's chunkName) needs that model too.
     shared_models = {n for n, r in published_weapon.items() if r['item'] in shared_items and n.lower().endswith('.mdl')}
     thrown: dict[str, set[str]] = {}
@@ -349,7 +352,8 @@ def build(check_git: bool = True) -> dict:
                     closure.add(name)
                     closure |= thrown.get(name, set())
                     for model in (name, *thrown.get(name, ())):
-                        closure |= {f'{tex}.tga' for tex in by_name.get(model.lower(), {}).get('textureRefs', [])}
+                        closure |= {f'{tex}.dds' if f'{tex}.dds' in compressed else f'{tex}.tga'
+                                    for tex in by_name.get(model.lower(), {}).get('textureRefs', [])}
                 else:
                     missing.append(name)
         # Itemkit packages carry a BioWare DDS twin beside each icon and diffuse TGA: it belongs to the same closure.
