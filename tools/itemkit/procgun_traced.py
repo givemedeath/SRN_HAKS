@@ -219,6 +219,11 @@ def rounds(t):
     return made
 
 
+def core(ring, n, bore):
+    """The radius and look of the core within a ring of `n` tubes. Between barrels nothing may stand out: a bright core glints there as a broken line."""
+    return (ring * math.cos(math.pi / n), 'inside') if bore else (ring, 'steel')
+
+
 def housed(t):
     """A gun of traced_pistols whose housing stands still: plates over its areas, hollowed where something moves in them, and
     round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
@@ -252,7 +257,7 @@ def housed(t):
     for part, row, radius, x in d.get('rods', []): made.append(pb.bevel(t.tube('rod', row, radius / 1000, x, part, 'steel'), .0007))      # inside the housing at rest: the picture does not show them
     if 'drum' in d:      # a ring of `n` tubes about its own row, side by side, over a core that shows between them; with a `bore` (mm) they are barrels, open in front
         a, b, row, radius, n, *bore = d['drum']; share = math.sin(math.pi / n); size = radius * k * share / (1 + share); ring = radius * k - size
-        made.append(lathe('core', z(row), [(y(a) + .001, ring), (y(b) - .001, ring)], 'cylinder', 'steel', 24))
+        deep, look = core(ring, n, bore); made.append(lathe('core', z(row), [(y(a) + .001, deep), (y(b) - .001, deep)], 'cylinder', look, 24))
         ringed = [lathe('drum', z(row) + ring * math.sin(2 * math.pi * i / n), [(y(a), size * .9), (y(a) + .002, size), (y(b) - .002, size), (y(b), size * .9)], 'cylinder', 'skin', 14, ring * math.cos(2 * math.pi * i / n)) for i in range(n)]
         for i, one in enumerate(ringed if bore else ()):
             c, h = (ring * f(2 * math.pi * i / n) for f in (math.cos, math.sin)); pb.cut(one, lathe('c', z(row) + h, [(y(b) - .030, bore[0] / 1000), (y(b) + .010, bore[0] / 1000)], '', 'inside', 14, c))

@@ -65,9 +65,12 @@ class RightSide(unittest.TestCase):
     def setUp(self):
         fakes = {name: mock.MagicMock() for name in ('bpy', 'mathutils', 'procgun_blender')}
         with mock.patch.dict(sys.modules, fakes), mock.patch.object(sys, 'path', [*sys.path]):
-            sys.modules.pop('tools.itemkit.procgun_traced', None); from tools.itemkit import procgun_traced; self.sides = procgun_traced.solids
+            sys.modules.pop('tools.itemkit.procgun_traced', None); from tools.itemkit import procgun_traced; self.sides = procgun_traced.solids; self.core = procgun_traced.core
 
     def test_the_left_half_of_a_bolt_stands_with_the_frame(self): self.assertEqual(self.sides('slide bolt', 'slide', {}, -.02, .02, False), [(0., .02, 'slide'), (-.02, 0., 'frame')])
+
+    def test_the_core_between_turning_barrels_is_dark_and_sunk(self):
+        radius, look = self.core(.03, 6, [3.8]); self.assertEqual(look, 'inside'); self.assertLessEqual(radius, .03 * np.cos(np.pi / 6) + 1e-9); self.assertEqual(self.core(.03, 9, []), (.03, 'steel'))
 
     def test_a_raised_handle_is_on_the_right_alone(self):
         self.assertEqual(self.sides('slide handle', 'slide', {}, .017, .024, True), [(.017, .024, 'slide')]); self.assertEqual(len(self.sides('lever', 'frame', {}, .017, .024, True)), 2)
