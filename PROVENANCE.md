@@ -4349,3 +4349,34 @@ each model, its rows and why.
   else in the packs names (318 files in `srn_placeable`, 1,467 in `srn_plc_pbr`; about 373 MB).
 - The 220 rows of `srn_2da/placeables.2da` are blank and keep their numbers. No other row changes.
 - This is a choice about the setting. It records no permission for, and no claim about, the pieces that stay.
+
+## Ten area-map pictures the tilesets name (`srn_t_tbx78`, `srn_t_dgt04`; 2026-12-30)
+
+`tbx78.set` and `srx02.set` name seven area-map pictures, and `dgt04.set` and `srx01.set` three, that no released pack held,
+so their tiles showed white on the area map. The ten land unmodified, each a 32 by 32 TGA of 3,090 bytes.
+
+- Origin: `mdrnee_tile.hak`, as the MDRNEE tileset import above records it. The hashes equal those in
+  `docs/imports/mdrnee_tile-manifest.json`, which is left as written.
+- The seven `mi_tbx79_*` pictures were quarantined because no dependency had been proven; tiles 77-83 of `tbx78.set` and
+  644-650 of `srx02.set` prove it.
+- The three `mird0*` pictures move from `srn_t_vmr01`, whose own set names none of them; tiles 38, 39, 42 and 406 of
+  `dgt04.set` and `srx01.set` do. `srn_t_vmr01` stays left out of releases, and nothing else moves out of it.
+- Terms: those of the D20 Modern Haks Version 2.2 page (<https://www.neverwintervault.org/project/nwn1/hakpak/combined/d20-modern-haks-version-22>,
+  read 2026-12-30), free and open when the consuming project is also open, with credit for the authors' work clearly shown.
+  They are not relicensed under the repository's default PolyForm license. The operator cleared these ten under those terms
+  on 2026-12-30.
+- Credit: the D20 Modern contributors named under the tileset import. The archive's credits name Tom Banjo for Modern Facility
+  and Vahnhaunt for its later additions; no source names the author of any single picture.
+
+| File | Pack | SHA-256 |
+|---|---|---|
+| `mi_tbx79_a01_01.tga` | `srn_t_tbx78` | `588284ca39d79a2c97706f85596d97d6c151f5acdc36df24adec2e6efb15c8c4` |
+| `mi_tbx79_a01_02.tga` | `srn_t_tbx78` | `1890f1f550633f35f43752ad8fa333dd929a4b906e86777dd7ef00dfed545373` |
+| `mi_tbx79_a01_03.tga` | `srn_t_tbx78` | `6813a672f4797ca648c37d03a4649872b26ed770600d4a7c2f1bdd23297d4056` |
+| `mi_tbx79_b01_01.tga` | `srn_t_tbx78` | `588284ca39d79a2c97706f85596d97d6c151f5acdc36df24adec2e6efb15c8c4` |
+| `mi_tbx79_b01_02.tga` | `srn_t_tbx78` | `3035cdc92bc3fef8dbf1839a8ff09ae8700ed9336f4720edaa80001f177f3b10` |
+| `mi_tbx79_b01_03.tga` | `srn_t_tbx78` | `3d7fc355e4b52a6f4899295059345069bfc2aafbcecde0e75ed0a97a46a89000` |
+| `mi_tbx79_c01_01.tga` | `srn_t_tbx78` | `f232a0021ea03e88dc67868fb1804572fa03a7d3aa492c94cab2ccee30f6f39e` |
+| `mird01_e19_01.tga` | `srn_t_dgt04` | `51796a30eee4fd4a4aa9307edd8e97d016ecafa47efe8450db51bfd0c241395e` |
+| `mird01_e20_01.tga` | `srn_t_dgt04` | `86b4f3cd9221636e7c7cd885755f637110f94fe598368820b12a72701d16a74e` |
+| `mird02_w06_01.tga` | `srn_t_dgt04` | `fd5bd799e763168b879b645833052972cbfa0d8eabe241a990087e402a396e6e` |
