@@ -2584,6 +2584,15 @@
       "tools/itemkit/geometry.py",
       "tools/itemkit/routes.py"
     ],
+    "tools/itemkit/gun_build.py": [
+      "tools/itemkit/firearm_fx_pilot.py",
+      "tools/itemkit/procgun.py",
+      "tools/itemkit/procgun_traced.py",
+      "tools/itemkit/traced_pistols.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/neverblender_mdl.py",
+      "tools/phenomorpher/phenomorpher/engine/rig_native.py"
+    ],
     "tools/itemkit/jointed.py": [],
     "tools/itemkit/jointed_cut.py": [],
     "tools/itemkit/jointed_wave8.py": [
@@ -2939,6 +2948,16 @@
       "tools/itemkit/grip.py",
       "tools/itemkit/native.py",
       "tools/itemkit/test_itemkit.py"
+    ],
+    "tools/itemkit/test_gun_build.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/compress_pictures.py",
+      "tools/itemkit/firearm_fx_pilot.py",
+      "tools/itemkit/gun_build.py",
+      "tools/itemkit/traced_pistols.py",
+      "tools/phenomorpher/phenomorpher/engine/__init__.py",
+      "tools/phenomorpher/phenomorpher/engine/neverblender_mdl.py",
+      "tools/phenomorpher/phenomorpher/engine/rig_native.py"
     ],
     "tools/itemkit/test_itemkit.py": [
       "tools/headkit/__init__.py",
@@ -7688,6 +7707,9 @@
       "srn_body",
       "srn_weapon"
     ],
+    "tools/itemkit/gun_build.py": [
+      "srn_weapon"
+    ],
     "tools/itemkit/jointed_wave8.py": [
       "srn_weapon"
     ],
@@ -7720,6 +7742,9 @@
     ],
     "tools/itemkit/test_firearm_fx_pilot.py": [
       "srn_body",
+      "srn_weapon"
+    ],
+    "tools/itemkit/test_gun_build.py": [
       "srn_weapon"
     ],
     "tools/itemkit/test_jointed.py": [
@@ -8358,6 +8383,7 @@
     "tools/itemkit/test_firearms.py",
     "tools/itemkit/test_fixture_placement.py",
     "tools/itemkit/test_greatsword.py",
+    "tools/itemkit/test_gun_build.py",
     "tools/itemkit/test_itemkit.py",
     "tools/itemkit/test_jointed.py",
     "tools/itemkit/test_long_guns.py",
