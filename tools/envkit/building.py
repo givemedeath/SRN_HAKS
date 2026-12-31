@@ -110,7 +110,7 @@ SPILT_GLASS = 0.1  # and of an unlit part that a strip of glass would: what only
 SIDES = 10
 LEAN = 0.5  # metres between the levels a leaning wall is cut at: a picture on one tall trapezium would bend along its diagonal
 GLASS_ROUGHNESS = 0.3
-MOST, MOST_JOINED = 120, 240  # parts of a block, and of a building of several
+MOST, MOST_JOINED = 400, 480  # parts of a block, and of a building of several
 
 
 def _axes(size, wall):
