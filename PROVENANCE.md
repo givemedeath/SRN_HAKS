@@ -4413,7 +4413,8 @@ twice, as the first group did: as a tile group in `srn_t_common`, listed in the 
 placeable in `srn_envprop` under the same name with an `x`. They are Ghostwalker's liaison compound (`FZ_Ghostwalker`, `ek_fz_ghost`, 4 by 3 tiles, 38.3 by 24.2 m), the Evo
 clinic (`FZ_Evo`, `ek_fz_evo`, 2 by 2, 15.8 by 13.8 m), the Hub's gate (`FZ_HubGate`, `ek_fz_gate`, 4 by 2, 38.4 by 13.0 m), the CAS border checkpoint (`FZ_CAS`,
 `ek_fz_cas`, 4 by 2, 38.8 by 13.3 m) and the Hub's watch tower (`FZ_HubTower`, `ek_fz_tower`, 1 by 1, 6.7 by 6.7 m). The lanes under the gate and the checkpoint and the
-clinic's ambulance entry are open: one walks through them. The compound is redrawn with fewer bays than its sheet's 162 metres. No existing row or tile changes.
+clinic's ambulance entry are open: one walks through them. The compound is redrawn with fewer bays than its sheet's 162 metres. No existing row or tile changes, but for the
+walkmesh of the first group's sports clinic as a placeable (`ek_sf_medicx`), which shut 17 square metres of open ground round its bay and now blocks only its three wings.
 
 Origin: the shapes are original work, built in code by `tools/envkit/building.py` from the measures in `tools/envkit/sets/free-zone-building.json`; no generated model goes into
 them and nothing was sent to Meshy. Their paint comes from flat square-on elevations drawn with OpenAI's image model through the Codex CLI from the operator's concept sheets
