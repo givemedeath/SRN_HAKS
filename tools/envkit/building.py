@@ -45,7 +45,8 @@ front where left out). Theirs are the same places: across and up as one faces th
 and out from the wall's face, less than 0 behind it (on the roof all of them are). A part is one of:
 
 - `"box": [left, foot, right, top], "out": [near the wall, far from it]`, painted with `front`, `side` and `top`, names of pictures (`skin` where one is left out);
-- `"plate": [left, foot, right, top], "out": [...], "front": "<picture>"`: a board or a cloth cut to the outline its trimmed picture has (`_profile`);
+- `"plate": [left, foot, right, top], "out": [...], "front": "<picture>"`: a board or a cloth cut to the outline its trimmed picture has (`_profile`).
+  A deep one is a pitched roof, its gable in front: `top` names the picture its upper side shows, all of it, along the slopes from left to right and back from the front;
 - `"pipe": [[across, up, out], ...], "thick"`: a round pipe with rounded corners (`bend`, twice its thickness where left out);
 - `"turned": [[along, radius], ...], "at": [across, up, out], "axis": [0, 1, 0]`: a turned solid (a vent, a mast, a dish), `along` from its foot. An end whose
   ring has a radius is left open: end it at 0 where one can see it. It has 16 sides, or as many as `sides` says. With `"wraps": 12` its picture is one of that
@@ -581,12 +582,15 @@ def _part(spec, part, made, images):
         a = np.linspace(left, right, PROFILE + 1); u = np.linspace(0, w, PROFILE + 1); hi, lo = top - tops * high, top - feet * high; v, l = h * (1 - tops), h * (1 - feet); ways = [(along, outward)] * PROFILE
         if 'line' in spec and part['on'] != 'roof':  # it follows the line, and each strip of it looks as the line does there
             stands = np.array([put((one, 0, far)) for one in a]); steps = np.diff(stands, axis=0); ways = [(way, np.array([way[1], -way[0], 0.0])) for way in steps / np.linalg.norm(steps, axis=1, keepdims=True)]
+        over = part.get('top'); run = np.r_[0, np.cumsum(np.hypot(np.diff(a), np.diff(hi)))]; run = run / run[-1] * size(over)[0] if over else run
         for k in range(PROFILE):
             along, outward = ways[k]; j = k + 1; spots = lambda out: [put((a[k], lo[k], out)), put((a[j], lo[j], out)), put((a[j], hi[j], out)), put((a[k], hi[k], out))]
             made.face(name, spots(far), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])], outward)
             made.face(skin or name, spots(near), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])] if not skin else [(0.1, 0.1), (0.2, 0.1), (0.2, 0.3), (0.1, 0.3)], -outward)
             for level, edge, inner, sign in ((hi, v, -0.02, 1), (lo, l, 0.02, -1)):
                 ends = [put((a[k], level[k], far)), put((a[j], level[j], far)), put((a[j], level[j], near)), put((a[k], level[k], near))]
+                if over and sign == 1:
+                    made.face(over, ends, [(run[k], 0), (run[j], 0), (run[j], size(over)[1]), (run[k], size(over)[1])], up * (a[j] - a[k]) - along * (level[j] - level[k])); continue
                 made.face(name, ends, [(u[k], edge[k]), (u[j], edge[j]), (u[j], edge[j] + inner * h), (u[k], edge[k] + inner * h)], sign * (up * (a[j] - a[k]) - along * (level[j] - level[k])))
         for k, sign, inner in ((0, -1, 0.02), (PROFILE, 1, -0.02)):
             made.face(name, [put((a[k], lo[k], near)), put((a[k], lo[k], far)), put((a[k], hi[k], far)), put((a[k], hi[k], near))], [(u[k] + inner * w, l[k]), (u[k], l[k]), (u[k], v[k]), (u[k] + inner * w, v[k])], sign * ways[min(k, PROFILE - 1)][0])
@@ -1140,7 +1144,7 @@ def check(name, spec, joined=False):
                 require(not _dark(spec, wall, one, later), f"{name}: the glass {one.get('part', place)} of the {wall} wall shows on the {later} wall too, which has the same picture; state all of it there as well, with nothing over it that this wall has not, or some of it stays unlit")
     met = _meet(spec) if 'line' not in spec else []; require(not met, f'{name}: recesses run into each other inside the building: ' + ', '.join(f'the {one} wall and the {other}' for one, other in met) + '; make them shallower or move them apart')
     parts = spec.get('parts', []); require(isinstance(parts, list) and len(parts) <= MOST, f'{name}: parts is a list of up to {MOST}')
-    known = {'box': {'out', 'front', 'side', 'top', 'under', 'rear'}, 'plate': {'out', 'front'}, 'pipe': {'thick', 'bend'}, 'turned': {'at', 'axis', 'sides', 'wraps'}, 'rail': {'high', 'thick', 'foot'}}
+    known = {'box': {'out', 'front', 'side', 'top', 'under', 'rear'}, 'plate': {'out', 'front', 'top'}, 'pipe': {'thick', 'bend'}, 'turned': {'at', 'axis', 'sides', 'wraps'}, 'rail': {'high', 'thick', 'foot'}}
     for index, part in enumerate(parts):
         kinds = [kind for kind in KINDS if isinstance(part, dict) and kind in part]; require(len(kinds) == 1, f'{name}: part {index} is one of {KINDS}'); kind = kinds[0]
         extra = set(part) - known[kind] - {kind, 'on', 'facing', 'skin', 'glow', 'part'}; require(not extra, f'{name}: part {index} has unknown keys {sorted(extra)}')

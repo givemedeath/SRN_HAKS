@@ -479,6 +479,17 @@ class BuildingTests(unittest.TestCase):
     def test_a_plate_is_cut_to_its_outline(self):
         tops, feet = building._profile(pictures()['sign']); self.assertAlmostEqual(tops[0], 0.5, delta=0.03); self.assertAlmostEqual(tops[len(tops) // 2], 0, delta=0.03); self.assertTrue((feet > 0.97).all())
 
+    def test_a_deep_plate_shows_a_roof_of_its_own_on_its_slopes(self):
+        gable = Image.new('RGB', (440, 240), 'white'); ImageDraw.Draw(gable).polygon([(20, 220), (220, 20), (420, 220)], fill='navy'); plate = {'on': 'front', 'plate': [0.5, 4.6, 8.5, 6.6], 'out': [-6.0, 0], 'front': 'sign'}
+        for top in (None, 'sheet'):
+            one = spec(parts=[{**plate, **({'top': top} if top else {})}]); one['pictures'] = {**one['pictures'], 'sheet': {'colour': [90, 60, 50], 'size': [9.0, 6.0]}}; building.check('hangar', one)
+            vertices, _, uvs, faces, spans = building.mesh(one, {**pictures(), 'sign': gable}); low, high = spans[0]; own = faces[(faces[:, 0] >= low) & (faces[:, 0] < high)]; way = np.cross(vertices[own[:, 1]] - vertices[own[:, 0]], vertices[own[:, 2]] - vertices[own[:, 0]]); slopes = own[way[:, 2] > 0.3 * np.linalg.norm(way, axis=1)]
+            self.assertGreater(len(slopes), 100); place = building.layout(one)[0].get('sheet'); self.assertEqual(place is not None, top is not None)
+            if place:  # all of it, from the left eave to the right one and from the front back
+                shown = uvs[slopes.ravel()] * building.SIZE - place[:2]; self.assertTrue((shown > -1).all() and (shown < np.array(place[2:4]) + 1).all()); self.assertTrue((np.ptp(shown, axis=0) > 0.95 * np.array(place[2:4])).all())
+        with self.assertRaisesRegex(ValueError, 'names the pictures it shows'):
+            building.check('hangar', spec(parts=[{**plate, 'top': 'nothing'}]))
+
     def test_a_part_that_hangs_in_the_air_is_refused(self):
         adrift = spec(parts=[{'on': 'front', 'box': [1, 1, 2, 2], 'out': [0.5, 0.8], 'skin': 'steel', 'part': 'lamp'}])
         with tempfile.TemporaryDirectory() as folder:
