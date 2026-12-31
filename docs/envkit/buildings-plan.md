@@ -150,7 +150,8 @@ Round 1 was merged on 2026-12-29 (PR 326), round 2 on 2026-12-30 (PR 330).
 **Group 2** started on 2026-12-30 on the user's word, who sees each round in the game before any push. First round, all in code: Ghostwalker compound, Evo clinic,
 Hub gate portal, CAS checkpoint and Hub watch tower (`tools/envkit/sets/free-zone-building.json`). Second round, in code too and
 the first in `srn_envbuild`: parking garage, Coffin Hotel, DocWagon station and Union Station's platform canopy (`tools/envkit/sets/free-zone-2-building.json`).
-Mitsuhama and the Chop Shop wait for a yes to their Meshy credits.
+The Mitsuhama lab went to Meshy as a trial of one large building (user, 2026-12-31) and its model was accepted; the Chop Shop is built in code
+instead, for no credits. Both come in a pull request of their own.
 
 **Building mode (group 1).** The six code-built buildings are plain boxes and sheds, unlit at night. The box builder makes
 richer shapes but has only made props: it stops at 40 parts, 40 m and 2048-pixel pictures, and none of its models has been a
