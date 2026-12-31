@@ -34,8 +34,43 @@ HOLD = {
     'mono': ('guard', .070), 'cougarshort': ('guard', .074), 'cougarsword': ('guard', .068),
     'knife': ('guard', .069), 'ceramic': ('guard', .068), 'survival': ('guard', .068), 'vibroknife': ('guard', .072), 'cougarknife': ('guard', .072),
     'victorinox': ('guard', .068), 'kris': ('guard', .066), 'sai': ('hub', .066),
-    'mace': ('core', .355), 'club': ('collar', .066), 'stunbaton': ('guard', .070), 'az150': ('box', .068), 'taserclub': ('collar', .071), 'tonfa': ('grip', -.066),
+    'mace': ('core', .302), 'baton': ('collar', .066), 'club': ('collar', .066), 'stunbaton': ('guard', .070), 'az150': ('box', .068), 'taserclub': ('collar', .071), 'tonfa': ('grip', -.059),
 }
+
+# Overall length in metres: a real weapon's on the 1.80 m Human, a little over it for the short ones, because the game's hands are a fifth
+# larger than life (user, 2026-12-31: "size and scaling still needs review and adjustments. many look too large").
+SIZE = {
+    'katana': .98, 'nodachi': 1.35, 'claymore': 1.30, 'sword': .95, 'cougarsword': 1.08, 'rapier': 1.02, 'mono': .82, 'vibro': .70, 'cougarshort': .68,
+    'knife': .33, 'ceramic': .31, 'survival': .33, 'vibroknife': .34, 'cougarknife': .40, 'victorinox': .44, 'kris': .46, 'sai': .50, 'katar': .53,
+    'mace': .64, 'club': .62, 'bat': .84, 'baton': .55, 'stunbaton': .54, 'az150': .62, 'taserclub': .62, 'tonfa': .54, 'rattan': .64,
+}
+SLIM = {'bat': .88}              # thinner than its picture: the drawn barrel would be 8.7 cm thick at this length, a real one has 6.6
+SHORT = {'katar': ('blade', .8)}   # this shape alone, along its length: the frame has to stay wide enough for the fist
+GRIP, BACK = .115, .07           # the least length of a grip, and how far behind the hand's point a weapon ends at least, in metres: the fist hides .057
+
+
+def sized(name, made):
+    """The triangles at the length `SIZE` gives, scaled about the hand's point."""
+    p, n, shape = made['p'], made['n'].copy(), made['shape']; scale = SIZE[name] / np.ptp(p.reshape(-1, 3), 0).max(); p = p * scale; slim = SLIM.get(name, 1.)
+    p = p * (slim, 1, slim); n = n / (slim, 1, slim)
+    if name in SHORT:
+        part, less = SHORT[name]; own = shape == part; z = p[own][..., 2]; p[own] = np.stack((p[own][..., 0], p[own][..., 1], z.max() + (z - z.max()) * less), -1); n[own] = n[own] / (1, 1, less)
+    return {**made, 'p': p, 'n': n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-20)}
+
+
+def stretched(made, extra):
+    """The grip made longer by `extra` metres backwards from its front end; what lies behind it moves back."""
+    p, n = made['p'].copy(), made['n'].copy(); y = p[..., 1].copy(); grip = y[made['shape'] == 'grip']; low, high = grip.min(), grip.max(); more = 1 + extra / (high - low); within = (y >= low) & (y <= high)
+    p[..., 1] = np.where(y > high, y, np.where(within, high + (y - high) * more, y - extra)); n[..., 1] = np.where(within, n[..., 1] / more, n[..., 1])
+    return {**made, 'p': p, 'n': n / np.linalg.norm(n, axis=-1, keepdims=True).clip(1e-20)}
+
+
+def fitted(name, made):
+    """The weapon at its size and in the hand, with a grip the fist does not hide whole."""
+    made = sized(name, made)
+    if name not in ('katar', 'tonfa', 'mace'):       # held across, or by a haft of any length
+        made = stretched(made, max(0., GRIP - np.ptp(made['p'][made['shape'] == 'grip'][..., 1]))); made = held(name, made); made = stretched(made, max(0., made['p'][..., 1].min() + BACK))
+    return held(name, made)
 
 
 def held(name, made):
@@ -46,7 +81,7 @@ def held(name, made):
 
 def mesh(name):
     """The weapon's triangles as the game holds it, and its picture."""
-    told = WEAPONS[name]; weapon, how = told['build'](); made, picture = weapon.finish(**how); made = held(name, made)
+    told = WEAPONS[name]; weapon, how = told['build'](); made, picture = weapon.finish(**how); made = fitted(name, made)
     if told.get('turned'): made = {**made, 'p': made['p'] * (-1, 1, -1), 'n': made['n'] * (-1, 1, -1)}
     return made, picture
 

@@ -82,9 +82,10 @@ class Native(unittest.TestCase):
 class Weapons(unittest.TestCase):
     """FACES: the nine approved swords (user, 2026-12-31: "Approve all nine"). LENGTH: each weapon's longest side in metres."""
     FACES = {'katana': 2208, 'vibro': 6076, 'nodachi': 1470, 'claymore': 2042, 'sword': 1594, 'mono': 2046, 'rapier': 3378, 'cougarshort': 2622, 'cougarsword': 2742}
-    LENGTH = {'katana': 1.028, 'vibro': .816, 'nodachi': 1.5, 'claymore': 1.449, 'sword': 1.099, 'mono': .963, 'rapier': 1.109, 'cougarshort': .894, 'cougarsword': 1.307,
-              'knife': .407, 'ceramic': .402, 'survival': .375, 'vibroknife': .431, 'cougarknife': .534, 'victorinox': .582, 'kris': .601, 'sai': .624, 'katar': .601,
-              'mace': .751, 'club': .763, 'bat': .95, 'baton': .65, 'stunbaton': .627, 'az150': .75, 'taserclub': .75, 'tonfa': .6, 'rattan': .7}
+    # A few cm more than melee_build.SIZE where a grip was stretched for the fist.
+    LENGTH = {'katana': .98, 'vibro': .7, 'nodachi': 1.35, 'claymore': 1.3, 'sword': .964, 'mono': .82, 'rapier': 1.035, 'cougarshort': .68, 'cougarsword': 1.08,
+              'knife': .33, 'ceramic': .317, 'survival': .334, 'vibroknife': .34, 'cougarknife': .4, 'victorinox': .449, 'kris': .479, 'sai': .519, 'katar': .475,
+              'mace': .64, 'club': .62, 'bat': .84, 'baton': .55, 'stunbaton': .54, 'az150': .62, 'taserclub': .62, 'tonfa': .54, 'rattan': .64}
 
     @classmethod
     def setUpClass(cls):
@@ -101,13 +102,20 @@ class Weapons(unittest.TestCase):
 
     def test_every_guard_clears_the_fist_and_every_grip_fills_it(self):
         """Found in the game on 2026-12-31: copied from the published models one by one, the guards began 1 to 19 cm above the hand."""
-        low, high = melee_build.FIST; loose = set(melee_build.WEAPONS) - set(melee_build.HOLD); self.assertEqual(loose, {'rapier', 'katar', 'bat', 'baton', 'rattan'})
+        low, high = melee_build.FIST; loose = set(melee_build.WEAPONS) - set(melee_build.HOLD); self.assertEqual(loose, {'rapier', 'katar', 'bat', 'rattan'})
         for name, told in melee_build.WEAPONS.items():
             with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
-                p, back = made['p'], made['p'][..., 1].min(); self.assertLess(back, -.2 if told['models'][0][0] == 'wswgs' else low - .02)      # the left fist's middle is up to .15 behind
+                p, back = made['p'], made['p'][..., 1].min(); self.assertLess(back, -.2 if told['models'][0][0] == 'wswgs' else low - .01)      # the left fist's middle is up to .15 behind
                 shape, start = melee_build.HOLD.get(name, (None, None))
                 if shape in ('guard', 'hub', 'box', 'collar'):
                     first = p[made['shape'] == shape][..., 1].min(); self.assertAlmostEqual(first, start, 5); self.assertGreaterEqual(first, high - 1e-6); self.assertLess(first, high + .025)
+
+    def test_no_weapon_is_much_longer_than_a_real_one(self):
+        """User, 2026-12-31: "size and scaling still needs review and adjustments. many look too large". Only a grip stretched for the fist adds to SIZE."""
+        self.assertEqual(set(melee_build.SIZE), set(melee_build.WEAPONS))
+        for name, told in melee_build.WEAPONS.items():
+            with self.subTest(name):
+                self.assertLessEqual(self.LENGTH[name], melee_build.SIZE[name] + .025); prefix = told['models'][0][0]; self.assertLessEqual(self.LENGTH[name], {'wswdg': .68, 'wswgs': 1.36}.get(prefix, 1.08))
 
     def test_no_part_floats(self):
         """Found on the size sheet on 2026-12-31: the claymore's pommel hung 9 mm behind its grip, the vibro sword's blade 2 mm before its guard."""
@@ -119,13 +127,13 @@ class Weapons(unittest.TestCase):
 
     def test_a_slow_taper_has_no_stairs(self):
         """Seen on the club's sheet on 2026-12-31: the outline's one-pixel steps stood out as a staircase along the shaft."""
-        for name, shape, a, b in (('club', 'shaft', .15, .57), ('bat', 'barrel', .25, .60), ('baton', 'thick', .094, .31)):
+        for name, shape, a, b in (('club', 'shaft', .08, .89), ('bat', 'barrel', -.01, .83), ('baton', 'thick', .02, .99)):      # which part of the shape, along it
             with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
-                p = made['p'][made['shape'] == shape].reshape(-1, 3); at = np.unique(p[:, 1].round(5)); at = at[(at > a) & (at < b)]; self.assertGreaterEqual(len(at), 2)
+                p = made['p'][made['shape'] == shape].reshape(-1, 3); at = np.unique(p[:, 1].round(5)); low, long = at[0], np.ptp(at); at = at[(at > low + a * long) & (at < low + b * long)]; self.assertGreaterEqual(len(at), 2)
                 wide = [np.ptp(p[abs(p[:, 1] - y) < 2e-5][:, 2]) for y in at]; self.assertLess(np.abs(np.diff(np.diff(wide) / np.diff(at))).max(initial=0), .07)
 
     def test_a_katar_s_blade_points_down_from_the_fist(self):
-        with np.load(self.out / 'mesh/katar.npz') as made: blade = made['p'][made['shape'] == 'blade']; self.assertLess(blade[..., 2].min(), -.42); self.assertLess(blade[..., 2].max(), 0)
+        with np.load(self.out / 'mesh/katar.npz') as made: blade = made['p'][made['shape'] == 'blade']; self.assertLess(blade[..., 2].min(), -.30); self.assertLess(blade[..., 2].max(), 0)
 
     def test_the_models_carry_a_hidden_shadow_and_the_published_names(self):
         for told in melee_build.WEAPONS.values():
