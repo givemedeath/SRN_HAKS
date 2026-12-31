@@ -11085,6 +11085,44 @@
    "added": "2026-12-30",
    "blueprint": "ek_fz_unionx",
    "category": 217
+  },
+  {
+   "row": 23506,
+   "model": "ek_fz_chopx",
+   "label": "[envkit]Chop Shop, Garage",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_chopx",
+    "out": "ek_fz_chopx_o",
+    "glow": "ek_fz_chopx_i",
+    "halo": "ek_fz_chopx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-3-game.json",
+   "provenance": "The Chop Shop, a Free Zone building built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_chopx",
+   "category": 217
+  },
+  {
+   "row": 23507,
+   "model": "ek_fz_labx",
+   "label": "[envkit]Mitsuhama Lab",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_labx",
+    "out": "ek_fz_labx_o",
+    "glow": "ek_fz_labx_i",
+    "halo": "ek_fz_labx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/mitsuhama-lab-buildings-game.json",
+   "provenance": "Mitsuhama robotics laboratory, a Free Zone building from Meshy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_labx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -12795,6 +12833,86 @@
    }
   },
   {
+   "tileset": "dgt04",
+   "group": 97,
+   "name": "FZ_ChopShop",
+   "label": "Chop Shop 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    735,
+    736,
+    737,
+    738,
+    739,
+    740
+   ],
+   "models": [
+    "ek_fz_chop_t00",
+    "ek_fz_chop_t01",
+    "ek_fz_chop_t02",
+    "ek_fz_chop_t10",
+    "ek_fz_chop_t11",
+    "ek_fz_chop_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_chop",
+    "out": "ek_fz_chop_o",
+    "glow": "ek_fz_chop_i",
+    "halo": "ek_fz_chop_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-3-game.json",
+   "provenance": "The Chop Shop, a Free Zone building built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "99708b0a314b7da4",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 98,
+   "name": "FZ_Mitsuhama",
+   "label": "Mitsuhama Lab 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    741,
+    742,
+    743,
+    744,
+    745,
+    746
+   ],
+   "models": [
+    "ek_fz_lab_t00",
+    "ek_fz_lab_t01",
+    "ek_fz_lab_t02",
+    "ek_fz_lab_t10",
+    "ek_fz_lab_t11",
+    "ek_fz_lab_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_lab",
+    "out": "ek_fz_lab_o",
+    "glow": "ek_fz_lab_i",
+    "halo": "ek_fz_lab_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/mitsuhama-lab-buildings-game.json",
+   "provenance": "Mitsuhama robotics laboratory, a Free Zone building from Meshy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "c422202bde0f88d2",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -14389,6 +14507,86 @@
    "added": "2026-12-30",
    "built": {
     "set": "f9e8e4e9b7ad0852",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 145,
+   "name": "FZ_ChopShop",
+   "label": "Chop Shop 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    958,
+    959,
+    960,
+    961,
+    962,
+    963
+   ],
+   "models": [
+    "ek_fz_chop_t00",
+    "ek_fz_chop_t01",
+    "ek_fz_chop_t02",
+    "ek_fz_chop_t10",
+    "ek_fz_chop_t11",
+    "ek_fz_chop_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_chop",
+    "out": "ek_fz_chop_o",
+    "glow": "ek_fz_chop_i",
+    "halo": "ek_fz_chop_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-3-game.json",
+   "provenance": "The Chop Shop, a Free Zone building built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "99708b0a314b7da4",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 146,
+   "name": "FZ_Mitsuhama",
+   "label": "Mitsuhama Lab 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    964,
+    965,
+    966,
+    967,
+    968,
+    969
+   ],
+   "models": [
+    "ek_fz_lab_t00",
+    "ek_fz_lab_t01",
+    "ek_fz_lab_t02",
+    "ek_fz_lab_t10",
+    "ek_fz_lab_t11",
+    "ek_fz_lab_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_lab",
+    "out": "ek_fz_lab_o",
+    "glow": "ek_fz_lab_i",
+    "halo": "ek_fz_lab_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/mitsuhama-lab-buildings-game.json",
+   "provenance": "Mitsuhama robotics laboratory, a Free Zone building from Meshy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "c422202bde0f88d2",
     "converter": "df3f5f34d0121112"
    }
   }

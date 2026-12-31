@@ -2551,6 +2551,38 @@
    "category": "Civic",
    "display": "Civic: Union Station Platform Canopy 4x1 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_ChopShop",
+   "was": "Chop Shop 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Chop Shop 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_ChopShop",
+   "was": "Chop Shop 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Chop Shop 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Mitsuhama",
+   "was": "Mitsuhama Lab 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Mitsuhama Lab 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Mitsuhama",
+   "was": "Mitsuhama Lab 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Mitsuhama Lab 3x2 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2595,7 +2627,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 106
+    "blueprints": 108
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6343,6 +6375,16 @@
    {
     "resref": "ek_fz_unionx",
     "name": "Union Station, Platform Canopy",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_chopx",
+    "name": "Chop Shop, Garage",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_labx",
+    "name": "Mitsuhama Lab",
     "to": "Shadowrun City > Building Parts"
    }
   ]

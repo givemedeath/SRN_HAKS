@@ -1,0 +1,951 @@
+{
+ "models": {
+  "ek_fz_chop": {
+   "source": "built/chop-shop",
+   "height": 10.68,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 10.68,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "rear window",
+     "box": [
+      [
+       -2.011,
+       -7.16,
+       4.65
+      ],
+      [
+       1.749,
+       -7.12,
+       6.26
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "rear window",
+     "box": [
+      [
+       3.269,
+       -7.16,
+       4.65
+      ],
+      [
+       7.039,
+       -7.12,
+       6.26
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       9.419,
+       0.72,
+       5.05
+      ],
+      [
+       9.459,
+       4.05,
+       6.22
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "door pane",
+     "box": [
+      [
+       -6.071,
+       4.32,
+       1.43
+      ],
+      [
+       -5.611,
+       4.36,
+       1.94
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "office window",
+     "box": [
+      [
+       -8.761,
+       4.88,
+       4.74
+      ],
+      [
+       -6.181,
+       4.92,
+       5.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "office door pane",
+     "box": [
+      [
+       -5.671,
+       4.92,
+       4.88
+      ],
+      [
+       -5.061,
+       4.96,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "office window",
+     "box": [
+      [
+       -8.961,
+       -1.56,
+       4.68
+      ],
+      [
+       -4.601,
+       -1.52,
+       5.7
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       9.539,
+       -2.42,
+       2.83
+      ],
+      [
+       9.739,
+       -2.02,
+       2.94
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       8.974,
+       7.33,
+       3.17
+      ],
+      [
+       9.064,
+       7.39,
+       3.26
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.701,
+       -4.02,
+       2.83
+      ],
+      [
+       -4.501,
+       -3.62,
+       2.94
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       3.649,
+       7.18,
+       7.19
+      ],
+      [
+       4.989,
+       7.38,
+       7.29
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.229,
+       7.18,
+       7.19
+      ],
+      [
+       2.569,
+       7.38,
+       7.29
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.191,
+       7.18,
+       7.19
+      ],
+      [
+       0.149,
+       7.38,
+       7.29
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       3.799,
+       4.46,
+       4.23
+      ],
+      [
+       5.239,
+       4.7,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       3.799,
+       1.06,
+       4.23
+      ],
+      [
+       5.239,
+       1.3,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       -0.201,
+       4.46,
+       4.23
+      ],
+      [
+       1.239,
+       4.7,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       -0.201,
+       1.06,
+       4.23
+      ],
+      [
+       1.239,
+       1.3,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -3.451,
+       1.31,
+       10.53
+      ],
+      [
+       -3.311,
+       1.45,
+       10.7
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -2.951,
+       -5.89,
+       9.93
+      ],
+      [
+       -2.811,
+       -5.75,
+       10.1
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -6.021,
+       4.4,
+       2.48
+      ],
+      [
+       -5.621,
+       4.6,
+       2.59
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -8.451,
+       -0.69,
+       8.88
+      ],
+      [
+       -8.311,
+       -0.55,
+       9.05
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -5.561,
+       5.0,
+       5.69
+      ],
+      [
+       -5.161,
+       5.2,
+       5.8
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "sign board",
+     "box": [
+      [
+       -1.97,
+       6.6,
+       4.58
+      ],
+      [
+       5.83,
+       7.15,
+       7.08
+      ]
+     ],
+     "gain": 0.5,
+     "value": 0.3,
+     "halo": false
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "FZ_ChopShop",
+    "label": "Chop Shop 3x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     3,
+     2
+    ],
+    "fade": 3.6,
+    "door": {
+     "at": [
+      -5.821,
+      4.38,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.35
+    },
+    "lamps": [
+     {
+      "part": "lamp",
+      "at": [
+       1.899,
+       7.28,
+       7.24
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "bay lamp",
+      "at": [
+       4.519,
+       4.58,
+       4.3
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "bay lamp",
+      "at": [
+       0.519,
+       1.18,
+       4.3
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       9.639,
+       -2.22,
+       2.885
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       -4.601,
+       -3.82,
+       2.885
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       -5.821,
+       4.5,
+       2.535
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     }
+    ]
+   }
+  },
+  "ek_fz_chopx": {
+   "source": "built/chop-shop",
+   "height": 10.68,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 10.68,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "rear window",
+     "box": [
+      [
+       -2.011,
+       -7.16,
+       4.65
+      ],
+      [
+       1.749,
+       -7.12,
+       6.26
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "rear window",
+     "box": [
+      [
+       3.269,
+       -7.16,
+       4.65
+      ],
+      [
+       7.039,
+       -7.12,
+       6.26
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       9.419,
+       0.72,
+       5.05
+      ],
+      [
+       9.459,
+       4.05,
+       6.22
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "door pane",
+     "box": [
+      [
+       -6.071,
+       4.32,
+       1.43
+      ],
+      [
+       -5.611,
+       4.36,
+       1.94
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "office window",
+     "box": [
+      [
+       -8.761,
+       4.88,
+       4.74
+      ],
+      [
+       -6.181,
+       4.92,
+       5.86
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "office door pane",
+     "box": [
+      [
+       -5.671,
+       4.92,
+       4.88
+      ],
+      [
+       -5.061,
+       4.96,
+       5.45
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "office window",
+     "box": [
+      [
+       -8.961,
+       -1.56,
+       4.68
+      ],
+      [
+       -4.601,
+       -1.52,
+       5.7
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       9.539,
+       -2.42,
+       2.83
+      ],
+      [
+       9.739,
+       -2.02,
+       2.94
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       8.974,
+       7.33,
+       3.17
+      ],
+      [
+       9.064,
+       7.39,
+       3.26
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -4.701,
+       -4.02,
+       2.83
+      ],
+      [
+       -4.501,
+       -3.62,
+       2.94
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       3.649,
+       7.18,
+       7.19
+      ],
+      [
+       4.989,
+       7.38,
+       7.29
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       1.229,
+       7.18,
+       7.19
+      ],
+      [
+       2.569,
+       7.38,
+       7.29
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -1.191,
+       7.18,
+       7.19
+      ],
+      [
+       0.149,
+       7.38,
+       7.29
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       3.799,
+       4.46,
+       4.23
+      ],
+      [
+       5.239,
+       4.7,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       3.799,
+       1.06,
+       4.23
+      ],
+      [
+       5.239,
+       1.3,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       -0.201,
+       4.46,
+       4.23
+      ],
+      [
+       1.239,
+       4.7,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay lamp",
+     "box": [
+      [
+       -0.201,
+       1.06,
+       4.23
+      ],
+      [
+       1.239,
+       1.3,
+       4.37
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -3.451,
+       1.31,
+       10.53
+      ],
+      [
+       -3.311,
+       1.45,
+       10.7
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -2.951,
+       -5.89,
+       9.93
+      ],
+      [
+       -2.811,
+       -5.75,
+       10.1
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -6.021,
+       4.4,
+       2.48
+      ],
+      [
+       -5.621,
+       4.6,
+       2.59
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -8.451,
+       -0.69,
+       8.88
+      ],
+      [
+       -8.311,
+       -0.55,
+       9.05
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -5.561,
+       5.0,
+       5.69
+      ],
+      [
+       -5.161,
+       5.2,
+       5.8
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "sign board",
+     "box": [
+      [
+       -1.97,
+       6.6,
+       4.58
+      ],
+      [
+       5.83,
+       7.15,
+       7.08
+      ]
+     ],
+     "gain": 0.5,
+     "value": 0.3,
+     "halo": false
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "walkUnder": true,
+   "placeable": {
+    "label": "Chop Shop, Garage",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  }
+ }
+}
