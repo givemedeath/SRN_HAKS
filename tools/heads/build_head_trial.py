@@ -285,6 +285,9 @@ foreach ($File in $Manifest.files) {{
   $Path = Join-Path $Root $File.relativePath
   if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $File.sha256) {{ throw "Runtime hash mismatch: $($File.relativePath)" }}
 }}
+# Two games on one user folder overwrite each other's log and settings.
+$Here = @(Get-CimInstance Win32_Process -Filter "Name='nwmain.exe'" | Where-Object {{ $_.CommandLine -and $_.CommandLine.IndexOf($UserDir, [StringComparison]::OrdinalIgnoreCase) -ge 0 }})
+if ($Here.Count -ne 0) {{ throw 'A client already runs on this folder; close it first.' }}
 $Lines = @('[Alias]', "hd0=$UserDir")
 foreach ($Name in @('hak','modules','override','logs','currentgame','temp','localvault','database')) {{
   $Dir = Join-Path $UserDir $Name

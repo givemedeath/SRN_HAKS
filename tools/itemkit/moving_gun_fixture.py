@@ -210,14 +210,16 @@ def build(out, gun, parts, template, packs, nwn_root, repo=REPO, outfits=()):
 
 
 def started(client, nwn_root, user, size, wait):
-    """The client, once no other session's runs. One may start between the check and ours: then wait again. Two may also
-    start in the same second, each having seen none (2026-12-23): ours closes and waits."""
+    """The client, once it may start (`client.busy`). One may start between the check and ours: then wait again. Two may also
+    start in the same second, each having seen none (2026-12-23): ours closes and waits. A session on an older checkout
+    does not take the start lock, so this is still looked at."""
+    from tools.armorkit import client_guard
     deadline = time.monotonic() + wait
     while True:
         if wait: client.wait_free(max(1., deadline - time.monotonic()), poll=2.0)
         try:
             process = client.start(nwn_root, user, MODULE, width=size[0], height=size[1])
-            try: alone = set(client.running()) <= {process.pid}
+            try: alone = client_guard.limit() > 1 or set(client.running()) <= {process.pid}      # with two, `start` has looked
             except BaseException: client.stop(process); raise        # nobody else would close it
             if alone: return process
             client.stop(process); raise ValueError('Another client is already running since the same second; ours was closed')

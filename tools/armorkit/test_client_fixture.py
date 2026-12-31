@@ -225,7 +225,7 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(sorted(name for name in called if not hasattr(client, name)), [])
         with mock.patch.object(client, 'grab', return_value='image') as grabbed, mock.patch.object(client, 'save', return_value=Path('x.png')) as saved:
             self.assertEqual(client.capture(7, 'x.png'), Path('x.png'))
-        grabbed.assert_called_once_with(7)
+        grabbed.assert_called_once_with(7, 2)
         saved.assert_called_once_with('image', 'x.png')
 
     def test_only_a_client_started_here_can_be_stopped(self):
