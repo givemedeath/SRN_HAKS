@@ -2613,6 +2613,8 @@
       "tools/itemkit/melee_native.py",
       "tools/itemkit/melee_shapes.py",
       "tools/itemkit/melee_swords.py",
+      "tools/itemkit/native.py",
+      "tools/itemkit/publish.py",
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/neverblender_mdl.py"
     ],
@@ -3027,7 +3029,8 @@
       "tools/itemkit/melee_build.py",
       "tools/itemkit/melee_native.py",
       "tools/itemkit/melee_shapes.py",
-      "tools/itemkit/melee_swords.py"
+      "tools/itemkit/melee_swords.py",
+      "tools/itemkit/publish.py"
     ],
     "tools/itemkit/test_metal_treatment.py": [
       "tools/itemkit/native.py",

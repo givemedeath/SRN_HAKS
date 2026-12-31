@@ -58,16 +58,17 @@ Knife, then "size and scaling still needs review and adjustments. many look too 
 the base game's: daggers of 57 to 61 cm, longswords of 111 to 116. `melee_build.SIZE` now gives every weapon the length of a real one on the
 1.80 m Human, 5 to 38 % less than published. The short ones are a little longer than life, because the game's fist is 12 cm wide. A grip is at least
 11.5 cm long and ends 7 cm behind the hand's point (`GRIP`, `BACK`), so that some of it shows; it is stretched where the size alone would not do.
-Grips are therefore thinner than `cougar-approved-grip-v1`, the Cougar Knife's own too: a departure the user has to see in the hand.
+Grips are therefore thinner than `cougar-approved-grip-v1`, the Cougar Knife's own too: the user saw them in the hand and
+answered "Sizes are right" on 2026-12-31, for all 27.
 The bat is also thinner than its picture, and the katar's blade shorter, because its frame has to clear the fist.
 
 ## Progress
 
 | Set | State |
 |---|---|
-| 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"); game models built with `tools/itemkit/melee_build.py`; next the look in the game |
-| 2. Knives | all nine built, A/B sheets made 2026-12-31, hands checked in the game, waiting for the look |
-| 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, hands checked in the game, waiting for the look |
+| 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"), sizes too ("Sizes are right"); in `srn_weapon` in place of the published nine ("Replace the swords") |
+| 2. Knives | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's, waiting for the look |
+| 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's, waiting for the look |
 | 4-7 | not started, apart from the pilot's tomahawk and sickle |
 
 ## What the published ones measure
