@@ -12,7 +12,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from tools.armorkit import client, client_fixture
+from tools.armorkit import client, client_fixture, client_guard
 from tools.armorkit.client_fixture import field, gff_float
 from tools.envkit import placeables, require
 
@@ -218,12 +218,13 @@ def blank(path):
 def uncover(pid):
     """Put the client window above the others without giving it the focus. The grab reads the screen where the window
     is: with the desktop app left in front of it, seven Happenstance checks filed 79 pictures of that app as their
-    props (2026-12-04). Nothing is done where there is no Windows desktop (a test run elsewhere)."""
+    props (2026-12-04). Nothing is done where there is no Windows desktop (a test run elsewhere), nor where it would lie
+    over another session's game: `client.grab` refuses the picture instead."""
     import ctypes
     if not hasattr(ctypes, 'WinDLL'):
         return
     handle = client.window(pid)
-    if handle is not None:
+    if handle is not None and not client_guard.touches(pid):
         user32 = ctypes.WinDLL('user32'); user32.SetWindowPos.argtypes = (ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint)
         user32.SetWindowPos(handle, ctypes.c_void_p(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)  # HWND_TOPMOST; SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE
 
@@ -301,15 +302,15 @@ def late(stamp, now, hold):
     return lag if lag > hold - LINE_DELAY - client.MARGIN else None
 
 
-def run(nwn_root, record, captures, *, settle=1.5, width=1600, height=900, extra_settings='', late_ok=False):
+def run(nwn_root, record, captures, *, settle=1.5, width=1600, height=900, extra_settings='', late_ok=False, alone=False):
     """Start the client on the fixture, capture the window after each shot line, stop the client; returns lines and
     captures. A capture made too late for its shot (`late`) is kept as `<name>-late.png`, and the run is refused once the
     fixture has finished; with `late_ok` it is not refused, and `late` in what is returned names those shots, for a
-    caller that takes them again or does not judge by them."""
+    caller that takes them again or does not judge by them. `alone`: no other client may run beside this one."""
     user = Path(record['userDirectory']); timeout = record['start'] + len(record['shots']) * record['hold'] + 240
     # Every run states its own settings, so none are left over from the run before.
     (user / 'settings.tml').write_text(client.settings_text(width, height, extra_settings), encoding='utf-8')
-    process = client.start(nwn_root, user, Path(record['module']).stem, width=width, height=height)
+    process = client.start(nwn_root, user, Path(record['module']).stem, width=width, height=height, alone=alone)
     shots, seen, missed, labels = [], 0, [], []
     try:
         deadline = time.monotonic() + timeout

@@ -1,18 +1,22 @@
 """Run a fixture in the game client and collect its log lines and window captures.
 
 Only a client this module started is ever stopped, and only by its process id. A client that is already
-running blocks the run instead of being reused or closed.
+running blocks the run instead of being reused or closed, unless two are asked for and the other can be told
+apart (`client_guard`, docs/armorkit/two-clients.md).
 """
 import re
 import subprocess
 import sys
 import time
 from pathlib import Path
+from subprocess import Popen
 
+from . import client_guard as guard
 from .client_fixture import HOLD, LOG_PREFIX, START
 from .registry import require
 
 PROCESS = 'nwmain.exe'
+LEASES = {}  # what each client started here holds, by process id
 # A fresh user directory opens a 1024x768 window and pauses in the background; the fixture pins its own
 # window size so captures are comparable and keeps the game running while another window is in front.
 SETTINGS = ('[game.auto-pause.on-focus-loss]\nenabled = false\n[graphics.window]\nmode = "windowed"\n'
@@ -66,18 +70,31 @@ def running():
     return [int(row.split('","')[1]) for row in rows if row.lower().startswith('"' + PROCESS)]
 
 
+def ours():
+    """Process ids of the clients started here and not stopped yet."""
+    return list(LEASES)
+
+
+def busy(user_directory=None, size=None):
+    """Why no client may start now, or None. Ask this and not `running()`: a second client may start beside one that can
+    be told apart, where the environment asks for two."""
+    if guard.limit() == 1: return 'it is not ours to reuse or close' if running() else None
+    return guard.beside(user_directory, size)
+
+
 def wait_free(timeout, poll=5.0, calm=2):
-    """Wait until no game client has run for `calm` polls in a row, `poll` seconds apart, at most `timeout` seconds.
+    """Wait until a client may start for `calm` polls in a row, `poll` seconds apart, at most `timeout` seconds. That is
+    while no other runs, or, where two are asked for, while the other can be told apart and the PC has room (`busy`).
 
     Other sessions share the machine and start their own clients; one that closes may be followed at once by the
     next, so a single empty poll is not enough. A client that is still running then is not ours, and the run is
     refused (`start`) rather than the client closed."""
     deadline, quiet = time.monotonic() + timeout, 0
     while quiet < calm:
-        quiet = 0 if running() else quiet + 1
+        reason = busy(); quiet = 0 if reason else quiet + 1
         if quiet < calm:
             left = deadline - time.monotonic()
-            require(left > 0, f'No game client stayed closed for {calm} checks within {timeout:.0f} s; another session\'s client is not ours to close')
+            require(left > 0, f'No game client could start for {calm} checks in a row within {timeout:.0f} s; {reason or "one had just closed"}')
             time.sleep(min(poll, left))
 
 
@@ -129,22 +146,37 @@ def shot_numbers(lines):
     return [int(values['shot']) for values in map(parse_line, lines) if 'shot' in values and 'target' in values]
 
 
-def start(nwn_root, user_directory, module, *, width=1600, height=900):
+def start(nwn_root, user_directory, module, *, width=1600, height=900, alone=False):
+    """Start the game on a module. `alone`: no other client may run beside it, whatever the environment says."""
     require(sys.platform == 'win32', 'The client fixture runs on Windows')
-    require(not running(), 'A game client is already running; it is not ours to reuse or close')
     user = Path(user_directory).resolve()  # the client runs from its own folder, so a relative path would name another one
-    settings = user / 'settings.tml'
-    if not settings.exists():
-        settings.write_text(settings_text(width, height), encoding='utf-8')
-    else:  # one left by an earlier run, or rewritten by the game with its own defaults
-        # read and written byte for byte but for the keyholing lines: a character it cannot decode stops no run
-        old = settings.read_bytes().decode('utf-8', errors='surrogateescape')
-        settings.write_bytes(keyhole_off(old).encode('utf-8', errors='surrogateescape'))
-    log = user / 'logs' / 'nwclientLog1.txt'
-    if log.exists():
-        log.unlink()
-    arguments = command(nwn_root, user, module)
-    return subprocess.Popen(arguments, cwd=Path(arguments[0]).parent)
+    two = guard.limit() > 1
+    with guard.admitted(user, (width, height), running, alone=alone) as lease:
+        settings = user / 'settings.tml'
+        if not settings.exists():
+            settings.write_text(settings_text(width, height), encoding='utf-8')
+        else:  # one left by an earlier run, or rewritten by the game with its own defaults
+            # read and written byte for byte but for the keyholing lines: a character it cannot decode stops no run
+            old = settings.read_bytes().decode('utf-8', errors='surrogateescape')
+            settings.write_bytes(keyhole_off(old).encode('utf-8', errors='surrogateescape'))
+        log = user / 'logs' / 'nwclientLog1.txt'
+        if log.exists():
+            log.unlink()
+        arguments = command(nwn_root, user, module)
+        process = Popen(arguments, cwd=Path(arguments[0]).parent)
+        if two:  # what it runs on is read back from the process: another folder than the one asked for ends it here
+            lease.watch = guard.Watch(process, user)
+            if lease.watch.look_once():
+                process.wait(timeout=30); raise ValueError(f'Our own client was closed at once: {lease.watch.problem}')
+            lease.watch.start()
+        LEASES[process.pid] = lease
+    return process
+
+
+def release(process):
+    """Let go of what a client started here held, once it has closed."""
+    lease = LEASES.pop(process.pid, None)
+    if lease: lease.drop()
 
 
 def window(pid):
@@ -173,11 +205,19 @@ def window(pid):
 
 
 def grab(pid):
-    """The client window's own pixels, whether or not it is in front."""
+    """The client window's own pixels, whether or not it is in front. An OSError, as from a grab the system refuses, where
+    another game client lies over it: the picture could show that one."""
     from PIL import ImageGrab
     handle = window(pid)
     require(handle is not None, 'The client has no window to capture')
-    return ImageGrab.grab(window=handle)
+    clear(pid); image = ImageGrab.grab(window=handle); clear(pid)
+    if window(pid) != handle: raise OSError("The client's window changed during the grab")
+    return image
+
+
+def clear(pid):
+    other = guard.covered(pid)
+    if other: raise OSError(f'Another game client (process id {other}) lies over this one: the picture could show it')
 
 
 def save(image, path):
@@ -197,9 +237,12 @@ def capture(pid, path):
 def stop(process):
     """Close the client this module started. Takes the Popen from start(), never a bare name."""
     require(isinstance(process, subprocess.Popen), 'Only a client started here can be stopped')
+    lease = LEASES.get(process.pid)
+    if lease and lease.watch: lease.watch.end()
     if process.poll() is None:
         subprocess.run(['taskkill', '/PID', str(process.pid), '/F'], capture_output=True)
         process.wait(timeout=30)
+    release(process)
 
 
 def run(nwn_root, record, captures, *, timeout=None, settle=1.5, until='done', tolerate=False):

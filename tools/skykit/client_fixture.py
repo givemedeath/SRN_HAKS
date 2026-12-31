@@ -273,7 +273,7 @@ def wait_for_client(wait):
     from tools.armorkit import client
     if wait:
         client.wait_free(wait)
-    elif client.running():
+    elif client.busy():
         raise RuntimeError('A game client is already running; close it, or give --wait')
 
 

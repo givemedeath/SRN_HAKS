@@ -42,6 +42,7 @@ class FakeNative:
     def free(self): return self.memory
     def unlocked(self): return self.open
     def screens(self): return self.areas
+    def stack(self): return self.windows
     def rects(self, pid): return [rect for _, owner, rect in self.windows if owner == pid]
     def outer(self, pid): return next(((handle, rect) for handle, owner, rect in self.windows if owner == pid), None)
     picture = outer
@@ -259,7 +260,9 @@ class WindowTests(unittest.TestCase):
         self.assertIsNone(covered(ours, (20, 2, (50, 50, 200, 200))))           # it lies behind
         self.assertIsNone(covered((20, 2, (100, 0, 200, 100)), ours))           # it touches the edge
         self.assertIsNone(covered((30, 3, (0, 0, 100, 100)), ours))             # no game: envkit judges those itself
-        self.assertIsNone(covered((11, 1, (0, 0, 50, 50)), ours) if False else guard.covered(5, FakeNative(clients)))    # no window
+        self.assertIsNone(guard.covered(5, FakeNative(clients)))                # no window
+        touches = lambda *windows: guard.touches(1, FakeNative(clients, windows=windows))
+        self.assertTrue(touches(ours, (20, 2, (50, 50, 200, 200)))); self.assertFalse(touches(ours, (20, 2, (100, 0, 200, 100))) or touches(ours, (30, 3, (0, 0, 9, 9))) or touches())
 
 
 class ClientTests(Folders):
@@ -279,9 +282,9 @@ class ClientTests(Folders):
         native = FakeNative({7: game(self.b), 4: game(self.root / 'c')}); started = Process(4)
         with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(client.sys, 'platform', 'win32'), mock.patch.object(guard, 'Native', return_value=native), \
                 mock.patch.object(client, 'Popen', return_value=started), contextlib.redirect_stderr(io.StringIO()):
-            native.clients.pop(4); real = client.Popen.side_effect = lambda *_, **__: native.clients.update({4: game(self.root / 'c')}) or started
+            other = native.clients.pop(4); client.Popen.side_effect = lambda *_, **__: native.clients.update({4: other}) or started
             with self.assertRaisesRegex(ValueError, 'another user folder'): client.start('game', self.a, 'm')
-        self.assertTrue(real and started.kills == 1); guard.Lease(self.a).drop()
+        self.assertEqual(started.kills, 1); guard.Lease(self.a).drop()
 
     def test_a_picture_another_game_lies_over_is_refused_as_a_grab_that_failed(self):
         image = mock.Mock(); grabber = mock.Mock(grab=mock.Mock(return_value=image)); pil = mock.MagicMock(ImageGrab=grabber)
@@ -303,7 +306,8 @@ class ClientTests(Folders):
         """A tool that refuses on `client.running()` refuses the second client too; `client.busy()` is the question."""
         asking = [path.relative_to(ROOT).as_posix() for path in (ROOT / 'tools').rglob('*.py') if not path.name.startswith('test_') and path.parent.name != 'armorkit'
                   and any(words in path.read_text(encoding='utf-8', errors='replace') for words in ('client.running()', 'running=client.running'))]
-        self.assertEqual(sorted(asking), ['tools/itemkit/moving_gun_fixture.py'])     # it looks once more after its own start
+        self.assertEqual(sorted(asking), ['tools/itemkit/moving_gun_fixture.py',     # it looks once more after its own start
+                                          'tools/tilekit/perf.py'])                  # frame rates are measured alone
 
 
 @unittest.skipUnless(sys.platform == 'win32', 'Windows only')

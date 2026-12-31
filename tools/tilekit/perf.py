@@ -30,7 +30,7 @@ SHOT = prop_fixture.LOG_PREFIX + ' shot='
 class Watch(threading.Thread):
     """Notes each log line with the time it is first seen, and grabs the window round a change of area."""
 
-    def __init__(self, log, frames, shots, *, arrive=ARRIVE, hold=HOLD, clock=time.monotonic, running=client.running, grab=client.grab, sleep=time.sleep):
+    def __init__(self, log, frames, shots, *, arrive=ARRIVE, hold=HOLD, clock=time.monotonic, running=client.ours, grab=client.grab, sleep=time.sleep):
         super().__init__(daemon=True)
         self.log, self.frames, self.shots, self.arrive, self.hold, self.clock, self.running, self.grab, self.sleep = Path(log), Path(frames), shots, arrive, hold, clock, running, grab, sleep
         self.stamps, self.missed, self.done, self.began = [], 0, threading.Event(), clock()
@@ -110,7 +110,7 @@ def run(repo, spec, out, name, game, built, *, overlay=None, base='.', views=Non
     record = review.build(name, areas, shots, out, game, built, overlay=overlay, haks=family_review.haks(spec, repo), hold=HOLD, arrive=ARRIVE)
     frames = out / 'frames'; frames.mkdir(); watch = Watch(Path(record['userDirectory']) / 'logs' / 'nwclientLog1.txt', frames, shots); watch.start()
     try:
-        result = prop_fixture.run(game, record, out / 'captures', settle=SETTLE, extra_settings=extra, late_ok=True)
+        result = prop_fixture.run(game, record, out / 'captures', settle=SETTLE, extra_settings=extra, late_ok=True, alone=True)
     finally:
         watch.finish()
     from PIL import Image
