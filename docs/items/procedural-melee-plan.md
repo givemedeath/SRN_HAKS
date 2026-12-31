@@ -42,6 +42,10 @@ curves; that comes from the published model.
 4. **Replace on the user's word** under the published names, so that no item in SR_NWN has to change. New icons, tests
    and pack build come with it. One pull request per set, opened when the user asks.
 
+   `melee_build OUT WEAPON... --blender ... --addon ... --package` writes OUT/packages/WEAPON, an archive with the new models, picture, icons
+   and the published blueprint; `publish --replace ITEM=OUT/packages/WEAPON` puts it in. The old picture's material and maps leave with it.
+   Then `compress_pictures`.
+
 Kept as they are: names, slots, blueprints, stats and sounds.
 
 **Place in the hand** (user, 2026-12-31: "Positioning in relation to hands needs review"). Copied from the published models one by one, the

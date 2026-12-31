@@ -138,6 +138,18 @@ class Weapons(unittest.TestCase):
                         self.assertLessEqual(int(re.search(r'faces (\d+)', dark)[1]), melee_native.FACES)
                         icon, old = (Image.open(folder / f'i{name}.tga').convert('RGBA') for folder in (self.out / 'resources', melee_build.REPO / 'srn_weapon')); self.assertEqual(icon.size, old.size); self.assertIsNotNone(icon.getchannel('A').getbbox())
 
+    def test_a_package_carries_every_model_and_the_published_blueprint(self):
+        from tools.itemkit import publish
+        for name in ('cougarshort', 'katana'):
+            told = melee_build.WEAPONS[name]
+            with self.subTest(name), tempfile.TemporaryDirectory() as folder:
+                out = Path(folder); (out / 'resources').mkdir()
+                for f in (self.out / 'resources').iterdir(): (out / 'resources' / f.name).write_bytes(f.read_bytes())
+                for f in (self.out / 'ascii').iterdir(): (out / 'resources' / f.name).write_bytes(b'\0\0\0\0' + f.read_bytes())       # stands for the compiled one
+                package, = publish.plan(melee_build.REPO, [(told['item'], melee_build.package(name, out))], replace=True)[0]
+                self.assertEqual(len(package.files), 6 * len(told['models']) + 2); self.assertEqual(package.files[f'{package.blueprint}.uti'][0], (melee_build.REPO / f'srn_weapon/{package.blueprint}.uti').read_bytes())
+        with self.assertRaisesRegex(ValueError, 'leave --ascii out'), tempfile.TemporaryDirectory() as folder: melee_build.build(Path(folder) / 'new', ['katana'], ascii_only=True, packages=True)
+
     def test_every_weapon_has_its_picture_and_mask(self):
         self.assertEqual({p.name for p in PICTURES.glob('*.png')}, {n for name in melee_build.WEAPONS for n in (f'{name}.png', f'{name}-mask.png')})
 

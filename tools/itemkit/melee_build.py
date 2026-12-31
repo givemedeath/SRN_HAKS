@@ -1,13 +1,15 @@
 """Build code-drawn melee weapons from their side pictures to compiled game models, in one command.
 
-    python -m tools.itemkit.melee_build OUT [WEAPON...] --blender BLENDER52 --addon NEVERBLENDER [--ascii]
+    python -m tools.itemkit.melee_build OUT [WEAPON...] --blender BLENDER52 --addon NEVERBLENDER [--ascii | --package]
 
 WEAPON is a name in `melee_swords.SWORDS`, `melee_knives.KNIVES` or `melee_clubs.CLUBS` (default: all). Its picture and mask are in `sources/srn_weapon/melee-pictures`.
 OUT must be new; OUT/resources then holds each weapon's three part models, its picture and the parts' icons under the
 published names, OUT/mesh the triangles. `--ascii` stops before the compiler. A weapon whose published icons are missing
-is refused: the new ones take their canvas and place. Nothing here publishes.
+is refused: the new ones take their canvas and place. `--package` also writes OUT/packages/WEAPON for `publish --replace`:
+an archive of the weapon's files with the published blueprint, byte for byte. Nothing here publishes.
 """
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -58,12 +60,29 @@ def write(name, out, repo=REPO, models=None, texture=None):
     (out / 'mesh').mkdir(exist_ok=True); np.savez(out / 'mesh' / f'{name}.npz', **made); return faces
 
 
-def build(out, names=(), blender=None, addon=None, ascii_only=False, repo=REPO):
+def package(name, out, repo=REPO):
+    """OUT/packages/NAME: what `publish.survey` reads for a weapon that takes a published one's place."""
+    from . import publish
+    from .native import write_verified_hak
+    told = WEAPONS[name]; record, _ = publish.load_exact(repo / publish.PUBLICATION); item = next(i for i in record['items'] if i['id'] == told['item'])
+    if len(item['blueprints']) != 1: raise ValueError(f'{name}: {told["item"]} has the blueprints {item["blueprints"]}; this command knows weapons with one')
+    blueprint = item['blueprints'][0]; uti = repo / 'srn_weapon' / f'{blueprint}.uti'; fields = publish.crm.parse_gff(uti.read_bytes()); shown = f'{fields["ModelPart1"]:03}'
+    prefix = next((p for p, number in told['models'] if number == shown), None)
+    if prefix is None: raise ValueError(f'{name}: the blueprint {blueprint} shows part {shown}, not one of {told["models"]}')
+    parts = [f'{p}_{slot}_{number}' for p, number in told['models'] for slot in melee_native.SLOTS]
+    files = [out / 'resources' / f for p in parts for f in (f'{p}.mdl', f'i{p}.tga')] + [out / 'resources' / f'{told["texture"]}.tga', uti]
+    folder = out / 'packages' / name / 'native'; folder.mkdir(parents=True); hak = folder / f'{blueprint}h.hak'; write_verified_hak(hak, files)
+    native = {'kind': publish.MELEE, 'item': told['item'], 'displayName': item['name'], 'blueprint': blueprint, 'baseItem': fields['BaseItem'], 'itemClass': prefix, 'hak': {'path': hak.name, 'sha256': publish.sha(hak.read_bytes())}}
+    (folder / 'native.json').write_text(json.dumps(native, indent=2) + '\n', encoding='utf-8', newline='\n'); return folder.parent
+
+
+def build(out, names=(), blender=None, addon=None, ascii_only=False, repo=REPO, packages=False):
     out = Path(out).resolve(); names = list(dict.fromkeys(names or WEAPONS)); unknown = [n for n in names if n not in WEAPONS]
     if unknown: raise ValueError(f'No weapon {unknown}; there are {", ".join(WEAPONS)}')
     if out.exists() and any(out.iterdir()): raise FileExistsError(f'{out} is not empty: give a new folder')
     lost = [str(p) for n in names for p in (PICTURES / f'{n}.png', PICTURES / f'{n}-mask.png') if not p.is_file()]
     if lost: raise FileNotFoundError(f'No picture {", ".join(lost)}')
+    if packages and ascii_only: raise ValueError('--package needs the compiled models: leave --ascii out')
     if not ascii_only:
         if not (blender and addon): raise ValueError('--blender and --addon are needed to compile; --ascii stops before')
         from tools.phenomorpher.phenomorpher.engine import neverblender_mdl
@@ -72,13 +91,15 @@ def build(out, names=(), blender=None, addon=None, ascii_only=False, repo=REPO):
     if not ascii_only:
         from .gun_build import compiled
         compiled(out, blender, addon)
+        if packages:
+            for name in names: package(name, out, repo)
     return told
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0]); parser.add_argument('out', type=Path); parser.add_argument('weapons', nargs='*')
-    parser.add_argument('--blender', type=Path); parser.add_argument('--addon', type=Path); parser.add_argument('--ascii', action='store_true'); a = parser.parse_args(argv)
-    try: told = build(a.out, a.weapons, a.blender, a.addon, a.ascii)
+    parser.add_argument('--blender', type=Path); parser.add_argument('--addon', type=Path); parser.add_argument('--ascii', action='store_true'); parser.add_argument('--package', action='store_true'); a = parser.parse_args(argv)
+    try: told = build(a.out, a.weapons, a.blender, a.addon, a.ascii, packages=a.package)
     except (ValueError, OSError, RuntimeError) as error: parser.exit(1, f'{error}\n')
     for name, faces in told.items(): print(name, sum(faces.values()), 'triangles', faces)
     return 0

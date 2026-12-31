@@ -246,5 +246,47 @@ class FirearmReviewerTests(unittest.TestCase):
             P.enter_script(self.TEXT.replace('object bullets', 'object rounds'), [self.pair('srpistol_6', 61)], 18)
 
 
+class MeleeReplacementTests(unittest.TestCase):
+    """A published blade shown as three parts, its older twin in another class, and the code-built package that takes its place."""
+    UTI = gff(b'UTI ', [('BaseItem', 4, 22), ('ModelPart1', 0, 81), ('ModelPart2', 0, 81), ('ModelPart3', 0, 81)])
+    NAMES = [f'{p}_{s}_{n}' for p, n in (('wswdg', '081'), ('wswss', '071')) for s in 'bmt']
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup); self.root = Path(folder.name)
+        self.repo = make_repo(self.root); (self.repo/P.BASEITEMS).write_bytes(SLING); pack = self.repo/P.WEAPONS
+        self.old = {**{f'{n}.mdl': b'old' for n in self.NAMES}, **{f'i{n}.tga': b'old icon' for n in self.NAMES}, 'srblade_07.tga': b'old picture', 'srblade.uti': self.UTI}
+        for name, body in self.old.items(): (pack/name).write_bytes(body)
+        (pack/'srblade_07.mtr').write_text('texture0 srblade_07\ntexture1 srblade_07_n\n'); (pack/'srblade_07.dds').write_bytes(b'map'); (pack/'srblade_07_n.dds').write_bytes(b'relief')
+        rows = [{'item': 'blade', 'sourceArchive': 'old.hak', 'sourceResource': n, 'path': f'srn_weapon/{n}', 'sha256': P.sha(b), 'bytes': len(b), 'resourceType': 3} for n, b in self.old.items()]
+        P.dump(self.repo/P.PUBLICATION, {'items': [{'id': 'blade', 'name': 'Blade', 'blueprints': ['srblade'], 'sourceArchive': 'old.hak', 'status': 'user-approved', 'family': 'F1'}], 'resources': rows, 'sharedResourceItems': [],
+               'sources': {'old.hak': 'x'}, 'approvalEvidence': {'userStatements': []}, 'clientReview': '', 'blueprintPublicationPolicy': '', 'groupingPlan': {'families': [{'id': 'F1', 'baseItemId': 22}]}}, False)
+
+    def package(self, folder='run', **changes):
+        files = {**{(n, 2002): b'\0\0\0\0' + n.encode() + b' srblade_07' for n in self.NAMES}, **{(f'i{n}', 3): b'icon' for n in self.NAMES}, ('srblade_07', 3): b'new picture', ('srblade', 2025): self.UTI}
+        for name, body in changes.items(): stem, kind = name.rsplit('__', 1); files[stem, P.TYPE[kind]] = body
+        run = self.root/folder; (run/'native').mkdir(parents=True); hak = erf(b'HAK ', {k: v for k, v in files.items() if v is not None}); (run/'native/srbladeh.hak').write_bytes(hak)
+        (run/'native/native.json').write_text(json.dumps({'kind': P.MELEE, 'item': 'blade', 'displayName': 'Blade', 'blueprint': 'srblade', 'baseItem': 22, 'itemClass': 'wswdg', 'hak': {'path': 'srbladeh.hak', 'sha256': P.sha(hak)}})); return run
+
+    def test_all_parts_change_and_the_old_material_leaves(self):
+        with mock.patch.object(P, 'reviewer_plan', lambda *_: ([], [])): told = P.publish(self.repo, [('blade', self.package())], ['yes'], 'Seen.', None, dry_run=True, replace=True)
+        self.assertEqual(told['replaces']['removed']['blade'], ['srblade_07.dds', 'srblade_07.mtr', 'srblade_07_n.dds']); self.assertEqual(told['maxRange'], {})
+        gun, = P.plan(self.repo, [('blade', self.package('again'))], replace=True)[0]; record = P.replace_publication(self.repo, [gun], ['yes'], 'Seen.', '2026-12-31')
+        self.assertEqual({r['sourceResource'] for r in record['resources']}, set(self.old)); self.assertEqual({r['sourceArchive'] for r in record['resources']}, {'srbladeh.hak'})
+        self.assertEqual(set(record['items'][0]['replacements'][0]['replaced']), set(self.old) - {'srblade.uti'})
+
+    def test_a_package_that_would_show_the_old_blade_or_nothing_is_refused(self):
+        for i, (why, change) in enumerate({'does not carry': {'wswdg_t_081__mdl': None}, 'not compiled': {'wswdg_t_081__mdl': b'newmodel srblade_07'}, 'without an inventory icon': {'iwswdg_m_081__tga': None}, 'name no picture': {'wswss_b_071__mdl': b'\0\0\0\0 other'},
+                                            'unexpected resources': {'srblade_07__dds': b'x'}}.items()):
+            with self.subTest(why), self.assertRaisesRegex(P.PublishError, why): P.survey('blade', self.package(f'bad{i}', **change))
+        half = self.package('half', **{f'{n}__mdl': None for n in self.NAMES[3:]}, **{f'i{n}__tga': None for n in self.NAMES[3:]})
+        with self.assertRaisesRegex(P.PublishError, 'nothing would use'): P.plan(self.repo, [('blade', half)], replace=True)
+        other = self.package('other', srblade__uti=gff(b'UTI ', [('BaseItem', 4, 22), ('ModelPart1', 0, 81), ('ModelPart2', 0, 81), ('ModelPart3', 0, 81), ('Cost', 4, 5)]))
+        with self.assertRaisesRegex(P.PublishError, 'blueprint unchanged'): P.plan(self.repo, [('blade', other)], replace=True)
+        with self.assertRaisesRegex(P.PublishError, 'the package is of blade'): P.survey('knife', self.package('named'))
+
+    def test_a_new_weapon_is_not_published_this_way(self):
+        with self.assertRaisesRegex(P.PublishError, 'only replaces|Already'): P.plan(self.repo, [('blade', self.package())])
+
+
 if __name__ == '__main__':
     unittest.main()
