@@ -1,0 +1,5546 @@
+{
+ "models": {
+  "ek_fz_park": {
+   "source": "built/parking-garage",
+   "height": 16.83,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 16.83,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "stair window",
+     "box": [
+      [
+       9.833,
+       5.135,
+       2.8
+      ],
+      [
+       9.873,
+       5.655,
+       11.62
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lobby",
+     "box": [
+      [
+       -1.537,
+       8.055,
+       0.02
+      ],
+      [
+       6.303,
+       8.095,
+       2.76
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       8.863,
+       6.225,
+       16.68
+      ],
+      [
+       9.003,
+       6.365,
+       16.85
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       7.263,
+       5.425,
+       16.08
+      ],
+      [
+       7.403,
+       5.565,
+       16.25
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "parking board",
+     "box": [
+      [
+       7.013,
+       7.855,
+       7.98
+      ],
+      [
+       9.253,
+       8.155,
+       10.22
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "beacon",
+     "box": [
+      [
+       9.473,
+       7.845,
+       12.98
+      ],
+      [
+       9.793,
+       8.055,
+       13.12
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "beacon",
+     "box": [
+      [
+       9.883,
+       3.035,
+       12.98
+      ],
+      [
+       10.093,
+       3.355,
+       13.12
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       6.788,
+       8.445,
+       2.77
+      ],
+      [
+       6.878,
+       8.505,
+       2.86
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "eave lamp",
+     "box": [
+      [
+       4.463,
+       8.375,
+       3.36
+      ],
+      [
+       5.503,
+       8.635,
+       3.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "eave lamp",
+     "box": [
+      [
+       1.863,
+       8.375,
+       3.36
+      ],
+      [
+       2.903,
+       8.635,
+       3.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "eave lamp",
+     "box": [
+      [
+       -0.737,
+       8.375,
+       3.36
+      ],
+      [
+       0.303,
+       8.635,
+       3.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -1.837,
+       4.595,
+       2.43
+      ],
+      [
+       -1.637,
+       4.995,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -8.848,
+       -8.325,
+       2.43
+      ],
+      [
+       -8.447,
+       -8.125,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -5.717,
+       -8.385,
+       2.78
+      ],
+      [
+       -4.377,
+       -8.185,
+       2.88
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       2.713,
+       -1.985,
+       2.43
+      ],
+      [
+       3.112,
+       -1.785,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -3.287,
+       -1.985,
+       2.43
+      ],
+      [
+       -2.888,
+       -1.785,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -1.292,
+       -8.715,
+       2.57
+      ],
+      [
+       -1.203,
+       -8.655,
+       2.66
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       2.88
+      ],
+      [
+       4.453,
+       6.125,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       2.88
+      ],
+      [
+       -0.547,
+       6.125,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       2.88
+      ],
+      [
+       -5.347,
+       5.125,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       2.88
+      ],
+      [
+       -6.547,
+       -0.275,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       2.88
+      ],
+      [
+       4.053,
+       -5.675,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       2.88
+      ],
+      [
+       -1.348,
+       -5.675,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       2.88
+      ],
+      [
+       -5.947,
+       -5.675,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       5.78
+      ],
+      [
+       4.453,
+       6.125,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       5.78
+      ],
+      [
+       -0.547,
+       6.125,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       5.78
+      ],
+      [
+       -5.347,
+       5.125,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       5.78
+      ],
+      [
+       -6.547,
+       -0.275,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       5.78
+      ],
+      [
+       4.053,
+       -5.675,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       5.78
+      ],
+      [
+       -1.348,
+       -5.675,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       5.78
+      ],
+      [
+       -5.947,
+       -5.675,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       8.68
+      ],
+      [
+       4.453,
+       6.125,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       8.68
+      ],
+      [
+       -0.547,
+       6.125,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       8.68
+      ],
+      [
+       -5.347,
+       5.125,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       8.68
+      ],
+      [
+       -6.547,
+       -0.275,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       8.68
+      ],
+      [
+       4.053,
+       -5.675,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       8.68
+      ],
+      [
+       -1.348,
+       -5.675,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       8.68
+      ],
+      [
+       -5.947,
+       -5.675,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       11.58
+      ],
+      [
+       4.453,
+       6.125,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       11.58
+      ],
+      [
+       -0.547,
+       6.125,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       11.58
+      ],
+      [
+       -5.347,
+       5.125,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       11.58
+      ],
+      [
+       -6.547,
+       -0.275,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       11.58
+      ],
+      [
+       4.053,
+       -5.675,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       11.58
+      ],
+      [
+       -1.348,
+       -5.675,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       11.58
+      ],
+      [
+       -5.947,
+       -5.675,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -6.887,
+       5.295,
+       14.94
+      ],
+      [
+       -6.527,
+       5.385,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -7.607,
+       5.295,
+       14.94
+      ],
+      [
+       -7.247,
+       5.385,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       4.513,
+       -5.705,
+       14.94
+      ],
+      [
+       4.873,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       3.793,
+       -5.705,
+       14.94
+      ],
+      [
+       4.152,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -8.087,
+       -5.705,
+       14.94
+      ],
+      [
+       -7.727,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -8.807,
+       -5.705,
+       14.94
+      ],
+      [
+       -8.448,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "FZ_Garage",
+    "label": "Parking Garage 3x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     3,
+     2
+    ],
+    "fade": 3.6,
+    "door": {
+     "at": [
+      2.383,
+      8.195,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.4
+    },
+    "lamps": [
+     {
+      "part": "eave lamp",
+      "at": [
+       4.983,
+       8.505,
+       3.425
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 6
+     },
+     {
+      "part": "eave lamp",
+      "at": [
+       -0.217,
+       8.505,
+       3.425
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 6
+     },
+     {
+      "part": "ceiling lamp",
+      "at": [
+       -1.267,
+       5.995,
+       2.955
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "ceiling lamp",
+      "at": [
+       -6.067,
+       4.995,
+       2.955
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "ceiling lamp",
+      "at": [
+       -7.268,
+       -0.405,
+       2.955
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "lamp",
+      "at": [
+       -5.047,
+       -8.285,
+       2.83
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 6
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       -8.648,
+       -8.225,
+       2.485
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     }
+    ]
+   }
+  },
+  "ek_fz_parkx": {
+   "source": "built/parking-garage",
+   "height": 16.83,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 16.83,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "stair window",
+     "box": [
+      [
+       9.833,
+       5.135,
+       2.8
+      ],
+      [
+       9.873,
+       5.655,
+       11.62
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lobby",
+     "box": [
+      [
+       -1.537,
+       8.055,
+       0.02
+      ],
+      [
+       6.303,
+       8.095,
+       2.76
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       8.863,
+       6.225,
+       16.68
+      ],
+      [
+       9.003,
+       6.365,
+       16.85
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       7.263,
+       5.425,
+       16.08
+      ],
+      [
+       7.403,
+       5.565,
+       16.25
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "parking board",
+     "box": [
+      [
+       7.013,
+       7.855,
+       7.98
+      ],
+      [
+       9.253,
+       8.155,
+       10.22
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "beacon",
+     "box": [
+      [
+       9.473,
+       7.845,
+       12.98
+      ],
+      [
+       9.793,
+       8.055,
+       13.12
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "beacon",
+     "box": [
+      [
+       9.883,
+       3.035,
+       12.98
+      ],
+      [
+       10.093,
+       3.355,
+       13.12
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       6.788,
+       8.445,
+       2.77
+      ],
+      [
+       6.878,
+       8.505,
+       2.86
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "eave lamp",
+     "box": [
+      [
+       4.463,
+       8.375,
+       3.36
+      ],
+      [
+       5.503,
+       8.635,
+       3.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "eave lamp",
+     "box": [
+      [
+       1.863,
+       8.375,
+       3.36
+      ],
+      [
+       2.903,
+       8.635,
+       3.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "eave lamp",
+     "box": [
+      [
+       -0.737,
+       8.375,
+       3.36
+      ],
+      [
+       0.303,
+       8.635,
+       3.49
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -1.837,
+       4.595,
+       2.43
+      ],
+      [
+       -1.637,
+       4.995,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -8.848,
+       -8.325,
+       2.43
+      ],
+      [
+       -8.447,
+       -8.125,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "lamp",
+     "box": [
+      [
+       -5.717,
+       -8.385,
+       2.78
+      ],
+      [
+       -4.377,
+       -8.185,
+       2.88
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       2.713,
+       -1.985,
+       2.43
+      ],
+      [
+       3.112,
+       -1.785,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -3.287,
+       -1.985,
+       2.43
+      ],
+      [
+       -2.888,
+       -1.785,
+       2.54
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -1.292,
+       -8.715,
+       2.57
+      ],
+      [
+       -1.203,
+       -8.655,
+       2.66
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       2.88
+      ],
+      [
+       4.453,
+       6.125,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       2.88
+      ],
+      [
+       -0.547,
+       6.125,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       2.88
+      ],
+      [
+       -5.347,
+       5.125,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       2.88
+      ],
+      [
+       -6.547,
+       -0.275,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       2.88
+      ],
+      [
+       4.053,
+       -5.675,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       2.88
+      ],
+      [
+       -1.348,
+       -5.675,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       2.88
+      ],
+      [
+       -5.947,
+       -5.675,
+       3.03
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       5.78
+      ],
+      [
+       4.453,
+       6.125,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       5.78
+      ],
+      [
+       -0.547,
+       6.125,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       5.78
+      ],
+      [
+       -5.347,
+       5.125,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       5.78
+      ],
+      [
+       -6.547,
+       -0.275,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       5.78
+      ],
+      [
+       4.053,
+       -5.675,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       5.78
+      ],
+      [
+       -1.348,
+       -5.675,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       5.78
+      ],
+      [
+       -5.947,
+       -5.675,
+       5.93
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       8.68
+      ],
+      [
+       4.453,
+       6.125,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       8.68
+      ],
+      [
+       -0.547,
+       6.125,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       8.68
+      ],
+      [
+       -5.347,
+       5.125,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       8.68
+      ],
+      [
+       -6.547,
+       -0.275,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       8.68
+      ],
+      [
+       4.053,
+       -5.675,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       8.68
+      ],
+      [
+       -1.348,
+       -5.675,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       8.68
+      ],
+      [
+       -5.947,
+       -5.675,
+       8.83
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       3.013,
+       5.865,
+       11.58
+      ],
+      [
+       4.453,
+       6.125,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -1.987,
+       5.865,
+       11.58
+      ],
+      [
+       -0.547,
+       6.125,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -6.787,
+       4.865,
+       11.58
+      ],
+      [
+       -5.347,
+       5.125,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.988,
+       -0.535,
+       11.58
+      ],
+      [
+       -6.547,
+       -0.275,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       2.613,
+       -5.935,
+       11.58
+      ],
+      [
+       4.053,
+       -5.675,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -2.787,
+       -5.935,
+       11.58
+      ],
+      [
+       -1.348,
+       -5.675,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "ceiling lamp",
+     "box": [
+      [
+       -7.387,
+       -5.935,
+       11.58
+      ],
+      [
+       -5.947,
+       -5.675,
+       11.73
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -6.887,
+       5.295,
+       14.94
+      ],
+      [
+       -6.527,
+       5.385,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -7.607,
+       5.295,
+       14.94
+      ],
+      [
+       -7.247,
+       5.385,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       4.513,
+       -5.705,
+       14.94
+      ],
+      [
+       4.873,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       3.793,
+       -5.705,
+       14.94
+      ],
+      [
+       4.152,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -8.087,
+       -5.705,
+       14.94
+      ],
+      [
+       -7.727,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       -8.807,
+       -5.705,
+       14.94
+      ],
+      [
+       -8.448,
+       -5.615,
+       15.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "walkUnder": true,
+   "placeable": {
+    "label": "Parking Garage",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_fz_coff": {
+   "source": "built/coffin-hotel",
+   "height": 15.53,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 15.53,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "upper window",
+     "box": [
+      [
+       4.18,
+       4.73,
+       10.1
+      ],
+      [
+       5.21,
+       4.77,
+       11.48
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper window",
+     "box": [
+      [
+       4.18,
+       4.73,
+       4.44
+      ],
+      [
+       5.21,
+       4.77,
+       5.85
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper window",
+     "box": [
+      [
+       -2.56,
+       4.73,
+       7.26
+      ],
+      [
+       -1.55,
+       4.77,
+       8.64
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper window",
+     "box": [
+      [
+       -2.56,
+       4.73,
+       4.44
+      ],
+      [
+       -1.55,
+       4.77,
+       5.85
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "shop window",
+     "box": [
+      [
+       2.08,
+       4.71,
+       0.95
+      ],
+      [
+       4.57,
+       4.75,
+       2.28
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "shop window",
+     "box": [
+      [
+       -1.96,
+       4.71,
+       0.95
+      ],
+      [
+       0.56,
+       4.75,
+       2.28
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "rear window",
+     "box": [
+      [
+       -3.0,
+       -5.49,
+       7.31
+      ],
+      [
+       -2.5,
+       -5.45,
+       8.32
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "rear window",
+     "box": [
+      [
+       5.36,
+       -5.49,
+       10.2
+      ],
+      [
+       5.9,
+       -5.45,
+       11.22
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       6.2,
+       -3.4,
+       9.99
+      ],
+      [
+       6.24,
+       -2.25,
+       11.3
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       6.2,
+       -0.99,
+       7.12
+      ],
+      [
+       6.24,
+       0.21,
+       8.44
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       6.2,
+       0.81,
+       4.28
+      ],
+      [
+       6.24,
+       2.0,
+       5.6
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "neon board",
+     "box": [
+      [
+       -0.3,
+       4.81,
+       4.2
+      ],
+      [
+       2.95,
+       5.23,
+       11.6
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5
+    },
+    {
+     "part": "awning lamp",
+     "box": [
+      [
+       3.2,
+       5.33,
+       3.19
+      ],
+      [
+       4.44,
+       5.67,
+       3.33
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "awning lamp",
+     "box": [
+      [
+       0.7,
+       5.33,
+       3.19
+      ],
+      [
+       1.94,
+       5.67,
+       3.33
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "awning lamp",
+     "box": [
+      [
+       -1.8,
+       5.33,
+       3.19
+      ],
+      [
+       -0.56,
+       5.67,
+       3.33
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       2.7
+      ],
+      [
+       -3.71,
+       3.37,
+       2.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       5.7
+      ],
+      [
+       -3.71,
+       3.37,
+       5.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       8.7
+      ],
+      [
+       -3.71,
+       3.37,
+       8.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       11.7
+      ],
+      [
+       -3.71,
+       3.37,
+       11.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -2.65,
+       -3.42,
+       15.38
+      ],
+      [
+       -2.51,
+       -3.28,
+       15.55
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       5.55,
+       -4.62,
+       14.38
+      ],
+      [
+       5.69,
+       -4.48,
+       14.55
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -1.28,
+       -5.77,
+       2.53
+      ],
+      [
+       -0.88,
+       -5.57,
+       2.64
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -3.325,
+       5.4,
+       2.97
+      ],
+      [
+       -3.235,
+       5.46,
+       3.06
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "FZ_CoffinHotel",
+    "label": "Coffin Hotel 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     2,
+     2
+    ],
+    "fade": 3.6,
+    "door": {
+     "at": [
+      1.32,
+      4.85,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.2
+    },
+    "lamps": [
+     {
+      "part": "awning lamp",
+      "at": [
+       3.82,
+       5.5,
+       3.26
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 6
+     },
+     {
+      "part": "awning lamp",
+      "at": [
+       -1.18,
+       5.5,
+       3.26
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 6
+     },
+     {
+      "part": "neon board",
+      "at": [
+       1.32,
+       5.02,
+       7.95
+      ],
+      "colour": [
+       255,
+       90,
+       190
+      ],
+      "radius": 9
+     },
+     {
+      "part": "stair lamp",
+      "at": [
+       -3.83,
+       3.05,
+       2.76
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       -1.08,
+       -5.67,
+       2.585
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     }
+    ]
+   }
+  },
+  "ek_fz_coffx": {
+   "source": "built/coffin-hotel",
+   "height": 15.53,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 15.53,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "upper window",
+     "box": [
+      [
+       4.18,
+       4.73,
+       10.1
+      ],
+      [
+       5.21,
+       4.77,
+       11.48
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper window",
+     "box": [
+      [
+       4.18,
+       4.73,
+       4.44
+      ],
+      [
+       5.21,
+       4.77,
+       5.85
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper window",
+     "box": [
+      [
+       -2.56,
+       4.73,
+       7.26
+      ],
+      [
+       -1.55,
+       4.77,
+       8.64
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "upper window",
+     "box": [
+      [
+       -2.56,
+       4.73,
+       4.44
+      ],
+      [
+       -1.55,
+       4.77,
+       5.85
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "shop window",
+     "box": [
+      [
+       2.08,
+       4.71,
+       0.95
+      ],
+      [
+       4.57,
+       4.75,
+       2.28
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "shop window",
+     "box": [
+      [
+       -1.96,
+       4.71,
+       0.95
+      ],
+      [
+       0.56,
+       4.75,
+       2.28
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45
+    },
+    {
+     "part": "rear window",
+     "box": [
+      [
+       -3.0,
+       -5.49,
+       7.31
+      ],
+      [
+       -2.5,
+       -5.45,
+       8.32
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "rear window",
+     "box": [
+      [
+       5.36,
+       -5.49,
+       10.2
+      ],
+      [
+       5.9,
+       -5.45,
+       11.22
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       6.2,
+       -3.4,
+       9.99
+      ],
+      [
+       6.24,
+       -2.25,
+       11.3
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       6.2,
+       -0.99,
+       7.12
+      ],
+      [
+       6.24,
+       0.21,
+       8.44
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side window",
+     "box": [
+      [
+       6.2,
+       0.81,
+       4.28
+      ],
+      [
+       6.24,
+       2.0,
+       5.6
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "neon board",
+     "box": [
+      [
+       -0.3,
+       4.81,
+       4.2
+      ],
+      [
+       2.95,
+       5.23,
+       11.6
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5
+    },
+    {
+     "part": "awning lamp",
+     "box": [
+      [
+       3.2,
+       5.33,
+       3.19
+      ],
+      [
+       4.44,
+       5.67,
+       3.33
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "awning lamp",
+     "box": [
+      [
+       0.7,
+       5.33,
+       3.19
+      ],
+      [
+       1.94,
+       5.67,
+       3.33
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "awning lamp",
+     "box": [
+      [
+       -1.8,
+       5.33,
+       3.19
+      ],
+      [
+       -0.56,
+       5.67,
+       3.33
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       2.7
+      ],
+      [
+       -3.71,
+       3.37,
+       2.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       5.7
+      ],
+      [
+       -3.71,
+       3.37,
+       5.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       8.7
+      ],
+      [
+       -3.71,
+       3.37,
+       8.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "stair lamp",
+     "box": [
+      [
+       -3.95,
+       2.73,
+       11.7
+      ],
+      [
+       -3.71,
+       3.37,
+       11.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       -2.65,
+       -3.42,
+       15.38
+      ],
+      [
+       -2.51,
+       -3.28,
+       15.55
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       5.55,
+       -4.62,
+       14.38
+      ],
+      [
+       5.69,
+       -4.48,
+       14.55
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -1.28,
+       -5.77,
+       2.53
+      ],
+      [
+       -0.88,
+       -5.57,
+       2.64
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -3.325,
+       5.4,
+       2.97
+      ],
+      [
+       -3.235,
+       5.46,
+       3.06
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "placeable": {
+    "label": "Coffin Hotel",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_fz_doc": {
+   "source": "built/docwagon-station",
+   "height": 11.03,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 11.03,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "clinic front",
+     "box": [
+      [
+       -0.355,
+       6.965,
+       0.02
+      ],
+      [
+       7.925,
+       7.005,
+       3.18
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45,
+     "gain": 0.8
+    },
+    {
+     "part": "side lamp",
+     "box": [
+      [
+       7.865,
+       2.065,
+       2.72
+      ],
+      [
+       7.905,
+       5.545,
+       3.15
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side lamp",
+     "box": [
+      [
+       -0.485,
+       2.035,
+       2.72
+      ],
+      [
+       -0.445,
+       5.515,
+       3.15
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lamp",
+     "box": [
+      [
+       6.265,
+       7.025,
+       3.14
+      ],
+      [
+       7.305,
+       7.225,
+       3.27
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lamp",
+     "box": [
+      [
+       3.265,
+       7.025,
+       3.14
+      ],
+      [
+       4.305,
+       7.225,
+       3.27
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lamp",
+     "box": [
+      [
+       0.265,
+       7.025,
+       3.14
+      ],
+      [
+       1.305,
+       7.225,
+       3.27
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       4.465,
+       0.635,
+       10.88
+      ],
+      [
+       4.605,
+       0.775,
+       11.05
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       3.765,
+       0.235,
+       10.08
+      ],
+      [
+       3.905,
+       0.375,
+       10.25
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       7.115,
+       5.005,
+       8.94
+      ],
+      [
+       7.475,
+       5.095,
+       9.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       6.395,
+       5.005,
+       8.94
+      ],
+      [
+       6.755,
+       5.095,
+       9.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.955,
+       -3.695,
+       3.93
+      ],
+      [
+       8.155,
+       -3.295,
+       4.04
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.955,
+       1.405,
+       3.23
+      ],
+      [
+       8.155,
+       1.805,
+       3.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay light",
+     "box": [
+      [
+       -3.045,
+       5.825,
+       3.14
+      ],
+      [
+       -1.905,
+       6.035,
+       3.31
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay light",
+     "box": [
+      [
+       -6.525,
+       5.825,
+       3.14
+      ],
+      [
+       -5.385,
+       6.035,
+       3.31
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay beacon",
+     "box": [
+      [
+       -0.825,
+       5.825,
+       2.28
+      ],
+      [
+       -0.625,
+       5.995,
+       2.74
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay beacon",
+     "box": [
+      [
+       -4.315,
+       5.825,
+       2.28
+      ],
+      [
+       -4.115,
+       5.995,
+       2.74
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay beacon",
+     "box": [
+      [
+       -7.805,
+       5.825,
+       2.28
+      ],
+      [
+       -7.605,
+       5.995,
+       2.74
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -7.76,
+       6.425,
+       4.67
+      ],
+      [
+       -7.67,
+       6.485,
+       4.76
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -8.235,
+       2.475,
+       3.93
+      ],
+      [
+       -8.035,
+       2.875,
+       4.04
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -8.235,
+       -2.625,
+       3.23
+      ],
+      [
+       -8.035,
+       -2.225,
+       3.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad lamp",
+     "box": [
+      [
+       -3.285,
+       2.135,
+       7.47
+      ],
+      [
+       -2.245,
+       2.425,
+       7.58
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad lamp",
+     "box": [
+      [
+       -6.085,
+       2.135,
+       7.47
+      ],
+      [
+       -5.045,
+       2.425,
+       7.58
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -4.345,
+       2.685,
+       8.27
+      ],
+      [
+       -3.985,
+       2.925,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -4.345,
+       -4.315,
+       8.27
+      ],
+      [
+       -3.985,
+       -4.075,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -0.845,
+       -0.815,
+       8.27
+      ],
+      [
+       -0.485,
+       -0.575,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -7.845,
+       -0.815,
+       8.27
+      ],
+      [
+       -7.485,
+       -0.575,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -1.865,
+       1.555,
+       9.43
+      ],
+      [
+       -1.465,
+       1.755,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -6.865,
+       1.555,
+       9.43
+      ],
+      [
+       -6.465,
+       1.755,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -6.865,
+       -3.145,
+       9.43
+      ],
+      [
+       -6.465,
+       -2.945,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -1.865,
+       -3.145,
+       9.43
+      ],
+      [
+       -1.465,
+       -2.945,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lettering",
+     "box": [
+      [
+       -0.38,
+       7.02,
+       3.52
+      ],
+      [
+       7.95,
+       7.27,
+       4.36
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.6
+    },
+    {
+     "part": "name board",
+     "box": [
+      [
+       -0.4,
+       5.8,
+       4.45
+      ],
+      [
+       7.9,
+       5.96,
+       7.0
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.6,
+     "gain": 0.45
+    },
+    {
+     "part": "ambulance lettering",
+     "box": [
+      [
+       -7.95,
+       5.9,
+       3.64
+      ],
+      [
+       -0.5,
+       6.06,
+       4.32
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.55
+    },
+    {
+     "part": "response board",
+     "box": [
+      [
+       -7.9,
+       5.8,
+       4.45
+      ],
+      [
+       -0.45,
+       5.92,
+       6.2
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5,
+     "gain": 0.45
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "FZ_DocWagon",
+    "label": "DocWagon Station 2x2",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     2,
+     2
+    ],
+    "fade": 3.6,
+    "door": {
+     "at": [
+      3.785,
+      7.105,
+      0.0
+     ],
+     "facing": 90,
+     "type": 58,
+     "leaf": 2.4
+    },
+    "lamps": [
+     {
+      "part": "clinic lamp",
+      "at": [
+       6.785,
+       7.125,
+       3.205
+      ],
+      "colour": [
+       214,
+       232,
+       255
+      ],
+      "radius": 6
+     },
+     {
+      "part": "clinic lamp",
+      "at": [
+       0.785,
+       7.125,
+       3.205
+      ],
+      "colour": [
+       214,
+       232,
+       255
+      ],
+      "radius": 6
+     },
+     {
+      "part": "bay light",
+      "at": [
+       -2.475,
+       5.93,
+       3.225
+      ],
+      "colour": [
+       255,
+       70,
+       60
+      ],
+      "radius": 6
+     },
+     {
+      "part": "bay light",
+      "at": [
+       -5.955,
+       5.93,
+       3.225
+      ],
+      "colour": [
+       255,
+       70,
+       60
+      ],
+      "radius": 6
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       8.055,
+       -3.495,
+       3.985
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       8.055,
+       1.605,
+       3.285
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       -8.135,
+       2.675,
+       3.985
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     },
+     {
+      "part": "wall lamp",
+      "at": [
+       -8.135,
+       -2.425,
+       3.285
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 5
+     }
+    ]
+   }
+  },
+  "ek_fz_docx": {
+   "source": "built/docwagon-station",
+   "height": 11.03,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 11.03,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "clinic front",
+     "box": [
+      [
+       -0.355,
+       6.965,
+       0.02
+      ],
+      [
+       7.925,
+       7.005,
+       3.18
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45,
+     "gain": 0.8
+    },
+    {
+     "part": "side lamp",
+     "box": [
+      [
+       7.865,
+       2.065,
+       2.72
+      ],
+      [
+       7.905,
+       5.545,
+       3.15
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "side lamp",
+     "box": [
+      [
+       -0.485,
+       2.035,
+       2.72
+      ],
+      [
+       -0.445,
+       5.515,
+       3.15
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lamp",
+     "box": [
+      [
+       6.265,
+       7.025,
+       3.14
+      ],
+      [
+       7.305,
+       7.225,
+       3.27
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lamp",
+     "box": [
+      [
+       3.265,
+       7.025,
+       3.14
+      ],
+      [
+       4.305,
+       7.225,
+       3.27
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lamp",
+     "box": [
+      [
+       0.265,
+       7.025,
+       3.14
+      ],
+      [
+       1.305,
+       7.225,
+       3.27
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       4.465,
+       0.635,
+       10.88
+      ],
+      [
+       4.605,
+       0.775,
+       11.05
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "mast light",
+     "box": [
+      [
+       3.765,
+       0.235,
+       10.08
+      ],
+      [
+       3.905,
+       0.375,
+       10.25
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       7.115,
+       5.005,
+       8.94
+      ],
+      [
+       7.475,
+       5.095,
+       9.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "roof lamp",
+     "box": [
+      [
+       6.395,
+       5.005,
+       8.94
+      ],
+      [
+       6.755,
+       5.095,
+       9.14
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.955,
+       -3.695,
+       3.93
+      ],
+      [
+       8.155,
+       -3.295,
+       4.04
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       7.955,
+       1.405,
+       3.23
+      ],
+      [
+       8.155,
+       1.805,
+       3.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay light",
+     "box": [
+      [
+       -3.045,
+       5.825,
+       3.14
+      ],
+      [
+       -1.905,
+       6.035,
+       3.31
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay light",
+     "box": [
+      [
+       -6.525,
+       5.825,
+       3.14
+      ],
+      [
+       -5.385,
+       6.035,
+       3.31
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay beacon",
+     "box": [
+      [
+       -0.825,
+       5.825,
+       2.28
+      ],
+      [
+       -0.625,
+       5.995,
+       2.74
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay beacon",
+     "box": [
+      [
+       -4.315,
+       5.825,
+       2.28
+      ],
+      [
+       -4.115,
+       5.995,
+       2.74
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "bay beacon",
+     "box": [
+      [
+       -7.805,
+       5.825,
+       2.28
+      ],
+      [
+       -7.605,
+       5.995,
+       2.74
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "camera light",
+     "box": [
+      [
+       -7.76,
+       6.425,
+       4.67
+      ],
+      [
+       -7.67,
+       6.485,
+       4.76
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -8.235,
+       2.475,
+       3.93
+      ],
+      [
+       -8.035,
+       2.875,
+       4.04
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "wall lamp",
+     "box": [
+      [
+       -8.235,
+       -2.625,
+       3.23
+      ],
+      [
+       -8.035,
+       -2.225,
+       3.34
+      ]
+     ],
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad lamp",
+     "box": [
+      [
+       -3.285,
+       2.135,
+       7.47
+      ],
+      [
+       -2.245,
+       2.425,
+       7.58
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad lamp",
+     "box": [
+      [
+       -6.085,
+       2.135,
+       7.47
+      ],
+      [
+       -5.045,
+       2.425,
+       7.58
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -4.345,
+       2.685,
+       8.27
+      ],
+      [
+       -3.985,
+       2.925,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -4.345,
+       -4.315,
+       8.27
+      ],
+      [
+       -3.985,
+       -4.075,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -0.845,
+       -0.815,
+       8.27
+      ],
+      [
+       -0.485,
+       -0.575,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad beacon",
+     "box": [
+      [
+       -7.845,
+       -0.815,
+       8.27
+      ],
+      [
+       -7.485,
+       -0.575,
+       8.51
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -1.865,
+       1.555,
+       9.43
+      ],
+      [
+       -1.465,
+       1.755,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -6.865,
+       1.555,
+       9.43
+      ],
+      [
+       -6.465,
+       1.755,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -6.865,
+       -3.145,
+       9.43
+      ],
+      [
+       -6.465,
+       -2.945,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "pad light",
+     "box": [
+      [
+       -1.865,
+       -3.145,
+       9.43
+      ],
+      [
+       -1.465,
+       -2.945,
+       9.56
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "clinic lettering",
+     "box": [
+      [
+       -0.38,
+       7.02,
+       3.52
+      ],
+      [
+       7.95,
+       7.27,
+       4.36
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.6
+    },
+    {
+     "part": "name board",
+     "box": [
+      [
+       -0.4,
+       5.8,
+       4.45
+      ],
+      [
+       7.9,
+       5.96,
+       7.0
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.6,
+     "gain": 0.45
+    },
+    {
+     "part": "ambulance lettering",
+     "box": [
+      [
+       -7.95,
+       5.9,
+       3.64
+      ],
+      [
+       -0.5,
+       6.06,
+       4.32
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.55
+    },
+    {
+     "part": "response board",
+     "box": [
+      [
+       -7.9,
+       5.8,
+       4.45
+      ],
+      [
+       -0.45,
+       5.92,
+       6.2
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5,
+     "gain": 0.45
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "placeable": {
+    "label": "DocWagon, Response Station",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  },
+  "ek_fz_union": {
+   "source": "built/union-canopy",
+   "height": 6.1,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 6.1,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       3.38,
+       4.48
+      ],
+      [
+       15.291,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       1.08,
+       4.48
+      ],
+      [
+       15.291,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       -1.32,
+       4.48
+      ],
+      [
+       15.291,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       -3.62,
+       4.48
+      ],
+      [
+       15.291,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       3.38,
+       4.48
+      ],
+      [
+       10.434,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       1.08,
+       4.48
+      ],
+      [
+       10.434,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       -1.32,
+       4.48
+      ],
+      [
+       10.434,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       -3.62,
+       4.48
+      ],
+      [
+       10.434,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       3.38,
+       4.48
+      ],
+      [
+       5.577,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       1.08,
+       4.48
+      ],
+      [
+       5.577,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       -1.32,
+       4.48
+      ],
+      [
+       5.577,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       -3.62,
+       4.48
+      ],
+      [
+       5.577,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       3.38,
+       4.48
+      ],
+      [
+       0.72,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       1.08,
+       4.48
+      ],
+      [
+       0.72,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       -1.32,
+       4.48
+      ],
+      [
+       0.72,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       -3.62,
+       4.48
+      ],
+      [
+       0.72,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       3.38,
+       4.48
+      ],
+      [
+       -4.137,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       1.08,
+       4.48
+      ],
+      [
+       -4.137,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       -1.32,
+       4.48
+      ],
+      [
+       -4.137,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       -3.62,
+       4.48
+      ],
+      [
+       -4.137,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       3.38,
+       4.48
+      ],
+      [
+       -8.994,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       1.08,
+       4.48
+      ],
+      [
+       -8.994,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       -1.32,
+       4.48
+      ],
+      [
+       -8.994,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       -3.62,
+       4.48
+      ],
+      [
+       -8.994,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       3.38,
+       4.48
+      ],
+      [
+       -13.851,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       1.08,
+       4.48
+      ],
+      [
+       -13.851,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       -1.32,
+       4.48
+      ],
+      [
+       -13.851,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       -3.62,
+       4.48
+      ],
+      [
+       -13.851,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "track sign",
+     "box": [
+      [
+       8.393,
+       -0.1,
+       3.18
+      ],
+      [
+       11.033,
+       0.1,
+       3.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5
+    },
+    {
+     "part": "track sign",
+     "box": [
+      [
+       -11.036,
+       -0.1,
+       3.18
+      ],
+      [
+       -8.396,
+       0.1,
+       3.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "tiles": {
+    "ground": "pavement",
+    "group": "FZ_UnionCanopy",
+    "label": "Union Station Platform Canopy 4x1",
+    "sets": {
+     "dgt04": "Concrete",
+     "udp1": "Asphalt"
+    },
+    "least": [
+     4,
+     1
+    ],
+    "fade": 3.6,
+    "lamps": [
+     {
+      "part": "platform lamp",
+      "at": [
+       14.571,
+       1.2,
+       4.55
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "platform lamp",
+      "at": [
+       9.714,
+       -1.2,
+       4.55
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "platform lamp",
+      "at": [
+       4.857,
+       1.2,
+       4.55
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "platform lamp",
+      "at": [
+       0.0,
+       -1.2,
+       4.55
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "platform lamp",
+      "at": [
+       -4.857,
+       1.2,
+       4.55
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "platform lamp",
+      "at": [
+       -9.714,
+       -1.2,
+       4.55
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     },
+     {
+      "part": "platform lamp",
+      "at": [
+       -14.571,
+       1.2,
+       4.55
+      ],
+      "colour": [
+       255,
+       206,
+       140
+      ],
+      "radius": 7
+     }
+    ]
+   }
+  },
+  "ek_fz_unionx": {
+   "source": "built/union-canopy",
+   "height": 6.1,
+   "colour": 2048,
+   "measuredAt": {
+    "height": 6.1,
+    "square": false
+   },
+   "square": false,
+   "lit": [
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       3.38,
+       4.48
+      ],
+      [
+       15.291,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       1.08,
+       4.48
+      ],
+      [
+       15.291,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       -1.32,
+       4.48
+      ],
+      [
+       15.291,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       13.851,
+       -3.62,
+       4.48
+      ],
+      [
+       15.291,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       3.38,
+       4.48
+      ],
+      [
+       10.434,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       1.08,
+       4.48
+      ],
+      [
+       10.434,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       -1.32,
+       4.48
+      ],
+      [
+       10.434,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       8.994,
+       -3.62,
+       4.48
+      ],
+      [
+       10.434,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       3.38,
+       4.48
+      ],
+      [
+       5.577,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       1.08,
+       4.48
+      ],
+      [
+       5.577,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       -1.32,
+       4.48
+      ],
+      [
+       5.577,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       4.137,
+       -3.62,
+       4.48
+      ],
+      [
+       5.577,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       3.38,
+       4.48
+      ],
+      [
+       0.72,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       1.08,
+       4.48
+      ],
+      [
+       0.72,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       -1.32,
+       4.48
+      ],
+      [
+       0.72,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -0.72,
+       -3.62,
+       4.48
+      ],
+      [
+       0.72,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       3.38,
+       4.48
+      ],
+      [
+       -4.137,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       1.08,
+       4.48
+      ],
+      [
+       -4.137,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       -1.32,
+       4.48
+      ],
+      [
+       -4.137,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -5.577,
+       -3.62,
+       4.48
+      ],
+      [
+       -4.137,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       3.38,
+       4.48
+      ],
+      [
+       -8.994,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       1.08,
+       4.48
+      ],
+      [
+       -8.994,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       -1.32,
+       4.48
+      ],
+      [
+       -8.994,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -10.434,
+       -3.62,
+       4.48
+      ],
+      [
+       -8.994,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       3.38,
+       4.48
+      ],
+      [
+       -13.851,
+       3.62,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       1.08,
+       4.48
+      ],
+      [
+       -13.851,
+       1.32,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       -1.32,
+       4.48
+      ],
+      [
+       -13.851,
+       -1.08,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "platform lamp",
+     "box": [
+      [
+       -15.291,
+       -3.62,
+       4.48
+      ],
+      [
+       -13.851,
+       -3.38,
+       4.62
+      ]
+     ],
+     "halo": false,
+     "saturation": 0.3,
+     "value": 0.55
+    },
+    {
+     "part": "track sign",
+     "box": [
+      [
+       8.393,
+       -0.1,
+       3.18
+      ],
+      [
+       11.033,
+       0.1,
+       3.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5
+    },
+    {
+     "part": "track sign",
+     "box": [
+      [
+       -11.036,
+       -0.1,
+       3.18
+      ],
+      [
+       -8.396,
+       0.1,
+       3.82
+      ]
+     ],
+     "halo": false,
+     "saturation": 0,
+     "value": 0.5
+    }
+   ],
+   "halo": {
+    "reach": 0.15,
+    "strength": 0.35
+   },
+   "walkUnder": true,
+   "placeable": {
+    "label": "Union Station, Platform Canopy",
+    "sound": 28,
+    "category": 217,
+    "light": null
+   }
+  }
+ }
+}

@@ -11011,6 +11011,80 @@
    "added": "2026-12-30",
    "blueprint": "ek_fz_towerx",
    "category": 217
+  },
+  {
+   "row": 23502,
+   "model": "ek_fz_parkx",
+   "label": "[envkit]Parking Garage",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_parkx",
+    "out": "ek_fz_parkx_o",
+    "glow": "ek_fz_parkx_i",
+    "halo": "ek_fz_parkx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_parkx",
+   "category": 217
+  },
+  {
+   "row": 23503,
+   "model": "ek_fz_coffx",
+   "label": "[envkit]Coffin Hotel",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_coffx",
+    "out": "ek_fz_coffx_o",
+    "glow": "ek_fz_coffx_i",
+    "halo": "ek_fz_coffx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_coffx",
+   "category": 217
+  },
+  {
+   "row": 23504,
+   "model": "ek_fz_docx",
+   "label": "[envkit]DocWagon, Response Station",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_docx",
+    "out": "ek_fz_docx_o",
+    "glow": "ek_fz_docx_i",
+    "halo": "ek_fz_docx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_docx",
+   "category": 217
+  },
+  {
+   "row": 23505,
+   "model": "ek_fz_unionx",
+   "label": "[envkit]Union Station, Platform Canopy",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_unionx",
+    "out": "ek_fz_unionx_o",
+    "glow": "ek_fz_unionx_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "blueprint": "ek_fz_unionx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -12575,6 +12649,152 @@
    }
   },
   {
+   "tileset": "dgt04",
+   "group": 93,
+   "name": "FZ_Garage",
+   "label": "Parking Garage 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    717,
+    718,
+    719,
+    720,
+    721,
+    722
+   ],
+   "models": [
+    "ek_fz_park_t00",
+    "ek_fz_park_t01",
+    "ek_fz_park_t02",
+    "ek_fz_park_t10",
+    "ek_fz_park_t11",
+    "ek_fz_park_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_park",
+    "out": "ek_fz_park_o",
+    "glow": "ek_fz_park_i",
+    "halo": "ek_fz_park_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "101d968b8a9bf2ab",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 94,
+   "name": "FZ_CoffinHotel",
+   "label": "Coffin Hotel 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    723,
+    724,
+    725,
+    726
+   ],
+   "models": [
+    "ek_fz_coff_t00",
+    "ek_fz_coff_t01",
+    "ek_fz_coff_t10",
+    "ek_fz_coff_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_coff",
+    "out": "ek_fz_coff_o",
+    "glow": "ek_fz_coff_i",
+    "halo": "ek_fz_coff_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "059d5aaad2eafecf",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 95,
+   "name": "FZ_DocWagon",
+   "label": "DocWagon Station 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    727,
+    728,
+    729,
+    730
+   ],
+   "models": [
+    "ek_fz_doc_t00",
+    "ek_fz_doc_t01",
+    "ek_fz_doc_t10",
+    "ek_fz_doc_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_doc",
+    "out": "ek_fz_doc_o",
+    "glow": "ek_fz_doc_i",
+    "halo": "ek_fz_doc_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "35d132c539a82610",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 96,
+   "name": "FZ_UnionCanopy",
+   "label": "Union Station Platform Canopy 4x1",
+   "rows": 1,
+   "columns": 4,
+   "tiles": [
+    731,
+    732,
+    733,
+    734
+   ],
+   "models": [
+    "ek_fz_union_t00",
+    "ek_fz_union_t01",
+    "ek_fz_union_t02",
+    "ek_fz_union_t03"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_union",
+    "out": "ek_fz_union_o",
+    "glow": "ek_fz_union_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "f9e8e4e9b7ad0852",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -14023,6 +14243,152 @@
    "added": "2026-12-30",
    "built": {
     "set": "c262abc60a495196",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 141,
+   "name": "FZ_Garage",
+   "label": "Parking Garage 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    940,
+    941,
+    942,
+    943,
+    944,
+    945
+   ],
+   "models": [
+    "ek_fz_park_t00",
+    "ek_fz_park_t01",
+    "ek_fz_park_t02",
+    "ek_fz_park_t10",
+    "ek_fz_park_t11",
+    "ek_fz_park_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_park",
+    "out": "ek_fz_park_o",
+    "glow": "ek_fz_park_i",
+    "halo": "ek_fz_park_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "101d968b8a9bf2ab",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 142,
+   "name": "FZ_CoffinHotel",
+   "label": "Coffin Hotel 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    946,
+    947,
+    948,
+    949
+   ],
+   "models": [
+    "ek_fz_coff_t00",
+    "ek_fz_coff_t01",
+    "ek_fz_coff_t10",
+    "ek_fz_coff_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_coff",
+    "out": "ek_fz_coff_o",
+    "glow": "ek_fz_coff_i",
+    "halo": "ek_fz_coff_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "059d5aaad2eafecf",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 143,
+   "name": "FZ_DocWagon",
+   "label": "DocWagon Station 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    950,
+    951,
+    952,
+    953
+   ],
+   "models": [
+    "ek_fz_doc_t00",
+    "ek_fz_doc_t01",
+    "ek_fz_doc_t10",
+    "ek_fz_doc_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_doc",
+    "out": "ek_fz_doc_o",
+    "glow": "ek_fz_doc_i",
+    "halo": "ek_fz_doc_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "35d132c539a82610",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 144,
+   "name": "FZ_UnionCanopy",
+   "label": "Union Station Platform Canopy 4x1",
+   "rows": 1,
+   "columns": 4,
+   "tiles": [
+    954,
+    955,
+    956,
+    957
+   ],
+   "models": [
+    "ek_fz_union_t00",
+    "ek_fz_union_t01",
+    "ek_fz_union_t02",
+    "ek_fz_union_t03"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_union",
+    "out": "ek_fz_union_o",
+    "glow": "ek_fz_union_i"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/free-zone-2-game.json",
+   "provenance": "Four more Free Zone buildings built in code: a parking garage, a coffin hotel, a DocWagon station and a platform canopy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-30)",
+   "added": "2026-12-30",
+   "built": {
+    "set": "f9e8e4e9b7ad0852",
     "converter": "df3f5f34d0121112"
    }
   }

@@ -2487,6 +2487,70 @@
    "category": "Security",
    "display": "Security: Hub Watch Tower 1x1 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Garage",
+   "was": "Parking Garage 3x2",
+   "category": "Civic",
+   "display": "Civic: Parking Garage 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Garage",
+   "was": "Parking Garage 3x2",
+   "category": "Civic",
+   "display": "Civic: Parking Garage 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CoffinHotel",
+   "was": "Coffin Hotel 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Coffin Hotel 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CoffinHotel",
+   "was": "Coffin Hotel 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Coffin Hotel 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_DocWagon",
+   "was": "DocWagon Station 2x2",
+   "category": "Commercial",
+   "display": "Commercial: DocWagon Station 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_DocWagon",
+   "was": "DocWagon Station 2x2",
+   "category": "Commercial",
+   "display": "Commercial: DocWagon Station 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_UnionCanopy",
+   "was": "Union Station Platform Canopy 4x1",
+   "category": "Civic",
+   "display": "Civic: Union Station Platform Canopy 4x1",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_UnionCanopy",
+   "was": "Union Station Platform Canopy 4x1",
+   "category": "Civic",
+   "display": "Civic: Union Station Platform Canopy 4x1 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2531,7 +2595,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 102
+    "blueprints": 106
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6259,6 +6323,26 @@
    {
     "resref": "ek_fz_towerx",
     "name": "The Hub, Watch Tower",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_parkx",
+    "name": "Parking Garage",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_coffx",
+    "name": "Coffin Hotel",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_docx",
+    "name": "DocWagon, Response Station",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_unionx",
+    "name": "Union Station, Platform Canopy",
     "to": "Shadowrun City > Building Parts"
    }
   ]
