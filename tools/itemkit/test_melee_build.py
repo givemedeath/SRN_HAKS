@@ -109,6 +109,13 @@ class Weapons(unittest.TestCase):
                 if shape in ('guard', 'hub', 'box', 'collar'):
                     first = p[made['shape'] == shape][..., 1].min(); self.assertAlmostEqual(first, start, 5); self.assertGreaterEqual(first, high - 1e-6); self.assertLess(first, high + .025)
 
+    def test_a_slow_taper_has_no_stairs(self):
+        """Seen on the club's sheet on 2026-12-31: the outline's one-pixel steps stood out as a staircase along the shaft."""
+        for name, shape, a, b in (('club', 'shaft', .15, .57), ('bat', 'barrel', .25, .60), ('baton', 'thick', .094, .31)):
+            with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
+                p = made['p'][made['shape'] == shape].reshape(-1, 3); at = np.unique(p[:, 1].round(5)); at = at[(at > a) & (at < b)]; self.assertGreaterEqual(len(at), 2)
+                wide = [np.ptp(p[abs(p[:, 1] - y) < 2e-5][:, 2]) for y in at]; self.assertLess(np.abs(np.diff(np.diff(wide) / np.diff(at))).max(initial=0), .07)
+
     def test_a_katar_s_blade_points_down_from_the_fist(self):
         with np.load(self.out / 'mesh/katar.npz') as made: blade = made['p'][made['shape'] == 'blade']; self.assertLess(blade[..., 2].min(), -.42); self.assertLess(blade[..., 2].max(), 0)
 

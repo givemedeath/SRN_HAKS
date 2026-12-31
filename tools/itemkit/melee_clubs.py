@@ -17,6 +17,13 @@ def turned(w, a, b, group, deep=1., smooth=1.2, off=1.1, sides=20, cap=None, sha
     w.loft(spans(at, low, high, off, deep=lambda x, h: h * deep * getattr(w, 'slim', 1.)), group, sides, shape, cap=None if a < 10 or b > 2035 else cap, fit=.92)      # short of the picture's rim light; the weapon's own ends keep the picture's colour
 
 
+def calm(w, a, b, s=16, ramp=24, tube=False):
+    """For `turned`'s cut: between a and b the outline of the picture without its one-pixel steps, which a slow taper would show as a staircase. A `tube` is straight."""
+    at, low, high = w.outline(max(9, a - 4 * s), min(2039, b + 4 * s), 1, s)
+    if tube: inner = (at >= a) & (at <= b); at = at[inner]; low, high = (np.polyval(np.polyfit(at, v[inner], 1), at) for v in (low, high))
+    return lambda x, lo, hi: tuple(v + (np.interp(x, at, u) - v) * np.interp(x, (a, a + ramp, b - ramp, b), (0, 1, 1, 0)) for v, u in ((lo, low), (hi, high)))
+
+
 def held(length, back, y, left=True, slim=1.): s = length / 2032; return dict(metres=s, left=left, origin=(2040 - back / s if left else 8 + back / s, y), high=slim)      # `slim`: thinner than drawn, to a grip the fist closes on
 
 
@@ -53,15 +60,15 @@ def mace():
 
 
 def club():
-    w = Weapon('club'); w.swatch('dark', (44, 45, 47), .12); turned(w, 9, 1392, 'shaft', cap='dark'); turned(w, 1386, 1500, 'collar', cap='dark'); turned(w, 1494, 1956, 'grip', .94, smooth=4, off=1.6, cap='dark'); turned(w, 1950, 2038, 'pommel', cap='dark'); return w, held(.763, .152, 121)
+    w = Weapon('club'); w.swatch('dark', (44, 45, 47), .12); turned(w, 9, 1392, 'shaft', off=.6, cap='dark', cut=calm(w, 130, 1340)); turned(w, 1386, 1500, 'collar', cap='dark'); turned(w, 1494, 1956, 'grip', .94, smooth=4, off=1.6, cap='dark'); turned(w, 1950, 2038, 'pommel', cap='dark'); return w, held(.763, .152, 121)
 
 
 def bat():
-    w = Weapon('bat'); w.swatch('wood', (176, 112, 58), .1); turned(w, 9, 100, 'knob', smooth=.8, cap='wood'); turned(w, 96, 1200, 'grip', smooth=3, off=.8, cap='wood'); turned(w, 1190, 2039, 'barrel', smooth=2, off=.8, cap='wood'); return w, held(.95, .281, 114, False)
+    w = Weapon('bat'); w.swatch('wood', (176, 112, 58), .1); turned(w, 9, 100, 'knob', smooth=.8, cap='wood'); wood = calm(w, 220, 1930); turned(w, 96, 1200, 'grip', smooth=3, off=.6, cap='wood', cut=wood); turned(w, 1190, 2039, 'barrel', smooth=2, off=.6, cap='wood', cut=wood); return w, held(.95, .281, 114, False)
 
 
 def baton():
-    w = Weapon('baton'); w.swatch('steel', (92, 93, 95), .1); w.swatch('dark', (40, 41, 43), .12); turned(w, 9, 82, 'tip', smooth=.8, off=.8, cap='steel'); turned(w, 78, 690, 'thin', smooth=5, off=1.4, cap='steel'); turned(w, 684, 1380, 'thick', smooth=3, off=1.4, cap='steel'); turned(w, 1372, 1462, 'collar', smooth=.8, off=.8, cap='steel'); turned(w, 1456, 1992, 'grip', smooth=6, off=1.6, cap='dark'); turned(w, 1986, 2038, 'pommel', smooth=.8, off=.8, cap='steel'); return w, held(.65, .122, 76)
+    w = Weapon('baton'); w.swatch('steel', (92, 93, 95), .1); w.swatch('dark', (40, 41, 43), .12); turned(w, 9, 82, 'tip', smooth=.8, off=.8, cap='steel'); turned(w, 78, 690, 'thin', smooth=5, off=1.4, cap='steel', cut=calm(w, 110, 640, tube=True)); turned(w, 684, 1380, 'thick', smooth=3, off=1.4, cap='steel', cut=calm(w, 730, 1350, tube=True)); turned(w, 1372, 1462, 'collar', smooth=.8, off=.8, cap='steel'); turned(w, 1456, 1992, 'grip', smooth=6, off=1.6, cap='dark'); turned(w, 1986, 2038, 'pommel', smooth=.8, off=.8, cap='steel'); return w, held(.65, .122, 76)
 
 
 def stunbaton():
