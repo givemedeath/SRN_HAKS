@@ -29,7 +29,8 @@ The pilot's sickle is the design the published Kusarigama uses, so it goes into 
 Every weapon but the two crossbows has a catalogue picture that can be traced: a flat view on a transparent
 background, 2048 px. Slanted ones are turned level first. The three Cougar blades are published from the user's own
 pictures, not from the catalogue's; the Longblade and Longsword originals are in the shared tool root under
-`itemkit-assets/cougar-fineblade-*`, and the Knife's still has to be found. The shield's picture is its inner face and does not show how much it
+`itemkit-assets/cougar-fineblade-*`, and the Knife's was not found: its
+side picture is the published knife seen straight from the side. The shield's picture is its inner face and does not show how much it
 curves; that comes from the published model.
 
 ## Steps for each set
@@ -47,8 +48,9 @@ Kept as they are: names, slots, blueprints, stats, sounds, and each weapon's pla
 
 | Set | State |
 |---|---|
-| 1. Swords | all nine built, A/B sheets made 2026-12-31, waiting for the user's look |
-| 2-7 | not started, apart from the pilot's tomahawk, mace and sickle |
+| 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"); game models built with `tools/itemkit/melee_build.py`; next the look in the game |
+| 2. Knives | all nine built, A/B sheets made 2026-12-31, waiting for the look |
+| 3-7 | not started, apart from the pilot's tomahawk, mace and sickle |
 
 ## What the published ones measure
 
@@ -57,7 +59,7 @@ Read from the compiled models on 2026-12-31. Triangles are the visible ones.
 | | Published | New |
 |---|---|---|
 | Swords | 5,000-22,200 | 1,470-6,040 (all nine) |
-| Knives | 4,900-9,500 | - |
+| Knives | 4,900-9,500 | 1,570-3,580 (all nine) |
 | Clubs and batons | 6,000-22,500 | mace 5,136 |
 | Axes and long shafts | 10,000-22,300 | tomahawk 2,822 |
 | Chains and whips | 2,300-11,400 | sickle with chain 4,432 |

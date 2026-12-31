@@ -1,0 +1,119 @@
+"""The code-built melee weapons: closed shapes, a light closed shadow, whole parts, pictures where the outline is."""
+from collections import Counter
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+import numpy as np
+from PIL import Image
+
+from tools.itemkit import melee_build, melee_native
+from tools.itemkit.melee_shapes import PICTURES, Weapon, chosen
+from tools.itemkit.melee_swords import SWORDS
+
+
+def open_edges(tris):
+    """How many directed edges have no partner running the other way: none on a closed solid."""
+    key = np.unique(np.round(np.asarray(tris).reshape(-1, 3) / 2e-6).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1, 3)
+    edges = Counter((int(t[i]), int(t[(i + 1) % 3])) for t in key for i in range(3)); return sum(edges[b, a] != n for (a, b), n in edges.items())
+
+
+def drawing(folder, size=(700, 100)):
+    """A plain bar as a picture and its mask."""
+    mask = np.zeros(size[::-1], np.uint8); mask[30:70, 20:680] = 255
+    picture = np.zeros((*mask.shape, 3), np.uint8); picture[mask > 0] = (90, 120, 150); Image.fromarray(picture).save(Path(folder) / 'bar.png'); Image.fromarray(mask).save(Path(folder) / 'bar-mask.png')
+    return Weapon('bar', folder)
+
+
+class Shapes(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory(); self.addCleanup(self.folder.cleanup); self.bar = drawing(self.folder.name); self.bar.swatch('steel', (120, 120, 120))
+
+    def finished(self, **more):
+        return self.bar.finish(metres=.01, origin=(20, 50), **more)[0]
+
+    def test_every_kind_of_shape_is_closed_and_faces_outwards(self):
+        makes = {'loft': lambda w: w.loft([(30, 50, 15, None, 10), (200, 50, 18, None, 12)], 'a', cap='steel'), 'box': lambda w: w.loft([(30, 50, 15, None, 10), (200, 50, 18, None, 12)], 'a', shape='box', cap='steel', edge='steel'),
+                 'sheet': lambda w: w.sheet([[(x, 32, 0.), (x, 50, 6.), (x, 68, 0.)] for x in (30, 150, 300)], 'a'), 'tube': lambda w: w.tube([(40, 40, 0), (120, 60, 10), (200, 45, 0)], 5, 'a'), 'ring': lambda w: w.tube([(40, 40, 0), (80, 60, 0), (120, 40, 0), (80, 34, 0)], 3, 'a', closed=True),
+                 'frame': lambda w: w.frame([(40, 35), (120, 35), (120, 65), (40, 65)], 4, 5, 'a'), 'ball': lambda w: w.ball(80, 50, 0, 15, 'a'), 'disc': lambda w: w.disc(100, 110, 32, 68, 'a', 'steel'), 'link': lambda w: w.link(100, 50, 0, 0, 40, 24, 4, 'a')}
+        for name, make in makes.items():
+            with self.subTest(name):
+                self.bar.p, self.bar.t, self.bar.group = [], [], []; make(self.bar); p = self.finished()['p']
+                self.assertEqual(open_edges(p), 0); self.assertGreater(np.einsum('ij,ij->i', p[:, 0], np.cross(p[:, 1], p[:, 2])).sum(), 0)
+
+    def test_the_hand_is_the_origin_and_the_grip_may_be_at_either_end(self):
+        self.bar.loft([(20, 50, 15, None, 10), (380, 50, 15, None, 10)], 'a')
+        self.assertAlmostEqual(self.finished()['p'][..., 1].min(), 0, 6); self.assertAlmostEqual(self.finished()['p'][..., 1].max(), 3.6, 6); self.assertAlmostEqual(self.finished(left=True)['p'][..., 1].min(), -3.6, 6)
+
+    def test_the_texture_stays_within_a_published_weapon_s_memory(self):
+        picture, _ = self.bar.texture(); w, h = picture.size; self.assertLessEqual(w * h, 2 ** 20); self.assertEqual((w & (w - 1), h & (h - 1)), (0, 0))
+
+    def test_an_outline_keeps_only_the_columns_that_bend(self):
+        at = np.arange(0, 101.); self.assertEqual(chosen(at, np.where(at < 50, 0., at - 50)), [0, 50, 100])
+
+    def test_more_plain_material_than_the_picture_has_room_for_is_refused(self):
+        self.bar.swatch('dark', (20, 20, 20))
+        with self.assertRaisesRegex(ValueError, 'beside each other'): self.bar.texture()
+
+    def test_a_mask_of_another_size_is_refused(self):
+        Image.new('L', (10, 10)).save(Path(self.folder.name) / 'bar-mask.png')
+        with self.assertRaisesRegex(ValueError, 'differ in size'): Weapon('bar', self.folder.name)
+
+
+class Native(unittest.TestCase):
+    def test_a_shape_named_twice_or_never_is_refused(self):
+        for parts in ((['a'], ['b'], ['a']), (['a'], ['b'], []), (['a'], ['b'], ['c'])):
+            with self.assertRaises(ValueError): melee_native.split(['a', 'b'], parts)
+
+    def test_a_shadow_that_cannot_be_light_enough_is_refused(self):
+        box = melee_native.hull(np.array([(x, y, z) for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)); self.assertEqual(open_edges(box), 0)
+        with self.assertRaisesRegex(ValueError, 'shadow needs'): melee_native.shadow([box + (i, 0, 0) for i in range(40)], 300)
+
+    def test_nothing_is_written_over_and_unknown_names_are_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'x').write_text('')
+            with self.assertRaises(FileExistsError): melee_build.build(folder, ['katana'], ascii_only=True)
+            with self.assertRaisesRegex(ValueError, 'No weapon'): melee_build.build(Path(folder) / 'new', ['spoon'], ascii_only=True)
+            with self.assertRaisesRegex(ValueError, '--blender'): melee_build.build(Path(folder) / 'new', ['katana'])
+            self.assertFalse((Path(folder) / 'new').exists())
+
+
+class Weapons(unittest.TestCase):
+    """FACES: the nine approved swords (user, 2026-12-31: "Approve all nine"). LENGTH: each weapon's longest side in metres."""
+    FACES = {'katana': 2208, 'vibro': 6040, 'nodachi': 1470, 'claymore': 1994, 'sword': 1594, 'mono': 2046, 'rapier': 3378, 'cougarshort': 2622, 'cougarsword': 2742}
+    LENGTH = {'katana': 1.028, 'vibro': .816, 'nodachi': 1.5, 'claymore': 1.449, 'sword': 1.099, 'mono': .963, 'rapier': 1.109, 'cougarshort': .894, 'cougarsword': 1.307,
+              'knife': .509, 'ceramic': .402, 'survival': .469, 'vibroknife': .431, 'cougarknife': .534, 'victorinox': .582, 'kris': .601, 'sai': .624, 'katar': .601}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory(); cls.addClassCleanup(cls.folder.cleanup); cls.out = Path(cls.folder.name) / 'out'; cls.told = melee_build.build(cls.out, ascii_only=True)
+
+    def test_every_weapon_has_its_size_and_closed_shapes(self):
+        self.assertEqual(set(SWORDS), set(self.FACES)); self.assertEqual(set(melee_build.WEAPONS), set(self.LENGTH))
+        for name in melee_build.WEAPONS:
+            with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
+                p = made['p']; self.assertEqual(len(p), self.FACES.get(name, len(p))); self.assertLess(len(p), 6500); self.assertAlmostEqual(np.ptp(p.reshape(-1, 3), 0).max(), self.LENGTH[name], 2)
+                grip = p[made['shape'] == 'grip'] if 'grip' in made['shape'] else p; self.assertTrue((grip.reshape(-1, 3).min(0) < 0).all() and (grip.reshape(-1, 3).max(0) > 0).all())      # the hand holds the grip
+                self.assertTrue(np.isfinite(made['uv']).all()); self.assertGreaterEqual(made['uv'].min(), -.001); self.assertLessEqual(made['uv'].max(), 1.001)
+                for piece in melee_native.pieces(p, made['shape']): self.assertEqual(open_edges(piece), 0)
+
+    def test_a_katar_s_blade_points_down_from_the_fist(self):
+        with np.load(self.out / 'mesh/katar.npz') as made: blade = made['p'][made['shape'] == 'blade']; self.assertLess(blade[..., 2].min(), -.44); self.assertLess(blade[..., 2].max(), 0)
+
+    def test_the_models_carry_a_hidden_shadow_and_the_published_names(self):
+        for told in melee_build.WEAPONS.values():
+            for prefix, number in told['models']:
+                for slot in 'bmt':
+                    name = f'{prefix}_{slot}_{number}'
+                    with self.subTest(name):
+                        self.assertTrue((melee_build.REPO / f'srn_weapon/{name}.mdl').is_file()); text = (self.out / f'ascii/{name}.mdl').read_text(encoding='ascii')
+                        seen, dark = re.findall(r'(?ms)^node trimesh \S+(.*?)^endnode', text); self.assertIn(f'bitmap {told["texture"]}\n  render 1\n  shadow 0', seen); self.assertIn('bitmap null\n  render 0\n  shadow 1', dark)
+                        self.assertLessEqual(int(re.search(r'faces (\d+)', dark)[1]), melee_native.FACES)
+                        icon, old = (Image.open(folder / f'i{name}.tga').convert('RGBA') for folder in (self.out / 'resources', melee_build.REPO / 'srn_weapon')); self.assertEqual(icon.size, old.size); self.assertIsNotNone(icon.getchannel('A').getbbox())
+
+    def test_every_weapon_has_its_picture_and_mask(self):
+        self.assertEqual({p.name for p in PICTURES.glob('*.png')}, {n for name in melee_build.WEAPONS for n in (f'{name}.png', f'{name}-mask.png')})
+
+
+if __name__ == '__main__': unittest.main()
