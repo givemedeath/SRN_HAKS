@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "07e005155f3c2a6c3b2270ce489c4af8dffba5440061ecd844dfc416085bb576",
-    "docs/items/approved-weapon-waves-release-validation.json": "84e9a5669bd13f00d5199a10c0cc8f8520ceb457de92236f877c9d7c276562a8",
+    "docs/items/approved-weapons-v1.json": "a4087d79b06928fb47af29b2176c44b86853634f3f999a6e5f6ef4c19d040f3c",
+    "docs/items/approved-weapon-waves-release-validation.json": "19425e6794036655e262eaa58d3b7cea30ff15dc852d8e96ff15e292dab6dc3e",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -548,7 +548,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -807,7 +807,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -848,7 +848,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -4016,7 +4016,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -4102,7 +4102,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -4542,7 +4542,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -4628,7 +4628,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -5143,7 +5143,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -5234,7 +5234,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -5325,7 +5325,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -5860,7 +5860,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -5951,7 +5951,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -6310,7 +6310,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -6401,7 +6401,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -6492,7 +6492,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -6581,7 +6581,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -6847,7 +6847,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -6938,7 +6938,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -7029,7 +7029,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -11445,7 +11445,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -11536,7 +11536,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -11627,7 +11627,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -11718,7 +11718,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -11809,7 +11809,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -11900,7 +11900,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -11991,7 +11991,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12082,7 +12082,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12173,7 +12173,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12264,7 +12264,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12355,7 +12355,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12446,7 +12446,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12537,7 +12537,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12628,7 +12628,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12719,7 +12719,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12810,7 +12810,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12901,7 +12901,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -12992,7 +12992,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13083,7 +13083,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13174,7 +13174,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13265,7 +13265,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13356,7 +13356,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13447,7 +13447,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13538,7 +13538,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13629,7 +13629,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13720,7 +13720,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13811,7 +13811,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13902,7 +13902,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -13993,7 +13993,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14084,7 +14084,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14175,7 +14175,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14266,7 +14266,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14357,7 +14357,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14448,7 +14448,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14539,7 +14539,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14630,7 +14630,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14721,7 +14721,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14812,7 +14812,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14903,7 +14903,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -14994,7 +14994,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15085,7 +15085,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15176,7 +15176,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15267,7 +15267,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15358,7 +15358,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15449,7 +15449,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15540,7 +15540,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15631,7 +15631,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15722,7 +15722,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15811,7 +15811,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15900,7 +15900,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -15989,7 +15989,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16078,7 +16078,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16167,7 +16167,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16256,7 +16256,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16345,7 +16345,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16434,7 +16434,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16523,7 +16523,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16612,7 +16612,7 @@
           "modelNumbersInRange": true,
           "baseItemRange": [
             10,
-            145
+            149
           ],
           "localizedName": {
             "strRef": null,
@@ -16662,6 +16662,461 @@
           "pack": "srn_2da",
           "rows": [
             6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-colt-cobra-tz-118-8bbb4170f1",
+      "name": "Colt Cobra TZ-118",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr8bbb4170h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr8bbb4170_6.uti",
+          "resRef": "sr8bbb4170_6",
+          "sha256": "534c66b595667b613598609cceffe9d175e3ca0a81acfcb9821b2d375616c63a",
+          "bytes": 732,
+          "pack": "srn_weapon",
+          "tag": "sr8bbb4170_6",
+          "templateResRef": "sr8bbb4170_6",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 146
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            149
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Colt Cobra TZ-118"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Colt Cobra TZ-118."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_146.tga",
+        "sr8bbb4170_146.dds",
+        "sr8bbb4170_6.uti",
+        "srn_chrome.tga",
+        "srn_shell_pst.mdl",
+        "srn_shell_pst.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_146.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee",
+      "name": "Steyr AUG-CSL Submachine Gun",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr3bdcd4f7h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr3bdcd4f7_7.uti",
+          "resRef": "sr3bdcd4f7_7",
+          "sha256": "40a383f739985d988bacd0d00df7008af1105e25e3af206467e5e10d62f02e9d",
+          "bytes": 754,
+          "pack": "srn_weapon",
+          "tag": "sr3bdcd4f7_7",
+          "templateResRef": "sr3bdcd4f7_7",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 147
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            149
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Submachine Gun"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Steyr AUG-CSL Submachine Gun."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_147.tga",
+        "sr3bdcd4f7_147.dds",
+        "sr3bdcd4f7_7.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_147.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-ge-vindicator-minigun-4c3c151584",
+      "name": "GE Vindicator Minigun",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "sr4c3c1515h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sr4c3c1515_8.uti",
+          "resRef": "sr4c3c1515_8",
+          "sha256": "e93c42b304312a421a661b8c3b7ac040cefddc7d500ade0f3095ff88c31d7475",
+          "bytes": 740,
+          "pack": "srn_weapon",
+          "tag": "sr4c3c1515_8",
+          "templateResRef": "sr4c3c1515_8",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 148
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            149
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "GE Vindicator Minigun"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "GE Vindicator Minigun."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_148.tga",
+        "sr4c3c1515_148.dds",
+        "sr4c3c1515_8.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_148.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-ares-desert-strike-f6d113523a",
+      "name": "Ares Desert Strike",
+      "status": "user-approved",
+      "family": "F8",
+      "sourceArchive": "srf6d11352h.hak",
+      "slingRelevant": false,
+      "baseItemRows": [
+        6
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/srf6d11352_9.uti",
+          "resRef": "srf6d11352_9",
+          "sha256": "cc86cba79e7376512e880a39ccd1654761a12d4100db045577b04e1761efccd3",
+          "bytes": 734,
+          "pack": "srn_weapon",
+          "tag": "srf6d11352_9",
+          "templateResRef": "srf6d11352_9",
+          "baseItem": 6,
+          "baseItemLabel": "heavycrossbow",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 15,
+            "ModelPart2": 15,
+            "ModelPart3": 149
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            10,
+            149
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ares Desert Strike"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Ares Desert Strike."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwXh"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "iwbwxh_t_149.tga",
+        "srf6d11352_149.dds",
+        "srf6d11352_9.uti",
+        "srn_chrome.tga",
+        "srn_shell_rfl.mdl",
+        "srn_shell_rfl.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl",
+        "wbwxh_t_149.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwxh_b_015.tga",
+        "iwbwxh_m_015.tga",
+        "wbwxh_b_015.mdl",
+        "wbwxh_m_015.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            6
+          ]
+        }
+      ],
+      "packs": [
+        "srn_2da",
+        "srn_weapon"
+      ],
+      "stockTableDependency": null
+    },
+    {
+      "id": "sr4-collapsible-heavy-pistol-e6247aefc1",
+      "name": "Collapsible Heavy Pistol",
+      "status": "user-approved",
+      "family": "F7",
+      "sourceArchive": "sre6247aefh.hak",
+      "slingRelevant": true,
+      "baseItemRows": [
+        61
+      ],
+      "blueprints": [
+        {
+          "path": "srn_weapon/sre6247aef_4.uti",
+          "resRef": "sre6247aef_4",
+          "sha256": "9eebd53a00ed50a3a59ffeede5ecc6343a66df77c6407bbd2dc52ac421459930",
+          "bytes": 746,
+          "pack": "srn_weapon",
+          "tag": "sre6247aef_4",
+          "templateResRef": "sre6247aef_4",
+          "baseItem": 61,
+          "baseItemLabel": "sling",
+          "modelType": "2",
+          "modelParts": {
+            "ModelPart1": 84,
+            "ModelPart2": 11,
+            "ModelPart3": 11
+          },
+          "modelNumbersInRange": true,
+          "baseItemRange": [
+            0,
+            99
+          ],
+          "localizedName": {
+            "strRef": null,
+            "embedded": {
+              "0": "Collapsible Heavy Pistol"
+            }
+          },
+          "description": {
+            "strRef": null,
+            "embedded": {
+              "0": "Collapsible Heavy Pistol."
+            }
+          },
+          "tlkDependency": "none (embedded locstrings)",
+          "cost": 0,
+          "stackSize": 1,
+          "propertyCount": 0,
+          "plot": 0,
+          "cursed": null,
+          "itemClass": "WBwSl"
+        }
+      ],
+      "resourceClosure": [
+        "iwbwsl_b_084.tga",
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "sre6247aef_084.dds",
+        "sre6247aef_4.uti",
+        "srn_chrome.tga",
+        "srn_shell_pst.mdl",
+        "srn_shell_pst.tga",
+        "wbwsl_b_084.mdl",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMissing": [],
+      "contractPlaceholders": [],
+      "borrowedPlaceholders": [
+        "iwbwsl_m_011.tga",
+        "iwbwsl_t_011.tga",
+        "wbwsl_m_011.mdl",
+        "wbwsl_t_011.mdl"
+      ],
+      "closureMatchesPublicationOwnership": true,
+      "tlkStrings": "none required; names are embedded CExoLocStrings",
+      "tables": [
+        {
+          "resource": "srn_2da/baseitems.2da",
+          "pack": "srn_2da",
+          "rows": [
+            61
           ]
         }
       ],
@@ -17528,6 +17983,18 @@
       "item": "sr4-micro-flare-launcher-1a17824381",
       "publicationSha256Match": true,
       "sourceArchive": "sr1a178243h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwsl_b_084.tga",
+      "resRef": "iwbwsl_b_084",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 8236,
+      "sha256": "76d2cdce1e6f7ff8b10429f0557b66464ded4a65984cdb8e530eabaf8a49505d",
+      "pack": "srn_weapon",
+      "item": "sr4-collapsible-heavy-pistol-e6247aefc1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre6247aefh.hak"
     },
     {
       "path": "srn_weapon/iwbwsl_b_089.tga",
@@ -18848,6 +19315,54 @@
       "item": "sr4-mitsubishi-yakusoku-mrl-9e62ecc7e9",
       "publicationSha256Match": true,
       "sourceArchive": "sr9e62ecc7h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_146.tga",
+      "resRef": "iwbwxh_t_146",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "d7ce2c6666842bf6428055c990c6551d9f78d265f1cc888d9bdfcadd0612ea76",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-cobra-tz-118-8bbb4170f1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr8bbb4170h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_147.tga",
+      "resRef": "iwbwxh_t_147",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "187f1f65b07bd3f9a5b8568d974829afb51332a730d81f33dbf744e2e313c7f5",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr3bdcd4f7h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_148.tga",
+      "resRef": "iwbwxh_t_148",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "31bb3a6e4a779ec9147310392bc49e9505d6fd7a185a0995ff45366e93b2af0a",
+      "pack": "srn_weapon",
+      "item": "sr4-ge-vindicator-minigun-4c3c151584",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr4c3c1515h.hak"
+    },
+    {
+      "path": "srn_weapon/iwbwxh_t_149.tga",
+      "resRef": "iwbwxh_t_149",
+      "type": "tga",
+      "resourceType": 3,
+      "bytes": 32812,
+      "sha256": "c4901127f7b13abb52de3cbb381141354326087b44e689da09ca37576c5f1cf7",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-desert-strike-f6d113523a",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf6d11352h.hak"
     },
     {
       "path": "srn_weapon/iwdbqs_b_061.tga",
@@ -22257,6 +22772,30 @@
       "sourceArchive": "sr3ab64906h.hak"
     },
     {
+      "path": "srn_weapon/sr3bdcd4f7_147.dds",
+      "resRef": "sr3bdcd4f7_147",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "d6b76a7ee4c9ff78c097859a970e8f33bc3aa5361494d1a4855dfe25cd8dd391",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr3bdcd4f7h.hak"
+    },
+    {
+      "path": "srn_weapon/sr3bdcd4f7_7.uti",
+      "resRef": "sr3bdcd4f7_7",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 754,
+      "sha256": "40a383f739985d988bacd0d00df7008af1105e25e3af206467e5e10d62f02e9d",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr3bdcd4f7h.hak"
+    },
+    {
       "path": "srn_weapon/sr3e140e80_144.dds",
       "resRef": "sr3e140e80_144",
       "type": "dds",
@@ -22779,6 +23318,30 @@
       "item": "sr4-armtech-mgl-6-4be45a0f97",
       "publicationSha256Match": true,
       "sourceArchive": "sr4be45a0fh.hak"
+    },
+    {
+      "path": "srn_weapon/sr4c3c1515_148.dds",
+      "resRef": "sr4c3c1515_148",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "070bca58c95828ea1f2303740000c89af7deb9458532beba58393b91cdf532bd",
+      "pack": "srn_weapon",
+      "item": "sr4-ge-vindicator-minigun-4c3c151584",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr4c3c1515h.hak"
+    },
+    {
+      "path": "srn_weapon/sr4c3c1515_8.uti",
+      "resRef": "sr4c3c1515_8",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 740,
+      "sha256": "e93c42b304312a421a661b8c3b7ac040cefddc7d500ade0f3095ff88c31d7475",
+      "pack": "srn_weapon",
+      "item": "sr4-ge-vindicator-minigun-4c3c151584",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr4c3c1515h.hak"
     },
     {
       "path": "srn_weapon/sr4c45ec83.uti",
@@ -24403,6 +24966,30 @@
       "item": "sr4-defiance-ex-shocker-8ba6673d51",
       "publicationSha256Match": true,
       "sourceArchive": "sr8ba6673dh.hak"
+    },
+    {
+      "path": "srn_weapon/sr8bbb4170_146.dds",
+      "resRef": "sr8bbb4170_146",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "892036901c7be421afaa2819f98762ccfa2c95cbd1becbd422ab452d1a2bb0da",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-cobra-tz-118-8bbb4170f1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr8bbb4170h.hak"
+    },
+    {
+      "path": "srn_weapon/sr8bbb4170_6.uti",
+      "resRef": "sr8bbb4170_6",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 732,
+      "sha256": "534c66b595667b613598609cceffe9d175e3ca0a81acfcb9821b2d375616c63a",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-cobra-tz-118-8bbb4170f1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr8bbb4170h.hak"
     },
     {
       "path": "srn_weapon/sr8be642a3.uti",
@@ -27031,6 +27618,30 @@
       "sourceArchive": "sre5fb96f7h.hak"
     },
     {
+      "path": "srn_weapon/sre6247aef_084.dds",
+      "resRef": "sre6247aef_084",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "f73dd1f703df1f8f31317be66973fd949b271d22e12cbbd55c5cf546a3880b20",
+      "pack": "srn_weapon",
+      "item": "sr4-collapsible-heavy-pistol-e6247aefc1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre6247aefh.hak"
+    },
+    {
+      "path": "srn_weapon/sre6247aef_4.uti",
+      "resRef": "sre6247aef_4",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 746,
+      "sha256": "9eebd53a00ed50a3a59ffeede5ecc6343a66df77c6407bbd2dc52ac421459930",
+      "pack": "srn_weapon",
+      "item": "sr4-collapsible-heavy-pistol-e6247aefc1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre6247aefh.hak"
+    },
+    {
       "path": "srn_weapon/sre6d92b73_107.dds",
       "resRef": "sre6d92b73_107",
       "type": "dds",
@@ -27615,6 +28226,30 @@
       "item": "sr4-enfield-gl-67-grenade-launcher-f6c99e992f",
       "publicationSha256Match": true,
       "sourceArchive": "srf6c99e99h.hak"
+    },
+    {
+      "path": "srn_weapon/srf6d11352_149.dds",
+      "resRef": "srf6d11352_149",
+      "type": "dds",
+      "resourceType": 2033,
+      "bytes": 2796236,
+      "sha256": "91d892788719ca5d008892ec558a44a21e49e8467d8739f88b14a5a7e3d6cd1c",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-desert-strike-f6d113523a",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf6d11352h.hak"
+    },
+    {
+      "path": "srn_weapon/srf6d11352_9.uti",
+      "resRef": "srf6d11352_9",
+      "type": "uti",
+      "resourceType": 2025,
+      "bytes": 734,
+      "sha256": "cc86cba79e7376512e880a39ccd1654761a12d4100db045577b04e1761efccd3",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-desert-strike-f6d113523a",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf6d11352h.hak"
     },
     {
       "path": "srn_weapon/srf7ac8ec.uti",
@@ -29227,6 +29862,24 @@
       "textureRefs": [
         "sr1a178243_083",
         "srn_chrome"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwsl_b_084.mdl",
+      "resRef": "wbwsl_b_084",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1090436,
+      "sha256": "f0452c1a4cef14be738ab42492f9072206499be5b1b9ec4872681a036f7016af",
+      "pack": "srn_weapon",
+      "item": "sr4-collapsible-heavy-pistol-e6247aefc1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sre6247aefh.hak",
+      "textureRefs": [
+        "sre6247aef_084",
+        "srn_chrome",
+        "srn_shell_pst"
       ],
       "invisiblePart": false
     },
@@ -31078,6 +31731,78 @@
       "textureRefs": [
         "sr9e62ecc7_145",
         "srn_chrome"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_146.mdl",
+      "resRef": "wbwxh_t_146",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1283886,
+      "sha256": "d19a9405014c1b4195a4b668cd66b418b912244eeaf4eff8584ed3ae030727f5",
+      "pack": "srn_weapon",
+      "item": "sr4-colt-cobra-tz-118-8bbb4170f1",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr8bbb4170h.hak",
+      "textureRefs": [
+        "sr8bbb4170_146",
+        "srn_chrome",
+        "srn_shell_pst"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_147.mdl",
+      "resRef": "wbwxh_t_147",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 954102,
+      "sha256": "8aa22f6d4ad61b487388dc6e5df3be290848534704d5f5d3b315b9068460c5d6",
+      "pack": "srn_weapon",
+      "item": "sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr3bdcd4f7h.hak",
+      "textureRefs": [
+        "sr3bdcd4f7_147",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_148.mdl",
+      "resRef": "wbwxh_t_148",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1173684,
+      "sha256": "bcc149084717a48530e6b704f0f6b0bbfe265a27e1f860224f3a22b0e8d3a5dc",
+      "pack": "srn_weapon",
+      "item": "sr4-ge-vindicator-minigun-4c3c151584",
+      "publicationSha256Match": true,
+      "sourceArchive": "sr4c3c1515h.hak",
+      "textureRefs": [
+        "sr4c3c1515_148",
+        "srn_chrome",
+        "srn_shell_rfl"
+      ],
+      "invisiblePart": false
+    },
+    {
+      "path": "srn_weapon/wbwxh_t_149.mdl",
+      "resRef": "wbwxh_t_149",
+      "type": "mdl",
+      "resourceType": 2002,
+      "bytes": 1119712,
+      "sha256": "d24cbaed98f5ef11d1ed558cb8de254b41a07afcf9451c23cd33a70eae807c29",
+      "pack": "srn_weapon",
+      "item": "sr4-ares-desert-strike-f6d113523a",
+      "publicationSha256Match": true,
+      "sourceArchive": "srf6d11352h.hak",
+      "textureRefs": [
+        "srf6d11352_149",
+        "srn_chrome",
+        "srn_shell_rfl"
       ],
       "invisiblePart": false
     },
@@ -33243,7 +33968,7 @@
     {
       "resource": "srn_2da/baseitems.2da",
       "pack": "srn_2da",
-      "sha256": "15b259bca32b31bc3c40a811d9e20cb96744774b25181a1caca6e0e431ec9012",
+      "sha256": "b3ab91cc70e66a17aadc084c6bcbc7c3b8857ea3a6c83a066b8d9542d1109897",
       "matchesPublicationOverride": true,
       "installedGameOriginalSha256": "3fbdcd012b55f0b869c6324cc7d4ece44ed63a78f00e7889e7acefac28c8fdf4",
       "rows": [
@@ -33306,7 +34031,7 @@
           "ModelType": "2",
           "ItemClass": "WBwXh",
           "MinRange": "10",
-          "MaxRange": "145",
+          "MaxRange": "149",
           "DefaultModel": "it_bag",
           "DefaultIcon": "iwbwxh",
           "WeaponWield": "6",
@@ -33348,7 +34073,7 @@
           "changes": {
             "MaxRange": {
               "before": "100",
-              "after": "145"
+              "after": "149"
             }
           },
           "role": "weapon family host row"
@@ -33888,7 +34613,10 @@
         "Thirteen catalogue guns (group 6) built in code, 2026-12-29, after the film of them firing: SPAS-22, Mossberg AM-CMDT, PJSS Model 55, Auto-Assault 16, Street Sweeper, Boyd & Richards Desperado, Remington 750, Remington 950, Mannlicher Wildhüter, PJSS Elephant Rifle, Barrett Model 121, HK PSG Enforcer and Walther MA-2100. Asked \"Do you approve the look of all 13 guns and want them added to `srn_weapon`?\", the user answered: \"Approve all 13\".",
         "Ten catalogue guns (group 7) built in code, 2026-12-30, after the film of them firing: Ruhrmetall SF20, Stoner-Ares M202, SA Nemesis LMG, FN MAG-5, Ares Vigorous Assault Cannon, Stoner-Ares M107, RPK HMG, Ultimax HMG-2, Ultimax MMG and Ares Thunderstruck Gauss Rifle. Asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, or should I change any of them first?\", the user answered: \"Approve all ten\".",
         "Ten catalogue guns (group 8, the last) built in code, 2026-12-30, after the film of them firing: SA Retiarius Net Gun (Large), Ares Screech Sonic Rifle, Ares MP Laser 3, AquaDyne Harpoon Gun, M79B1 LAW, Ares Antioch-2, Enfield GL-67 Grenade Launcher, Mitsubishi Yakusoku MRL, Phalanx Vogeljager and Arbelast II MAW. Asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or without the Striker's smoke fix, or should I change some first (tell me which)?\", the user answered: \"Yes and fix the smoke\".",
-        "Replacement of the published Aztechnology Striker with the same model and whole puffs of smoke, 2026-12-30. Told that the published launcher was built with the same faulty smoke setting and asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or without the Striker's smoke fix, or should I change some first (tell me which)?\", the user answered: \"Yes and fix the smoke\"."
+        "Replacement of the published Aztechnology Striker with the same model and whole puffs of smoke, 2026-12-30. Told that the published launcher was built with the same faulty smoke setting and asked \"Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or without the Striker's smoke fix, or should I change some first (tell me which)?\", the user answered: \"Yes and fix the smoke\".",
+        "Five guns that were on hold built in code, 2026-12-30, after the film of them firing: Colt Cobra TZ-118, Steyr AUG-CSL Submachine Gun, GE Vindicator Minigun, Ares Desert Strike and Collapsible Heavy Pistol. Asked \"Do you approve the look of all five guns and want me to add them to `srn_weapon`, or should I change any of them first?\", the user answered: \"Approve all five\".",
+        "The Ares Desert Strike drawn again after the book's labelled drawing (Arsenal p. 28), 2026-12-30, after the film of it firing. Asked \"Do you approve the new Desert Strike's look, and want me to replace the old one in `srn_weapon` and push it to PR 334 once the tests pass?\", the user answered: \"Approve, replace it and push to PR 334\".",
+        "The Ares Desert Strike with its trigger free in an open guard, 2026-12-30, after the film of it firing. Asked \"Do you want me to replace the Ares Desert Strike in `srn_weapon` with this repaired version and push it to PR 334 once the full suite passes, or leave it as it is for now?\", the user answered: \"Replace and push\"."
       ]
     },
     "productionDeploymentPerformed": false,
@@ -34435,6 +35163,7 @@
       "srn_weapon/iwbwsl_b_081.tga",
       "srn_weapon/iwbwsl_b_082.tga",
       "srn_weapon/iwbwsl_b_083.tga",
+      "srn_weapon/iwbwsl_b_084.tga",
       "srn_weapon/iwbwsl_b_089.tga",
       "srn_weapon/iwbwsl_b_099.tga",
       "srn_weapon/iwbwsl_m_011.tga",
@@ -34545,6 +35274,10 @@
       "srn_weapon/iwbwxh_t_143.tga",
       "srn_weapon/iwbwxh_t_144.tga",
       "srn_weapon/iwbwxh_t_145.tga",
+      "srn_weapon/iwbwxh_t_146.tga",
+      "srn_weapon/iwbwxh_t_147.tga",
+      "srn_weapon/iwbwxh_t_148.tga",
+      "srn_weapon/iwbwxh_t_149.tga",
       "srn_weapon/iwdbqs_b_061.tga",
       "srn_weapon/iwdbqs_b_071.tga",
       "srn_weapon/iwdbqs_b_081.tga",
@@ -34826,6 +35559,8 @@
       "srn_weapon/sr3aa24bdc_4.uti",
       "srn_weapon/sr3ab64906_065.dds",
       "srn_weapon/sr3ab64906_5.uti",
+      "srn_weapon/sr3bdcd4f7_147.dds",
+      "srn_weapon/sr3bdcd4f7_7.uti",
       "srn_weapon/sr3e140e80_144.dds",
       "srn_weapon/sr3e140e80_4.uti",
       "srn_weapon/sr421b34c6.uti",
@@ -34868,6 +35603,8 @@
       "srn_weapon/sr4ac57a45_5.uti",
       "srn_weapon/sr4be45a0f_078.dds",
       "srn_weapon/sr4be45a0f_8.uti",
+      "srn_weapon/sr4c3c1515_148.dds",
+      "srn_weapon/sr4c3c1515_8.uti",
       "srn_weapon/sr4c45ec83.uti",
       "srn_weapon/sr4c45ec83_20.dds",
       "srn_weapon/sr4c45ec83_20.mtr",
@@ -35000,6 +35737,8 @@
       "srn_weapon/sr8b2058e3_7.uti",
       "srn_weapon/sr8ba6673d_023.dds",
       "srn_weapon/sr8ba6673d_3.uti",
+      "srn_weapon/sr8bbb4170_146.dds",
+      "srn_weapon/sr8bbb4170_6.uti",
       "srn_weapon/sr8be642a3.uti",
       "srn_weapon/sr8be642a3_16.dds",
       "srn_weapon/sr8be642a3_16.tga",
@@ -35213,6 +35952,8 @@
       "srn_weapon/sre257cd2d_9.uti",
       "srn_weapon/sre5fb96f7_073.dds",
       "srn_weapon/sre5fb96f7_3.uti",
+      "srn_weapon/sre6247aef_084.dds",
+      "srn_weapon/sre6247aef_4.uti",
       "srn_weapon/sre6d92b73_107.dds",
       "srn_weapon/sre6d92b73_7.uti",
       "srn_weapon/sre6e100e5_049.dds",
@@ -35261,6 +36002,8 @@
       "srn_weapon/srf4b100c8_6.uti",
       "srn_weapon/srf6c99e99_142.dds",
       "srn_weapon/srf6c99e99_2.uti",
+      "srn_weapon/srf6d11352_149.dds",
+      "srn_weapon/srf6d11352_9.uti",
       "srn_weapon/srf7ac8ec.uti",
       "srn_weapon/srf7ac8ec_06.dds",
       "srn_weapon/srf7ac8ec_06.mtr",
@@ -35364,6 +36107,7 @@
       "srn_weapon/wbwsl_b_081.mdl",
       "srn_weapon/wbwsl_b_082.mdl",
       "srn_weapon/wbwsl_b_083.mdl",
+      "srn_weapon/wbwsl_b_084.mdl",
       "srn_weapon/wbwsl_b_089.mdl",
       "srn_weapon/wbwsl_b_099.mdl",
       "srn_weapon/wbwsl_m_011.mdl",
@@ -35474,6 +36218,10 @@
       "srn_weapon/wbwxh_t_143.mdl",
       "srn_weapon/wbwxh_t_144.mdl",
       "srn_weapon/wbwxh_t_145.mdl",
+      "srn_weapon/wbwxh_t_146.mdl",
+      "srn_weapon/wbwxh_t_147.mdl",
+      "srn_weapon/wbwxh_t_148.mdl",
+      "srn_weapon/wbwxh_t_149.mdl",
       "srn_weapon/wdbqs_b_061.mdl",
       "srn_weapon/wdbqs_b_071.mdl",
       "srn_weapon/wdbqs_b_081.mdl",

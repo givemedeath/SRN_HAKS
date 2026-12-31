@@ -3195,6 +3195,7 @@
     ],
     "tools/itemkit/traced_long.py": [],
     "tools/itemkit/traced_pistols.py": [
+      "docs/items/sr4-catalog/catalog.json",
       "tools/itemkit/procgun.py",
       "tools/itemkit/traced_catalog.py",
       "tools/itemkit/traced_catalog_long.py",

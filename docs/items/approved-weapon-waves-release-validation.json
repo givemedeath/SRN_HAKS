@@ -4,12 +4,12 @@
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
   "updated": "2026-12-30",
-  "weaponDesigns": 185,
-  "blueprints": 187,
-  "weaponResources": 1246,
-  "publicationPins": 1057,
-  "modelsDecoded": 320,
-  "imagesChecked": 370,
+  "weaponDesigns": 190,
+  "blueprints": 192,
+  "weaponResources": 1266,
+  "publicationPins": 1077,
+  "modelsDecoded": 325,
+  "imagesChecked": 375,
   "textureDependenciesResolved": true,
   "normalReleasePacks": [
     "srn_weapon",
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1246,
-      "sha256": "a561bf6d63b185cc30bf64d1acc693b406594dd15581f6ddc8a4a5f34fd6e5ed",
+      "resources": 1266,
+      "sha256": "cdc8b09be9be612c7c2c0b46f4da5729f62f9c4ec1a6d4dc49c4d01ecfa27ee8",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "d19ea3134503a42ec1e4e24d42246e92b175598b60474d3c80d45dad4dd51f32",
+      "sha256": "83e167e99fda91eb9683fee4f7826eda329a683d236e26f1abea0da916de6397",
       "exactPayload": true
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 406,
-      "sha256": "ff0fe04e47ad0220f3f5ea99fb71017f5de45faf3bcb4f4fe31d171409f2deb9",
+      "resources": 416,
+      "sha256": "fe3e23a0ada9ed7be5f34c5b4f4b28b0add0590bed4126286fb74c407c9cea36",
       "exactPayload": true
     }
   ],
@@ -117,7 +117,7 @@
     "6": {
       "MaxRange": [
         "100",
-        "145"
+        "149"
       ]
     }
   },
@@ -1471,8 +1471,98 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-colt-cobra-tz-118-8bbb4170f1",
+        "sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee",
+        "sr4-ge-vindicator-minigun-4c3c151584",
+        "sr4-ares-desert-strike-f6d113523a",
+        "sr4-collapsible-heavy-pistol-e6247aefc1"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": true,
+      "comparisonReviewers": [
+        "sw48_m0",
+        "sw48_f0",
+        "sw48_m1",
+        "sw48_f1",
+        "sw48_m2",
+        "sw48_f2",
+        "sw48_m3",
+        "sw48_f3",
+        "sw48_m4",
+        "sw48_f4"
+      ],
+      "note": "Published with tools.itemkit.publish. The new comparison reviewers were not run in that module's client."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-colt-cobra-tz-118-8bbb4170f1",
+        "sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee",
+        "sr4-ge-vindicator-minigun-4c3c151584",
+        "sr4-ares-desert-strike-f6d113523a",
+        "sr4-collapsible-heavy-pistol-e6247aefc1"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ares-desert-strike-f6d113523a"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ares-desert-strike-f6d113523a"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ares-desert-strike-f6d113523a"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ares-desert-strike-f6d113523a"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
     }
   ],
   "ddsTwinsChecked": 41,
-  "compressedPicturesChecked": 137
+  "compressedPicturesChecked": 142
 }

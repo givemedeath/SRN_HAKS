@@ -65,9 +65,12 @@ class RightSide(unittest.TestCase):
     def setUp(self):
         fakes = {name: mock.MagicMock() for name in ('bpy', 'mathutils', 'procgun_blender')}
         with mock.patch.dict(sys.modules, fakes), mock.patch.object(sys, 'path', [*sys.path]):
-            sys.modules.pop('tools.itemkit.procgun_traced', None); from tools.itemkit import procgun_traced; self.sides = procgun_traced.solids
+            sys.modules.pop('tools.itemkit.procgun_traced', None); from tools.itemkit import procgun_traced; self.sides = procgun_traced.solids; self.core = procgun_traced.core
 
     def test_the_left_half_of_a_bolt_stands_with_the_frame(self): self.assertEqual(self.sides('slide bolt', 'slide', {}, -.02, .02, False), [(0., .02, 'slide'), (-.02, 0., 'frame')])
+
+    def test_the_core_between_turning_barrels_is_dark_and_sunk(self):
+        radius, look = self.core(.03, 6, [3.8]); self.assertEqual(look, 'inside'); self.assertLessEqual(radius, .03 * np.cos(np.pi / 6) + 1e-9); self.assertEqual(self.core(.03, 9, []), (.03, 'steel'))
 
     def test_a_raised_handle_is_on_the_right_alone(self):
         self.assertEqual(self.sides('slide handle', 'slide', {}, .017, .024, True), [(.017, .024, 'slide')]); self.assertEqual(len(self.sides('lever', 'frame', {}, .017, .024, True)), 2)
@@ -256,6 +259,9 @@ class Published(unittest.TestCase):
             self.assertEqual(d['item'] in items, (REPO / f'srn_weapon/{procgun.resref(d["part"])}.mdl').is_file(), f'{gun}: its part is not free, or it is published under another')
             if d['case'] == 'pistol' or gun in ('ak97c', 'm24a3'): self.assertLessEqual({'fire_smgs', 'fire_smgb', 'fire_smgt'}, {*fx.EXTRA_CLIPS.get(procgun.resref(d['part']), ())}, f'{gun}: without a flash in the SMG clips')      # machine pistols and carbines; a full rifle fires in the rifle clips only
 
+    def test_a_guns_own_drawing_is_named_before_it_is_traced(self):
+        self.assertIn('printed28', T.drawing(T.GUNS['desert']['item'])); self.assertIn('no-own-art', T.drawing(T.GUNS['collapse']['item'])); self.assertIsNone(T.drawing('no such gun'))
+
     def test_the_picture_is_cut_in_whole_areas(self):
         for gun, d in T.SHOULDERED.items():
             keys = [key for key, *_ in d['areas']]; self.assertEqual(len(keys), len(set(keys)), gun); self.assertLessEqual({*d.get('hollows', {})}, {*keys, 'body'}, gun); self.assertTrue(12 <= d['half'][1] <= 18, gun); k = d['length'] / 1900; travel = (d['barrelBack'] if d.get('worked') == 'break' else d['stroke']) / k      # barrels that break open go forward
@@ -288,6 +294,14 @@ class Published(unittest.TestCase):
         mask[250:400, 480:640] = True; mask[262:385, 500:620] = False
         with mock.patch.dict(T.GUNS, {'one': gun}): taken = T.standing('one', mask)[1]
         self.assertFalse(any(area[:, 720:1281].any() for area in taken.values())); self.assertTrue(taken['body'][200, 200:700].all())
+
+    def test_turning_barrels_reach_the_muzzle_and_their_bores_leave_a_wall(self):
+        barrels = {gun: d for gun, d in T.CATALOG_LONG.items() if len(d.get('drum', ())) > 5}; self.assertIn('vindicator', barrels)
+        for gun, d in barrels.items():
+            _, end, row, radius, count, bore = d['drum']; share = np.sin(np.pi / count); size = 1000 * radius * d['length'] / 1900 * share / (1 + share); self.assertEqual((end, row), (d['muzzle'], d['bore']), gun); self.assertGreater(size, bore + 2, gun)
+            mask = np.zeros((700, 1900), bool); mask[row - radius:row + radius, d['drum'][0]:end] = True; mask[200:640, 100:900] = True; mask[430:480, 585:620] = False
+            with mock.patch.dict(T.GUNS, {'one': {**d, 'areas': [], 'hollows': {}, 'knobs': []}}): self.assertFalse(any(area[row, d['drum'][0]:end].any() for area in T.standing('one', mask)[1].values()), gun)
+            self.assertGreater(T.buried({**d, 'hand': (d['hand'][0] + 200, d['hand'][1] - 220)}), .07, 'the palm lies in the turning barrels')
 
     def test_a_bored_tube_is_open_at_its_end(self):
         for gun, d in T.SHOULDERED.items():

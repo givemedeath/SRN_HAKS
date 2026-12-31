@@ -23,8 +23,8 @@
     },
     {
       "archive": "sw_weapon_w2.mod",
-      "resources": 406,
-      "sha256": "ff0fe04e47ad0220f3f5ea99fb71017f5de45faf3bcb4f4fe31d171409f2deb9",
+      "resources": 416,
+      "sha256": "fe3e23a0ada9ed7be5f34c5b4f4b28b0add0590bed4126286fb74c407c9cea36",
       "exactPayload": true
     }
   ],
@@ -32,8 +32,8 @@
   "motionOverlaysTestingOnly": true,
   "newClientAcceptanceClaimed": true,
   "reviewers": {
-    "pairs": 186,
-    "NPCs": 372,
+    "pairs": 191,
+    "NPCs": 382,
     "allWeaponFinishesOnBothHumanBodies": true,
     "initialPair": "Cougar Fineblade Knife",
     "clientReviewPending": false
@@ -317,6 +317,16 @@
       ],
       "moduleSha256": "ff0fe04e47ad0220f3f5ea99fb71017f5de45faf3bcb4f4fe31d171409f2deb9",
       "note": "SA Retiarius Net Gun Large, Ares Screech Sonic Rifle, Ares MP Laser 3, AquaDyne Harpoon Gun, M79B1 LAW, Ares Antioch-2, Enfield GL-67 Grenade Launcher, Mitsubishi Yakusoku MRL, Phalanx Vogeljager, Arbelast II MAW reviewer pairs were added (sw46_, sw47_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
+    },
+    "extension27": {
+      "date": "2026-12-30",
+      "addedPairs": 5,
+      "status": "items-approved-from-private-itemkit-fixtures",
+      "statements": [
+        "Five guns that were on hold built in code, 2026-12-30, after the film of them firing: Colt Cobra TZ-118, Steyr AUG-CSL Submachine Gun, GE Vindicator Minigun, Ares Desert Strike and Collapsible Heavy Pistol. Asked \"Do you approve the look of all five guns and want me to add them to `srn_weapon`, or should I change any of them first?\", the user answered: \"Approve all five\"."
+      ],
+      "moduleSha256": "8a8296db13dd02211f3a030c44a7177863fb30ba13d84135fa7d292b9d816d3b",
+      "note": "Colt Cobra TZ-118, Steyr AUG-CSL Submachine Gun, GE Vindicator Minigun, Ares Desert Strike, Collapsible Heavy Pistol reviewer pairs were added (sw48_). They were not run in this module's client; each item was reviewed in its own itemkit fixture."
     }
   }
 }
