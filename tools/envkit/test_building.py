@@ -255,7 +255,28 @@ class JoinedTests(unittest.TestCase):
             with self.subTest(on=on):
                 self.assertEqual(spilt(0.8, [0.7, 2.0, 0.9, 6.0], on), [(0, -1)]); self.assertEqual(spilt(0, [0.7, 2.0, 0.9, 6.0], on), [])
         self.assertEqual(spilt(0.8, [3.1, 2.0, 3.3, 2.2]), [])  # a short one in the middle hardly slants
-        self.assertEqual(spilt(0.8, [0.7, 2.0, 0.9, 6.0], more=[{'on': 'front', 'box': [0.2, 1.8, 1.6, 6.2], 'out': [-0.05, 0.02], 'skin': 'steel', 'part': 'frame'}]), [])  # and a frame behind it covers the wall
+        frame = lambda *box: [{'on': 'front', 'box': list(box), 'out': [-0.05, 0.02], 'skin': 'steel', 'part': 'frame'}]
+        self.assertEqual(spilt(0.8, [0.7, 2.0, 0.9, 6.0], more=frame(0.2, 1.8, 1.6, 6.2)), [(0, 1)])  # a frame behind it covers the wall, and is lit in its place (review of PR 335, 2026-12-31)
+        self.assertEqual(spilt(0, [0.7, 2.0, 0.9, 6.0], more=frame(0.2, 1.8, 1.6, 6.2)), []); self.assertEqual(spilt(0.8, [0.7, 2.0, 0.9, 3.0], more=frame(0.62, 1.9, 0.98, 3.1)), [])  # a short one in a close frame
+        self.assertEqual(spilt(0.8, [3.1, 2.0, 3.3, 6.0], more=[*frame(3.0, 1.9, 3.4, 6.1), {'on': 'front', 'box': [3.1, 2.0, 3.3, 6.0], 'out': [0.2, 0.25], 'skin': 'steel', 'part': 'cover'}]), [(0, 2)])  # and a board before it
+
+    def test_a_lamp_on_a_wall_that_leans_is_refused_beside_another_block(self):
+        # Review of PR 335, 2026-12-31: only a wall along a line was looked at.
+        self.spec['pictures']['tall'] = {'colour': [200, 200, 200], 'size': [8.0, 8.0]}; common = {'walls': {wall: 'tall' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.3, 'thick': 0.2}}
+        for lean, left, found in ((0.8, 10.0, [('part shaft 0 (lamp)', 'annexe')]), (0, 10.0, []), (0.8, 9.0, [])):  # beside the lamp; the same upright; a metre off it
+            with self.subTest(lean=lean, left=left):
+                shaft = {'at': [12, 2, 0], 'size': [6.4, 6.4, 8.0], 'parts': [{'on': 'front', 'box': [1.0, 2.0, 1.2, 6.0], 'out': [-0.03, 0.1], 'skin': 'steel', 'glow': True, 'part': 'lamp'}], **common, **({'lean': lean} if lean else {})}
+                self.spec['blocks'] = {'hall': self.spec['blocks']['hall'], 'shaft': shaft, 'annexe': {'at': [left, 2.25, 0], 'size': [3.3, 3.0, 8.0], **common}}; self.spec['door']['at'] = 0.9; building.check('tower', self.spec); self.assertEqual(building._glare(self.spec), found)
+
+    def test_a_leaning_block_is_held_where_it_stands_at_each_height(self):
+        # Review of PR 335, 2026-12-31: it was taken to be as wide at its foot as at its top.
+        self.spec.pop('door'); self.spec['pictures'] |= {'cab': {'colour': [90, 90, 90], 'size': [8.0, 3.0]}, 'base': {'colour': [90, 90, 90], 'size': [8.0, 8.0]}}; roof = {'picture': 'tar', 'deep': 0.3, 'thick': 0.2}; walls = lambda name: {wall: name for wall in building.WALLS}
+        for lean, aside, high, adrift in ((-0.6, 0.0, 3.1, []), (-0.6, 0.6, 3.1, ['cabin']), (-0.6, 0.5, 8.0, []), (-0.6, 0.7, 8.0, ['cabin']), (0.6, 0.0, 8.0, []), (0.6, 0.2, 8.0, ['cabin'])):
+            with self.subTest(lean=lean, aside=aside, high=high):  # beside a low base, which only its foot could rest on, or a tall one, which its top reaches
+                self.spec['pictures']['base']['size'][1] = high; self.spec['blocks'] = {'base': {'at': [0, 0, 0], 'size': [6.0, 5.0, high], 'walls': walls('base'), 'roof': roof}, 'cabin': {'at': [6.0 + aside, 0, 3.0], 'size': [5.0, 5.0, 3.0], 'under': 'tar', 'lean': lean, 'walls': walls('cab'), 'roof': roof}}
+                building.check('tower', self.spec); vertices, *_, spans = building.mesh(self.spec); self.assertEqual(building.loose(self.spec, vertices, spans), adrift)
+        self.spec['blocks']['base'] |= {'size': [6.0, 5.0, 3.1], 'at': [0, 0, 0]}; self.spec['pictures']['base']['size'][1] = 3.1; self.spec['blocks'] |= {'cabin': {**self.spec['blocks']['cabin'], 'at': [0.5, 0, 3.0], 'lean': 0.6}, 'arm': {'at': [5.4, 1.0, 5.5], 'size': [2.0, 2.0, 0.5], 'under': 'tar', 'walls': walls('small'), 'roof': {**roof, 'thick': 0.1}}}; self.spec['pictures']['small'] = {'colour': [90, 90, 90], 'size': [2.0, 0.5]}
+        vertices, *_, spans = building.mesh(self.spec); self.assertEqual(building.loose(self.spec, vertices, spans), ['arm'])  # beside the drawn-in top of what it would hang on
 
     def test_leaning_walls_of_two_blocks_in_one_plane_are_refused(self):
         # Review of PR 335, 2026-12-30: only faces square to the axes were compared, and these flicker as those do.
