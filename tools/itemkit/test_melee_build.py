@@ -99,8 +99,18 @@ class Weapons(unittest.TestCase):
                 self.assertTrue(np.isfinite(made['uv']).all()); self.assertGreaterEqual(made['uv'].min(), -.001); self.assertLessEqual(made['uv'].max(), 1.001)
                 for piece in melee_native.pieces(p, made['shape']): self.assertEqual(open_edges(piece), 0)
 
+    def test_every_guard_clears_the_fist_and_every_grip_fills_it(self):
+        """Found in the game on 2026-12-31: copied from the published models one by one, the guards began 1 to 19 cm above the hand."""
+        low, high = melee_build.FIST; loose = set(melee_build.WEAPONS) - set(melee_build.HOLD); self.assertEqual(loose, {'rapier', 'katar', 'bat', 'baton', 'rattan'})
+        for name, told in melee_build.WEAPONS.items():
+            with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
+                p, back = made['p'], made['p'][..., 1].min(); self.assertLess(back, -.2 if told['models'][0][0] == 'wswgs' else low - .02)      # the left fist's middle is up to .15 behind
+                shape, start = melee_build.HOLD.get(name, (None, None))
+                if shape in ('guard', 'hub', 'box', 'collar'):
+                    first = p[made['shape'] == shape][..., 1].min(); self.assertAlmostEqual(first, start, 5); self.assertGreaterEqual(first, high - 1e-6); self.assertLess(first, high + .025)
+
     def test_a_katar_s_blade_points_down_from_the_fist(self):
-        with np.load(self.out / 'mesh/katar.npz') as made: blade = made['p'][made['shape'] == 'blade']; self.assertLess(blade[..., 2].min(), -.44); self.assertLess(blade[..., 2].max(), 0)
+        with np.load(self.out / 'mesh/katar.npz') as made: blade = made['p'][made['shape'] == 'blade']; self.assertLess(blade[..., 2].min(), -.42); self.assertLess(blade[..., 2].max(), 0)
 
     def test_the_models_carry_a_hidden_shadow_and_the_published_names(self):
         for told in melee_build.WEAPONS.values():

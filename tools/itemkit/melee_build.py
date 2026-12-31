@@ -23,10 +23,28 @@ from .melee_swords import SWORDS
 REPO = Path(__file__).resolve().parents[2]
 WEAPONS = {**SWORDS, **KNIVES, **CLUBS}
 
+# How far along the weapon a closed fist reaches from the hand's point, in metres: male (-.057, .066), female (-.044, .046), measured on
+# srn_body's p?h0_handr001. In the stock two-hand clips the left fist's middle is .07 to .15 behind the right one's.
+FIST = (-.057, .066)
+# Where a weapon lies in the hand: the named shape starts this far above it, so a guard clears the fist and is not a hand's width away.
+HOLD = {
+    'katana': ('guard', .070), 'nodachi': ('guard', .090), 'claymore': ('guard', .070), 'vibro': ('guard', .068), 'sword': ('guard', .068),
+    'mono': ('guard', .070), 'cougarshort': ('guard', .074), 'cougarsword': ('guard', .068),
+    'knife': ('guard', .076), 'ceramic': ('guard', .068), 'survival': ('guard', .068), 'vibroknife': ('guard', .072), 'cougarknife': ('guard', .072),
+    'victorinox': ('guard', .068), 'kris': ('guard', .066), 'sai': ('hub', .066),
+    'mace': ('core', .355), 'club': ('collar', .066), 'stunbaton': ('guard', .070), 'az150': ('box', .068), 'taserclub': ('collar', .071), 'tonfa': ('grip', -.066),
+}
+
+
+def held(name, made):
+    """The triangles moved along the weapon to where `HOLD` wants them."""
+    if name not in HOLD: return made
+    shape, start = HOLD[name]; p = made['p'].copy(); p[..., 1] += start - p[made['shape'] == shape][..., 1].min(); return {**made, 'p': p}
+
 
 def mesh(name):
     """The weapon's triangles as the game holds it, and its picture."""
-    told = WEAPONS[name]; weapon, how = told['build'](); made, picture = weapon.finish(**how)
+    told = WEAPONS[name]; weapon, how = told['build'](); made, picture = weapon.finish(**how); made = held(name, made)
     if told.get('turned'): made = {**made, 'p': made['p'] * (-1, 1, -1), 'n': made['n'] * (-1, 1, -1)}
     return made, picture
 

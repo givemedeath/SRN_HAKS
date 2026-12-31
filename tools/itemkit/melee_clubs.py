@@ -14,7 +14,7 @@ def turned(w, a, b, group, deep=1., smooth=1.2, off=1.1, sides=20, cap=None, sha
     """What a lathe makes of the outline from a to b; `cut(at, low, high)` corrects the outline first."""
     at, low, high = w.outline(a, b, 1, smooth)
     if cut: low, high = cut(at, low, high)
-    w.loft(spans(at, low, high, off, deep=lambda x, h: h * deep * getattr(w, 'slim', 1.)), group, sides, shape, cap=cap, fit=.92)      # short of the picture's rim light
+    w.loft(spans(at, low, high, off, deep=lambda x, h: h * deep * getattr(w, 'slim', 1.)), group, sides, shape, cap=None if a < 10 or b > 2035 else cap, fit=.92)      # short of the picture's rim light; the weapon's own ends keep the picture's colour
 
 
 def held(length, back, y, left=True, slim=1.): s = length / 2032; return dict(metres=s, left=left, origin=(2040 - back / s if left else 8 + back / s, y), high=slim)      # `slim`: thinner than drawn, to a grip the fist closes on
@@ -53,7 +53,7 @@ def mace():
 
 
 def club():
-    w = Weapon('club'); w.swatch('dark', (44, 45, 47), .12); turned(w, 9, 1392, 'shaft', cap='dark'); turned(w, 1386, 1500, 'collar', cap='dark'); turned(w, 1494, 1956, 'grip', .94, smooth=4, off=1.6, cap='dark'); turned(w, 1950, 2038, 'pommel', cap='dark'); return w, held(.763, .179, 121)
+    w = Weapon('club'); w.swatch('dark', (44, 45, 47), .12); turned(w, 9, 1392, 'shaft', cap='dark'); turned(w, 1386, 1500, 'collar', cap='dark'); turned(w, 1494, 1956, 'grip', .94, smooth=4, off=1.6, cap='dark'); turned(w, 1950, 2038, 'pommel', cap='dark'); return w, held(.763, .152, 121)
 
 
 def bat():
@@ -71,7 +71,7 @@ def stunbaton():
 def az150():
     w = Weapon('az150'); w.slim = .82; w.swatch('steel', (70, 71, 73), .1); w.swatch('dark', (40, 41, 43), .12)
     turned(w, 9, 170, 'pommel', sides=16, cap='dark'); turned(w, 164, 655, 'grip', smooth=5, off=1.6, cap='dark'); turned(w, 642, 912, 'box', .84, smooth=1, off=1.6, sides=16, shape='soft', cap='dark'); turned(w, 904, 1772, 'shaft', smooth=1.5, off=1.3, cap='steel'); turned(w, 1766, 2039, 'head', smooth=.9, off=1.1, sides=24, cap='dark')
-    w.stud(844, 113, 32, 66, 81, 'box', 18); return w, held(.75, .192, 119, False, w.slim)
+    w.stud(844, 113, 32, 66, 81, 'box', 18); return w, held(.75, .182, 119, False, w.slim)
 
 
 def taserclub():

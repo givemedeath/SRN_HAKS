@@ -91,7 +91,7 @@ def katar():
     ys = np.arange(112, 482, 2.); lo, hi = np.array([[lerp(y, (112, 1340), (150, 1336), (237, 1337), (337, 1354), (437, 1363), (482, 1378)), lerp(y, (112, 1468), (150, 1472), (237, 1499), (337, 1521), (437, 1550), (482, 1562))] for y in ys]).T; seen = np.array([w.cols(y, 1430) for y in ys]); ok = (ys > 145) & (ys < 445); lo, hi = np.where(ok, smoothed(np.where(ok, seen[:, 0], lo), 3), lo), np.where(ok, smoothed(np.where(ok, seen[:, 1], hi), 3), hi)
     w.loft(spans(ys, lo, hi, 2., along='y', deep=lambda y, h: h * .62), 'grip', 16, cap='leather')
     for y in (98, 486): w.stud(1093, y, 29, 58, 74, 'frame')
-    s = .601 / 2032; return w, dict(metres=s, across=True, origin=(8 + .444 / s, 297))
+    s = .601 / 2032; return w, dict(metres=s, across=True, origin=(8 + .428 / s, 297))
 
 
 def kris():
@@ -105,7 +105,7 @@ def kris():
     for side, (a, inner) in enumerate(((628, ((628, 100), (650, 135), (675, 160), (740, 192), (870, 222))), (587, ((587, 385), (600, 372), (650, 333), (700, 316), (870, 292))))):
         pick = (at >= a) & (at <= 870) if side == 0 else (at >= 596) & (at <= 870); x, edge = at[pick], outer[side][pick]; line = np.interp(x, *zip(*inner)); rows3 = [(x[i], (edge[i], 4), ((edge[i] + line[i]) / 2, 11), (line[i], 9)) for i in chosen(x, edge, line, off=1.2)]
         w.sheet([[(q[0], y, t * lerp(q[0], (740, 1), (870, .15))) for y, t in (q[1:] if side == 0 else q[:0:-1])] for q in rows3], 'wings')
-    s = .601 / 2032; return w, dict(metres=s, origin=(8 + .131 / s, 245))
+    s = .601 / 2032; return w, dict(metres=s, origin=(8 + .101 / s, 245))
 
 
 def victorinox():
@@ -114,7 +114,7 @@ def victorinox():
     def rows(x, a, b): full = min(1., (b - a) / 120); g = min(19, .16 * (b - a)); T = 12 * full; cut = 5 * lerp(x, (280, 0), (380, 1)); heel = lerp(x, (1306, 0), (1330, 8)); return [(a, heel), (a + .06 * (b - a), max(2 * full, heel)), (m - g, T), (m - .55 * g, T - cut), (m + .55 * g, T - cut), (m + g, T), (b - .06 * (b - a), max(2 * full, heel)), (b, heel)]
     w.sheet(grid(w, at, low, high, rows, extra=(280, 380, 1306, 1330), tip=(8.2, m)), 'blade')
     near = lambda y: lerp(y, (9, 1384), (60, 1404), (112, 1415), (252, 1415), (300, 1406), (358, 1384)); w.cross(np.arange(11, 357, 2.), near, (104, 262), (lambda y: 1393., lambda y: lerp(y, (104, 1436), (120, 1441), (246, 1441), (262, 1436))), lambda y: lerp(y, (11, 9), (100, 22), (140, 50), (226, 50), (266, 24), (357, 9)), 'guard', 'steel', off=1.)
-    grip(w, 1448, 1964, deep=.72, cap='steel', start=1436, off=.9); at, low, high = w.outline(1962, 2036, 1, .8); w.loft([(x, y, h, None, h * .74) for x, y, h, _, _ in spans(at, low, high, 1.5)], 'pommel', shape='box', cap='steel', wrap=.3); return w, held(.582, .122, m)
+    grip(w, 1448, 1964, deep=.72, cap='steel', start=1436, off=.9); at, low, high = w.outline(1962, 2036, 1, .8); w.loft([(x, y, h, None, h * .74) for x, y, h, _, _ in spans(at, low, high, 1.5)], 'pommel', shape='box', cap='steel', wrap=.3); return w, held(.582, .116, m)
 
 
 def cougarknife():

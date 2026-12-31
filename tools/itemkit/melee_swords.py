@@ -63,7 +63,7 @@ def sword():
     at, low, high = w.outline(9, 318, 1, .8); parts = spans(at, low, high, 1.1); w.loft([(x, m, h, None, h * .8) for x, y, h, _, _ in parts if x <= 104], 'pommel', 8, cap='steel'); w.loft([(x, y, h, None, h * .74) for x, y, h, _, _ in parts if x >= 98], 'grip', 18, cap='steel')
     ys = np.arange(9, 390, 2.); ys = ys[ys < w.box()[3] - 1.5]; w.cross(ys, lambda y: 348, (112, 282), (lambda y: lerp(y, (112, 326), (195, 316), (282, 327)), lambda y: lerp(y, (112, 371), (195, 372), (282, 372))), lambda y: lerp(y, (9, 17), (26, 25), (110, 25), (195, 33), (282, 25), (372, 25), (390, 17)), 'guard', 'steel')
     def rows(x, a, b): c = m + (b + a - 2 * m) / 2 * lerp(x, (400, 0), (1900, 1)); full = min(1., (b - a) / 100); return [(a, 0.), (a + .07 * (b - a), 2.4 * full), (c, 13 * full), (b - .07 * (b - a), 2.4 * full), (b, 0.)]
-    edged(w, 374, 2038, float(np.mean(w.rows(2038))), rows, soft=4, sharp=190, off=.6); a, b = w.rows(380); w.sheet([[(x, y, t) for y, t in rows(380, a, b)] for x in (350, 374)], 'blade'); return w, dict(metres=1.1 / 2032, origin=(8 + .159 / (1.1 / 2032), m))
+    edged(w, 374, 2038, float(np.mean(w.rows(2038))), rows, soft=4, sharp=190, off=.6); a, b = w.rows(380); w.sheet([[(x, y, t) for y, t in rows(380, a, b)] for x in (350, 374)], 'blade'); return w, dict(metres=1.1 / 2032, origin=(8 + .117 / (1.1 / 2032), m))
 
 
 def mono():
@@ -87,7 +87,7 @@ def rapier():
     w.tube([(88, 308, 0), (125, 338, 0), (185, 355, 0), (245, 347, 0), (298, 318, 0), (326, 285, 0)], [6, 7.5, 8.5, 8.5, 8, 8], 'bars')
     w.tube([(194, 216, 6), (207, 150, 34), (238, 108, 46), (277, 95, 50), (309, 118, 53), (327, 170, 54), (342, 230, 52), (361, 282, 45), (393, 322, 32), (430, 333, 18), (458, 303, 7)], [6, 7.5, 9, 11, 13, 14, 14, 13, 11, 9, 7], 'bars', 8, flat=.55)
     w.tube([(238, 346, -4), (268, 292, -28), (286, 230, -38), (312, 172, -30), (346, 146, -14), (385, 130, -6), (425, 133, -4), (456, 158, -2), (470, 196, 0)], [6, 7, 7.5, 8, 8, 7.5, 7, 7, 6.5], 'bars'); w.tube([(316, 300, 0), (323, 338, 10), (345, 366, 16), (378, 376, 16), (418, 358, 12), (454, 312, 6)], 7.5, 'bars'); w.tube([(318, 292, 4), (350, 258, 20), (386, 218, 26), (420, 203, 24), (450, 206, 18)], 7, 'bars')
-    return w, dict(metres=1.11 / 2032, origin=(8 + .122 / (1.11 / 2032), m))
+    return w, dict(metres=1.11 / 2032, origin=(8 + .102 / (1.11 / 2032), m))
 
 
 def cougarshort():

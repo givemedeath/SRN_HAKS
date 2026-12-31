@@ -42,15 +42,21 @@ curves; that comes from the published model.
 4. **Replace on the user's word** under the published names, so that no item in SR_NWN has to change. New icons, tests
    and pack build come with it. One pull request per set, opened when the user asks.
 
-Kept as they are: names, slots, blueprints, stats, sounds, and each weapon's place in the hand unless a look shows it wrong.
+Kept as they are: names, slots, blueprints, stats and sounds.
+
+**Place in the hand** (user, 2026-12-31: "Positioning in relation to hands needs review"). Copied from the published models one by one, the
+guards began 1 to 19 cm above the hand. `melee_build.HOLD` now places them all by one rule, measured on the Human fists: they reach 5.7 cm
+below to 6.6 cm above the hand's point (male) and 4.4 to 4.6 cm (female), so a guard starts 6.6 to 9 cm above it. On a two-handed weapon the
+left fist's middle is 7 to 15 cm behind the right one's, so its grip reaches at least 20 cm back. A cross grip (katar, tonfa) is centred on the
+fist. Every new weapon is filmed close in both Human hands before its set is shown.
 
 ## Progress
 
 | Set | State |
 |---|---|
 | 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"); game models built with `tools/itemkit/melee_build.py`; next the look in the game |
-| 2. Knives | all nine built, A/B sheets made 2026-12-31, waiting for the look |
-| 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, waiting for the look |
+| 2. Knives | all nine built, A/B sheets made 2026-12-31, hands checked in the game, waiting for the look |
+| 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, hands checked in the game, waiting for the look |
 | 4-7 | not started, apart from the pilot's tomahawk and sickle |
 
 ## What the published ones measure
