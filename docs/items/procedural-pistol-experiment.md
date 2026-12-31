@@ -490,7 +490,9 @@ User: "complete the on hold guns now". Only the Desert Strike has a labelled dra
   approved after the user was told, wrongly, that the book has no drawing of it. The review of PR 334 found this. User: "Redraw it". The
   second version follows the drawing (one-piece thumbhole stock, slim fore-end, small magazine, scope, muzzle brake) in the first one's
   tan. Asked "Do you approve the new Desert Strike's look, and want me to replace the old one in `srn_weapon` and push it to PR 334 once
-  the tests pass?", the user answered: "Approve, replace it and push to PR 334".
+  the tests pass?", the user answered: "Approve, replace it and push to PR 334". The next review found its trigger enclosed by the stock (see
+  `whole` below). Asked "Do you want me to replace the Ares Desert Strike in `srn_weapon` with this repaired version and push it to PR 334
+  once the full suite passes, or leave it as it is for now?", the user answered: "Replace and push".
 - **Colt Cobra TZ-118** (`t_146`): the TZ-115 of the same family without its laser.
 - **GE Vindicator Minigun** (`t_148`): the text gives only "six barrels" and "batteries". Page 30 shows a minigun without a name beside the
   rules for miniguns. Our own design.
@@ -515,4 +517,4 @@ it traces the gun: read that page first.
 - The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look of all
   five guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all five".
   All five are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v3`.
-  The second Desert Strike's is in `firearm-pictures-tga-2026-12-30-v4`.
+  The second Desert Strike's is in `firearm-pictures-tga-2026-12-30-v4`; the repair did not change it (`-v5` holds it again).

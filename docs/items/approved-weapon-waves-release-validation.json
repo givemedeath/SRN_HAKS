@@ -19,13 +19,13 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 1266,
-      "sha256": "d70d67b566d16c720138290fcd8f3c2040f00123d41fc419fd729ccca98986d8",
+      "sha256": "cdc8b09be9be612c7c2c0b46f4da5729f62f9c4ec1a6d4dc49c4d01ecfa27ee8",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "93d79a3b95603dd0cc7ba9b9dc71ddbc7f3d25c7a39a2b90629d972e52073167",
+      "sha256": "83e167e99fda91eb9683fee4f7826eda329a683d236e26f1abea0da916de6397",
       "exactPayload": true
     },
     {
@@ -43,7 +43,7 @@
     {
       "archive": "sw_weapon_w2.mod",
       "resources": 416,
-      "sha256": "8a8296db13dd02211f3a030c44a7177863fb30ba13d84135fa7d292b9d816d3b",
+      "sha256": "fe3e23a0ada9ed7be5f34c5b4f4b28b0add0590bed4126286fb74c407c9cea36",
       "exactPayload": true
     }
   ],
@@ -1506,6 +1506,30 @@
         "sr4-ge-vindicator-minigun-4c3c151584",
         "sr4-ares-desert-strike-f6d113523a",
         "sr4-collapsible-heavy-pistol-e6247aefc1"
+      ],
+      "payloadsByteIdenticalToNativePackages": false,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ares-desert-strike-f6d113523a"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-30",
+      "items": [
+        "sr4-ares-desert-strike-f6d113523a"
       ],
       "payloadsByteIdenticalToNativePackages": false,
       "rebuiltArchivesPayloadExact": true,
