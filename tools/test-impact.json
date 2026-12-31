@@ -2618,6 +2618,7 @@
       "tools/itemkit/melee_clubs.py",
       "tools/itemkit/melee_knives.py",
       "tools/itemkit/melee_native.py",
+      "tools/itemkit/melee_shafts.py",
       "tools/itemkit/melee_shapes.py",
       "tools/itemkit/melee_swords.py",
       "tools/itemkit/native.py",
@@ -2633,6 +2634,10 @@
     ],
     "tools/itemkit/melee_native.py": [
       "tools/itemkit/procgun.py"
+    ],
+    "tools/itemkit/melee_shafts.py": [
+      "tools/itemkit/melee_clubs.py",
+      "tools/itemkit/melee_shapes.py"
     ],
     "tools/itemkit/melee_shapes.py": [
       "tools/itemkit/procgun.py"
@@ -7768,6 +7773,9 @@
       "srn_weapon"
     ],
     "tools/itemkit/melee_knives.py": [
+      "srn_weapon"
+    ],
+    "tools/itemkit/melee_shafts.py": [
       "srn_weapon"
     ],
     "tools/itemkit/melee_shapes.py": [

@@ -2,7 +2,7 @@
 
     python -m tools.itemkit.melee_build OUT [WEAPON...] --blender BLENDER52 --addon NEVERBLENDER [--ascii | --package]
 
-WEAPON is a name in `melee_swords.SWORDS`, `melee_knives.KNIVES` or `melee_clubs.CLUBS` (default: all). Its picture and mask are in `sources/srn_weapon/melee-pictures`.
+WEAPON is a name in `melee_swords.SWORDS`, `melee_knives.KNIVES`, `melee_clubs.CLUBS` or `melee_shafts.SHAFTS` (default: all). Its picture and mask are in `sources/srn_weapon/melee-pictures`.
 OUT must be new; OUT/resources then holds each weapon's three part models, its picture and the parts' icons under the
 published names, OUT/mesh the triangles. `--ascii` stops before the compiler. A weapon whose published icons are missing
 is refused: the new ones take their canvas and place. `--package` also writes OUT/packages/WEAPON for `publish --replace`:
@@ -20,10 +20,11 @@ from . import melee_native
 from .melee_shapes import PICTURES
 from .melee_clubs import CLUBS
 from .melee_knives import KNIVES
+from .melee_shafts import SHAFTS
 from .melee_swords import SWORDS
 
 REPO = Path(__file__).resolve().parents[2]
-WEAPONS = {**SWORDS, **KNIVES, **CLUBS}
+WEAPONS = {**SWORDS, **KNIVES, **CLUBS, **SHAFTS}
 
 # How far along the weapon a closed fist reaches from the hand's point, in metres: male (-.057, .066), female (-.044, .046), measured on
 # srn_body's p?h0_handr001. In the stock two-hand clips the left fist's middle is .07 to .15 behind the right one's.
@@ -35,6 +36,9 @@ HOLD = {
     'knife': ('guard', .069), 'ceramic': ('guard', .068), 'survival': ('guard', .068), 'vibroknife': ('guard', .072), 'cougarknife': ('guard', .072),
     'victorinox': ('guard', .068), 'kris': ('guard', .066), 'sai': ('hub', .066),
     'mace': ('core', .302), 'baton': ('collar', .066), 'club': ('collar', .066), 'stunbaton': ('guard', .070), 'az150': ('box', .068), 'taserclub': ('collar', .071), 'tonfa': ('grip', -.059),
+    'tomahawk': ('haft', -.12), 'combataxe': ('grip', -.165), 'macauitl': ('board', .066),
+    # the pole stance: the left hand is .63 to .73 further on, so a staff's middle lies between the two
+    'polearm': ('grip', -.075), 'spear': ('butt', -.55), 'staff': ('lower', -.505), 'stunstaff': ('end', -.53), 'telestaff': ('end', -.53),
 }
 
 # Overall length in metres: a real weapon's on the 1.80 m Human, a little over it for the short ones, because the game's hands are a fifth
@@ -43,9 +47,11 @@ SIZE = {
     'katana': .98, 'nodachi': 1.35, 'claymore': 1.30, 'sword': .95, 'cougarsword': 1.08, 'rapier': 1.02, 'mono': .82, 'vibro': .70, 'cougarshort': .68,
     'knife': .33, 'ceramic': .31, 'survival': .33, 'vibroknife': .34, 'cougarknife': .40, 'victorinox': .44, 'kris': .46, 'sai': .50, 'katar': .53,
     'mace': .64, 'club': .62, 'bat': .84, 'baton': .55, 'stunbaton': .54, 'az150': .62, 'taserclub': .62, 'tonfa': .54, 'rattan': .64,
+    'tomahawk': .48, 'combataxe': .90, 'macauitl': .92, 'polearm': 1.80, 'spear': 1.95, 'staff': 1.70, 'stunstaff': 1.75, 'telestaff': 1.75,
 }
 SLIM = {'bat': .88}              # thinner than its picture: the drawn barrel would be 8.7 cm thick at this length, a real one has 6.6
 SHORT = {'katar': ('blade', .8)}   # this shape alone, along its length: the frame has to stay wide enough for the fist
+HAFTS = ('katar', 'tonfa', 'mace', 'tomahawk', 'combataxe', 'polearm', 'spear', 'staff', 'stunstaff', 'telestaff')      # held across, or by a haft of any length
 GRIP, BACK = .115, .07           # the least length of a grip, and how far behind the hand's point a weapon ends at least, in metres: the fist hides .057
 
 
@@ -68,7 +74,7 @@ def stretched(made, extra):
 def fitted(name, made):
     """The weapon at its size and in the hand, with a grip the fist does not hide whole."""
     made = sized(name, made)
-    if name not in ('katar', 'tonfa', 'mace'):       # held across, or by a haft of any length
+    if name not in HAFTS:
         made = stretched(made, max(0., GRIP - np.ptp(made['p'][made['shape'] == 'grip'][..., 1]))); made = held(name, made); made = stretched(made, max(0., made['p'][..., 1].min() + BACK))
     return held(name, made)
 
@@ -91,7 +97,7 @@ def write(name, out, repo=REPO, models=None, texture=None):
     told = WEAPONS[name]; made, picture = mesh(name); faces = {}
     for (prefix, number), (as_prefix, as_number) in zip(told['models'], models or told['models'], strict=True):
         icons = [Image.open(repo / 'srn_weapon' / f'i{prefix}_{slot}_{number}.tga').convert('RGBA') for slot in melee_native.SLOTS]
-        faces.update(melee_native.model(out, as_prefix, as_number, texture or told['texture'], made, picture, told['parts'], icons))
+        faces.update(melee_native.model(out, as_prefix, as_number, texture or told['texture'], made, picture, told['parts'], icons, told.get('solid', ())))
     (out / 'mesh').mkdir(exist_ok=True); np.savez(out / 'mesh' / f'{name}.npz', **made); return faces
 
 

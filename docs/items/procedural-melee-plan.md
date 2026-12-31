@@ -51,7 +51,9 @@ Kept as they are: names, slots, blueprints, stats and sounds.
 guards began 1 to 19 cm above the hand. `melee_build.HOLD` now places them all by one rule, measured on the Human fists: they reach 5.7 cm
 below to 6.6 cm above the hand's point (male) and 4.4 to 4.6 cm (female), so a guard starts 6.6 to 9 cm above it. On a two-handed weapon the
 left fist's middle is 7 to 15 cm behind the right one's, so its grip reaches at least 20 cm back. A cross grip (katar, tonfa) is centred on the
-fist. Every new weapon is filmed close in both Human hands before its set is shown.
+fist. In the pole stance the left hand is 63 to 73 cm further towards the tip (measured in the stock clips on 2026-12-31): a staff's middle lies
+between the two hands, its grip reaches under both (the Stun Staff's and the Telescopic Staff's are longer than drawn for that), and a spear's or
+pole arm's head begins beyond the left one. Every new weapon is filmed close in both Human hands before its set is shown.
 
 **Sizes** (user, 2026-12-31: "review the sizes of all the final assembled melee weapons first", "Shrink both" of the Knife and the Survival
 Knife, then "size and scaling still needs review and adjustments. many look too large"). The first builds kept the published lengths, which are
@@ -69,7 +71,8 @@ The bat is also thinner than its picture, and the katar's blade shorter, because
 | 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"), sizes too ("Sizes are right"); in `srn_weapon` in place of the published nine ("Replace the swords") |
 | 2. Knives | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
 | 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
-| 4-7 | not started, apart from the pilot's tomahawk and sickle |
+| 4. Axes and long shafts | all eight built 2026-12-31 (`melee_shafts.py`), at real lengths from the start; look not yet approved |
+| 5-7 | not started, apart from the pilot's sickle |
 
 ## What the published ones measure
 
@@ -80,7 +83,7 @@ Read from the compiled models on 2026-12-31. Triangles are the visible ones.
 | Swords | 5,000-22,200 | 1,470-6,040 (all nine) |
 | Knives | 4,900-9,500 | 1,570-3,580 (all nine) |
 | Clubs and batons | 6,000-22,500 | 770-5,140 (all nine) |
-| Axes and long shafts | 10,000-22,300 | tomahawk 2,822 |
+| Axes and long shafts | 10,000-22,300 | 770-5,860 (all eight) |
 | Chains and whips | 2,300-11,400 | sickle with chain 4,432 |
 
 ## Known weak points
