@@ -34,6 +34,9 @@ with several blueprints (the Colt L36's two finishes, the AK-98 with its launche
 what its other blueprints show stays, so each finish needs its own package and run. A shared
 file (srn_chrome) may change too, when every published gun that uses it is replaced in the same run.
 
+A code-built melee weapon (user, 2026-12-31: "Replace the swords") is replaced the same way from the package folder that
+`melee_build --package` writes. It carries all three parts, and every other model the published item owns.
+
 The code-built guns' pictures ship as DDS files (user, 2026-12-29): run `python -m tools.itemkit.compress_pictures` after a
 publication, which adds TGAs. A package that would take srn_weapon over its size limit is refused before anything is written.
 
@@ -80,6 +83,7 @@ TYPE = {v: k for k, v in EXT.items()}
 # The ammunition a firearm reviewer holds, by carrier base item: the variable sw2_enter.nss's Equip() creates it in.
 # The script owns the ammunition blueprint and slot; publishing only adds the new blueprint to that line's condition.
 FIREARM_AMMO = {61: 'bullets', 6: 'bolts'}
+MELEE = 'code-built-melee-weapon'                 # native.json's kind of a melee_build package
 THROWN_STACK = 20                                 # copies of a thrown weapon the player and each reviewer get: a throw uses one up
 SHARED_CASE = re.compile(r'^srn_(shell_\w+\.(mdl|tga)|chrome\.tga)$')   # the modelled spent case a gun's emitter throws; the bright chamber's picture
 SHARED_EFFECTS = 'firearm-effects'                # the record's owner of what several guns use (sharedResourceItems)
@@ -167,6 +171,7 @@ class Package:
     files: dict = field(default_factory=dict)     # srn_weapon file name -> (bytes, source archive)
     replaces_stock: list = field(default_factory=list)   # base-game names the contract's stock slot overrides
     archives: dict = field(default_factory=dict)  # source archive name -> sha256, hashed once by survey
+    melee: bool = False                           # a code-built melee weapon's package (melee_build --package): only replaces a published one
     firearm: bool = False                         # published from a firearm package; its reviewers hold ammunition
     thrown: bool = False                          # its base item is its own ammunition (set by plan); handed out in a stack
     effects: dict = field(default_factory=dict)   # file name -> the firing-effect build that ships in its place
@@ -223,6 +228,7 @@ def survey_firearm(item, run):
     A firearm shows one part and hides two placeholders, so its three part numbers differ; the highest is the
     appearance its carrier row must reach."""
     native = json.loads((run/'native/native.json').read_text(encoding='utf-8'))
+    if native.get('kind') == MELEE: return survey_melee(item, run, native)
     hak = run/'native'/Path(native['hak']['path']).name
     require(hak.is_file(), f'{item}: native HAK missing: {hak}')
     hak_bytes = hak.read_bytes()
@@ -258,6 +264,25 @@ def survey_firearm(item, run):
     bad = dds_problems({n: body for n, (body, _) in package.files.items()})
     require(not bad, f'{item}: DDS twins that are not sound BioWare DDS copies of their TGA: {bad}')
     return package
+
+
+def survey_melee(item, run, native):
+    """The package of a code-built melee weapon: its verified HAK, whose blueprint shows three compiled models it carries."""
+    hak = run/'native'/Path(native['hak']['path']).name
+    require(hak.is_file() and sha(hak.read_bytes()) == native['hak']['sha256'], f'{item}: native HAK missing or changed: {hak}')
+    require(native['item'] == item, f'{item}: the package is of {native["item"]}')
+    resources = read_erf(hak); odd = sorted(f'{n}.{EXT.get(k, k)}' for n, k in resources if EXT.get(k) not in ('mdl', 'tga', 'uti')); require(not odd, f'{item}: unexpected resources in {hak.name}: {odd}')
+    blueprint = native['blueprint']; found = [n for n, k in resources if EXT[k] == 'uti']; require(found == [blueprint], f'{item}: the package carries the blueprints {found}, not {blueprint} alone')
+    fields = crm.parse_gff(resources[blueprint, TYPE['uti']]); parts = [fields.get(f'ModelPart{i}') for i in (1, 2, 3)]; prefix = native['itemClass']
+    require(fields.get('BaseItem') == native['baseItem'] and all(type(n) is int for n in parts), f'{item}: blueprint {blueprint} does not show {prefix} of base item {native["baseItem"]}')
+    models = {n: body for (n, k), body in resources.items() if EXT[k] == 'mdl'}; pictures = {n for n, k in resources if EXT[k] == 'tga'}
+    missing = [n for slot, number in zip('bmt', parts) if (n := f'{prefix}_{slot}_{number:03}') not in models]; require(not missing, f'{item}: the blueprint shows models the package does not carry: {missing}')
+    plain = sorted(n for n, body in models.items() if not body.startswith(b'\0\0\0\0')); require(not plain, f'{item}: models that are not compiled: {plain}')
+    bare = sorted(n for n in models if f'i{n}' not in pictures); require(not bare, f'{item}: models without an inventory icon: {bare}')
+    icons = {f'i{n}' for n in models}; dark = sorted(n for n, body in models.items() if not any(t.encode() in body.lower() for t in pictures - icons)); require(not dark, f'{item}: models that name no picture of the package: {dark}')
+    package = Package(item, run, native['displayName'], blueprint, native['baseItem'], max(parts), hak, run/'native/native.json', archives={hak.name: sha(hak.read_bytes())}, melee=True, replaces_stock=list(native.get('replacesStock', [])))
+    package.files = {f'{n}.{EXT[k]}': (body, hak.name) for (n, k), body in resources.items()}; stray = sorted(set(package.replaces_stock) - set(package.files))
+    require(not stray, f'{item}: the recorded stock replacement names files the package does not carry: {stray}'); return package
 
 
 def with_effects(package, folder):
@@ -703,12 +728,12 @@ def replaced_files(repo, pub, p):
     hidden parts stay, and so does what the item's other blueprints show; anything else of the item's must be carried again,
     or be the DDS or TXI of a picture that is."""
     item = next((i for i in pub['items'] if i['id'] == p.item), None)
-    require(item and p.firearm, f'{p.item}: only a published firearm is replaced, by a firearm package')
+    require(item and (p.firearm or p.melee), f'{p.item}: only a published firearm or melee weapon is replaced, by a package of its own kind')
     require(p.blueprint in item['blueprints'] and p.files[f'{p.blueprint}.uti'][0] == (Path(repo)/WEAPONS/f'{p.blueprint}.uti').read_bytes(),
             f'{p.item}: a replacement carries a published blueprint unchanged, and only that one: {item["blueprints"]}')
     fields = crm.parse_gff(p.files[f'{p.blueprint}.uti'][0]); parts = [fields[f'ModelPart{i}'] for i in (1, 2, 3)]
     shown_part = re.compile(r'i?(\w+_[bmt]_\d+)\.\w+'); carried = {m[1] for n in p.files if (m := shown_part.fullmatch(n))}; prefix = next(iter(carried))[:5] if carried else ''
-    hidden = {f'{prefix}_{slot}_{n:03}' for slot in 'bmt' for n in parts} - carried       # an older long gun's hidden parts have the shown part's number
+    hidden = set() if p.melee else {f'{prefix}_{slot}_{n:03}' for slot in 'bmt' for n in parts} - carried       # an older long gun's hidden parts have the shown part's number
     seen = sorted(n for n in {f'{prefix}_{slot}_{n:03}' for slot, n in zip('bmt', parts)} & hidden if (f := Path(repo)/WEAPONS/f'{n}.mdl').is_file() and f.stat().st_size > PLACEHOLDER)
     require(not seen, f'{p.item}: parts of the old gun that are not placeholders would still show: {seen}')
     others = [b for b in item['blueprints'] if b != p.blueprint]; shown = [crm.parse_gff((Path(repo)/WEAPONS/f'{b}.uti').read_bytes()) for b in others]
@@ -747,7 +772,8 @@ def replace_publication(repo, packages, statements, review, today, maps=None):
         for name, (body, archive) in sorted(p.files.items(), key=lambda f: (f[0].endswith('.uti'), f[0])):
             shared = SHARED_CASE.match(name); require(not shared or SHARED_EFFECTS in pub.get('sharedResourceItems', []), f'The record has no shared owner {SHARED_EFFECTS} for {name}')
             row = {'item': SHARED_EFFECTS if shared else p.item, 'sourceArchive': archive, 'sourceResource': name, 'approvedSourceSha256': sha(body),
-                   'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(body), 'bytes': len(body), 'resourceType': TYPE[name.rsplit('.', 1)[1]]}
+                   'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(body), 'bytes': len(body), 'resourceType': TYPE[name.rsplit('.', 1)[1]],
+                   **({'replacesStock': True} if name in p.replaces_stock or rows.get(name, {}).get('replacesStock') else {})}       # the name still overrides the base game's
             if name in same: old = rows[name]; old.clear(); old.update(row)       # no note about the old model's effects outlives it
             else: pub['resources'].append(row)
         for r in pub['resources']:       # a row that stays came from the old archive, whose name the new one takes over
@@ -779,6 +805,7 @@ def plan(repo, items, stock=None, replace=False):
     leaving = {n for p in packages for n in replaced_files(repo, pub, p)[1]} if replace else set(); stays = sum(f.stat().st_size for f in (repo/WEAPONS).iterdir() if f.is_file() and f.name not in replaced | leaving)
     size = stays + sum(len(p.effects.get(n, body)) for p in packages for n, (body, _) in p.files.items())
     require(size <= PACK_LIMIT, f'srn_weapon would hold {size/2**20:,.0f} MiB; tools/Test-Repository.ps1 keeps a pack under {PACK_LIMIT/2**20:,.0f} MiB. Compress the guns\' pictures first: python -m tools.itemkit.compress_pictures')
+    fresh = [p.item for p in packages if p.melee and not replace]; require(not fresh, f'A code-built melee package only replaces a published weapon (--replace): {fresh}')
     require(replace or not known & {p.item for p in packages}, f'Already published: {sorted(known & {p.item for p in packages})}')
     unshipped = sorted({(p.item, f) for p in packages for n in p.shared for f in (n + '.mdl', 'i' + n + '.tga')
                         if f not in published and f not in names})   # the inventory icon is built from every part's icon
@@ -884,7 +911,7 @@ def main(argv=None):
     p.add_argument('--nwn-root', help='NWN:EE install (for the script compiler); not needed with --dry-run')
     p.add_argument('--date'); p.add_argument('--dry-run', action='store_true')
     p.add_argument('--effects', action='append', default=[], type=parse_item, help="ITEM=DIR of a firearm's compiled firing-effect models")
-    p.add_argument('--replace', action='store_true', help='the items are published firearms: put these packages in their place, under the same names')
+    p.add_argument('--replace', action='store_true', help='the items are published firearms or melee weapons: put these packages in their place, under the same names')
     a = p.parse_args(argv)
     if not a.dry_run and not a.nwn_root: p.error('--nwn-root is required unless --dry-run')
     result = publish(REPO, a.items, a.statement, a.review, a.nwn_root, a.date, a.dry_run, dict(a.effects), a.replace)
