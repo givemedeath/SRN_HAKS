@@ -107,7 +107,7 @@ def package(name, out, repo=REPO):
     parts = [f'{p}_{slot}_{number}' for p, number in told['models'] for slot in melee_native.SLOTS]
     files = [out / 'resources' / f for p in parts for f in (f'{p}.mdl', f'i{p}.tga')] + [out / 'resources' / f'{told["texture"]}.tga', uti]
     folder = out / 'packages' / name / 'native'; folder.mkdir(parents=True); hak = folder / f'{blueprint}h.hak'; write_verified_hak(hak, files)
-    native = {'kind': publish.MELEE, 'item': told['item'], 'displayName': item['name'], 'blueprint': blueprint, 'baseItem': fields['BaseItem'], 'itemClass': prefix, 'hak': {'path': hak.name, 'sha256': publish.sha(hak.read_bytes())}}
+    native = {'kind': publish.MELEE, 'item': told['item'], 'displayName': item['name'], 'blueprint': blueprint, 'baseItem': fields['BaseItem'], 'itemClass': prefix, 'replacesStock': item.get('replacesStock', []), 'hak': {'path': hak.name, 'sha256': publish.sha(hak.read_bytes())}}
     (folder / 'native.json').write_text(json.dumps(native, indent=2) + '\n', encoding='utf-8', newline='\n'); return folder.parent
 
 

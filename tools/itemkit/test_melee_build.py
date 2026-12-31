@@ -148,13 +148,14 @@ class Weapons(unittest.TestCase):
 
     def test_a_package_carries_every_model_and_the_published_blueprint(self):
         from tools.itemkit import publish
-        for name in ('cougarshort', 'katana'):
+        for name in ('cougarshort', 'katana', 'az150'):
             told = melee_build.WEAPONS[name]
             with self.subTest(name), tempfile.TemporaryDirectory() as folder:
                 out = Path(folder); (out / 'resources').mkdir()
                 for f in (self.out / 'resources').iterdir(): (out / 'resources' / f.name).write_bytes(f.read_bytes())
                 for f in (self.out / 'ascii').iterdir(): (out / 'resources' / f.name).write_bytes(b'\0\0\0\0' + f.read_bytes())       # stands for the compiled one
-                package, = publish.plan(melee_build.REPO, [(told['item'], melee_build.package(name, out))], replace=True)[0]
+                stock = {f'wswls_{s}_091.mdl' for s in 'bmt'}       # the base game's: the published AZ-150 already takes them, and the new one says so too
+                package, = publish.plan(melee_build.REPO, [(told['item'], melee_build.package(name, out))], stock, replace=True)[0]; self.assertEqual(set(package.replaces_stock), stock if name == 'az150' else set())
                 self.assertEqual(len(package.files), 6 * len(told['models']) + 2); self.assertEqual(package.files[f'{package.blueprint}.uti'][0], (melee_build.REPO / f'srn_weapon/{package.blueprint}.uti').read_bytes())
         with self.assertRaisesRegex(ValueError, 'leave --ascii out'), tempfile.TemporaryDirectory() as folder: melee_build.build(Path(folder) / 'new', ['katana'], ascii_only=True, packages=True)
 

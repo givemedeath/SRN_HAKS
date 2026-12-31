@@ -280,8 +280,9 @@ def survey_melee(item, run, native):
     plain = sorted(n for n, body in models.items() if not body.startswith(b'\0\0\0\0')); require(not plain, f'{item}: models that are not compiled: {plain}')
     bare = sorted(n for n in models if f'i{n}' not in pictures); require(not bare, f'{item}: models without an inventory icon: {bare}')
     icons = {f'i{n}' for n in models}; dark = sorted(n for n, body in models.items() if not any(t.encode() in body.lower() for t in pictures - icons)); require(not dark, f'{item}: models that name no picture of the package: {dark}')
-    package = Package(item, run, native['displayName'], blueprint, native['baseItem'], max(parts), hak, run/'native/native.json', archives={hak.name: sha(hak.read_bytes())}, melee=True)
-    package.files = {f'{n}.{EXT[k]}': (body, hak.name) for (n, k), body in resources.items()}; return package
+    package = Package(item, run, native['displayName'], blueprint, native['baseItem'], max(parts), hak, run/'native/native.json', archives={hak.name: sha(hak.read_bytes())}, melee=True, replaces_stock=list(native.get('replacesStock', [])))
+    package.files = {f'{n}.{EXT[k]}': (body, hak.name) for (n, k), body in resources.items()}; stray = sorted(set(package.replaces_stock) - set(package.files))
+    require(not stray, f'{item}: the recorded stock replacement names files the package does not carry: {stray}'); return package
 
 
 def with_effects(package, folder):
