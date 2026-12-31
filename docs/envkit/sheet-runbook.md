@@ -422,7 +422,8 @@ describes a spec. In short:
   shows its picture that many times round: one drawn bay makes a glass dome.
 - **Ground under a canopy, as a placeable.** State `"walkUnder": true`. Wings that meet in an L still count as one shape, and its hull shuts the
   bay in their crook: the clinic's ambulance bay was shut that way (2026-12-30). State its `blocks` instead, one for each wing and pillar.
-  `test_building` measures the open ground a building shuts, and a walk in the client shows it.
+  So does a stepped plan without a canopy: the Ghostwalker compound shut 23 m² beside its annexe and the sports clinic 17 m² round its bay.
+  `test_building` measures the open ground every building shuts, and a walk in the client shows it.
 - **No two blocks in one plane.** Keep walls, parapets and roofs of blocks that meet two centimetres apart, or two pictures flicker over each other. The build refuses it where both can be
   seen, since four shipped roofs did so (2026-12-30). A block's parapet lies inside its wall by `thick`: look there first.
 - **Room beside slanted glass and doors.** Slanted or round glass is lit in a box square to the axes, so a neighbour's wall close beside it glows too; and a door

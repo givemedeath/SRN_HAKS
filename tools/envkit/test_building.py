@@ -232,7 +232,7 @@ class JoinedTests(unittest.TestCase):
                 if 'placeable' in model:
                     spec_ = every[model['source'].split('/', 1)[1]]; vertices, _, _, faces, _ = building.mesh(spec_, {part['front']: board for part in building._parts(spec_) if 'plate' in part}); low = vertices[faces][vertices[faces][:, :, 2].min(1) < convert.OVERHEAD].reshape(-1, 3)
                     found[name] = max(float((low.min(0) - vertices.min(0))[:2].max()), float((vertices.max(0) - low.max(0))[:2].max())) >= 0.5 or any(block['at'][2] >= convert.OVERHEAD for block in spec_.get('blocks', {}).values()), 'walkUnder' in model or 'blocks' in model
-                    if found[name][1]: shut[name] = self.shut(vertices - [*((vertices.min(0) + vertices.max(0)) / 2)[:2], 0], faces, model.get('blocks'))  # the clinic said `walkUnder`, and its two wings, joined in an L, still shut the bay under its canopy
+                    shut[name] = self.shut(vertices - [*((vertices.min(0) + vertices.max(0)) / 2)[:2], 0], faces, model.get('blocks'))  # the clinic said `walkUnder`, and its two wings, joined in an L, still shut the bay under its canopy; the liaison compound said neither, and shut 23 m² beside its annexe
         self.assertEqual({name: area for name, area in shut.items() if area >= 4.0}, {})  # the clinic shut 6.9 m² that way; a hull's slanted corners take up to 2.4
         self.assertEqual({name for name, (over, open_) in found.items() if over and not open_}, set()); self.assertEqual({name for name, (over, _) in found.items() if over}, {'ek_sf_clubx', 'ek_sf_ucasx', 'ek_sf_pccx', 'ek_sf_siouxx', 'ek_fz_evox', 'ek_fz_gatex', 'ek_fz_casx', 'ek_fz_towerx'}); self.assertEqual(len(found), 15)
 
@@ -244,6 +244,28 @@ class JoinedTests(unittest.TestCase):
         hood = vertices[spans[0][0]:spans[0][1]]; self.assertAlmostEqual(float(hood[:, 1].max()), -5 + 3.2 * (1 - 0.2 * 2.5 / 3.1), places=5)
         way = np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]]); way /= np.linalg.norm(way, axis=1, keepdims=True); leans = (vertices[faces][:, :, 0] < -11.9).all(1) & (np.abs(way[:, 2]) < 0.5); self.assertGreater(float((way[leans] * normals[faces[leans, 0]]).sum(1).min()), 0.999)  # each looks the way it lies
         spots = np.array([[-15 + 2.9, 0, 0.1], [-15 + 2.9, 0, 3.0], [-15 + 2.2, 0, 2.7]]) - [-15, 0, 0]; block = building.blocks(self.spec)[1][1]; np.testing.assert_array_equal(building._filled(block, spots), [True, False, True])
+
+    def test_a_tall_lamp_on_a_wall_that_leans_is_refused_for_the_bare_wall_in_its_light(self):
+        # Review of PR 335, 2026-12-30: its box is square to the axes, and as wide as the lamp is slanted.
+        def spilt(lean, box, on='front', more=()):
+            tower = {'at': [12, 2, 0], 'size': [6.4, 6.4, 8.0], 'lean': lean, 'walls': {wall: 'tall' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.3, 'thick': 0.2}, 'parts': [{'on': on, 'box': box, 'out': [-0.03, 0.1], 'skin': 'steel', 'glow': True, 'part': 'lamp'}, *more]}
+            self.spec['blocks'] = {'hall': self.spec['blocks']['hall'], 'shaft': {key: value for key, value in tower.items() if value}}; building.check('tower', self.spec); vertices, _, _, faces, spans = building.mesh(self.spec); return building._spilt(self.spec, vertices, faces, spans)
+        self.spec['pictures']['tall'] = {'colour': [200, 200, 200], 'size': [8.0, 8.0]}
+        for on in building.WALLS:
+            with self.subTest(on=on):
+                self.assertEqual(spilt(0.8, [0.7, 2.0, 0.9, 6.0], on), [(0, -1)]); self.assertEqual(spilt(0, [0.7, 2.0, 0.9, 6.0], on), [])
+        self.assertEqual(spilt(0.8, [3.1, 2.0, 3.3, 2.2]), [])  # a short one in the middle hardly slants
+        self.assertEqual(spilt(0.8, [0.7, 2.0, 0.9, 6.0], more=[{'on': 'front', 'box': [0.2, 1.8, 1.6, 6.2], 'out': [-0.05, 0.02], 'skin': 'steel', 'part': 'frame'}]), [])  # and a frame behind it covers the wall
+
+    def test_leaning_walls_of_two_blocks_in_one_plane_are_refused(self):
+        # Review of PR 335, 2026-12-30: only faces square to the axes were compared, and these flicker as those do.
+        self.spec.pop('door', None); self.spec['pictures'] |= {'tall': {'colour': [200, 200, 200], 'size': [8.0, 8.0]}, 'less': {'colour': [200, 200, 200], 'size': [8.0, 7.9]}}; lower = {'size': [6.0, 5.8, 7.9], 'walls': {wall: 'less' for wall in building.WALLS}}; tower = lambda left, back, lean: {'at': [left, back, 0], 'size': [6.0, 6.0, 8.0], 'lean': lean, 'walls': {wall: 'tall' for wall in building.WALLS}, 'roof': {'picture': 'tar', 'deep': 0.3, 'thick': 0.2}}
+        def flush(*towers): self.spec['blocks'] = dict(zip('ab', towers)); building.check('tower', self.spec); return [one[:2] for one in building._flush(self.spec)]
+        for lean in (1.0, -0.6):
+            with self.subTest(lean=lean):
+                self.assertEqual(flush(tower(0, 0, lean), tower(4, 0, lean)), [('a', 'b')])
+        fronts = flush(tower(0, 0, 1.0), {**tower(4, 0.1, 1.0), **lower}); self.assertEqual(fronts, [])  # ten centimetres behind it, and lower
+        self.assertEqual(flush(tower(0, 0, 1.0), {**tower(4, 0.1, 0.4), **lower}), [])  # one that cuts through the other
 
     def test_the_glass_of_a_cabin_that_leans_out_is_lit_where_it_stands(self):
         self.spec['blocks'] = {'hall': {**self.spec['blocks']['hall']}, 'cabin': {'at': [2, 4, 4.1], 'under': 'steel', 'line': [[2.5, 5], [0, 5], [0, 0], [5, 0], [5, 5], [2.5, 5]], 'round': 1.0, 'strips': 1, 'high': 3.0, 'lean': -0.5, 'wall': 'glazed', 'relief': [{'at': [1, 0.5, 15, 2.2], 'out': -0.05, 'glass': True, 'part': 'cabin window'}], 'roof': {'picture': 'tar', 'deep': 0.3, 'thick': 0.2}}}
