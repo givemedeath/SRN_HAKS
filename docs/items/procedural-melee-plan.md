@@ -1,0 +1,66 @@
+# Replacing the remaining weapons with code-built ones
+
+User, 2026-12-31, after the pilot's A/B sheets (katana, vibro sword, tomahawk, mace, sickle): "the new procedural ones
+look quite a bit better. Start planning replacement of the remaining weapons with procedurally generated variants. Make
+sure to show the a/b comparisons for each set as they are completed for review."
+
+All firearms are done (`procedural-pistol-experiment.md`). **48 published weapons are left**, counted from
+`approved-weapons-v1.json`: 44 melee and thrown weapons, a shield, a bow and two crossbows. Nothing published changes
+until the user has approved the look of its set.
+
+## Sets
+
+An asterisk marks a weapon the pilot already built.
+
+| Set | Weapons | What is new in it |
+|---|---|---|
+| 1. Swords (9) | Katana*, Vibro Sword*, Nodachi, Claymore, Sword, Monofilament Sword, Rapier, Cougar Longsword, Cougar Longblade | the rapier's basket of bent bars |
+| 2. Knives (9) | Knife, Ceramic Knife, Survival Knife, Vibro Knife, Cougar Knife, Victorinox Memory Blade, Kris, Sai, Katar | wavy blade, open katar frame |
+| 3. Clubs and batons (9) | Mace*, Club, Baseball Bat, Extendable Baton, Stun Baton, AZ-150, Jupiter Taser Club, Tonfa, Rattan Stick | mostly round shapes; the quickest set |
+| 4. Axes and long shafts (8) | Tomahawk*, Combat Axe, Macauitl, Pole Arm, Spear, Staff, Stun Staff, Telescopic Staff | stone teeth, large axe heads |
+| 5. Thrown and shield (5) | Throwing Knife, Shuriken, Boomerang, Harpoon/Javelin, Riot Shield | the projectile copy of the throwing knife, a curved clear shield |
+| 6. Chains and whips (5) | Nunchaku, Kusarigama, Weighted Chain, Whip, Monofilament Whip | swinging parts: the published joints and clips stay, only the shapes on them change |
+| 7. Bow and crossbows (3) | Bow, Light Crossbow, Heavy Crossbow | strings that move; the crossbow pictures are drawn at an angle and need new side views |
+
+The pilot's sickle is the design the published Kusarigama uses, so it goes into set 6 and is not a weapon of its own.
+
+## Pictures
+
+Every weapon but the two crossbows has a catalogue picture that can be traced: a flat view on a transparent
+background, 2048 px. Slanted ones are turned level first. The Cougar Knife uses the catalogue's "Short Blade"; the
+Longblade and the Longsword use its "Long Blade". The shield's picture is its inner face and does not show how much it
+curves; that comes from the published model.
+
+## Steps for each set
+
+1. **Build** each weapon from its picture, sized to the published one, with the grip held to `cougar-approved-grip-v1`.
+2. **Show the A/B sheets**: published against new, same light, cameras and texture memory, with triangle counts.
+   Fix what the user names.
+3. **Compile and look in the game** on Human male and female: grip in the hand, idle and an attack.
+4. **Replace on the user's word** under the published names, so that no item in SR_NWN has to change. New icons, tests
+   and pack build come with it. One pull request per set, opened when the user asks.
+
+Kept as they are: names, slots, blueprints, stats, sounds, and each weapon's place in the hand unless a look shows it wrong.
+
+## What the published ones measure
+
+Read from the compiled models on 2026-12-31. Triangles are the visible ones.
+
+| | Published | Pilot |
+|---|---|---|
+| Swords | 9,900-22,200 | katana 2,208, vibro sword 6,040 |
+| Knives | 4,900-9,500 | - |
+| Clubs and batons | 6,000-22,500 | mace 5,136 |
+| Axes and long shafts | 10,000-22,300 | tomahawk 2,822 |
+| Chains and whips | 2,300-11,400 | sickle with chain 4,432 |
+
+## Known weak points
+
+- Both sides show the same picture, mirrored; the top and the ends are not in the picture and get plain material.
+- Small raised detail (lashing, wire wrap) is painted, where some generated meshes have it modelled.
+- Each new kind of shape needs its own measurements in code.
+
+## Not in the plan
+
+Designs that were never published (garrotes, slingshot, blowgun, bolas, cyber blades and others) and those on hold
+(Monofilament Chainsaw, Sap, Gun Cane, Bottle). They can follow if the user asks.
