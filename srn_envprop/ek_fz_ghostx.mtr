@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_fz_ghostx
+texture1 ek_fz_ghostx_n
+texture2 ek_fz_ghostx_s
+texture3 ek_fz_ghostx_r
+texture4 null
+texture5 ek_fz_ghostx_i

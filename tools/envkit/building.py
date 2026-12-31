@@ -48,7 +48,8 @@ and out from the wall's face, less than 0 behind it (on the roof all of them are
 - `"plate": [left, foot, right, top], "out": [...], "front": "<picture>"`: a board or a cloth cut to the outline its trimmed picture has (`_profile`);
 - `"pipe": [[across, up, out], ...], "thick"`: a round pipe with rounded corners (`bend`, twice its thickness where left out);
 - `"turned": [[along, radius], ...], "at": [across, up, out], "axis": [0, 1, 0]`: a turned solid (a vent, a mast, a dish), `along` from its foot. An end whose
-  ring has a radius is left open: end it at 0 where one can see it;
+  ring has a radius is left open: end it at 0 where one can see it. It has 16 sides, or as many as `sides` says. With `"wraps": 12` its picture is one of that
+  many equal pieces round it, whole from the first ring to the last (a glass dome: one bay between two ribs);
 - `"rail": [[across, out], ...], "high": 1.0`: a handrail with posts and a middle rail, standing at `foot`;
 
 each with `skin`, the picture its plain faces take, and `"glow": true` for one that is lit (a lamp's glass). A glowing tube is lit in one box
@@ -71,6 +72,10 @@ radius of its corners, or of each between its ends, in strips of 15 degrees or a
 begins stands free all round. Its one picture is the wall unrolled, as long as the line; places along it are told there, on its roof as `at` is. A relief that
 runs to its end may be told up to 10 cm past it. It has no arches and no door. Glass round a corner is told as a box for each strip, square to the axes:
 an unlit part or another block's wall that stands in the box of slanted glass is refused, for it would be lit too. A pipe or a rail on it follows the line between its places.
+
+A block may `lean`: its walls stand in by that many metres at their top, all round, or out where it is less than 0 (a watch tower's battered shaft, its cabin's
+slanting windows). Places on it are told as if it stood upright, and what hangs on it leans with it. A leaning wall has no arch, a box that leans no glass,
+and a wall along a line that leans no lamp box on it.
 
 A picture with glass on it belongs to one block."""
 import hashlib
@@ -101,8 +106,9 @@ NEAR = 0.02  # metres two walls' statements of one window may differ by
 FLUSH = 0.004  # metres two walls that look the same way are apart at least, or they flicker
 KEEP = 0.002  # metres the light of a tube or a cut-out keeps off what it lies on
 SPILT = 0.01  # square metres of something else that a glowing part would light
-SPILT_GLASS = 0.1  # and of an unlit part that a strip of glass would: what only grazes its box does not show
+SPILT_GLASS = 0.1  # and of an unlit part that a strip of glass, or a lamp on a leaning wall, would: what only grazes its box does not show
 SIDES = 10
+LEAN = 0.5  # metres between the levels a leaning wall is cut at: a picture on one tall trapezium would bend along its diagonal
 GLASS_ROUGHNESS = 0.3
 MOST, MOST_JOINED = 120, 240  # parts of a block, and of a building of several
 
@@ -114,6 +120,31 @@ def _axes(size, wall):
             'right': (np.array([-width / 2, depth / 2, 0.0]), np.array([0, -1.0, 0]), np.array([-1.0, 0, 0])),
             'rear': (np.array([-width / 2, -depth / 2, 0.0]), np.array([1.0, 0, 0]), np.array([0, -1.0, 0])),
             'left': (np.array([width / 2, -depth / 2, 0.0]), np.array([0, 1.0, 0]), np.array([1.0, 0, 0]))}[wall]
+
+
+def _leaned(block, spots, back=False):
+    """Places of a block's own space, (n, 3), as its lean stands them, or those `back` upright."""
+    lean = block.get('lean', 0.0); spots = np.array(spots, float).reshape(-1, 3)
+    if lean:
+        middle, half = _plan(block); scale = 1 - lean * np.clip(spots[:, 2:] / block['size'][2], 0, 1) / half; spots[:, :2] = middle + (spots[:, :2] - middle) * (1 / scale if back else scale)
+    return spots
+
+
+def _plan(block):
+    """(the middle of a block as one looks down on it, half its width and depth)."""
+    if 'line' not in block:
+        return np.zeros(2), np.array(block['size'][:2], float) / 2
+    path = _Line(block).path; return (path.min(0) + path.max(0)) / 2, (path.max(0) - path.min(0)) / 2
+
+
+def _stand(made, start, block, shift):
+    """Stands what was laid since `start` in a block's own space where the block stands, leaning as it does."""
+    if block.get('lean') and len(made.vertices) > start:
+        spots, looks = np.array(made.vertices[start:], float), np.array(made.normals[start:], float); middle, half = _plan(block); high = block['size'][2]
+        slope = -block['lean'] / (high * half) * ((spots[:, 2:] > -1e-6) & (spots[:, 2:] < high + 1e-6)); scale = 1 - block['lean'] * np.clip(spots[:, 2:] / high, 0, 1) / half
+        looks = np.column_stack([looks[:, :2] / scale, looks[:, 2] - ((spots[:, :2] - middle) * slope / scale * looks[:, :2]).sum(1)]); made.normals[start:] = list(looks / np.linalg.norm(looks, axis=1, keepdims=True)); made.vertices[start:] = list(_leaned(block, spots))
+    if np.any(shift):
+        made.vertices[start:] = [one + shift for one in made.vertices[start:]]
 
 
 def _sides(spec):
@@ -254,7 +285,7 @@ def grid(spec):
     size = spec['size']; relief = spec.get('relief', {}); tidy = lambda values: np.array(sorted({round(float(one), 4) for one in values}))
     walls = _sides(spec); corners = _Line(spec).at if 'line' in spec else ()  # a strip of a rounded wall is flat: its cells end at the strip's
     across = {wall: tidy([0, length(size, wall), *corners, *(edge for one in relief.get(wall, []) for edge in (one['at'][0], one['at'][2]))]) for wall in walls}
-    heights = tidy([0, size[2], *(edge for wall in walls for one in relief.get(wall, []) for edge in (one['at'][1], one['at'][3]))]); out = {}
+    heights = tidy([0, size[2], *(edge for wall in walls for one in relief.get(wall, []) for edge in (one['at'][1], one['at'][3])), *(np.arange(LEAN, size[2] - LEAN / 2, LEAN) if spec.get('lean') else ())]); out = {}
     for wall in walls:
         cells = np.zeros((len(across[wall]) - 1, len(heights) - 1)); middle, level = (across[wall][1:] + across[wall][:-1]) / 2, (heights[1:] + heights[:-1]) / 2
         for one in relief.get(wall, []):
@@ -510,19 +541,24 @@ def _tube(made, name, line, radius, sides=SIDES):
             made.smooth(name, [spot, spot + ring[k] * radius, spot + ring[k + 1] * radius], [(0.1, 0.1), (0.1, 0.12), (0.12, 0.12)], [way] * 3)
 
 
-def _turned(made, name, foot, axis, rings, sides=16):
+def _turned(made, name, foot, axis, rings, sides=16, wraps=None):
     """A turned solid from `foot` along `axis`: rings of (metres along, radius)."""
     if sum((b - a) * (r * r + r * s + s * s) for (a, r), (b, s) in zip(rings, rings[1:])) < 0:  # told from its top down: it would face inward
-        rings = rings[::-1]
-    size = made.pictures[name]['size']; axis = axis / np.linalg.norm(axis); side = np.cross(axis, [0, 0, 1.0] if abs(axis[2]) < 0.9 else [1.0, 0, 0]); side /= np.linalg.norm(side); other = np.cross(axis, side)
+        rings = rings[::-1]; turned = True
+    else:
+        turned = False
+    whole = sum(np.hypot(b - a, s - r) for (a, r), (b, s) in zip(rings, rings[1:])); size = made.pictures[name]['size']; axis = axis / np.linalg.norm(axis); side = np.cross(axis, [0, 0, 1.0] if abs(axis[2]) < 0.9 else [1.0, 0, 0]); side /= np.linalg.norm(side); other = np.cross(axis, side)
     angle = np.linspace(0, 2 * np.pi, sides + 1); ring = np.outer(np.cos(angle), side) + np.outer(np.sin(angle), other); down = 0.0
     for (a, r), (b, s) in zip(rings, rings[1:]):
         slope = np.hypot(b - a, s - r)
         if slope < 1e-9:
             continue
         normal = ring * (b - a) / slope - axis * (s - r) / slope; u = lambda k: size[0] * (0.5 - abs(k / sides - 0.5)) * min(1.0, 4 * np.pi * max(r, s) / size[0]); v = lambda value: size[1] - abs(value % (2 * size[1]) - size[1])
+        if wraps:  # one bay of it, there and there again
+            u = lambda k, first=0: size[0] * (first * wraps % sides / sides + (k - first) * wraps / sides); v = lambda value: size[1] * (1 - value / whole if turned else value / whole)
         for k in range(sides):
-            made.smooth(name, [foot + axis * a + ring[k] * r, foot + axis * a + ring[k + 1] * r, foot + axis * b + ring[k + 1] * s, foot + axis * b + ring[k] * s], [(u(k), v(down)), (u(k + 1), v(down)), (u(k + 1), v(down + slope)), (u(k), v(down + slope))], [normal[k], normal[k + 1], normal[k + 1], normal[k]])
+            ends = (u(k, k), u(k + 1, k)) if wraps else (u(k), u(k + 1))
+            made.smooth(name, [foot + axis * a + ring[k] * r, foot + axis * a + ring[k + 1] * r, foot + axis * b + ring[k + 1] * s, foot + axis * b + ring[k] * s], [(ends[0], v(down)), (ends[1], v(down)), (ends[1], v(down + slope)), (ends[0], v(down + slope))], [normal[k], normal[k + 1], normal[k + 1], normal[k]])
         down += slope
 
 
@@ -557,7 +593,7 @@ def _part(spec, part, made, images):
     elif 'pipe' in part:
         _tube(made, skin, _round([put(one) for one in _followed(spec, part, part['pipe'])], part.get('bend', 2 * part['thick'])), part['thick'] / 2)
     elif 'turned' in part:
-        way = put(np.asarray(part.get('axis', [0, 1, 0]), float)) - put((0, 0, 0)); _turned(made, skin, put(part['at']), way, part['turned'])
+        way = put(np.asarray(part.get('axis', [0, 1, 0]), float)) - put((0, 0, 0)); _turned(made, skin, put(part['at']), way, part['turned'], part.get('sides', 16), part.get('wraps'))
     else:
         thick, tall, foot = part.get('thick', 0.05), part['high'], part.get('foot', 0.0); line = part['rail']
         for level in (tall, tall * 0.5):
@@ -575,10 +611,10 @@ def mesh(spec, images=None):
         start = len(made.vertices); (_bowed if 'line' in block else _walls)(block, made); (_bowed_roof if 'line' in block else _roof)(block, made)
         if name and 'under' in spec['blocks'][name]:
             _under(block, made, spec['blocks'][name]['under'])
-        made.vertices[start:] = [one + shift for one in made.vertices[start:]] if name else made.vertices[start:]
+        _stand(made, start, block, shift)
     for name, block, shift, first in every:
         for index, part in enumerate(block.get('parts', []), first):
-            made.own = f'#{index}' if part.get('glow') else ''; start = len(made.vertices); _part(block, part, made, images or {}); made.vertices[start:] = [one + shift for one in made.vertices[start:]] if name else made.vertices[start:]; spans.append((start, len(made.vertices)))
+            made.own = f'#{index}' if part.get('glow') else ''; start = len(made.vertices); _part(block, part, made, images or {}); _stand(made, start, block, shift); spans.append((start, len(made.vertices)))
     vertices, normals, uvs, faces = made.arrays()
     for index, (part, (a, b)) in enumerate(zip(_parts(spec), spans)):
         if part.get('glow') and 'box' not in part:  # its light keeps off what it lies on (`_light`), and its back may show the picture its front does: the side away from there is laid last, and tells
@@ -611,6 +647,9 @@ def _apart(one, other, near):
 
 def _against(spec):
     """Tells whether a box, (its least corner, its greatest) in a block's own space, meets that block where it stands: the relief there, not the furthest of it."""
+    if spec.get('lean'):  # the box as it would lie if the block stood upright
+        upright = _against({key: value for key, value in spec.items() if key != 'lean'}); corners = lambda one: _leaned(spec, [(x, y, z) for x in (one[0][0], one[1][0]) for y in (one[0][1], one[1][1]) for z in (one[0][2], one[1][2])], back=True)
+        return lambda one: upright((corners(one).min(0), corners(one).max(0)))
     size = spec['size']; thick = spec['roof']['thick']; floor = size[2] - spec['roof']['deep']; across, heights, out = grid(spec); touches = lambda one, a, b: bool((one[0] <= b + LOOSE).all() and (one[1] >= a - LOOSE).all())
     if 'line' in spec:
         line = _Line(spec); edges, cells = across['front'], out['front']; strips = [line.strip((a + b) / 2) for a, b in zip(edges, edges[1:])]
@@ -649,13 +688,25 @@ def loose(spec, vertices, spans):
     """[parts, and names of blocks] that touch neither the ground nor, through others, anything that stands on it: by the boxes round them."""
     boxes = [(vertices[a:b].min(0), vertices[a:b].max(0)) for a, b in spans]; every = {name: (block, shift, _against(block)) for name, block, shift, _ in blocks(spec)}; around, plans = {}, {}
     for name, (block, shift, _) in every.items():
-        size = block['size']; x, y = size[0] / 2, size[1] / 2; plan = _Line(block).path if 'line' in block else np.array([[x, y], [-x, y], [-x, -y], [x, -y]]); plans[name] = plan + shift[:2], max(0.0, *(float(cells.max()) for cells in grid(block)[2].values())); around[name] = np.array([*plan.min(0), 0.0]) + shift, np.array([*plan.max(0), size[2]]) + shift
+        size = block['size']; x, y = size[0] / 2, size[1] / 2; plan = _Line(block).path if 'line' in block else np.array([[x, y], [-x, y], [-x, -y], [x, -y]]); plans[name] = plan, max(0.0, *(float(cells.max()) for cells in grid(block)[2].values())); high = np.linspace(0, size[2], 1 + max(1, int(np.ceil(abs(block.get('lean', 0.0)) / LOOSE * 2)))) + shift[2]; around[name] = list(zip(high, high[1:]))
     touches = lambda one, two: bool((one[0] <= two[1] + LOOSE).all() and (one[1] >= two[0] - LOOSE).all()); meets = lambda box, name: every[name][2]((box[0] - every[name][1], box[1] - every[name][1]))
-    held = [name for name in every if around[name][0][2] <= LOOSE] + [index for index, one in enumerate(boxes) if one[0][2] <= LOOSE]; waiting = [one for one in (*range(len(boxes)), *every) if one not in held]; fresh_ = held
+
+    def outline(name, foot, top):
+        """A block's outline as one looks down on it, between two heights: where it leans, the widest of it there."""
+        block, shift, _ = every[name]; level = np.clip((foot if block.get('lean', 0.0) > 0 else top) - shift[2], 0, block['size'][2]); return _leaned(block, np.column_stack([plans[name][0], np.full(len(plans[name][0]), level)]))[:, :2] + shift[:2]
+
+    def rests(one, other):  # height by height: a block that leans is not as wide at its foot as at its top
+        return any(meets((np.append(own.min(0), foot), np.append(own.max(0), top)), other) and not _apart(own, outline(other, foot, top), LOOSE + plans[one][1] + plans[other][1]) for foot, top in around[one] for own in (outline(one, foot, top),))
+    bearer = [name for name, block, _, _ in blocks(spec) for _ in block.get('parts', [])]; own = [boxes[index] if not every[name][0].get('lean') else (lambda spots: (spots.min(0), spots.max(0)))(_leaned(every[name][0], vertices[a:b] - every[name][1], back=True)) for index, (name, (a, b)) in enumerate(zip(bearer, spans))]
+    stood = {name: _against({key: value for key, value in block.items() if key != 'lean'}) for name, (block, _, _) in every.items() if block.get('lean')}
+
+    def hangs(index, name):  # a tall part on a leaning wall, against that wall as both would stand upright: the box round the two as they lean holds the air between
+        return stood[name](own[index]) if name in stood and bearer[index] == name else meets(boxes[index], name)
+    held = [name for name in every if every[name][1][2] <= LOOSE] + [index for index, one in enumerate(boxes) if one[0][2] <= LOOSE]; waiting = [one for one in (*range(len(boxes)), *every) if one not in held]; fresh_ = held
 
     def joined(one, other):
         named = [isinstance(value, str) for value in (one, other)]
-        return meets(around[one], other) and not _apart(plans[one][0], plans[other][0], LOOSE + plans[one][1] + plans[other][1]) if all(named) else meets(boxes[other], one) if named[0] else meets(boxes[one], other) if named[1] else touches(boxes[one], boxes[other])
+        return rests(one, other) if all(named) else hangs(other, one) if named[0] else hangs(one, other) if named[1] else touches(own[one], own[other]) if bearer[one] == bearer[other] else touches(boxes[one], boxes[other])
     while fresh_:
         fresh_ = [one for one in waiting if any(joined(one, other) for other in fresh_)]; waiting = [one for one in waiting if one not in fresh_]
     return waiting
@@ -772,22 +823,36 @@ def _light(part, index, vertices, faces, spans, grow=0.02):
 
 
 def _slanted(spec):
-    """{a glowing box on a strip of a line that is not square to the axes: (its block, where that stands)}."""
+    """{a glowing box on a strip of a line that is not square to the axes, or on a wall that leans: (its block, where that stands)}."""
     found = {}
     for _, block, shift, first in blocks(spec):
         line = _Line(block) if 'line' in block else None
-        for index, part in enumerate(block.get('parts', []) if line else [], first):
-            if part.get('glow') and 'box' in part and part['on'] != 'roof' and np.abs(line.out[line.strip((part['box'][0] + part['box'][2]) / 2)]).min() > 1e-3:
+        for index, part in enumerate(block.get('parts', []) if line or block.get('lean') else [], first):
+            if part.get('glow') and 'box' in part and part['on'] != 'roof' and (line is None or np.abs(line.out[line.strip((part['box'][0] + part['box'][2]) / 2)]).min() > 1e-3):
                 found[index] = block, shift
     return found
 
 
 def _bared(block, shift, part, low, high):
-    """How much of a line's wall that one can see, in square metres, lies in the box a part before it is lit in: all of it there where the part stands off the wall, or what is not right behind it, some centimetres round it aside, which every lamp lights."""
-    line = _Line(block); u, z = np.arange(0.01, block['size'][0], 0.02), np.arange(0.01, block['size'][2], 0.02); off = _panes(block, 'front', u, z)[0]; left, _, right, _ = part['box']; z = z + shift[2]
-    spots = np.array([line.place(one, 0.0)[:2] for one in u])[None] + off[..., None] * np.array([line.out[line.strip(one)] for one in u])[None] + shift[:2]
-    held = ((spots >= low[:2]) & (spots <= high[:2])).all(-1) & ((z >= low[2]) & (z <= high[2]))[:, None]
+    """How much of its wall that one can see, in square metres, lies in the box a part before it is lit in: all of it there where the part stands off the wall, or what is not right behind it, some centimetres round it aside, which every lamp lights. What a frame or another part lying on the wall covers is not seen."""
+    line = _Line(block) if 'line' in block else None; wall = 'front' if line else part['on']; origin, along, outward = _axes(block['size'], wall); left, _, right, _ = part['box']
+    u, z = np.arange(0.01, block['size'][0 if wall in ('front', 'rear') else 1], 0.02), np.arange(0.01, block['size'][2], 0.02); off = _panes(block, wall, u, z)[0]
+    foot, ways = (np.array([line.place(one, 0.0) for one in u]), np.array([[*line.out[line.strip(one)], 0.0] for one in u])) if line else (origin + along * u[:, None], np.tile(outward, (len(u), 1)))
+    spots = foot[None] + off[..., None] * ways[None] + z[:, None, None] * np.array([0, 0, 1.0]); spots = _leaned(block, spots).reshape(spots.shape) + shift
+    held = ((spots >= low) & (spots <= high)).all(-1)
+    for other in block.get('parts', []):
+        if other is not part and other.get('on') == part['on'] and 'box' in other and other['out'][0] <= LOOSE:
+            a, foot, b, top = other['box']; held &= ~np.outer((z > foot) & (z < top), (u > a) & (u < b))
     return float((held & ((part['out'][0] > LOOSE) | (u < left - 0.05) | (u > right + 0.05))[None]).sum()) * 0.02 ** 2
+
+
+def _framed(spec, block, shift, part, corners, low, high):
+    """How much of another part that one can see, in square metres, lies in the box a lamp on a leaning wall is lit in: beside the lamp or before it. The frame right round it aside, some centimetres, which every lamp lights."""
+    origin, along, outward = _axes(block['size'], part['on']); left, _, right, _ = part['box']
+
+    def clear(spots):
+        rel = _leaned(block, spots - shift, back=True) - origin; u = rel @ along; return (u < left - 0.05) | (u > right + 0.05) | (rel @ outward > part['out'][1] + 0.05)
+    return sum(_seen(blocks(spec), three, low, high, clear) for three in corners)
 
 
 def _spilt(spec, vertices, faces, spans):
@@ -797,8 +862,9 @@ def _spilt(spec, vertices, faces, spans):
         owner[(faces[:, 0] >= a) & (faces[:, 0] < b)] = index
     slanted = _slanted(spec)
     for index, (part, (a, b)) in enumerate(zip(_parts(spec), spans)):
-        if index in slanted:  # a box on a slanted strip does not fill the bounds it is lit in, as others do
-            low, high = _light(part, index, vertices, faces, spans)[0]; area = _shared(least, most, low, high); found += [(index, int(other)) for other in np.unique(owner) if other >= 0 and other != index and area[owner == other].sum() / 2 >= SPILT]
+        if index in slanted:  # a box on a slanted strip, or on a wall that leans, does not fill the bounds it is lit in, as others do
+            low, high = _light(part, index, vertices, faces, spans)[0]; area = _shared(least, most, low, high); near = [int(other) for other in np.unique(owner) if other >= 0 and other != index and area[owner == other].sum() / 2 >= SPILT]
+            found += [(index, other) for other in near if 'line' in slanted[index][0] or _framed(spec, *slanted[index], part, corners[owner == other], low, high) >= SPILT_GLASS]
             found += [(index, -1)] if _bared(*slanted[index], part, low, high) >= SPILT else []
         elif part.get('glow') and 'box' not in part:
             area = _shared(least, most, vertices[a:b].min(0) + KEEP / 2, vertices[a:b].max(0) - KEEP / 2); found += [(index, int(other)) for other in np.unique(owner) if other != index and area[owner == other].sum() / 2 >= SPILT]
@@ -812,7 +878,7 @@ def _strips(name, block, shift):
         if one.get('glass'):
             left, foot, right, top = one['at']; cuts = [u for u in line.at if left + 1e-4 < u < right - 1e-4]
             for a, b in zip([left, *cuts], [*cuts, right]):
-                strip = line.strip((a + b) / 2); found.append((one.get('part', f'{name} glass {index}'), np.array([line.place(u, one['out'], z, strip) + shift for u in (a, b) for z in (foot, top)])))
+                strip = line.strip((a + b) / 2); found.append((one.get('part', f'{name} glass {index}'), _leaned(block, [line.place(u, one['out'], z, strip) for u in (a, b) for z in (foot, top)]) + shift))
     return found
 
 
@@ -828,7 +894,7 @@ def _before(spec, vertices, faces, spans, grow=0.02):
 
 def _filled(block, spots):
     """Which places of a block's own space, (n, 3), lie inside it: between its walls as they stand there, and under its roof or in its parapet."""
-    size = block['size']; across, heights, out = grid(block); row = np.clip(np.searchsorted(heights, spots[:, 2]) - 1, 0, len(heights) - 2); inside, inner = np.ones(len(spots), bool), np.ones(len(spots), bool)
+    spots = _leaned(block, spots, back=True); size = block['size']; across, heights, out = grid(block); row = np.clip(np.searchsorted(heights, spots[:, 2]) - 1, 0, len(heights) - 2); inside, inner = np.ones(len(spots), bool), np.ones(len(spots), bool)
     for wall in _sides(block):
         if 'line' in block:
             u, off = _Line(block).reach(spots[:, :2])
@@ -845,7 +911,7 @@ def _shell(spec):
         starts.append(len(made.vertices)); (_bowed if 'line' in block else _walls)(block, made); (_bowed_roof if 'line' in block else _roof)(block, made)
         if name and 'under' in spec['blocks'][name]:
             _under(block, made, spec['blocks'][name]['under'])
-        made.vertices[starts[-1]:] = [one + shift for one in made.vertices[starts[-1]:]]
+        _stand(made, starts[-1], block, shift)
     vertices, _, _, faces = made.arrays(); return vertices[faces], np.searchsorted(starts, faces[:, 0], side='right') - 1
 
 
@@ -861,55 +927,79 @@ def _held(corners, low, high):
     return np.array([(piece[0], one, two) for one, two in zip(piece[1:], piece[2:])]).reshape(-1, 3, 3)
 
 
+def _seen(every, three, low, high, where=None):
+    """How much of a triangle, in square metres, lies in a box and can be seen: outside every block of `every`, and where `where` says so of places on it."""
+    a, b = np.meshgrid(np.arange(0.5, 12) / 12, np.arange(0.5, 12) / 12); a, b = np.sqrt(a.ravel()), b.ravel(); weights = np.stack([1 - a, a * (1 - b), a * b], 1); way = np.cross(three[1] - three[0], three[2] - three[0]); way = way / max(np.linalg.norm(way), 1e-12); much = 0.0
+    for piece in _held(three, low, high):
+        spots = weights @ piece; seen = np.ones(len(spots), bool) if where is None else where(spots)
+        for _, block, shift, _ in every if seen.any() else ():
+            seen &= ~_filled(block, spots + way * 0.01 - shift)
+        much += seen.mean() * np.linalg.norm(np.cross(piece[1] - piece[0], piece[2] - piece[0])) / 2
+    return much
+
+
 def _beside(spec, shell, own, low, high):
     """{another block: how much of its walls and roof that one can see, in square metres, lies in a box that something of the block `own` is lit in}."""
-    corners, owner = shell; every = blocks(spec); found = {}; a, b = np.meshgrid(np.arange(0.5, 12) / 12, np.arange(0.5, 12) / 12); a, b = np.sqrt(a.ravel()), b.ravel(); weights = np.stack([1 - a, a * (1 - b), a * b], 1)
+    corners, owner = shell; every = blocks(spec); found = {}
     for index in np.flatnonzero((corners.min(1) < high).all(1) & (corners.max(1) > low).all(1)):
-        if every[owner[index]][0] == own:
-            continue
-        way = np.cross(corners[index, 1] - corners[index, 0], corners[index, 2] - corners[index, 0]); way = way / max(np.linalg.norm(way), 1e-12)
-        for piece in _held(corners[index], low, high):
-            spots = weights @ piece + way * 0.01; seen = np.ones(len(spots), bool)
-            for _, block, shift, _ in every:
-                seen &= ~_filled(block, spots - shift)
-            name = every[owner[index]][0]; found[name] = found.get(name, 0.0) + seen.mean() * np.linalg.norm(np.cross(piece[1] - piece[0], piece[2] - piece[0])) / 2
+        name = every[owner[index]][0]
+        if name != own:
+            found[name] = found.get(name, 0.0) + _seen(every, corners[index], low, high)
     return found
 
 
 def _glare(spec):
-    """[(what a glass or a lamp is called, a block)]: slanted glass or a lamp on a slanted wall in whose box, square to the axes, another block's wall or roof stands, so that it would be lit with it. The outermost centimetres of the light, which graze what the glass ends at, do not count."""
+    """[(what a glass or a lamp is called, a block)]: slanted glass, or a lamp on a slanted or leaning wall, in whose box, square to the axes, another block's wall or roof stands, so that it would be lit with it. The outermost centimetres of the light, which graze what the glass ends at, do not count."""
     if 'blocks' not in spec:
         return []
-    shell = _shell(spec); found = {}
+    shell = _shell(spec); found = {}; slanted = _slanted(spec)
     for name, block, shift, first in blocks(spec):
-        if 'line' in block:
-            line = _Line(block); lit = [(called, places, SPILT_GLASS) for called, places in _strips(name, block, shift)]
+        if 'line' in block or block.get('lean'):
+            line = _Line(block) if 'line' in block else None; lit = [(called, places, SPILT_GLASS) for called, places in _strips(name, block, shift)] if line else []
             for index, part in enumerate(block.get('parts', []), first):
-                if index in _slanted(spec):
-                    left, foot, right, top = part['box']; strip = line.strip((left + right) / 2); lit.append((f'part {_called(spec, index)}', np.array([line.place((left + right) / 2, out, z, strip) + np.append(line.along[strip], 0) * side * (right - left) / 2 + shift for side in (-1, 1) for out in part['out'] for z in (foot, top)]), SPILT))
+                if index in slanted:
+                    left, foot, right, top = part['box']; strip = line.strip((left + right) / 2) if line else None; put = (lambda u, z, out: line.place((left + right) / 2, out, z, strip) + np.append(line.along[strip], 0) * (u - (left + right) / 2)) if line else (lambda u, z, out, place=_frame(block, part)[0]: place((u, z, out)))
+                    lit.append((f'part {_called(spec, index)}', _leaned(block, [put(u, z, out) for u in (left, right) for out in part['out'] for z in (foot, top)]) + shift, SPILT))
             for called, places, most in lit:
                 found |= {(called, other): None for other, much in _beside(spec, shell, name, places.min(0) + 0.03, places.max(0) - 0.03).items() if much >= most}
     return list(found)
 
 
-def _flush(spec):
-    """[(a block, another, a place)]: where walls or roofs of two blocks lie in one plane, square to the axes, look the same way and are both seen there. The game shows now one and now the other: they flicker."""
-    every = blocks(spec); corners, owner = _shell(spec); way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]); area = np.linalg.norm(way, axis=1); way /= np.maximum(area, 1e-12)[:, None]; least, most = corners.min(1), corners.max(1); seen = {}
+def _coplanar(every, corners, owner, pair):
+    """{(an owner of faces, another): [square metres, a place]}: where faces of two owners that `pair` lets be compared lie in one plane, look the same way and are both seen, outside every block. The game shows now one and now the other: they flicker. Faces are told apart by the axis they look along most, and laid down along it."""
+    way = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]); area = np.linalg.norm(way, axis=1); way /= np.maximum(area, 1e-12)[:, None]; least, most = corners.min(1), corners.max(1); main = np.abs(way).round(4).argmax(1); seen = {}  # rounded, or of two walls at 45 degrees each could go to another axis
     for axis in range(3):
         rest = [one for one in range(3) if one != axis]
         for sign in (1, -1):
-            flat = np.flatnonzero((way[:, axis] * sign > 0.9999) & (area > 1e-6)); wide = np.minimum(most[flat][:, None, rest], most[flat][None, :, rest]) - np.maximum(least[flat][:, None, rest], least[flat][None, :, rest])
-            pairs = np.argwhere((owner[flat][:, None] < owner[flat][None]) & (np.abs(least[flat, axis][:, None] - least[flat, axis][None]) < FLUSH) & (wide > 0.01).all(-1))
+            flat = np.flatnonzero((main == axis) & (way[:, axis] * sign > 0) & (area > 1e-6)); wide = np.minimum(most[flat][:, None, rest], most[flat][None, :, rest]) - np.maximum(least[flat][:, None, rest], least[flat][None, :, rest])
+            pairs = np.argwhere(pair(owner[flat][:, None], owner[flat][None]) & (way[flat] @ way[flat].T > 0.9999) & (wide > 0.01).all(-1))
             for one, two in flat[pairs]:
-                low, high = np.maximum(least[one, rest], least[two, rest]), np.minimum(most[one, rest], most[two, rest]); spots = np.stack(np.meshgrid(*(np.linspace(a, b, 19)[1::2] for a, b in zip(low, high))), -1).reshape(-1, 2); both = np.ones(len(spots), bool)
+                away = (corners[two] - corners[one, 0]) @ way[one]
+                if away.min() >= FLUSH or away.max() <= -FLUSH:
+                    continue
+                low, high = np.maximum(least[one, rest], least[two, rest]), np.minimum(most[one, rest], most[two, rest]); spots = np.stack(np.meshgrid(*(np.linspace(a, b, 19)[1::2] for a, b in zip(low, high))), -1).reshape(-1, 2); both = np.ones(len(spots), bool); laid = []
                 for face in (one, two):
                     three = corners[face][:, rest]; turns = np.stack([(b[0] - a[0]) * (spots[:, 1] - a[1]) - (b[1] - a[1]) * (spots[:, 0] - a[0]) for a, b in zip(three, np.roll(three, -1, axis=0))]); both &= (turns >= 0).all(0) | (turns <= 0).all(0)
-                before = np.zeros((len(spots), 3)); before[:, rest] = spots; before[:, axis] = least[one, axis] + sign * 0.01
+                    laid.append(corners[face, 0, axis] - (spots - corners[face, 0, rest]) @ way[face, rest] / way[face, axis])
+                both &= np.abs(laid[0] - laid[1]) * abs(way[one, axis]) < FLUSH; before = np.zeros((len(spots), 3)); before[:, rest] = spots; before[:, axis] = laid[0]; before += way[one] * 0.01
                 for _, block, shift, _ in every if both.any() else ():
                     both &= ~_filled(block, before - shift)
                 if both.any():
-                    key = every[owner[one]][0], every[owner[two]][0]; held = seen.setdefault(key, [0.0, before[both][0]]); held[0] += both.mean() * np.prod(high - low)
-    return [(*key, place) for key, (much, place) in seen.items() if much >= SPILT]
+                    key = int(owner[one]), int(owner[two]); held = seen.setdefault(key, [0.0, before[both][0]]); held[0] += both.mean() * np.prod(high - low) / abs(way[one, axis])
+    return {key: one for key, one in seen.items() if one[0] >= SPILT}
+
+
+def _flush(spec):
+    """[(a block, another, a place)]: where walls or roofs of two blocks flicker in one plane."""
+    every = blocks(spec); corners, owner = _shell(spec); return [(every[one][0], every[two][0], place) for (one, two), (_, place) in _coplanar(every, corners, owner, lambda one, two: one < two).items()]
+
+
+def _level(spec, vertices, faces, spans):
+    """[(a part, a place)]: where a part flickers in one plane with a wall, a roof or an underside."""
+    owner = np.full(len(faces), -1)
+    for index, (a, b) in enumerate(spans):
+        owner[(faces[:, 0] >= a) & (faces[:, 0] < b)] = index
+    return [(part, place) for (_, part), (_, place) in _coplanar(blocks(spec), vertices[faces], owner, lambda one, two: (one < 0) & (two >= 0)).items()]
 
 
 def _longest(spec):
@@ -1007,7 +1097,7 @@ def check(name, spec, joined=False):
     if 'blocks' in spec:
         return _check_joined(name, spec)
     require(joined or 'line' not in spec, f'{name}: a wall along a line is told on a block: state `blocks`, one of them with the line')
-    unknown = set(spec) - {'shape', 'size', 'pictures', 'walls', 'relief', 'roof', 'parts', 'door', 'roughness', 'bump', 'of', *(('line', 'round', 'strips', 'high', 'wall') if 'line' in spec else ())}; require(not unknown, f'{name}: unknown keys {sorted(unknown)}')
+    unknown = set(spec) - {'shape', 'size', 'pictures', 'walls', 'relief', 'roof', 'parts', 'door', 'roughness', 'bump', 'of', 'lean', *(('line', 'round', 'strips', 'high', 'wall') if 'line' in spec else ())}; require(not unknown, f'{name}: unknown keys {sorted(unknown)}')
     size = spec.get('size'); require(numbers(size, 3) and all((0 if 'line' in spec else 0.3) <= one <= 100 for one in size), f'{name}: size is [width, depth, height] in metres')
     pictures = spec.get('pictures'); require(isinstance(pictures, dict) and pictures, f'{name}: a building states its pictures')
     for key, one in pictures.items():
@@ -1028,6 +1118,10 @@ def check(name, spec, joined=False):
             require('arch' not in one or 'line' not in spec, f'{name}: relief {index} is arched, which a wall along a line cannot be')
             require('arch' not in one or number(one['arch']) and 0 < one['arch'] <= top - foot and number(one.get('face', 0.0)), f'{name}: relief {index} of the {wall} wall is arched by a rise within its height')
             require('arch' not in one or left > 0 and right < length(size, wall) - 1e-6 and top < size[2] - 1e-6, f'{name}: relief {index} of the {wall} wall is arched and reaches a corner or the top of the building, which would stand open over the arch; keep it off them')
+    lean = spec.get('lean', 0.0); require(number(lean) and abs(lean) < _plan(spec)[1].min() / 2, f'{name}: lean is how many metres its walls stand in at their top, less than a quarter of how wide it is')
+    if lean:
+        require(not any('arch' in one for rows in relief.values() for one in rows), f'{name}: a leaning wall has no arch'); require('line' in spec or not any(one.get('glass') for rows in relief.values() for one in rows), f'{name}: a box that leans has no glass: give the block a line')
+        require('line' not in spec or not any(part.get('glow') and 'box' in part and part.get('on') != 'roof' for part in spec.get('parts', []) if isinstance(part, dict)), f'{name}: a wall along a line that leans has no lamp box on it')
     roof = spec.get('roof'); require(isinstance(roof, dict) and {'picture', 'deep', 'thick'} <= set(roof) <= {'picture', 'deep', 'thick', 'cap', 'inside'} and shown(roof['picture']) and ('cap' not in roof or shown(roof['cap'])) and ('inside' not in roof or shown(roof['inside'])) and number(roof['deep']) and 0 < roof['deep'] < size[2] and number(roof['thick']) and 0 < roof['thick'] < (min(size[:2]) / 3 if 'line' not in spec else 1.0), f'{name}: the roof states its picture, how deep it lies and how thick its parapet is')
     require('inside' not in roof or spec['pictures'][roof['inside']]['size'][0] >= _longest(spec) - 1e-6 and spec['pictures'][roof['inside']]['size'][1] >= roof['deep'] + roof['thick'], f'{name}: the picture inside the parapet is as wide as the longest wall')
     covers = roof['thick'] + (0 if 'inside' in roof else roof['deep']); require('cap' not in roof or pictures[roof['cap']]['size'][0] >= _longest(spec) - 1e-6 and pictures[roof['cap']]['size'][1] >= covers - 1e-6, f'{name}: the picture on the cap is as wide as the longest wall and shows {covers:g} m up')
@@ -1046,7 +1140,7 @@ def check(name, spec, joined=False):
                 require(not _dark(spec, wall, one, later), f"{name}: the glass {one.get('part', place)} of the {wall} wall shows on the {later} wall too, which has the same picture; state all of it there as well, with nothing over it that this wall has not, or some of it stays unlit")
     met = _meet(spec) if 'line' not in spec else []; require(not met, f'{name}: recesses run into each other inside the building: ' + ', '.join(f'the {one} wall and the {other}' for one, other in met) + '; make them shallower or move them apart')
     parts = spec.get('parts', []); require(isinstance(parts, list) and len(parts) <= MOST, f'{name}: parts is a list of up to {MOST}')
-    known = {'box': {'out', 'front', 'side', 'top', 'under', 'rear'}, 'plate': {'out', 'front'}, 'pipe': {'thick', 'bend'}, 'turned': {'at', 'axis'}, 'rail': {'high', 'thick', 'foot'}}
+    known = {'box': {'out', 'front', 'side', 'top', 'under', 'rear'}, 'plate': {'out', 'front'}, 'pipe': {'thick', 'bend'}, 'turned': {'at', 'axis', 'sides', 'wraps'}, 'rail': {'high', 'thick', 'foot'}}
     for index, part in enumerate(parts):
         kinds = [kind for kind in KINDS if isinstance(part, dict) and kind in part]; require(len(kinds) == 1, f'{name}: part {index} is one of {KINDS}'); kind = kinds[0]
         extra = set(part) - known[kind] - {kind, 'on', 'facing', 'skin', 'glow', 'part'}; require(not extra, f'{name}: part {index} has unknown keys {sorted(extra)}')
@@ -1059,6 +1153,7 @@ def check(name, spec, joined=False):
             require(isinstance(part['pipe'], list) and len(part['pipe']) >= 2 and all(numbers(one, 3) for one in part['pipe']) and number(part.get('thick')) and part['thick'] > 0, f'{name}: part {index} is a pipe through two places or more, and states how thick it is')
         elif kind == 'turned':
             require(isinstance(part['turned'], list) and len(part['turned']) >= 2 and all(numbers(one, 2) and one[1] >= 0 for one in part['turned']) and numbers(part.get('at'), 3) and numbers(part.get('axis', [0, 1, 0]), 3) and any(part.get('axis', [1])), f'{name}: part {index} is turned rings of [along, radius] and states where its foot is')
+            sides, wraps = part.get('sides', 16), part.get('wraps', 1); require(type(sides) is int and 3 <= sides <= 64 and type(wraps) is int and wraps >= 1 and sides % wraps == 0, f'{name}: part {index} has 3 to 64 sides, and wraps its picture a number of times that divides them')
             require('line' not in spec or part['on'] == 'roof' or part.get('axis', [0, 1, 0])[::2] == [0, 0], f'{name}: part {index} is turned about an upright, as all on a wall along a line are')
         else:
             require(isinstance(part['rail'], list) and len(part['rail']) >= 2 and all(numbers(one, 2) for one in part['rail']) and number(part.get('high')) and part['high'] > 0, f'{name}: part {index} is a rail through two places or more, and states how high it is')
@@ -1077,13 +1172,15 @@ def build(name, spec, references, output):
     sunk = [_called(spec, index) for index, (a, b) in enumerate(spans) if vertices[a:b, 2].min() < -1e-3]
     require(not sunk, f'{name}: parts reach under the ground, which the converter would stand the building on: ' + ', '.join(sunk))
     spilt = _spilt(spec, vertices, faces, spans); called = lambda index: 'a wall or the roof' if index < 0 else 'part ' + _called(spec, index)
-    require(not spilt, f'{name}: what stands within the outline of a glowing part would be lit with it: ' + ', '.join(f'{called(other)} in {called(index)}' for index, other in spilt) + '; state a tube that runs round something as a pipe for each leg, or stand it further out')
+    require(not spilt, f'{name}: what stands within the outline of a glowing part would be lit with it: ' + ', '.join(f'{called(other)} in {called(index)}' for index, other in spilt) + '; state a tube that runs round something as a pipe for each leg, stand it further out, or cut a tall lamp on a slanted wall into shorter ones')
     before = _before(spec, vertices, faces, spans)
     require(not before, f'{name}: unlit parts stand in the light of slanted or rounded glass and would be lit with it: ' + ', '.join(f'part {_called(spec, index)} in {glass}' for glass, index in before) + '; stand them further out, or state the glass in shorter pieces')
     glare = _glare(spec)
     require(not glare, f'{name}: a wall or the roof of another block stands in the light of slanted glass or of a lamp on a slanted wall and would be lit with it: ' + ', '.join(f'{other} in {called_}' for called_, other in glare) + '; keep them clear of each other, or state the glass in shorter pieces')
     flush = _flush(spec) if 'blocks' in spec else []
     require(not flush, f'{name}: walls or roofs of two blocks lie in one plane and would flicker: ' + ', '.join(f'{one} and {two} at {[round(float(value), 2) for value in (-place[0], -place[1], place[2])]}' for one, two, place in flush) + ' (across, back, up); move one of them two centimetres')
+    level = _level(spec, vertices, faces, spans)
+    require(not level, f'{name}: parts lie in one plane with a wall or a roof and would flicker: ' + ', '.join(f'{_called(spec, index)} at {[round(float(value), 2) for value in place]}' for index, place in level) + '; stand their faces two centimetres out of it or behind it')
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', vertices, normals, uvs, faces, generator='envkit building')
         for kind, picture in maps(spec, images).items():
