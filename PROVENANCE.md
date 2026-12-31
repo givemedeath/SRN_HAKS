@@ -4490,4 +4490,4 @@ map was made at 4096 and its top mipmap level dropped, so that it stays under th
 2026-12-22).
 
 Seen in the client on 2026-12-31, as a placeable and as a tile group in the city tileset, by day and by night: the sign reads right, and it, the windows and the front's lamps
-glow. A walker reached the placeable's doors.
+glow. Walkers reached the placeable's doors, and went round the tile group and to its door.
