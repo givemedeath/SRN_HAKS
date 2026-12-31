@@ -4450,7 +4450,8 @@ beside its stair tower, which a longer walk from the area's corner reached. Afte
 platform's signs were lit whole, their white parts with them.
 
 On 2026-12-31 a review found that the Coffin Hotel's and the DocWagon station's placeables also blocked open ground, the strip beside the hotel's stair and the ground before
-the station's bays: both state what they block since (`blocks`), and only their walkmeshes changed. Walkers have not been sent there yet.
+the station's bays: both state what they block since (`blocks`), and only their walkmeshes changed. Walkers sent beside the hotel, behind its
+stair, under its awning and up to both bays arrived the same day.
 
 ## The Chop Shop, a Free Zone building built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)
 
@@ -4465,7 +4466,8 @@ roofing are pictures of the group's earlier buildings. Roughness is one value an
 
 The pictures as drawn, by sha256: `s-annexe.png` (1397 x 1126) `a7e1efb87b167af0de65cd1f8cf942e4cb57fffde8c812e846de68e2a5fbae6b`, `s-front.png` (1724 x 912) `e20911ef9ff450a96d902a20d86117dcb2fc325481b40ada4a3085aeaa306134`, `s-inner.png` (1692 x 930) `37548d24f7fbaa003c81fecf77d3e26badb0b424b5b80ac0aafc129c7b44c685`, `s-office.png` (1505 x 1045) `3f94bebbc49ec03163da5b7b51777a3f62d6332b75ba47ed99ea4442d0ce5470`, `s-officeside.png` (1720 x 914) `61071bd7b0eb06f0b89d542ef81fafef7a2fbe0aa2b8e5c74362ac28ecd42e34`, `s-plain.png` (1665 x 945) `898ff6f46730069b4c2a204383b0559c141bc42901778d4e090d13b993f61f9f`, `s-rear.png` (1956 x 804) `ed39af275437ab50d2eba006fe6a2d3ac5b2c79e72b0295ff6679b95d1a1da73`, `s-side.png` (1723 x 913) `54b1accb059d9ad5c74db8a0e350df7415b6a4a27b012ca076a47480e73dcad8`, `s-sign.png` (2206 x 713) `b017c5039925aea1da4a4b4039aa04e1369609bb34fb66c02d90b492ba239730`, `s-tarp.png` (1254 x 1254) `f1a160b2b6f446d77066872b36305077b0c9007c606cf200d9c62919ce56bb3f`.
 
-Not yet seen in the client.
+Seen in the client on 2026-12-31, as a placeable and as a tile group in the city tileset, by day and by night. Walkers went deep into the bay in both versions, and round the
+tile group and to its door. A first look the same night had the sign dark after nightfall; it is lit since and seen again.
 
 ## Mitsuhama robotics laboratory, a Free Zone building from Meshy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)
 
@@ -4486,4 +4488,5 @@ windows came back dark: glow maps made from the model's own colour light the nam
 map was made at 4096 and its top mipmap level dropped, so that it stays under the 15 MiB the repository and the download build take (as the user chose for the power station,
 2026-12-22).
 
-Not yet seen in the client.
+Seen in the client on 2026-12-31, as a placeable and as a tile group in the city tileset, by day and by night: the sign reads right, and it, the windows and the front's lamps
+glow. A walker reached the placeable's doors.
