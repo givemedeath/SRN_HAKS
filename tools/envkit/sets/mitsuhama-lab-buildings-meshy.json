@@ -1,0 +1,14 @@
+{
+  "set": "mitsuhama-lab-buildings",
+  "prefix": "mitsuhama",
+  "props": {},
+  "pieces": {
+    "lab": {
+      "views": [
+        "lab-front",
+        "lab-rear"
+      ],
+      "triangles": 60000
+    }
+  }
+}

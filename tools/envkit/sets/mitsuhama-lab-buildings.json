@@ -1,0 +1,11 @@
+{
+  "sheet": {
+    "file": "03b_mitsuhama_lab_building.png",
+    "sha256": "fd0adc6ace74f0001e79bc36f5f7fe82bcd34e90c5e46efec05806c0d67651a1",
+    "size": [3668, 967]
+  },
+  "assets": {
+    "lab-front": {"kind": "building", "drawn": true, "subject": "white and red corporate robotics laboratory with an outward leaning bowed band lettered MITSUHAMA over a long glazed observation band, a glazed entrance under a lit canopy, a taller glazed tower with a red panel and a low loading annexe", "box": [40, 40, 1814, 927], "slab": false},
+    "lab-rear": {"kind": "building", "drawn": true, "subject": "the same laboratory from behind: flat white panels with a red stripe, a double pipe to the roof, the tower with one window strip and the loading annexe with a roller door", "box": [1854, 40, 3628, 927], "slab": false}
+  }
+}

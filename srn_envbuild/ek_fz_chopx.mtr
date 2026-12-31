@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_fz_chopx
+texture1 ek_fz_chopx_n
+texture2 ek_fz_chopx_s
+texture3 ek_fz_chopx_r
+texture4 null
+texture5 ek_fz_chopx_i

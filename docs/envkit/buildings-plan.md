@@ -151,7 +151,8 @@ Round 1 was merged on 2026-12-29 (PR 326), round 2 on 2026-12-30 (PR 330).
 Hub gate portal, CAS checkpoint and Hub watch tower (`tools/envkit/sets/free-zone-building.json`). Second round, in code too and
 the first in `srn_envbuild`: parking garage, Coffin Hotel, DocWagon station and Union Station's platform canopy (`tools/envkit/sets/free-zone-2-building.json`).
 The Mitsuhama lab went to Meshy as a trial of one large building (user, 2026-12-31) and its model was accepted; the Chop Shop is built in code
-instead, for no credits. Both come in a pull request of their own.
+instead, for no credits. Both come in a pull request of their own
+(`tools/envkit/sets/mitsuhama-lab-buildings-game.json`, `tools/envkit/sets/free-zone-3-building.json`).
 
 **Building mode (group 1).** The six code-built buildings are plain boxes and sheds, unlit at night. The box builder makes
 richer shapes but has only made props: it stops at 40 parts, 40 m and 2048-pixel pictures, and none of its models has been a

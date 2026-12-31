@@ -4453,3 +4453,41 @@ On 2026-12-31 a review found that the Coffin Hotel's and the DocWagon station's 
 the station's bays: both state what they block since (`blocks`), and only their walkmeshes changed. Walkers sent beside the hotel, behind its
 stair, under its awning and up to both bays arrived the same day. A second review that day found the hotel's box beside its shop, a metre wide, blocked at both ends only: one block
 holds it whole since, and again only the walkmesh changed.
+
+## The Chop Shop, a Free Zone building built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)
+
+A two-storey garage of rusted corrugated steel with one open bay, a small annexe with the office on it and a steel stair up to the office: the tile group `FZ_ChopShop` (`ek_fz_chop`,
+3 by 2 tiles, 20.0 by 14.8 m) in `srn_t_common`, listed in the city and suburb tilesets and the unified set, with door type 58 at the annexe's door, and the placeable `ek_fz_chopx`
+in `srn_envbuild`. One walks into the bay, 7.4 m wide, 4.3 m high and 9 m deep. The stair is not walked. No existing row or tile changes.
+
+Origin: the shape is original work, built in code by `tools/envkit/building.py` from the measures in `tools/envkit/sets/free-zone-3-building.json`; no generated model goes into it
+and nothing of it was sent to Meshy. Its paint comes from flat square-on elevations drawn with OpenAI's image model through the Codex CLI from the operator's concept sheet of the
+Chop Shop. Put together from those drawings: the walls cut at the bay's height, and the rear wall without the bay between its two windows. Roof units, cabinets, the water tank and
+roofing are pictures of the group's earlier buildings. Roughness is one value and the relief map is worked out from the colour. All maps are 2048 pixels.
+
+The pictures as drawn, by sha256: `s-annexe.png` (1397 x 1126) `a7e1efb87b167af0de65cd1f8cf942e4cb57fffde8c812e846de68e2a5fbae6b`, `s-front.png` (1724 x 912) `e20911ef9ff450a96d902a20d86117dcb2fc325481b40ada4a3085aeaa306134`, `s-inner.png` (1692 x 930) `37548d24f7fbaa003c81fecf77d3e26badb0b424b5b80ac0aafc129c7b44c685`, `s-office.png` (1505 x 1045) `3f94bebbc49ec03163da5b7b51777a3f62d6332b75ba47ed99ea4442d0ce5470`, `s-officeside.png` (1720 x 914) `61071bd7b0eb06f0b89d542ef81fafef7a2fbe0aa2b8e5c74362ac28ecd42e34`, `s-plain.png` (1665 x 945) `898ff6f46730069b4c2a204383b0559c141bc42901778d4e090d13b993f61f9f`, `s-rear.png` (1956 x 804) `ed39af275437ab50d2eba006fe6a2d3ac5b2c79e72b0295ff6679b95d1a1da73`, `s-side.png` (1723 x 913) `54b1accb059d9ad5c74db8a0e350df7415b6a4a27b012ca076a47480e73dcad8`, `s-sign.png` (2206 x 713) `b017c5039925aea1da4a4b4039aa04e1369609bb34fb66c02d90b492ba239730`, `s-tarp.png` (1254 x 1254) `f1a160b2b6f446d77066872b36305077b0c9007c606cf200d9c62919ce56bb3f`.
+
+Seen in the client on 2026-12-31, as a placeable and as a tile group in the city tileset, by day and by night. Walkers went deep into the bay in both versions, and round the
+tile group and to its door. A first look the same night had the sign dark after nightfall; it is lit since and seen again.
+
+## Mitsuhama robotics laboratory, a Free Zone building from Meshy (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)
+
+A white and red corporate laboratory with a bowed, glazed upper band, a canopied glass entrance, a taller glazed tower and a low loading annexe: the tile group `FZ_Mitsuhama`
+(`ek_fz_lab`, 3 by 2 tiles, 26.2 by 12.4 m) in `srn_t_common`, listed in the city and suburb tilesets and the unified set, with door type 58 at its glass doors, and the placeable
+`ek_fz_labx` in `srn_envbuild`. No existing row or tile changes.
+
+Origin: the operator's concept sheet `03_mitsuhama_robotics_fabrication_laboratory.png` was redrawn as two standalone views, the front and the rear, with OpenAI's image model through
+the Codex CLI (the sheet `03b_mitsuhama_lab_building.png`, `tools/envkit/sets/mitsuhama-lab-buildings.json`). The operator's Meshy account made one model of the two views through the
+pinned `meshy-cli@0.4.0`, as a trial of one large building (user, 2026-12-31: "Send it", then "Use it" of the result), and remeshed it once, to 55,200 triangles
+(`mitsuhama-building-lab-a1`, 35 credits). Sent, by sha256: front `4bafddbff245c0536639abb4dd6af2ea0b9e45be830104286ba3e8505be7ed6d`, rear `dc79e11b53fdaac8de5e7fc9bc26b64cdeca76976b6bca4a43faec710da5768b`; the remeshed
+model `d67000794200f84ea11d4763b9114add6153e4ebc35c5ce7fdad8584a2a1d582`. Attribution: [Meshy](https://www.meshy.ai/); paid plan, as the Stuffer Shack tile group's entry above records. The Mitsuhama name and marks are the sheet's.
+
+Modifications, all by `tools/envkit` (SRN project operator with Claude; `tools/envkit/sets/mitsuhama-lab-buildings-game.json`): scaled to 13.5 metres, which gives the glass doors a leaf
+of about 2.1 metres. The name came back as "MITSCIHAMA": its modelled letters were pressed flat, that stretch of the wall was laid anew as one clean board, and the name was drawn on it
+in code, set in Bahnschrift (`tools/envkit/sets/liveries/mitsuhama-lab-sign.png`). A smudged panel low on the tower's side was painted the red of the wall round it. The lamps and
+windows came back dark: glow maps made from the model's own colour light the name, the windows, the canopy and door lamps. The colour map is 4096 pixels and the others 2048; the relief
+map was made at 4096 and its top mipmap level dropped, so that it stays under the 15 MiB the repository and the download build take (as the user chose for the power station,
+2026-12-22).
+
+Seen in the client on 2026-12-31, as a placeable and as a tile group in the city tileset, by day and by night: the sign reads right, and it, the windows and the front's lamps
+glow. Walkers reached the placeable's doors, and went round the tile group and to its door.
