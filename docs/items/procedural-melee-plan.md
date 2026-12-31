@@ -50,7 +50,8 @@ Kept as they are: names, slots, blueprints, stats, sounds, and each weapon's pla
 |---|---|
 | 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"); game models built with `tools/itemkit/melee_build.py`; next the look in the game |
 | 2. Knives | all nine built, A/B sheets made 2026-12-31, waiting for the look |
-| 3-7 | not started, apart from the pilot's tomahawk, mace and sickle |
+| 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, waiting for the look |
+| 4-7 | not started, apart from the pilot's tomahawk and sickle |
 
 ## What the published ones measure
 
@@ -60,7 +61,7 @@ Read from the compiled models on 2026-12-31. Triangles are the visible ones.
 |---|---|---|
 | Swords | 5,000-22,200 | 1,470-6,040 (all nine) |
 | Knives | 4,900-9,500 | 1,570-3,580 (all nine) |
-| Clubs and batons | 6,000-22,500 | mace 5,136 |
+| Clubs and batons | 6,000-22,500 | 770-5,140 (all nine) |
 | Axes and long shafts | 10,000-22,300 | tomahawk 2,822 |
 | Chains and whips | 2,300-11,400 | sickle with chain 4,432 |
 

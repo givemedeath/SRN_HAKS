@@ -2,7 +2,7 @@
 
     python -m tools.itemkit.melee_build OUT [WEAPON...] --blender BLENDER52 --addon NEVERBLENDER [--ascii]
 
-WEAPON is a name in `melee_swords.SWORDS` or `melee_knives.KNIVES` (default: all). Its picture and mask are in `sources/srn_weapon/melee-pictures`.
+WEAPON is a name in `melee_swords.SWORDS`, `melee_knives.KNIVES` or `melee_clubs.CLUBS` (default: all). Its picture and mask are in `sources/srn_weapon/melee-pictures`.
 OUT must be new; OUT/resources then holds each weapon's three part models, its picture and the parts' icons under the
 published names, OUT/mesh the triangles. `--ascii` stops before the compiler. A weapon whose published icons are missing
 is refused: the new ones take their canvas and place. Nothing here publishes.
@@ -16,11 +16,12 @@ from PIL import Image
 
 from . import melee_native
 from .melee_shapes import PICTURES
+from .melee_clubs import CLUBS
 from .melee_knives import KNIVES
 from .melee_swords import SWORDS
 
 REPO = Path(__file__).resolve().parents[2]
-WEAPONS = {**SWORDS, **KNIVES}
+WEAPONS = {**SWORDS, **KNIVES, **CLUBS}
 
 
 def mesh(name):

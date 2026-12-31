@@ -83,7 +83,8 @@ class Weapons(unittest.TestCase):
     """FACES: the nine approved swords (user, 2026-12-31: "Approve all nine"). LENGTH: each weapon's longest side in metres."""
     FACES = {'katana': 2208, 'vibro': 6040, 'nodachi': 1470, 'claymore': 1994, 'sword': 1594, 'mono': 2046, 'rapier': 3378, 'cougarshort': 2622, 'cougarsword': 2742}
     LENGTH = {'katana': 1.028, 'vibro': .816, 'nodachi': 1.5, 'claymore': 1.449, 'sword': 1.099, 'mono': .963, 'rapier': 1.109, 'cougarshort': .894, 'cougarsword': 1.307,
-              'knife': .509, 'ceramic': .402, 'survival': .469, 'vibroknife': .431, 'cougarknife': .534, 'victorinox': .582, 'kris': .601, 'sai': .624, 'katar': .601}
+              'knife': .509, 'ceramic': .402, 'survival': .469, 'vibroknife': .431, 'cougarknife': .534, 'victorinox': .582, 'kris': .601, 'sai': .624, 'katar': .601,
+              'mace': .751, 'club': .763, 'bat': .95, 'baton': .65, 'stunbaton': .627, 'az150': .75, 'taserclub': .75, 'tonfa': .6, 'rattan': .7}
 
     @classmethod
     def setUpClass(cls):
