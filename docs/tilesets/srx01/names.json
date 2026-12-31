@@ -2407,6 +2407,182 @@
    "category": "Security",
    "display": "Security: UCAS Checkpoint 3x2 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Ghostwalker",
+   "was": "Ghostwalker Compound 4x3",
+   "category": "Civic",
+   "display": "Civic: Ghostwalker Compound 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Ghostwalker",
+   "was": "Ghostwalker Compound 4x3",
+   "category": "Civic",
+   "display": "Civic: Ghostwalker Compound 4x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Evo",
+   "was": "Evo Clinic 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Evo Clinic 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Evo",
+   "was": "Evo Clinic 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Evo Clinic 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_HubGate",
+   "was": "Hub Gate 4x2",
+   "category": "Security",
+   "display": "Security: Hub Gate 4x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_HubGate",
+   "was": "Hub Gate 4x2",
+   "category": "Security",
+   "display": "Security: Hub Gate 4x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CAS",
+   "was": "CAS Checkpoint 4x2",
+   "category": "Security",
+   "display": "Security: CAS Checkpoint 4x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CAS",
+   "was": "CAS Checkpoint 4x2",
+   "category": "Security",
+   "display": "Security: CAS Checkpoint 4x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_HubTower",
+   "was": "Hub Watch Tower 1x1",
+   "category": "Security",
+   "display": "Security: Hub Watch Tower 1x1",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_HubTower",
+   "was": "Hub Watch Tower 1x1",
+   "category": "Security",
+   "display": "Security: Hub Watch Tower 1x1 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Garage",
+   "was": "Parking Garage 3x2",
+   "category": "Civic",
+   "display": "Civic: Parking Garage 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Garage",
+   "was": "Parking Garage 3x2",
+   "category": "Civic",
+   "display": "Civic: Parking Garage 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CoffinHotel",
+   "was": "Coffin Hotel 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Coffin Hotel 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CoffinHotel",
+   "was": "Coffin Hotel 2x2",
+   "category": "Commercial",
+   "display": "Commercial: Coffin Hotel 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_DocWagon",
+   "was": "DocWagon Station 2x2",
+   "category": "Commercial",
+   "display": "Commercial: DocWagon Station 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_DocWagon",
+   "was": "DocWagon Station 2x2",
+   "category": "Commercial",
+   "display": "Commercial: DocWagon Station 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_UnionCanopy",
+   "was": "Union Station Platform Canopy 4x1",
+   "category": "Civic",
+   "display": "Civic: Union Station Platform Canopy 4x1",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_UnionCanopy",
+   "was": "Union Station Platform Canopy 4x1",
+   "category": "Civic",
+   "display": "Civic: Union Station Platform Canopy 4x1 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_ChopShop",
+   "was": "Chop Shop 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Chop Shop 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_ChopShop",
+   "was": "Chop Shop 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Chop Shop 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Mitsuhama",
+   "was": "Mitsuhama Lab 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Mitsuhama Lab 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Mitsuhama",
+   "was": "Mitsuhama Lab 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Mitsuhama Lab 3x2 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2451,7 +2627,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 97
+    "blueprints": 108
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6154,6 +6330,61 @@
    {
     "resref": "ek_sf_ucasx",
     "name": "UCAS, Border Checkpoint",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_ghostx",
+    "name": "Ghostwalker, Liaison Compound",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_evox",
+    "name": "Evo, Clinic",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_gatex",
+    "name": "The Hub, Gate",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_casx",
+    "name": "CAS, Border Checkpoint",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_towerx",
+    "name": "The Hub, Watch Tower",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_parkx",
+    "name": "Parking Garage",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_coffx",
+    "name": "Coffin Hotel",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_docx",
+    "name": "DocWagon, Response Station",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_unionx",
+    "name": "Union Station, Platform Canopy",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_chopx",
+    "name": "Chop Shop, Garage",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_labx",
+    "name": "Mitsuhama Lab",
     "to": "Shadowrun City > Building Parts"
    }
   ]

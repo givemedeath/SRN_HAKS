@@ -3,6 +3,8 @@ import contextlib
 import shutil
 from pathlib import Path
 
+PROP_PACKS = ('srn_envprop', 'srn_envbuild')  # where envkit's placeables are: the first was full on 2026-12-30, and buildings go into the second since (user). The dark halo all share stays in the first
+
 
 def require(condition, message):
     if not condition:

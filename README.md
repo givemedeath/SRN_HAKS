@@ -183,6 +183,7 @@ For production workflows, pipelines, and manifests, see:
 - `srn_placeable`, `srn_door`, `srn_sound`, `srn_music`, `srn_skybox`: Game environment audio, architectural props, and ambient resources.
 - `srn_plc_pbr`: PBR companion materials (`.mtr`) and textures (`.dds`) layered over `srn_placeable` base textures.
 - `srn_envprop`: Envkit props (`ek_*` models, maps and blueprints). A module that uses them, or any envkit tile group with lit parts, lists it beside `srn_placeable`, which keeps the placeable palette.
+- `srn_envbuild`: Envkit buildings as placeables, from the first that `srn_envprop` had no room for. A module that uses one lists it beside `srn_envprop`, which keeps the dark halo their lights share.
 - `srn_t_*`: Tileset packs (e.g. `srn_t_common`, `srn_t_dgt04`, `srn_t_fcx01`, `srn_t_fifi`, `srn_t_nac01`, `srn_t_shp02`, etc.) implementing dungeon, urban, and wilderness environments.
 - `srn_tlk`: Canonical talk table (`srn.tlk.json`) managing global, monotonically increasing string references (`0x01000000 + n`).
 - `test-modules`: Standalone test modules (`.mod`) and demo areas for in-engine validation and inspection.

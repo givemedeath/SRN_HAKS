@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_fz_parkx
+texture1 ek_fz_parkx_n
+texture2 ek_fz_parkx_s
+texture3 ek_fz_parkx_r
+texture4 null
+texture5 ek_fz_parkx_i

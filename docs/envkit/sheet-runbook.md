@@ -417,8 +417,16 @@ describes a spec. In short:
 - **Round and cut corners.** A block with a `line` in place of a size has one wall that follows it: a curved glass wing, a round marquee, a booth
   with cut corners. Draw that wall unrolled, as long as the line. Where the block stands forward of its neighbour, carry the line back into it at the end, or one looks in
   at the open end.
+- **Leaning walls and domes.** `lean` on a block draws its walls in by that many metres at the top, or out if negative: a battered tower or
+  pier, a control cabin whose windows slant. Glass on a leaning wall asks for a block with a `line`. A turned part with `sides` and `wraps`
+  shows its picture that many times round: one drawn bay makes a glass dome.
+- **Ground under a canopy, as a placeable.** State `"walkUnder": true`. Wings that meet in an L still count as one shape, and its hull shuts the
+  bay in their crook: the clinic's ambulance bay was shut that way (2026-12-30). State its `blocks` instead, one for each wing and pillar.
+  So does a stepped plan without a canopy: the Ghostwalker compound shut 23 m² beside its annexe and the sports clinic 17 m² round its bay.
+  `test_building` measures the open ground every building shuts, and a walk in the client shows it.
 - **No two blocks in one plane.** Keep walls, parapets and roofs of blocks that meet two centimetres apart, or two pictures flicker over each other. The build refuses it where both can be
   seen, since four shipped roofs did so (2026-12-30). A block's parapet lies inside its wall by `thick`: look there first.
+  The same goes for a part: a pier or a sign under a raised block whose face stands at `out` 0 and reaches over the foot of its wall flickers there (the Hub's gate, 2026-12-31). The build refuses that too.
 - **Room beside slanted glass and doors.** Slanted or round glass is lit in a box square to the axes, so a neighbour's wall close beside it glows too; and a door
   needs its metre of width and a step before it free of other blocks. The build refuses both.
 - **Glowing tubes.** A tube is lit in one box round it. State one that runs round a board as a pipe for each leg.
@@ -429,7 +437,8 @@ describes a spec. In short:
   edge of its tiles.
 - **Light.** Each glowing part has a patch of the maps to itself, so each can be lit apart. A picture's own lamps and coloured
   goods light at a `saturation` of 0.3 and a `value` of 0.55; a pale office behind glass shows only its monitors at that and
-  takes 0 and 0.4. Look at each with `view --lit`. State a tile `lamps` entry at the lamps over the front and by the back door,
+  takes 0 and 0.4. Tubes and letters drawn with a white core light only at their rims under those limits: give them a `saturation` of 0. Look at each with `view --lit`.
+  Give long rows of small lights `"halo": false`: a placeable holds 31 meshes, and each halo is one (the Hub's gate failed to compile with 26 halos). State a tile `lamps` entry at the lamps over the front and by the back door,
   or the ground before a lit shop stays dark.
 
 ### A gabled shed, built
@@ -1427,7 +1436,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   the `.pwk` changes. Every prop that spans something is asked this when its set is written, and so is one that
   leans out over the ground (a street light's arm). One whose opening is under 2.2 m high, or whose lanes are 0.6 m or
   less, comes out as one block all the same (`walkBlocks` 1: a scanner arch 2.1 m high, 2026-12-23): build it higher, or
-  say that it blocks. A counter with a wall behind it states both as `blocks`, or its staff's space is shut. A thing that hangs states no `walkUnder`: it is walked under by
+  say that it blocks. A counter with a wall behind it states both as `blocks`, or its staff's space is shut. A block
+  holds the whole of what stands there, not its ends alone: `envkit game` notes `openFaces`, where a face is left to walk into between
+  its blocked corners (the box beside the Coffin Hotel's shop, 2026-12-31), which only a curtain or a raised flap is meant to have. A thing that hangs states no `walkUnder`: it is walked under by
   itself from 2.2 m up (`convert.OVERHEAD`), and hung lower it blocks the floor below it (a drone at 1.9 m, 2026-12-22).
 - **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
   as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
@@ -1599,7 +1610,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   2026-11-24). A hak is not built past 2 GiB. Envkit props have their own pack since, `srn_envprop`, and `envkit
   placeables` refuses a pack it would fill past 1,900 MiB (`additions.PACK_ROOM`) before it copies anything: when it
   does, the next sheets need another pack (`--pack`, registered in `hakbuilder.json`, with `ek_off` and the palette
-  left where they are), which is the operator's decision.
+  left where they are), which is the operator's decision. The second pack is `srn_envbuild` (user, 2026-12-30).
 - **Saving an area in the Toolset turns a group's tiles into another tile** (the Motorpool Garage, each tile saved as
   tile 512; SRN_SPRAWLER, 2026-12-02). The Toolset (v89.8193.37) mishandles a tile model whose name is a full 16
   characters. A tile model is named in 15 at most (`tilekit.TILE_MODEL`), so a tile group in 11

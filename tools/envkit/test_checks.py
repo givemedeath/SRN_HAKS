@@ -528,6 +528,9 @@ class CheckTests(unittest.TestCase):
                 self.assertEqual(staged('ekgrp1'), ['srn_ground_fs.shd', 'srn_own_fs.shd', 'srn_screen.shd'])
                 checks.lights('game', repo, base, 'eklit1', 'set.json', [built])
                 self.assertEqual(staged('eklit1'), ['srn_dark_fs.shd'])
+                (repo / 'srn_envbuild').mkdir(); (pack / 'ek_c.mdl').rename(repo / 'srn_envbuild' / 'ek_c.mdl')  # a building's placeable, in the second pack: the dark halo is still the first's
+                checks.lights('game', repo, base, 'eklit2', 'set.json', [built]); self.assertEqual(staged('eklit2'), ['srn_dark_fs.shd'])
+                self.assertTrue((base / 'fixtures' / 'eklit2-resources' / 'ek_c.mdl').is_file())
 
     def test_the_watch_logs_where_the_player_is_and_the_stages_are_read_back(self):
         script = checks.watch_script(3, 270.0, 20, 8.0)

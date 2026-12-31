@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_fz_coffx
+texture1 ek_fz_coffx_n
+texture2 ek_fz_coffx_s
+texture3 ek_fz_coffx_r
+texture4 null
+texture5 null

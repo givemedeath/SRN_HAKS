@@ -777,6 +777,8 @@
       "tools/envkit/building.py",
       "tools/envkit/convert.py",
       "tools/envkit/glow.py",
+      "tools/envkit/sets/free-zone-building.json",
+      "tools/envkit/sets/free-zone-game.json",
       "tools/envkit/sets/street-fronts-2-building.json",
       "tools/envkit/sets/street-fronts-2-game.json",
       "tools/envkit/sets/street-fronts-building.json",
@@ -802,6 +804,10 @@
       "tools/envkit/convert.py",
       "tools/envkit/sets/ares-depot-game.json",
       "tools/envkit/sets/denver-nexus-game.json",
+      "tools/envkit/sets/free-zone-2-game.json",
+      "tools/envkit/sets/free-zone-3-game.json",
+      "tools/envkit/sets/free-zone-game.json",
+      "tools/envkit/sets/mitsuhama-lab-buildings-game.json",
       "tools/envkit/sets/street-fronts-2-game.json",
       "tools/envkit/sets/street-fronts-game.json",
       "tools/envkit/sets/union-station-game.json"
@@ -878,6 +884,7 @@
     ],
     "tools/envkit/test_relight.py": [
       "tools/envkit/__init__.py",
+      "tools/envkit/__main__.py",
       "tools/envkit/catalog.py",
       "tools/envkit/convert.py",
       "tools/envkit/placeables.py",
@@ -7581,6 +7588,10 @@
       "srn_tlk",
       "srn_weapon"
     ],
+    "tools/envkit/__init__.py": [
+      "srn_envbuild",
+      "srn_envprop"
+    ],
     "tools/envkit/__main__.py": [
       "srn_2da",
       "srn_envprop",
@@ -7598,13 +7609,13 @@
     ],
     "tools/envkit/library.py": [
       "srn_2da",
-      "srn_envprop",
       "srn_placeable"
     ],
     "tools/envkit/study.py": [
       "srn_t_common"
     ],
     "tools/envkit/test_checks.py": [
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_t_common",
@@ -7612,6 +7623,7 @@
     ],
     "tools/envkit/test_library.py": [
       "srn_2da",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable"
     ],
@@ -7631,6 +7643,7 @@
     "tools/envkit/toolset.py": [
       "srn_2da",
       "srn_door",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_plc_pbr",
@@ -7841,6 +7854,7 @@
     "tools/pbr/inventory.py": [
       "srn_2da",
       "srn_door",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_plc_pbr",
@@ -7989,6 +8003,7 @@
     ],
     "tools/tilekit/compiled.py": [
       "srn_door",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_plc_pbr"
@@ -8036,6 +8051,7 @@
     "tools/tilekit/review.py": [
       "srn_2da",
       "srn_door",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_plc_pbr",
@@ -8046,6 +8062,7 @@
     "tools/tilekit/rooms.py": [
       "srn_2da",
       "srn_door",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_t_common"
@@ -8087,6 +8104,7 @@
     ],
     "tools/tilekit/test_compiled.py": [
       "srn_door",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_plc_pbr",
@@ -8245,6 +8263,7 @@
     "tools/tilekit/test_rooms.py": [
       "srn_2da",
       "srn_door",
+      "srn_envbuild",
       "srn_envprop",
       "srn_placeable",
       "srn_t_common",

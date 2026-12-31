@@ -78,7 +78,8 @@ class Pack(unittest.TestCase):
             record(desk); self.assertEqual(library.wrong(repo, [CHAIR]), ["row 8 of the placeables table was withdrawn and is ('[mdrn]A desk', 'desk'): it stays blank"])
             path.write_bytes(table.replace('"[mdrn]A desk"', '****').replace('desk ', '**** ', 1).encode('cp1252')); self.assertEqual(library.wrong(repo, [CHAIR]), [])
             (repo / 'srn_envprop' / 'desk.mdl').write_bytes(b''); self.assertEqual(library.wrong(repo, [CHAIR]), ['desk was withdrawn and is in a placeable pack'])
-            (repo / 'srn_envprop' / 'desk.mdl').unlink(); record(desk, {**desk, 'model': 'chair', 'rows': []})
+            (repo / 'srn_envbuild').mkdir(); (repo / 'srn_envprop' / 'desk.mdl').rename(repo / 'srn_envbuild' / 'desk.mdl'); self.assertEqual(library.wrong(repo, [CHAIR]), ['desk was withdrawn and is in a placeable pack'])
+            (repo / 'srn_envbuild' / 'desk.mdl').unlink(); record(desk, {**desk, 'model': 'chair', 'rows': []})
             self.assertEqual(library.wrong(repo, [CHAIR]), ['chair was withdrawn and is in a placeable pack', 'Chair, Desk (Grey) is in the library, though its row or model was withdrawn'])
             for bad, wanted in (((desk, {**desk, 'model': 'other'}), 'withdrawn twice'), (({**desk, 'rows': ['8']},), 'incomplete')):
                 record(*bad)

@@ -145,7 +145,14 @@ Groups are made in order, in rounds of about five buildings, one pull request a 
 
 **Group 1 goes in two rounds.** First five plain street fronts: Talismonger, Casquilho, Focused Consulting, Lone Star and Happenstance. You see them in the client
 before anything else is built. Then the three checkpoints, Sports Medical and Weekday Eclipse.
-Round 1 was merged on 2026-12-29 (PR 326); round 2 started the same day on the user's word.
+Round 1 was merged on 2026-12-29 (PR 326), round 2 on 2026-12-30 (PR 330).
+
+**Group 2** started on 2026-12-30 on the user's word, who sees each round in the game before any push. First round, all in code: Ghostwalker compound, Evo clinic,
+Hub gate portal, CAS checkpoint and Hub watch tower (`tools/envkit/sets/free-zone-building.json`). Second round, in code too and
+the first in `srn_envbuild`: parking garage, Coffin Hotel, DocWagon station and Union Station's platform canopy (`tools/envkit/sets/free-zone-2-building.json`).
+The Mitsuhama lab went to Meshy as a trial of one large building (user, 2026-12-31) and its model was accepted; the Chop Shop is built in code
+instead, for no credits. Both come in a pull request of their own
+(`tools/envkit/sets/mitsuhama-lab-buildings-game.json`, `tools/envkit/sets/free-zone-3-building.json`).
 
 **Building mode (group 1).** The six code-built buildings are plain boxes and sheds, unlit at night. The box builder makes
 richer shapes but has only made props: it stops at 40 parts, 40 m and 2048-pixel pictures, and none of its models has been a
@@ -179,6 +186,9 @@ The account's own balance was not checked.
 | `srn_t_common` (tile groups) | 982 MiB | about 730 | about 1,710 | 1,900 |
 | `srn_envprop` (placeables), pictures shared | 1,749 MiB | under 10 | about 1,760 | 1,900 |
 | `srn_envprop`, pictures copied as now | 1,749 MiB | about 260 or more | over the limit | 1,900 |
+
+Decided 2026-12-30 (user: "New pack"): the placeables of the first fifteen buildings filled `srn_envprop` to 1,867 MiB, and later ones go, with their
+pictures, into a pack of their own, `srn_envbuild`.
 
 - The 730 is 26 smaller buildings at about 6 MiB (2048-pixel pictures), 16 larger ones at about 25 (4096) and 5 Meshy ones at about 35.
 - The hangar's and station wing's placeables hold exact copies of their tile groups' pictures, so sharing loses nothing. It does mean a

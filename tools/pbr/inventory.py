@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 TILESETS = ('srx01', 'srx02')
-PLACEABLE_PACKS = ('srn_placeable', 'srn_envprop')
+PLACEABLE_PACKS = ('srn_placeable', 'srn_envprop', 'srn_envbuild')
 WHOLE_PACKS = {'doors': 'srn_door', 'weapons': 'srn_weapon'}
 PICTURES = ('tga', 'dds', 'plt')
 LIMIT = 1900 * 2 ** 20  # build margin under the 2 GiB a pack can hold (docs/pbr/plan.md, Packs)
@@ -138,7 +138,7 @@ def scope_models(repo):
             if model in held:
                 scopes['tiles'][model] = held[model]
     listed = listed_placeables(repo)
-    for scope, pack in (('placeables', 'srn_placeable'), ('envprops', 'srn_envprop')):
+    for scope, pack in (('placeables', 'srn_placeable'), ('envprops', 'srn_envprop'), ('envprops', 'srn_envbuild')):
         for path in (repo / pack).glob('*.mdl'):
             if path.stem.lower() in listed:
                 scopes[scope][path.stem.lower()] = path
