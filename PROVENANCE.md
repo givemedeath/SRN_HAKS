@@ -4448,3 +4448,6 @@ Checked in the client on 2026-12-30, by day and by night, as placeables and as t
 garage's lowest deck and under the canopy arrived, and so did those sent under the two placeables, but for one short walk: straight at the garage's long back wall for the recess
 beside its stair tower, which a longer walk from the area's corner reached. After the first look the garage's P, the hotel's neon and shop windows, the station's signs and the
 platform's signs were lit whole, their white parts with them.
+
+On 2026-12-31 a review found that the Coffin Hotel's and the DocWagon station's placeables also blocked open ground, the strip beside the hotel's stair and the ground before
+the station's bays: both state what they block since (`blocks`), and only their walkmeshes changed. Walkers have not been sent there yet.
