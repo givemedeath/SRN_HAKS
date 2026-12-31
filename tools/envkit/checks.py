@@ -27,7 +27,7 @@ from tools.armorkit import client
 from tools.armorkit.client_fixture import field, gff_float
 from tools.replace_archive import replacing
 
-from . import convert, prop_fixture as fixture, require, tile
+from . import PROP_PACKS, convert, prop_fixture as fixture, require, tile
 
 FILL = {'dgt04': 0, 'udp1': 58}  # the plain tile each tileset's check area is laid with
 TILE = 10.0
@@ -326,23 +326,23 @@ def rows_of_lights(models, sizes, tags, halos):
 
 
 @_frees_its_name
-def lights(game, repo, base, name, models_path, built, *, pack='srn_envprop'):
-    """The lit props of a game set as the pack holds them, by night: lit, put out by script, and on again. `built` (the
+def lights(game, repo, base, name, models_path, built, *, packs=PROP_PACKS):
+    """The lit props of a game set as the first of `packs` that has them holds them, by night: lit, put out by script, and on again. `built` (the
     folders `game` converted into, the first that holds a model serving) is read for their sizes only."""
-    repo, base = Path(repo).resolve(), Path(base).resolve(); models = convert.load_models(models_path); pack = repo / pack
+    repo, base = Path(repo).resolve(), Path(base).resolve(); models = convert.load_models(models_path)
     lit = lit_props(models)
     resources = _fresh(base, name)
-    for path in pack.glob('ek_off*'):  # the dark halo the lights-out set swaps in
+    for path in (repo / PROP_PACKS[0]).glob('ek_off*'):  # the dark halo the lights-out set swaps in
         shutil.copyfile(path, resources / path.name)
-    sizes = {}
+    sizes, home = {}, {}
     for model in lit:
-        from_pack(pack, model, resources)
+        home[model] = next((repo / pack for pack in packs if (repo / pack / f'{model}.mdl').is_file()), repo / packs[0]); from_pack(home[model], model, resources)
         reports = [Path(folder) / model / 'report.json' for folder in built if (Path(folder) / model / 'report.json').is_file()]
         require(reports, f'No converted {model} in ' + ', '.join(map(str, built)))
         sizes[model] = json.loads(reports[0].read_text(encoding='utf-8'))['size']
     _shaders(resources, '', repo)  # the dark halo's material is the pack's too
     tags = {model: f'GetObjectByTag("{name}_p{index}")' for index, model in enumerate(lit)}  # as `prop_fixture.build` tags them
-    placed, shots, people = rows_of_lights(models, sizes, tags, {model for model in lit if (pack / f'{model}_h.mtr').is_file()})
+    placed, shots, people = rows_of_lights(models, sizes, tags, {model for model in lit if (home[model] / f'{model}_h.mtr').is_file()})
     record = fixture.build(name, resources, placed, shots, base / 'fixtures' / name, game, repo / 'srn_2da/placeables.2da', people=people, night=True)
     return _run(game, record, base / 'fixtures' / name)
 

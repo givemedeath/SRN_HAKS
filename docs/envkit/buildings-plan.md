@@ -183,6 +183,9 @@ The account's own balance was not checked.
 | `srn_envprop` (placeables), pictures shared | 1,749 MiB | under 10 | about 1,760 | 1,900 |
 | `srn_envprop`, pictures copied as now | 1,749 MiB | about 260 or more | over the limit | 1,900 |
 
+Decided 2026-12-30 (user: "New pack"): the placeables of the first fifteen buildings filled `srn_envprop` to 1,867 MiB, and later ones go, with their
+pictures, into a pack of their own, `srn_envbuild`.
+
 - The 730 is 26 smaller buildings at about 6 MiB (2048-pixel pictures), 16 larger ones at about 25 (4096) and 5 Meshy ones at about 35.
 - The hangar's and station wing's placeables hold exact copies of their tile groups' pictures, so sharing loses nothing. It does mean a
   module using a building placeable must list `srn_t_common` too.

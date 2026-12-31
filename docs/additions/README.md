@@ -34,7 +34,8 @@ A row or tile added without its entry fails verification, and so does an entry l
    blueprint, a palette `category`.
 2. `python -B -m tools.envkit game ...` converts the model.
 3. `python -B -m tools.envkit placeables ... --provenance "<PROVENANCE.md section>"` copies its files into
-   `srn_envprop`, appends its row after the table's last row and writes its catalog entry.
+   `srn_envprop`, appends its row after the table's last row and writes its catalog entry. A building's placeable goes
+   into `srn_envbuild`: give `--pack srn_envbuild` to this command and to `blueprints`, `packed`, `relight` and `withdraw`.
 4. `python -B -m tools.envkit blueprints ... --game <game folder>` writes a blueprint for each catalogued model that
    has a category and rebuilds `srn_placeable/placeablepalstd.itp` (the palette is one file for all of a module's
    placeables and stays in that pack: `--palette-pack`).

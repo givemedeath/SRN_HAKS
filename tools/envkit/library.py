@@ -12,7 +12,7 @@ import json
 import re
 from pathlib import Path
 
-from . import placeables, require
+from . import PROP_PACKS, placeables, require
 
 KIND = 'srn-placeable-library'
 PATH = 'docs/placeables/library.json'
@@ -127,7 +127,7 @@ def wrong(repo, entries):
         tokens = placeables.TOKEN.findall(line)
         if len(tokens) > 3 and tokens[0].isdigit():
             table[int(tokens[0])] = (tokens[1].strip('"'), tokens[3].lower())
-    packs = [{path.name.lower() for path in (repo / pack).iterdir()} for pack in ('srn_placeable', 'srn_envprop')]; out = []
+    packs = [{path.name.lower() for path in (repo / pack).iterdir()} for pack in ('srn_placeable', *PROP_PACKS) if (repo / pack).is_dir()]; out = []
     for entry in entries:
         if table.get(entry['row']) != (label(entry), entry['model']):
             out.append(f'row {entry["row"]} of the placeables table is {table.get(entry["row"])}, not {label(entry)}, {entry["model"]}')
@@ -135,7 +135,7 @@ def wrong(repo, entries):
             out.append(f'row {entry["row"]} is {recorded[entry["row"]]} in the additions catalog, not {label(entry)}')
         if entry['category'] not in known:
             out.append(f'{entry["name"]} stands in category {entry["category"]}, which the tree lacks')
-        if f'{entry["blueprint"]}.utp' not in packs[0] or f'{entry["blueprint"]}.utp' in packs[1]:
+        if f'{entry["blueprint"]}.utp' not in packs[0] or any(f'{entry["blueprint"]}.utp' in names for names in packs[1:]):
             out.append(f'{entry["blueprint"]}.utp is not in the placeable pack alone')
     if sorted(written(repo)) != sorted(entry['blueprint'] for entry in entries):
         out.append(f'{WRITTEN} does not list the blueprints of the library: run envkit library')
