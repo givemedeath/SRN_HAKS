@@ -50,8 +50,8 @@ def tomahawk():
     w = Weapon('tomahawk'); w.swatch('iron', (104, 100, 96), .16)
     at, low, high = w.outline(104, 1728, 2, 6, near=1172); w.loft(spans(at, low, high, 1.2, deep=lambda x, h: .8 * h) + [(1790, 1172, 80, None, 64)], 'haft', 18)
     w.loft([(1734, 1172, 90, None, 70), (1742, 1172, 98, None, 78), (1762, 1172, 98, None, 78), (1772, 1172, 106, None, 74), (1905, 1172, 106, None, 74), (1932, 1172, 99, None, 69), (1943, 1172, 88, None, 60)], 'binding', 20, 'soft', wrap=.3, cap='iron')
-    # the head: between the cutting arc, both side outlines and the socket
-    base = 1066.; ys = np.arange(700, base, 4.); left = ndimage.gaussian_filter1d(np.array([w.cols(y, 1850)[0] for y in ys]), 2.); right = lambda y: w.cols(min(max(y, 556), 1045), 1880)[1]
+    # the head: between the cutting arc, both side outlines and the socket; its base sits inside the binding, whose rounded edge would leave a gap
+    base = 1100.; ys = np.arange(700, 1046, 4.); left = ndimage.gaussian_filter1d(np.array([w.cols(y, 1850)[0] for y in ys]), 2.); right = lambda y: w.cols(min(max(y, 556), 1045), 1880)[1]
     xs = np.arange(1502, 1906, 4.); arc = ndimage.gaussian_filter1d(np.array([w.rows(x, 700 if x < 1700 else 800)[0] for x in xs]), 2.); top = 557.
     L = lambda v: np.array([np.interp(base + (ys[0] - base) * v, ys, left), base + (ys[0] - base) * v]); R = lambda v: np.array([right(base + (top - base) * v), base + (top - base) * v]); C = lambda u: np.array([lerp(u, (0, xs[0]), (1, xs[-1])), np.interp(lerp(u, (0, xs[0]), (1, xs[-1])), xs, arc)])
     body = lambda u, v: lerp(v, (0, 46), (.15, 34), (.45, 20), (.86, 10.5), (1, 0)) * lerp(min(u, 1 - u), (0, .5), (.035, .82), (.1, 1.))
