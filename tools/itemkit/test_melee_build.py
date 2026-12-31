@@ -81,7 +81,7 @@ class Native(unittest.TestCase):
 
 class Weapons(unittest.TestCase):
     """FACES: the nine approved swords (user, 2026-12-31: "Approve all nine"). LENGTH: each weapon's longest side in metres."""
-    FACES = {'katana': 2208, 'vibro': 6040, 'nodachi': 1470, 'claymore': 1994, 'sword': 1594, 'mono': 2046, 'rapier': 3378, 'cougarshort': 2622, 'cougarsword': 2742}
+    FACES = {'katana': 2208, 'vibro': 6076, 'nodachi': 1470, 'claymore': 2042, 'sword': 1594, 'mono': 2046, 'rapier': 3378, 'cougarshort': 2622, 'cougarsword': 2742}
     LENGTH = {'katana': 1.028, 'vibro': .816, 'nodachi': 1.5, 'claymore': 1.449, 'sword': 1.099, 'mono': .963, 'rapier': 1.109, 'cougarshort': .894, 'cougarsword': 1.307,
               'knife': .509, 'ceramic': .402, 'survival': .469, 'vibroknife': .431, 'cougarknife': .534, 'victorinox': .582, 'kris': .601, 'sai': .624, 'katar': .601,
               'mace': .751, 'club': .763, 'bat': .95, 'baton': .65, 'stunbaton': .627, 'az150': .75, 'taserclub': .75, 'tonfa': .6, 'rattan': .7}
@@ -108,6 +108,14 @@ class Weapons(unittest.TestCase):
                 shape, start = melee_build.HOLD.get(name, (None, None))
                 if shape in ('guard', 'hub', 'box', 'collar'):
                     first = p[made['shape'] == shape][..., 1].min(); self.assertAlmostEqual(first, start, 5); self.assertGreaterEqual(first, high - 1e-6); self.assertLess(first, high + .025)
+
+    def test_no_part_floats(self):
+        """Found on the size sheet on 2026-12-31: the claymore's pommel hung 9 mm behind its grip, the vibro sword's blade 2 mm before its guard."""
+        for name in melee_build.WEAPONS:
+            with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
+                boxes = [(q.reshape(-1, 3).min(0), q.reshape(-1, 3).max(0)) for q in melee_native.pieces(made['p'], made['shape'])]; joined, rest = [boxes[0]], boxes[1:]
+                while near := [b for b in rest if any((b[0] <= high + 1e-6).all() and (low <= b[1] + 1e-6).all() for low, high in joined)]: joined += near; rest = [b for b in rest if not any(b is n for n in near)]
+                self.assertEqual(len(rest), 0)
 
     def test_a_slow_taper_has_no_stairs(self):
         """Seen on the club's sheet on 2026-12-31: the outline's one-pixel steps stood out as a staircase along the shaft."""

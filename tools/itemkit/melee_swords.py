@@ -30,7 +30,7 @@ def vibro():
         x, a, b = at[i], low[i], high[i]; ramp = lerp(x, (104, .05), (206, .8), (260, 1.)); one = max(a + 2, lerp(x, (104, tip + 1), (206, 988), (260, 985.5))); two = max(one + .5, lerp(x, (104, tip + 1.2), (206, 992), (246, 1004), (340, 1024), (430, 1027.6))); one, two = min(one, b - 1), min(two, b - .5); T = 8 * ramp
         cut = 3.6 if 777 <= x <= 1283 else 0.; f0, f1 = max(one + .2, min(998, two - 1)), min(two - .2, 1016.); f0, f1 = (f0, f1) if f1 > f0 else (one + (two - one) * .33, one + (two - one) * .66); heel = lerp(x, (1290, 0.), (1345, 6.))
         grid.append([(x, a, 3.6 * ramp), (x, a + min(6, (one - a) * .4), 5.4 * ramp), (x, one, T), (x, f0, T), (x, f0 + (f1 - f0) * .12, T - cut), (x, f1 - (f1 - f0) * .12, T - cut), (x, f1, T), (x, two, T), (x, b, heel)])
-    grid.insert(0, [(103.5, tip + .8, 0.)] * 9); w.sheet(grid, 'blade')
+    grid.insert(0, [(103.5, tip + .8, 0.)] * 9); grid.append([(1366, y, t) for _, y, t in grid[-1]]); w.sheet(grid, 'blade')      # its root ends inside the guard
     # the cross-guard runs along y; its middle is hidden behind blade and grip
     lo, top = [], []; ys = np.arange(858, 1189, 2.)
     for y in ys:
@@ -52,7 +52,7 @@ def nodachi():
 
 def claymore():
     w = Weapon('claymore'); w.swatch('steel', (128, 124, 116), .14); y0 = float(np.mean(w.rows(300)))
-    at, low, high = w.outline(9, 472, 1, .8); parts = spans(at, low, high, 1.1); w.loft([(x, y, h, None, h * (.92 if x < 98 else .8)) for x, y, h, _, _ in parts if x <= 98], 'pommel', 8, spin=0., cap='steel'); w.loft([(x, y, h, None, h * .8) for x, y, h, _, _ in parts if x >= 92], 'grip', 16); w.loft([(470, y0, 29, None, 25), (474, y0, 31, None, 27), (494, y0, 31, None, 27), (504, y0, 26, None, 24)], 'collar', 16, 'soft')
+    at, low, high = w.outline(9, 472, 1, .8); parts = spans(at, low, high, 1.1); w.loft([(x, y, h, None, h * (.92 if x < 98 else .8)) for x, y, h, _, _ in parts if x <= 98] + [(97, y0, 18.6, None, 17.)], 'pommel', 8, spin=0., cap='steel'); w.loft([(90, y0, 15, None, 12)] + [(x, y, h, None, h * .8) for x, y, h, _, _ in parts if x >= 92], 'grip', 16); w.loft([(470, y0, 29, None, 25), (474, y0, 31, None, 27), (494, y0, 31, None, 27), (504, y0, 26, None, 24)], 'collar', 16, 'soft')
     ys = np.arange(10, 442, 2.); near = lambda y: lerp(y, (10, 550), (190, 526), (260, 522), (440, 531)); w.cross(ys, near, (176, 274), (lambda y: lerp(y, (176, 507), (190, 499), (262, 499), (274, 506)), lambda y: lerp(y, (176, 541), (200, 546), (224, 566), (248, 546), (274, 537))), lambda y: lerp(y, (10, 6), (36, 24), (60, 17), (150, 17), (200, 27), (250, 27), (300, 17), (392, 17), (415, 24), (441, 6)), 'guard', 'steel')
     def rows(x, a, b): full = min(1., (b - a) / 60); m = (a + b) / 2; g = 7 * min(1., max(0., (1500 - x) / 60)); T = 9.5 * full; return [(a, 0.), (a + .2 * (b - a), .72 * T), (m - g - 4 * full, T), (m - g * .6, T - .42 * g), (m + g * .6, T - .42 * g), (m + g + 4 * full, T), (b - .2 * (b - a), .72 * T), (b, 0.)]
     edged(w, 590, 2038, float(np.mean(w.rows(2038))), rows, soft=16, sharp=200, extra=(1440, 1500), group='blade', start=None); a, b = w.rows(600); w.sheet([[(x, y, t) for y, t in rows(x, a, b)] for x in (520, 590)], 'blade'); return w, dict(metres=1.45 / 2032, origin=(8 + .251 / (1.45 / 2032), y0))
