@@ -17,6 +17,7 @@ from .registry import require
 
 PROCESS = 'nwmain.exe'
 LEASES = {}  # what each client started here holds, by process id
+SIZE = (1600, 900)  # the window most tools ask for
 # A fresh user directory opens a 1024x768 window and pauses in the background; the fixture pins its own
 # window size so captures are comparable and keeps the game running while another window is in front.
 SETTINGS = ('[game.auto-pause.on-focus-loss]\nenabled = false\n[graphics.window]\nmode = "windowed"\n'
@@ -75,11 +76,13 @@ def ours():
     return list(LEASES)
 
 
-def busy(user_directory=None, size=None):
+def busy(user_directory=None, size=SIZE):
     """Why no client may start now, or None. Ask this and not `running()`: a second client may start beside one that can
     be told apart, where the environment asks for two."""
     if guard.limit() == 1: return 'it is not ours to reuse or close' if running() else None
-    return guard.beside(user_directory, size)
+    try:
+        with guard.starting(): return guard.beside(user_directory, size) or guard.full()
+    except ValueError as error: return str(error)
 
 
 def wait_free(timeout, poll=5.0, calm=2):
@@ -146,7 +149,7 @@ def shot_numbers(lines):
     return [int(values['shot']) for values in map(parse_line, lines) if 'shot' in values and 'target' in values]
 
 
-def start(nwn_root, user_directory, module, *, width=1600, height=900, alone=False):
+def start(nwn_root, user_directory, module, *, width=SIZE[0], height=SIZE[1], alone=False):
     """Start the game on a module. `alone`: no other client may run beside it, whatever the environment says."""
     require(sys.platform == 'win32', 'The client fixture runs on Windows')
     user = Path(user_directory).resolve()  # the client runs from its own folder, so a relative path would name another one
@@ -164,12 +167,16 @@ def start(nwn_root, user_directory, module, *, width=1600, height=900, alone=Fal
             log.unlink()
         arguments = command(nwn_root, user, module)
         process = Popen(arguments, cwd=Path(arguments[0]).parent)
-        if two:  # what it runs on is read back from the process: another folder than the one asked for ends it here
-            lease.watch = guard.Watch(process, user)
-            if lease.watch.look_once():
-                process.wait(timeout=30); raise ValueError(f'Our own client was closed at once: {lease.watch.problem}')
-            lease.watch.start()
-        LEASES[process.pid] = lease
+        try:
+            if two:  # what it runs on is read back from the process: another folder than the one asked for ends it here
+                lease.watch = guard.Watch(process, user)
+                require(not lease.watch.look_once(), f'Our own client was closed at once: {lease.watch.problem}')
+                lease.watch.start()
+            LEASES[process.pid] = lease
+        except BaseException:  # nobody would hold it: it must not run on
+            LEASES.pop(process.pid, None)
+            if process.poll() is None: process.kill()
+            process.wait(timeout=30); raise
     return process
 
 
@@ -204,20 +211,29 @@ def window(pid):
     return found[0] if found else None
 
 
-def grab(pid):
+def grab(pid, tries=2):
     """The client window's own pixels, whether or not it is in front. An OSError, as from a grab the system refuses, where
-    another game client lies over it: the picture could show that one."""
+    another game client lies over it, or one came, went or moved meanwhile: the picture could show that one. It is tried
+    `tries` times; a caller that counts from the grab's start, or never looks whether its shot was over, asks for one."""
     from PIL import ImageGrab
     handle = window(pid)
     require(handle is not None, 'The client has no window to capture')
-    clear(pid); image = ImageGrab.grab(window=handle); clear(pid)
-    if window(pid) != handle: raise OSError("The client's window changed during the grab")
-    return image
+    for _ in range(tries):  # a game that opens beside ours spoils one grab, not the run
+        clear(pid); before = guard.view(pid); image = ImageGrab.grab(window=handle)
+        if window(pid) != handle: raise OSError("The client's window changed during the grab")
+        if not guard.covered(pid) and guard.view(pid) == before: return image
+    raise OSError('Another game client came, went or moved during the grab: the picture could show it')
 
 
-def clear(pid):
-    other = guard.covered(pid)
-    if other: raise OSError(f'Another game client (process id {other}) lies over this one: the picture could show it')
+def clear(pid, tries=4, pause=0.4):
+    """Come back once no other game client lies over this one, after moving ours aside. An OSError where one stays."""
+    for left in reversed(range(tries)):
+        other = guard.covered(pid)
+        if not other: return
+        lease = LEASES.get(pid)
+        if lease and lease.watch: lease.watch.aside()
+        if left: time.sleep(pause)
+    raise OSError(f'Another game client (process id {other}) lies over this one: the picture could show it')
 
 
 def save(image, path):
@@ -227,11 +243,11 @@ def save(image, path):
     return Path(path)
 
 
-def capture(pid, path):
+def capture(pid, path, tries=2):
     """Save the client window's own pixels as `path`, whether or not it is in front: `grab` and `save` in one, for
     the callers that time the whole of it themselves (envkit's prop fixture, itemkit's scripted shots). They and
     their tests were left calling this when it was split in two (CI on main, 2026-11-17)."""
-    return save(grab(pid), path)
+    return save(grab(pid, tries), path)
 
 
 def stop(process):

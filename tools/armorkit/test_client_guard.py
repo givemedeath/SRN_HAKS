@@ -168,6 +168,7 @@ class RuleTests(Folders):
         native = FakeNative({7: game(self.a)}, windows=[(70, 7, (0, 0, 1616, 939))], screens=[(0, 0, 2560, 1400)])
         self.assertIn('no screen', guard.beside(self.b, (1600, 900), native=native)); self.assertIsNone(guard.beside(self.b, (800, 400), native=native))
         native.areas.append((2560, 0, 5120, 1400)); self.assertIsNone(guard.beside(self.b, (1600, 900), native=native))
+        native.windows.clear(); self.assertIn('shows none yet', guard.beside(self.b, (800, 400), native=native))        # it may open anywhere
         self.assertIsNone(guard.beside(self.b, (9999, 9999), native=FakeNative(free=0)))      # nothing runs: nothing to keep apart
 
 
@@ -205,7 +206,7 @@ class LockTests(Folders):
         lease.drop()
 
     def test_two_are_let_in_only_where_the_limit_says_so(self):
-        native = FakeNative({7: game(self.a)})
+        native = FakeNative({7: game(self.a)}, windows=[(70, 7, (0, 0, 9, 9))])
         with mock.patch.dict(os.environ, {guard.LIMIT: '2'}):
             with guard.admitted(self.b, (1, 1), lambda: [7], native=native) as lease: pass
             lease.drop()
@@ -214,9 +215,10 @@ class LockTests(Folders):
 
 
 class WatchTests(Folders):
-    def watch(self, native, pid=1):
+    def watch(self, native, pid=1, looks=1):
         process = Process(pid); watch = guard.Watch(process, self.a, native=native)
-        with contextlib.redirect_stderr(io.StringIO()) as said: watch.look_once()
+        with contextlib.redirect_stderr(io.StringIO()) as said:
+            for _ in range(looks): watch.look_once()
         return watch, process, said.getvalue()
 
     def test_a_named_neighbour_ends_nothing(self):
@@ -224,10 +226,26 @@ class WatchTests(Folders):
 
     def test_what_ends_our_own_client_and_no_other(self):
         failing = FakeNative({1: game(self.a)}); failing.processes = mock.Mock(side_effect=OSError('no snapshot'))
-        for words, native in (('cannot be told apart', FakeNative({1: game(self.a), 2: game(self.b, ours=False)})), ('share a user folder', FakeNative({1: game(self.a), 2: game(self.a)})),
-                              ('not among those', FakeNative({2: game(self.b)})), ('another user folder', FakeNative({1: game(self.b)})), ('no snapshot', failing)):
+        for words, native, looks in (('cannot be told apart', FakeNative({1: game(self.a), 2: game(self.b, ours=False)}), 3), ('share a user folder', FakeNative({1: game(self.a), 2: game(self.a)}), 1),
+                                     ('not among those', FakeNative({2: game(self.b)}), 3), ('another user folder', FakeNative({1: game(self.b)}), 1), ('no snapshot', failing, 3)):
             with self.subTest(words):
-                watch, process, said = self.watch(native); self.assertIn(words, watch.problem); self.assertIn(words, said); self.assertEqual(process.kills, 1)
+                if looks > 1: self.assertEqual(self.watch(native, looks=looks - 1)[1].kills, 0)     # one that closes blurs a look or two
+                watch, process, said = self.watch(native, looks=looks); self.assertIn(words, watch.problem); self.assertIn(words, said); self.assertEqual(process.kills, 1)
+
+    def test_a_neighbour_that_closes_while_it_is_looked_at_is_no_client(self):
+        native = FakeNative({1: game(self.a), 2: game(self.b)}); read = native.identity
+        def closing(pid): native.clients.pop(2, None); return read(pid)
+        native.identity = closing; self.assertEqual([one.pid for one in guard.look(native)[0]], [1])
+
+    def test_looks_that_tell_nothing_count_only_in_a_row(self):
+        native = FakeNative({1: game(self.a)}); listed = native.processes; process = Process(); watch = guard.Watch(process, self.a, native=native)
+        for fails in (True, True, False, True, True):
+            native.processes = mock.Mock(side_effect=OSError('no snapshot')) if fails else listed; self.assertIsNone(watch.look_once())
+        self.assertEqual(process.kills, 0)
+
+    def test_a_window_made_anew_while_ours_is_moved_ends_nothing(self):
+        native = FakeNative({1: game(self.a), 2: game(self.b)}, windows=[(20, 2, (0, 0, 9, 9))]); native.outer = mock.Mock(side_effect=OSError('no such window'))
+        _, process, _ = self.watch(native, looks=5); self.assertEqual(process.kills, 0)
 
     def test_a_client_that_has_closed_is_no_problem(self):
         process = Process(); process.code = 0; watch = guard.Watch(process, self.a, native=FakeNative()); self.assertIsNone(watch.look_once()); self.assertEqual(process.kills, 0)
@@ -261,6 +279,8 @@ class WindowTests(unittest.TestCase):
         self.assertIsNone(covered((20, 2, (100, 0, 200, 100)), ours))           # it touches the edge
         self.assertIsNone(covered((30, 3, (0, 0, 100, 100)), ours))             # no game: envkit judges those itself
         self.assertIsNone(guard.covered(5, FakeNative(clients)))                # no window
+        view = lambda *windows: guard.view(1, FakeNative(clients, windows=windows))
+        self.assertIsNone(view(ours, (30, 3, (0, 0, 9, 9)))); self.assertNotEqual(view(ours, (20, 2, (500, 0, 600, 100))), view(ours, (20, 2, (501, 0, 601, 100))))
         touches = lambda *windows: guard.touches(1, FakeNative(clients, windows=windows))
         self.assertTrue(touches(ours, (20, 2, (50, 50, 200, 200)))); self.assertFalse(touches(ours, (20, 2, (100, 0, 200, 100))) or touches(ours, (30, 3, (0, 0, 9, 9))) or touches())
 
@@ -279,7 +299,7 @@ class ClientTests(Folders):
             guard.Lease(self.a).drop()
 
     def test_a_start_that_did_not_take_its_folder_is_closed(self):
-        native = FakeNative({7: game(self.b), 4: game(self.root / 'c')}); started = Process(4)
+        native = FakeNative({7: game(self.b), 4: game(self.root / 'c')}, windows=[(70, 7, (0, 0, 9, 9))]); started = Process(4)
         with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(client.sys, 'platform', 'win32'), mock.patch.object(guard, 'Native', return_value=native), \
                 mock.patch.object(client, 'Popen', return_value=started), contextlib.redirect_stderr(io.StringIO()):
             other = native.clients.pop(4); client.Popen.side_effect = lambda *_, **__: native.clients.update({4: other}) or started
@@ -289,18 +309,38 @@ class ClientTests(Folders):
     def test_a_picture_another_game_lies_over_is_refused_as_a_grab_that_failed(self):
         image = mock.Mock(); grabber = mock.Mock(grab=mock.Mock(return_value=image)); pil = mock.MagicMock(ImageGrab=grabber)
         with mock.patch.dict(sys.modules, {'PIL': pil}), mock.patch.object(client, 'window', return_value=5):
-            for answers, words in (([None, None], None), ([9], 'lies over'), ([None, 9], 'lies over')):
-                with self.subTest(answers), mock.patch.object(guard, 'covered', side_effect=answers):
+            for answers, views, words in (([None, None], [1, 1], None), ([9] * 4, [], 'lies over'), ([9, None, None], [1, 1], None), ([None, 9, None, None], [1, 1, 1], None),
+                                          ([None, 9, None, 9], [1, 1], 'came, went or moved'), ([None] * 4, [None, 2, 2, 3], 'came, went or moved'), ([None] * 4, [None, 2, 2, 2], None)):
+                with self.subTest(answers=answers, views=views), mock.patch.object(guard, 'covered', side_effect=answers), mock.patch.object(guard, 'view', side_effect=views), \
+                        mock.patch.object(client.time, 'sleep'):
                     if words is None: self.assertIs(client.grab(1), image); continue
                     with self.assertRaisesRegex(OSError, words): client.grab(1)
         with mock.patch.dict(sys.modules, {'PIL': pil}), mock.patch.object(client, 'window', side_effect=[5, 6]), mock.patch.object(guard, 'covered', return_value=None), \
-                self.assertRaisesRegex(OSError, 'changed'): client.grab(1)
+                mock.patch.object(guard, 'view', return_value=None), self.assertRaisesRegex(OSError, 'changed'): client.grab(1)
 
     def test_a_wait_ends_when_there_is_a_place_not_when_nobody_runs(self):
         with mock.patch.object(client, 'running', return_value=[7]):
             self.assertIn('not ours', client.busy())
             with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(guard, 'beside', side_effect=['0.8 GB', None, None]), mock.patch.object(client.time, 'sleep'): client.wait_free(10)
             with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(guard, 'beside', return_value='0.8 GB'), self.assertRaisesRegex(ValueError, '0.8 GB'): client.wait_free(0)
+
+    def test_a_wait_goes_on_while_one_that_must_be_alone_holds_the_places(self):
+        with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(guard, 'beside', return_value=None) as beside:
+            alone = guard.Lease(self.a, alone=True); self.assertIn('must be alone', client.busy()); alone.drop(); self.assertIsNone(client.busy())
+            self.assertEqual(beside.call_args.args, (None, client.SIZE))        # room is asked for even where a tool names no size
+            guard.Lease(self.a).drop()                                          # the question kept nothing
+
+    def test_a_covered_client_is_moved_aside_before_its_picture_is_given_up(self):
+        lease = mock.Mock()
+        with mock.patch.dict(client.LEASES, {1: lease}), mock.patch.object(guard, 'covered', side_effect=[9, None]), mock.patch.object(client.time, 'sleep'): client.clear(1)
+        lease.watch.aside.assert_called_once_with()
+
+    def test_a_game_that_nobody_would_hold_does_not_run_on(self):
+        started = Process(4)
+        with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(client.sys, 'platform', 'win32'), mock.patch.object(guard, 'beside', return_value=None), \
+                mock.patch.object(client, 'Popen', return_value=started), mock.patch.object(guard, 'Watch', side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            client.start('game', self.a, 'm')
+        self.assertEqual((started.kills, client.ours()), (1, [])); guard.Lease(self.a).drop()
 
     def test_no_tool_asks_only_whether_a_client_runs(self):
         """A tool that refuses on `client.running()` refuses the second client too; `client.busy()` is the question."""
@@ -329,14 +369,14 @@ class WindowsTests(Folders):
         spaced = self.root / 'my game'; spaced.mkdir(); one, two = self.game('-userdirectory', str(spaced), '+TestNewModule', 'm'), self.game('-userdirectory', 'near')
         clients = {row.pid: row for row in guard.look()[0]}
         self.assertEqual((clients[one.pid].folder, clients[one.pid].problem), (spaced, None)); self.assertIn('not a full path', clients[two.pid].problem)
-        self.assertEqual(Path(clients[one.pid].program), self.exe.resolve()); self.assertNotEqual(clients[one.pid].born, 0)
+        self.assertTrue(os.path.samefile(clients[one.pid].program, self.exe)); self.assertNotEqual(clients[one.pid].born, 0)
         self.assertIn(one.pid, client.running()); one.kill(); one.wait(10)
         self.assertNotIn(one.pid, {row.pid for row in guard.look()[0]})
 
     def test_the_system_answers(self):
         native = guard.Native(); self.assertGreater(native.free(), 0); self.assertTrue(native.screens()); self.assertTrue(Path(native.documents()).is_absolute())
         self.assertIn(native.unlocked(), (True, False)); self.assertEqual(native.program(os.getpid()), Path(sys._base_executable).name.lower())
-        born, _, ours = native.identity(os.getpid()); self.assertTrue(born and ours); self.assertIn('-m', ' '.join(native.arguments(os.getpid())))
+        born, _, ours = native.identity(os.getpid()); self.assertTrue(born and ours); self.assertEqual(native.arguments(os.getpid())[1:], sys.orig_argv[1:])
         with self.assertRaises(OSError): native.identity(4_000_000_001)
 
     def test_a_slot_of_sr_nwn_held_by_powershell_is_seen(self):

@@ -171,12 +171,12 @@ def grab(pid, path):
     is using the machine) cannot be grabbed, so it is shown, without taking the focus, and grabbed again: the time is
     the second grab's, since the wait before it can carry the grab past its shot (review, 2026-11-14)."""
     try:
-        uncover(pid); began = clock(); saved = client.capture(pid, path)
+        uncover(pid); client.clear(pid); began = clock(); saved = client.capture(pid, path, tries=1)
     except OSError:
         import ctypes
         ctypes.WinDLL('user32').ShowWindow(ctypes.c_void_p(client.window(pid)), 4)  # SW_SHOWNOACTIVATE
         time.sleep(0.7)
-        uncover(pid); began = clock(); saved = client.capture(pid, path)
+        uncover(pid); client.clear(pid); began = clock(); saved = client.capture(pid, path, tries=1)
     hidden = covered(pid); flat = blank(saved)  # judged once: it reads the whole picture
     if hidden or flat:
         saved = refused(saved)  # not left under its shot's name, to be read later as the prop's view

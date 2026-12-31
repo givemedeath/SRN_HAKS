@@ -33,6 +33,7 @@ FOLDER, GATES = 'SRN_CLIENT_DIR', 'SR_HOST_SLOT_DIR'
 GATE = re.compile(r'(heavy|lane|mutant|c7)-\d+\.lock')
 FRAME = (16, 39)       # what a window's border and title add to its picture, wide and high
 EVERY = 2.0            # seconds between two looks of the watch
+SURE = 3               # looks in a row that tell nothing before our own client is closed: another one closing blurs one or two
 WINDOWS = sys.platform == 'win32'
 
 
@@ -134,6 +135,8 @@ def look(native=None, known=None):
     """(every running client, the names of strangers that run). A listing that fails raises: it never reads as none."""
     native = native or Native(); running = native.processes(); documents = native.documents()
     clients = [name(pid, native, documents, known) for pid, program in running if program == CLIENT]
+    if any(one.problem for one in clients):          # one that closed since it was listed is no client any more
+        left = {pid for pid, _ in native.processes()}; clients = [one for one in clients if not one.problem or one.pid in left]
     if known is not None:
         for key in set(known) - {(one.pid, one.born, one.program) for one in clients}: del known[key]
     return clients, sorted({program for _, program in running if program in STRANGERS})
@@ -177,7 +180,7 @@ def problem(others, strangers=(), folder=None, *, free=None, busy=(), unlocked=T
     if not unlocked: return 'the desktop is locked'
     if busy: return f'an SR_NWN gate, build or lab server is running ({", ".join(busy)})'
     if free is not None and free < FREE: return f'{free / 1024 ** 3:.1f} GB of memory is free, and a second client needs {FREE // 1024 ** 3}'
-    if not fits: return 'no screen has room for its window beside the one on show'
+    if not fits: return 'no screen has room for its window beside the one on show, or that client shows none yet'
     return None
 
 
@@ -186,6 +189,13 @@ def beside(folder=None, size=None, *, native=None):
     native = native or Native(); others, strangers = look(native)
     if not others: return None
     return problem(others, strangers, folder, free=native.free(), busy=gates(), unlocked=native.unlocked(), fits=size is None or fits(size, others, native))
+
+
+def full():
+    """Why no place for a client is free, or None. Asked inside `starting`, so that nobody else starts on what it tries."""
+    places = [Lock(f'place-{number}') for number in range(MOST)]; free = [place for place in places if place.take()]
+    for place in free: place.drop()
+    return None if free else 'both places are taken, or the one that runs must be alone'
 
 
 # ---- locks -------------------------------------------------------------------------------------------------------
@@ -280,25 +290,30 @@ def admitted(folder, size, running, *, alone=False, native=None):
 # ---- while it runs -----------------------------------------------------------------------------------------------
 
 class Watch(threading.Thread):
-    """Looks round every `every` seconds while our client runs, and moves its window clear of another client's. A client it
-    cannot name, a shared folder or a look that fails ends our own client, and no other. A third client that somebody
-    starts by hand ends nothing: it was not let in here."""
+    """Looks round every `every` seconds while our client runs, and moves its window clear of another client's. A shared
+    folder ends our own client at once; a client it cannot name, or a look that fails, ends it when `SURE` looks in a row
+    say so. No other client is ever ended. A third one that somebody starts by hand ends nothing: it was not let in here."""
 
     def __init__(self, process, folder, *, native=None, every=EVERY):
         super().__init__(daemon=True)
         self.process, self.folder, self.every = process, folder, every
-        self.native = native or Native(); self.known = {}; self.over = threading.Event(); self.problem = None
+        self.native = native or Native(); self.known = {}; self.over = threading.Event(); self.problem = None; self.unsure = 0
 
     def step(self):
         clients, _ = look(self.native, self.known)
         if self.process.poll() is not None: return None
         mine = next((one for one in clients if one.pid == self.process.pid), None); others = [one for one in clients if one is not mine]
-        if mine is None: return 'our own client is not among those that run'
-        if mine.problem: return f'our own client cannot be named: {mine.problem}'
+        require(mine is not None, 'our own client is not among those that run')
+        require(not mine.problem, f'our own client cannot be named: {mine.problem}')
         if same(mine.folder) != same(self.folder): return 'our own client runs on another user folder than it was given'
-        if wrong := clash(others, self.folder): return wrong
-        self.place([rect for one in others for rect in self.native.rects(one.pid)])
+        if wrong := clash([one for one in others if not one.problem], self.folder): return wrong
+        self.aside(); wrong = clash(others); require(not wrong, wrong)
         return None
+
+    def aside(self):
+        """Move our own window clear of every other game's. A window that is made anew meanwhile spoils one try, no more."""
+        try: self.place([rect for _, rect in shown(self.process.pid, self.native)])
+        except OSError: pass
 
     def place(self, taken):
         """Move our own window where it touches no other client's. Where there is no such place it stays, and `covered`
@@ -309,8 +324,10 @@ class Watch(threading.Thread):
         if spot: self.native.move(mine[0], *spot)
 
     def look_once(self):
-        try: self.problem = self.step()
-        except Exception as error: self.problem = f'the look round failed: {error}'   # whatever it was, it did not look
+        """What ends our own client now, or None. Says what `step` does; whatever that raised, it told nothing."""
+        try: self.problem = self.step(); self.unsure = 0
+        except Exception as error:
+            self.unsure += 1; self.problem = f'{self.unsure} looks round in a row told nothing: {error}' if self.unsure >= SURE else None
         if self.problem and self.process.poll() is None:
             print(f'Closing our own client: {self.problem}', file=sys.stderr, flush=True); self.process.kill()
         return self.problem
@@ -352,17 +369,34 @@ def covered(pid, native=None):
     return next((owner for owner in over if native.program(owner) == CLIENT), None)
 
 
+def shown(pid, native):
+    """[(process id, rectangle)] of every other game client's windows on show."""
+    programs = {}
+    for _, owner, _ in (stack := native.stack()):
+        if owner not in programs: programs[owner] = native.program(owner)
+    return [(owner, rect) for _, owner, rect in stack if owner != pid and programs[owner] == CLIENT]
+
+
+def view(pid, native=None):
+    """Where the other games' windows and this one's picture are, or None while no other game shows one. A picture taken
+    while this changed may show the other game, even where nothing lies over it before or after."""
+    if native is None and not WINDOWS: return None
+    native = native or Native(); others = shown(pid, native)
+    return (native.picture(pid), sorted(others)) if others else None
+
+
 def touches(pid, native=None):
     """Whether another game client's window and this one's cross, whichever is in front."""
     if native is None and not WINDOWS: return False
     native = native or Native(); mine = native.outer(pid)
-    return bool(mine) and any(owner != pid and crosses(rect, mine[1]) and native.program(owner) == CLIENT for _, owner, rect in native.stack())
+    return bool(mine) and any(crosses(rect, mine[1]) for _, rect in shown(pid, native))
 
 
 def fits(size, others, native):
-    """Whether a client's window finds room beside the ones on show."""
-    taken = [rect for one in others for rect in native.rects(one.pid)]
-    return not taken or room((size[0] + FRAME[0], size[1] + FRAME[1]), taken, native.screens()) is not None
+    """Whether a client's window finds room beside the others'. One that shows none yet, or is minimised, may open anywhere:
+    then nobody can say."""
+    each = [native.rects(one.pid) for one in others]; taken = [rect for rects in each for rect in rects]
+    return all(each) and room((size[0] + FRAME[0], size[1] + FRAME[1]), taken, native.screens()) is not None
 
 
 # ---- the system --------------------------------------------------------------------------------------------------
@@ -552,8 +586,9 @@ class Native:
         return [rect for _, rect in sorted(found)]
 
     def move(self, handle, left, top):
-        """Move a window of ours: its size, its place in the stack and the focus stay as they are."""
-        with self.exact(): self.user.SetWindowPos(handle, None, left, top, 0, 0, 0x0001 | 0x0004 | 0x0010)   # NOSIZE, NOZORDER, NOACTIVATE
+        """Move a window of ours: its size, its place in the stack and the focus stay as they are. The game is asked and
+        not waited for: one that is loading would hold up the watch."""
+        with self.exact(): self.user.SetWindowPos(handle, None, left, top, 0, 0, 0x0001 | 0x0004 | 0x0010 | 0x4000)   # NOSIZE, NOZORDER, NOACTIVATE, ASYNCWINDOWPOS
 
 
 def main():

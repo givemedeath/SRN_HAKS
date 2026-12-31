@@ -30,10 +30,13 @@ clients, and how the game behaves when it is not in front have not been tried by
 * An SR_NWN gate, build or lab server runs: one of its host slots is held (`%TEMP%\sr-host-slots`). A sitting there is one.
 * Less than 6 GB of memory is free.
 * The desktop is locked.
-* No screen has room for the window beside the one on show.
+* No screen has room for the window beside the one on show, or the other client shows no window yet or is minimised.
 * The other one must be alone: a `tilekit perf` run measures frame rates.
 
 A waiting tool (`--wait`) goes on waiting through all of these.
+
+These are looked at for a second client only. The first one starts as before, also while an SR_NWN gate or lab server runs, so ask
+the user before a run beside one. An SR_NWN sitting needs the only client on the PC: start none while one is going on.
 
 ## What keeps two apart
 
@@ -41,11 +44,13 @@ A waiting tool (`--wait`) goes on waiting through all of these.
 * A lock on the user folder, and one of two places. The system frees them when the session ends, so none is ever stale. Lock
   files lie in `%LOCALAPPDATA%\srn-clients` and are never deleted.
 * The client's folder is read back from its process as soon as it starts.
-* A watch looks round every two seconds. A client that cannot be told apart, a shared folder or a failed look closes our own
-  client and says why. It never closes another. A third client that somebody starts by hand is not stopped either.
+* A watch looks round every two seconds. A shared folder closes our own client at once and says why; a client that cannot be
+  told apart, or a look that fails, does so the third time in a row. It never closes another. A third client that somebody
+  starts by hand is not stopped either.
 * Our window is moved clear of the other's, without taking the focus.
-* A picture is refused when another game's window lies over ours, before or after the grab, or when the window changed.
-  The tool then treats that shot as one it missed. This check is always on, with one client too.
+* A picture is thrown away when another game's window lies over ours before or after the grab, or came, went or moved
+  during it. Ours is moved aside and, where the tool has time for it, the grab is made once more. If that fails too, `wear`
+  and the three `itemkit` tools leave the picture out; the others end their run. This check is always on, with one client too.
 
 ## Each tool
 
@@ -71,7 +76,7 @@ It needs the user's yes, nothing else running, and about ten minutes. Two sessio
 1. Start a short `poses` run (A) and, once it takes pictures, a `moving_gun_fixture` run (B) with `--wait 120`. Let both finish.
 2. Look at every picture: each shows its own game. Both runs report every shot. Both `nwclientLog1.txt` hold their own lines only.
 3. Note whether starting B took the focus, whether A stalled, the least free memory, and each run's frame rate.
-4. Drag B's window over A's for a few seconds: A must report missed shots, not pictures of B.
+4. Drag B's window over A's a few times: A moves aside or ends its run, and no picture shows B.
 5. Check whether both games opened a network port, and whether the second one said it could not.
 
 Stop at once if either tool closes a client it did not start. If all is well, set the switch for good (`setx SRN_CLIENT_LIMIT 2`).
