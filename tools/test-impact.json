@@ -2585,6 +2585,7 @@
       "tools/itemkit/routes.py"
     ],
     "tools/itemkit/gun_build.py": [
+      "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/procgun.py",
       "tools/itemkit/procgun_traced.py",
       "tools/itemkit/traced_pistols.py",
@@ -2951,6 +2952,7 @@
     "tools/itemkit/test_gun_build.py": [
       "tools/itemkit/__init__.py",
       "tools/itemkit/compress_pictures.py",
+      "tools/itemkit/firearm_fx_pilot.py",
       "tools/itemkit/gun_build.py",
       "tools/itemkit/traced_pistols.py",
       "tools/phenomorpher/phenomorpher/engine/__init__.py",

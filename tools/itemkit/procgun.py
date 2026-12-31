@@ -592,6 +592,13 @@ def described(item, part, title):
     return f'{title} {kind}.' if kind else f'{title}.'
 
 
+def own_files(folder, part, texture):
+    """The names of the files a gun's package holds, by what its compiled model in this folder shows and throws; other guns' files may lie beside them."""
+    model = resref(part); shown = Path(folder) / f'{model}.mdl'; body = shown.read_bytes() if shown.is_file() else b''; own = {f'{model}.mdl', f'i{model}.tga', f'{texture}.tga'}
+    if CHROME.encode() in body: own.add(f'{CHROME}.tga')
+    return own | {f'{case}.{kind}' for case in CASES.values() if case.encode() in body for kind in ('mdl', 'tga')}      # not every gun throws cases
+
+
 def package(resources, out, part, item, title, replaces=()):
     """OUT/native: the compiled files and the item's blueprint in one HAK, and the record `publish.survey_firearm` reads. `replaces`: the package's files
     whose names the base game uses too (allowed by the user, 2026-11-15), which `publish` wants declared."""
@@ -599,9 +606,7 @@ def package(resources, out, part, item, title, replaces=()):
     from .moving_gun_fixture import blueprint
     from .publish import REPO, Tools
     name = names(item, part); model = resref(part); native_dir = Path(out).resolve() / 'native'
-    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga'}; shown = Path(resources) / f'{model}.mdl'; body = shown.read_bytes() if shown.is_file() else b''
-    if CHROME.encode() in body: expected.add(f'{CHROME}.tga')
-    thrown = [case for case in CASES.values() if case.encode() in body]; expected |= {f'{case}.{kind}' for case in thrown for kind in ('mdl', 'tga')}      # not every gun throws cases
+    expected = own_files(resources, part, name['texture']); thrown = [case for case in CASES.values() if f'{case}.mdl' in expected]
     found = {p.name for p in Path(resources).iterdir()}
     if found != expected: raise ValueError(f'The package holds exactly {sorted(expected)}, not {sorted(found)}')
     if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')

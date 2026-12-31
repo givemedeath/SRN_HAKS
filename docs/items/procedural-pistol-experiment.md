@@ -284,8 +284,8 @@ merges"):
     python -m tools.itemkit.gun_build OUT GUN... --blender BLENDER40 --compiler BLENDER52 --addon NEVERBLENDER --old OLD_ASSETS
 
 It traces the gun's picture (`sources/srn_weapon/firearm-pictures`), builds the mesh in Blender 4.0, writes the ASCII models and icons, and
-compiles them with NeverBlender in Blender 5.2. `OUT/converted/resources` is then the folder that `moving_gun_fixture --gun` films and
-`procgun package` packs. `--until trace` needs no Blender. NEVERBLENDER is the add-on
+compiles them with NeverBlender in Blender 5.2. `OUT/converted/resources` then holds all the guns of the build and is the folder that
+`moving_gun_fixture --gun` films; `OUT/ready/GUN` holds one gun's files alone and is the folder that `procgun package` packs. `--until trace` needs no Blender. NEVERBLENDER is the add-on
 folder with its bundled cleanmodels; the shared tool root's older copy has none.
 
 Checked 2026-12-30: all 143 guns built this way and compared with `srn_weapon`. 74 models are the published bytes. The other 69 are older:

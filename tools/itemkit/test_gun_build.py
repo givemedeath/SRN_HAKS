@@ -61,16 +61,39 @@ class Plan(unittest.TestCase):
 
 
 class Steps(unittest.TestCase):
+    def old_assets(self, made):
+        from tools.itemkit import firearm_fx_pilot as fx
+        for name, _ in (fx.OLD_FLASH, fx.OLD_CASING): path = Path(made) / 'old' / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('x')
+        return Path(made) / 'old'
+
+    def test_a_wrong_tool_is_refused_before_any_work(self):
+        with tempfile.TemporaryDirectory() as made, mock.patch.object(B, 'trace') as trace:
+            made = Path(made); old = self.old_assets(made); program = made / 'blender.exe'; program.write_text('x'); addon = made / 'addon'; addon.mkdir(); (addon / '__init__.py').write_text('x')
+            for tools, why in (((made / 'no.exe', program, old, addon), '--blender'), ((program, program, made / 'none', addon), '--old'), ((program, made / 'no.exe', old, addon), '--compiler'), ((program, program, old, addon), 'bundled cleanmodels')):
+                blender, compiler, assets, nvb = tools
+                with self.assertRaisesRegex((FileNotFoundError, ValueError), why): B.build(made / 'new', ['colt'], blender, compiler, assets, nvb)
+            trace.assert_not_called(); self.assertFalse((made / 'new').exists())
+
+    def test_each_gun_of_a_build_gets_the_files_its_package_wants(self):
+        with tempfile.TemporaryDirectory() as made:
+            made = Path(made); shared = made / 'converted/resources'; shared.mkdir(parents=True); chrome, case = B.procgun.CHROME, B.procgun.CASES['pistol']; own = {}
+            for gun, shows in (('colt', f'{chrome} {case}'), ('squirt', '')):
+                _, item, part, _ = B.plan(gun); model = B.procgun.resref(part); own[gun] = {f'{model}.mdl', f'i{model}.tga', B.procgun.names(item, part)['texture'] + '.tga'}
+                for name in own[gun]: (shared / name).write_text(shows)
+            for name in (f'{chrome}.tga', f'{case}.mdl', f'{case}.tga'): own['colt'].add(name); (shared / name).write_text('x')
+            for gun in own: B.handed(made, gun); self.assertEqual({p.name for p in (made / 'ready' / gun).iterdir()}, own[gun])
+
     def run_build(self, guns, trace=lambda *a: None, mesh=lambda *a: None, **more):
         done = []; fakes = {'trace': lambda base, out, folder: done.append(('trace', base)) or trace(base), 'mesh': lambda out, blender: done.append(('mesh', out.name)) or mesh(out.name),
-                            'write': lambda gun, baked, converted, old: done.append(('write', gun, baked.name)), 'compiled': lambda converted, compiler, addon: done.append(('compile', str(addon)))}
+                            'write': lambda gun, baked, converted, old: done.append(('write', gun, baked.name)), 'compiled': lambda converted, compiler, addon: done.append(('compile', str(addon))),
+                            'usable': lambda last, blender, *more: blender, 'handed': lambda out, gun: done.append(('ready', gun))}
         with tempfile.TemporaryDirectory() as made, mock.patch.multiple(B, **fakes):
             try: return B.build(Path(made) / 'new', guns, 'blender', 'compiler', 'old', 'addon', jobs=1, **more), done
             except RuntimeError as error: return str(error), done
 
     def test_two_finishes_are_traced_once_and_written_twice(self):
         parts, done = self.run_build(['colt', 'colt-gunmetal', 'colt'])
-        self.assertEqual(done, [('trace', 'colt'), ('mesh', 'colt'), ('write', 'colt', 'colt'), ('write', 'colt-gunmetal', 'colt'), ('compile', 'addon')]); self.assertEqual(parts['colt-gunmetal'], 'wbwsl_b_052')
+        self.assertEqual(done, [('trace', 'colt'), ('mesh', 'colt'), ('write', 'colt', 'colt'), ('write', 'colt-gunmetal', 'colt'), ('compile', 'addon'), ('ready', 'colt'), ('ready', 'colt-gunmetal')]); self.assertEqual(parts['colt-gunmetal'], 'wbwsl_b_052')
 
     def test_a_failure_is_named_and_stops_the_next_step(self):
         why, done = self.run_build(['colt', 'sting', 'ak97'], mesh=lambda base: 'no solid' if base != 'sting' else None)
@@ -82,10 +105,10 @@ class Steps(unittest.TestCase):
 
     def test_relative_paths_are_the_callers_not_the_repositorys(self):
         here = os.getcwd()
-        with tempfile.TemporaryDirectory() as made, mock.patch.object(B, 'ran', return_value=None) as ran, mock.patch.multiple(B, write=mock.DEFAULT, compiled=mock.DEFAULT):
+        with tempfile.TemporaryDirectory() as made, mock.patch.object(B, 'ran', return_value=None) as ran, mock.patch.multiple(B, write=mock.DEFAULT, compiled=mock.DEFAULT, handed=mock.DEFAULT):
             made = Path(made).resolve(); (made / 'mine').mkdir()
             for name in ('mine/colt.png', 'mine/colt-mask.png', 'blender.exe'): (made / name).write_text('x')
-            try: os.chdir(made); B.build('new', ['colt'], 'blender.exe', 'compiler', 'old', 'addon', 'mine')
+            try: os.chdir(made); B.build('new', ['colt'], 'blender.exe', folder='mine', old=self.old_assets(made), until='model')
             finally: os.chdir(here)      # Windows cannot delete the current folder
             traced, meshed = (call.args[0] for call in ran.call_args_list)
             self.assertEqual(traced[-3:], [made / 'mine/colt.png', made / 'mine/colt-mask.png', made / 'new/colt']); self.assertEqual(meshed[0], made / 'blender.exe')

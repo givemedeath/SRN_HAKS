@@ -11,9 +11,10 @@ with its bundled cleanmodels.
     trace   the picture cut into parts, and the texture      OUT/GUN/trace.json, diffuse.png
     mesh    the parts as solids, three studio pictures       OUT/GUN/parts.npz, design.json, gun.blend, *.png
     model   the gun, its case and chrome as ASCII, the icon  OUT/converted/ascii, OUT/converted/resources
-    compile the binaries beside their pictures               OUT/converted/resources
+    compile the binaries beside their pictures               OUT/converted/resources, OUT/ready/GUN
 
-OUT/converted/resources is then the gun folder that `moving_gun_fixture` films. OUT must be new. If a gun fails, the
+OUT/converted/resources then holds all the guns, for one film of them with `moving_gun_fixture`; OUT/ready/GUN holds one
+gun's files alone, as `procgun package` wants them. OUT must be new, and wrong tools are refused before the first step. If a gun fails, the
 step's other guns still finish, every failure is named, and no later step runs.
 """
 import argparse
@@ -133,23 +134,48 @@ def compiled(converted, compiler, addon):
         for p in models: os.replace(Path(made) / p.name, resources / p.name)
 
 
+def usable(last, blender, compiler, old, addon):
+    """The Blender to call, once everything the steps up to `last` start or read is there: a wrong path found at the last step would cost all the work before it."""
+    if last >= 1:      # the steps run in the repository's folder, not the caller's
+        found = blender if Path(blender).is_file() else shutil.which(blender)
+        if not found: raise FileNotFoundError(f'--blender: no program {blender}')
+        blender = Path(found).resolve()
+    if last >= 2:
+        from . import firearm_fx_pilot as fx
+        lost = [str(Path(old) / name) for name, _ in (fx.OLD_FLASH, fx.OLD_CASING) if not (Path(old) / name).is_file()]
+        if lost: raise FileNotFoundError(f'--old: no {", ".join(lost)}')
+    if last >= 3:
+        from tools.phenomorpher.phenomorpher.engine import neverblender_mdl as nvb
+        if not Path(compiler).is_file(): raise FileNotFoundError(f'--compiler: no program {compiler}')
+        nvb.toolchain(compiler, addon)
+    return blender
+
+
+def handed(out, gun):
+    """OUT/ready/GUN: copies of the gun's own files out of the folder all guns share."""
+    _, item, part, _ = plan(gun); shared, ready = out / 'converted/resources', out / 'ready' / gun; ready.mkdir(parents=True)
+    for name in procgun.own_files(shared, part, procgun.names(item, part)['texture']): shutil.copyfile(shared / name, ready / name)
+
+
 def build(out, guns, blender=None, compiler=None, old=None, addon=None, folder=PICTURES, jobs=2, until='compile'):
     last = STEPS.index(until); needed = {'mesh': {'blender': blender}, 'model': {'old': old}, 'compile': {'compiler': compiler, 'addon': addon}}
     lost = [f'--{name}' for step in STEPS[1:last + 1] for name, value in needed[step].items() if not value]
     if lost: raise ValueError(f'{", ".join(lost)} must be given to go on to `{until}`')
-    if blender and Path(blender).is_file(): blender = Path(blender).resolve()      # the steps run in the repository's folder, not the caller's
     out = Path(out).resolve(); guns = list(dict.fromkeys(guns)); parts = {}
     if out.exists() and any(out.iterdir()): raise FileExistsError(f'{out} is not empty: give a new folder')
     for gun in guns: pictures(gun, folder); parts.setdefault(procgun.resref(plan(gun)[2]), []).append(gun)
     twice = [names for names in parts.values() if len(names) > 1]
     if twice: raise ValueError(f'These guns share a part and cannot be built together: {twice}')
+    blender = usable(last, blender, compiler, old, addon)
     bases = list(dict.fromkeys(plan(gun)[0] for gun in guns)); steps = [('trace', lambda base: trace(base, out / base, folder)), ('mesh', lambda base: mesh(out / base, blender))]
     for step, work in steps[:last + 1]:
         with ThreadPoolExecutor(max(1, jobs)) as pool: failed = {base: why for base, why in zip(bases, pool.map(work, bases)) if why}
         if failed: raise RuntimeError(f'{step} failed:\n' + '\n'.join(f'{base}: {why}' for base, why in failed.items()))
     if last >= 2:
         for gun in guns: write(gun, out / plan(gun)[0], out / 'converted', old)
-    if last >= 3: compiled(out / 'converted', compiler, addon)
+    if last >= 3:
+        compiled(out / 'converted', compiler, addon)
+        for gun in guns: handed(out, gun)
     return {gun: procgun.resref(plan(gun)[2]) for gun in guns}
 
 
