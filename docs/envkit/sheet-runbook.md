@@ -426,6 +426,7 @@ describes a spec. In short:
   `test_building` measures the open ground every building shuts, and a walk in the client shows it.
 - **No two blocks in one plane.** Keep walls, parapets and roofs of blocks that meet two centimetres apart, or two pictures flicker over each other. The build refuses it where both can be
   seen, since four shipped roofs did so (2026-12-30). A block's parapet lies inside its wall by `thick`: look there first.
+  The same goes for a part: a pier or a sign under a raised block whose face stands at `out` 0 and reaches over the foot of its wall flickers there (the Hub's gate, 2026-12-31). The build refuses that too.
 - **Room beside slanted glass and doors.** Slanted or round glass is lit in a box square to the axes, so a neighbour's wall close beside it glows too; and a door
   needs its metre of width and a step before it free of other blocks. The build refuses both.
 - **Glowing tubes.** A tube is lit in one box round it. State one that runs round a board as a pipe for each leg.

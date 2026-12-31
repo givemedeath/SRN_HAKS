@@ -434,7 +434,7 @@ the code-built guns' own pictures into BioWare DDS files (DXT1 with a mip chain,
 - The record keeps each original's name, hash and size under `compressedFrom`. The originals of the first 117 are in the archive
   `firearm-pictures-tga-2026-12-29-v1`. Icons, shared pictures and the generated weapons' pictures stay TGAs.
 - The format stores the bottom row first. Each DDS is decoded and compared with its original (worst mean difference 1.5 of 255).
-- `srn_weapon` went to 838 MiB; with group 7 it held 878 MiB, with group 8 it holds 916 MiB.
+- `srn_weapon` went to 838 MiB; with group 7 it held 878 MiB, with group 8 it held 916 MiB, with the five guns that were on hold it holds 931 MiB.
 
 ## A hanging belt that moves (catalogue group 7)
 
@@ -480,3 +480,41 @@ Mitsubishi Yakusoku MRL (`t_145`). `t_145` raises the part limit of base item 6 
   filmed again, the Striker was not. Asked "Do you approve the look of all ten guns and want me to add them to `srn_weapon`, with or
   without the Striker's smoke fix, or should I change some first (tell me which)?", the user answered: "Yes and fix the smoke". All
   ten are in `srn_weapon`. The original pictures are in the archive `firearm-pictures-tga-2026-12-30-v2`.
+
+### The guns that were on hold (built from 2026-12-30)
+
+User: "complete the on hold guns now". Only the Desert Strike has a labelled drawing of its own in the book (Arsenal):
+
+- **Ares Desert Strike** (`t_149`): one sniper rifle. The text and the drawing on page 28 and the table on page 27 say Desert Strike; only the
+  table on page 176 says Desert Fox. The first version was made from the text alone (skeleton stock, pistol grip, slotted handguard) and
+  approved after the user was told, wrongly, that the book has no drawing of it. The review of PR 334 found this. User: "Redraw it". The
+  second version follows the drawing (one-piece thumbhole stock, slim fore-end, small magazine, scope, muzzle brake) in the first one's
+  tan. Asked "Do you approve the new Desert Strike's look, and want me to replace the old one in `srn_weapon` and push it to PR 334 once
+  the tests pass?", the user answered: "Approve, replace it and push to PR 334". The next review found its trigger enclosed by the stock (see
+  `whole` below). Asked "Do you want me to replace the Ares Desert Strike in `srn_weapon` with this repaired version and push it to PR 334
+  once the full suite passes, or leave it as it is for now?", the user answered: "Replace and push".
+- **Colt Cobra TZ-118** (`t_146`): the TZ-115 of the same family without its laser.
+- **GE Vindicator Minigun** (`t_148`): the text gives only "six barrels" and "batteries". Page 30 shows a minigun without a name beside the
+  rules for miniguns. Our own design.
+- **Steyr AUG-CSL Submachine Gun** (`t_147`): the family's assault rifle with a short barrel and a long magazine.
+- **Collapsible Heavy Pistol** (`84`): a table row beside the PSK-3, with other numbers. A folding pistol of our own design, not the PSK-3's.
+- **LMG**: the book lists this name only among the HK XM30's kinds. It is the published HK XM30 Light Machine Gun and gets no model of its own.
+
+Their side views were put together from parts of the other guns' pictures and redrawn by the local image model; the second Desert Strike's
+is the book's drawing itself, cut out, tinted and redrawn. `traced_pistols` now prints what the catalogue says about a gun's drawing before
+it traces the gun: read that page first.
+
+- A sixth value in `drum` is a bore (mm): the ring's tubes are then barrels, open in front. The Vindicator's six turn on by one a shot between
+  two clamps, which stand still. Its front grip hangs clear of the barrels.
+- A bolt that lies in the top edge of a housing needs a housing without `slope`: a sloped edge is thinner than the bolt's channel, which then
+  shows as a gap behind the bolt.
+- A `whole` area also takes the trigger that shows through its guard: give it a `holes` outline round the opening. Without one a fixed copy of
+  the second Desert Strike's trigger stood round the moving one.
+- The core between turning barrels is dark and lies no higher than where the barrels touch. A bright one that stood out glinted between them
+  as a broken line.
+- `t_149` raises the part limit of base item 6 from 145 to 149. The four long guns fire in the rifle clips; the TZ-118 also has the
+  submachine gun clips for its bursts.
+- The film of 2026-12-30 shows each gun close up at half speed and in combat, on both Human bodies. Asked "Do you approve the look of all
+  five guns and want me to add them to `srn_weapon`, or should I change any of them first?", the user answered: "Approve all five".
+  All five are in `srn_weapon`. Their original pictures are in the archive `firearm-pictures-tga-2026-12-30-v3`.
+  The second Desert Strike's is in `firearm-pictures-tga-2026-12-30-v4`; the repair did not change it (`-v5` holds it again).

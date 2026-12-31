@@ -219,6 +219,11 @@ def rounds(t):
     return made
 
 
+def core(ring, n, bore):
+    """The radius and look of the core within a ring of `n` tubes. Between barrels nothing may stand out: a bright core glints there as a broken line."""
+    return (ring * math.cos(math.pi / n), 'inside') if bore else (ring, 'steel')
+
+
 def housed(t):
     """A gun of traced_pistols whose housing stands still: plates over its areas, hollowed where something moves in them, and
     round pieces about their own rows. The parts of the `slide` are a bolt, a pump, a barrel or a pair of contacts."""
@@ -250,10 +255,13 @@ def housed(t):
     for part, x, row, radius, out in d.get('balls', []):      # a bolt handle's: on the right alone
         y0, r = y(x), radius * k; made.append(lathe('ball', z(row), [(y0 + r * math.sin(math.radians(a)), max(.0004, r * math.cos(math.radians(a)))) for a in range(-90, 91, 20)], part, sides=16, x=out / 1000))
     for part, row, radius, x in d.get('rods', []): made.append(pb.bevel(t.tube('rod', row, radius / 1000, x, part, 'steel'), .0007))      # inside the housing at rest: the picture does not show them
-    if 'drum' in d:      # a ring of `n` tubes about its own row, side by side, over a core that shows between them
-        a, b, row, radius, n = d['drum']; share = math.sin(math.pi / n); size = radius * k * share / (1 + share); ring = radius * k - size
-        made.append(lathe('core', z(row), [(y(a) + .001, ring), (y(b) - .001, ring)], 'cylinder', 'steel', 24))
-        made += [lathe('drum', z(row) + ring * math.sin(2 * math.pi * i / n), [(y(a), size * .9), (y(a) + .002, size), (y(b) - .002, size), (y(b), size * .9)], 'cylinder', 'skin', 14, ring * math.cos(2 * math.pi * i / n)) for i in range(n)]
+    if 'drum' in d:      # a ring of `n` tubes about its own row, side by side, over a core that shows between them; with a `bore` (mm) they are barrels, open in front
+        a, b, row, radius, n, *bore = d['drum']; share = math.sin(math.pi / n); size = radius * k * share / (1 + share); ring = radius * k - size
+        deep, look = core(ring, n, bore); made.append(lathe('core', z(row), [(y(a) + .001, deep), (y(b) - .001, deep)], 'cylinder', look, 24))
+        ringed = [lathe('drum', z(row) + ring * math.sin(2 * math.pi * i / n), [(y(a), size * .9), (y(a) + .002, size), (y(b) - .002, size), (y(b), size * .9)], 'cylinder', 'skin', 14, ring * math.cos(2 * math.pi * i / n)) for i in range(n)]
+        for i, one in enumerate(ringed if bore else ()):
+            c, h = (ring * f(2 * math.pi * i / n) for f in (math.cos, math.sin)); pb.cut(one, lathe('c', z(row) + h, [(y(b) - .030, bore[0] / 1000), (y(b) + .010, bore[0] / 1000)], '', 'inside', 14, c))
+        made += ringed
     base = lambda on: (max(specs[on][1]) if isinstance(specs[on][1], list) else specs[on][1]) / 1000 if on in specs else thick - .0004
     for x, row, r, height, on in d['knobs']: made += t.knob('knob', (x, row), r, base(on), height, specs.get(on, ('frame',))[0])
     for x, rows, height, on in d['buttons']: made += t.button('button', x, rows, base(on), height, specs.get(on, ('frame',))[0])

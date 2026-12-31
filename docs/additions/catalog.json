@@ -12570,7 +12570,7 @@
    "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
    "added": "2026-12-30",
    "built": {
-    "set": "7be6e13d5de7595f",
+    "set": "38e97cb34809fe46",
     "converter": "df3f5f34d0121112"
    }
   },
@@ -14168,7 +14168,7 @@
    "provenance": "Five Free Zone buildings built in code: a liaison compound, a clinic, two gates and a watch tower (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envprop`, `srn_2da`; 2026-12-30)",
    "added": "2026-12-30",
    "built": {
-    "set": "7be6e13d5de7595f",
+    "set": "38e97cb34809fe46",
     "converter": "df3f5f34d0121112"
    }
   },
