@@ -4451,4 +4451,5 @@ platform's signs were lit whole, their white parts with them.
 
 On 2026-12-31 a review found that the Coffin Hotel's and the DocWagon station's placeables also blocked open ground, the strip beside the hotel's stair and the ground before
 the station's bays: both state what they block since (`blocks`), and only their walkmeshes changed. Walkers sent beside the hotel, behind its
-stair, under its awning and up to both bays arrived the same day.
+stair, under its awning and up to both bays arrived the same day. A second review that day found the hotel's box beside its shop, a metre wide, blocked at both ends only: one block
+holds it whole since, and again only the walkmesh changed.

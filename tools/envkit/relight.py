@@ -55,6 +55,27 @@ def meshes(text):
     return found
 
 
+OPEN_FACE = 0.1  # metres a face may stand out of its model's stated blocks between its corners: nobody gets far enough in to be seen
+
+
+def open_faces(text, name, stated):
+    """[x0, y0, x1, y1] round what of a converted placeable (its ASCII) stands between the knee and head height more
+    than OPEN_FACE outside the `blocks` its set states, or None. The conversion holds its corners to them, and a face
+    between two corners that lie in blocks may still stand open: the box beside the Coffin Hotel's shop had both its
+    ends blocked and its front, a metre wide, was walked into (review of PR 337, 2026-12-31). Told and not refused: a
+    curtain and a bar's raised flap are walked through. The panes, embers and halos of a model are not looked at."""
+    import numpy as np
+    from . import convert
+    low, high = convert.UNDERFOOT_MOST, convert.OVERHEAD
+    faces = [[corner[0] for corner in triangle] for node, mesh in meshes(text).items() if re.fullmatch(re.escape(name) + r'_m\d+', node) for triangle in mesh['triangles']]
+    faces = np.array([face for face in faces if min(at[2] for at in face) < high and max(at[2] for at in face) > low], float).reshape(-1, 3, 3)
+    if not len(faces):
+        return None
+    along = convert.scatter(faces.reshape(-1, 3), np.arange(len(faces) * 3).reshape(-1, 3))
+    free = convert.outside(along[(along[:, 2] > low) & (along[:, 2] < high)], [convert.hull(one) for one in stated], OPEN_FACE)
+    return [round(float(value), 2) for value in (*free.min(0), *free.max(0))] if len(free) else None
+
+
 def header(text):
     """What a model says before its geometry, comments aside: its classification, its supermodel, its animation scale."""
     return [' '.join(line.split()) for line in text.partition('beginmodelgeom')[0].splitlines() if line.strip() and not line.strip().startswith('#')]
