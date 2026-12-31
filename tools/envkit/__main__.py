@@ -158,11 +158,17 @@ def command_game(args):
                                        lift=model.get('lift', 0.0), light=(model.get('placeable') or {}).get('light'), fire=model.get('fire'),
                                        underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), shared=model.get('skin'), blocks=model.get('blocks'), **_retouching(model))
             report['compiled'] = {path.name: path.stat().st_size for path in convert.compile_placeable(folder / 'source' / f'{name}.mdl', folder / 'compiled')}
+            if model.get('blocks'):  # told here and not by the converter, whose every change asks for the tile groups to be built again
+                from . import relight
+                left = relight.open_faces((folder / 'source' / f'{name}.mdl').read_text(encoding='cp1252'), name, model['blocks']); report.update({'openFaces': left} if left else {})
             report['set'] = convert.stated(model)  # what was converted: `envkit placeables` refuses a set entry changed since
             (folder / 'report.json').write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
         print(json.dumps(report), flush=True)
         for note in convert.blank_notes(name, report['blankPanels']):  # beside the report, which stays the only thing on standard output
             print('note: ' + note, file=sys.stderr, flush=True)
+        if 'openFaces' in report:
+            x0, y0, x1, y1 = report['openFaces']
+            print(f'note: part of {name} stands outside its blocks, within x {x0} to {x1} and y {y0} to {y1}: one walks into it there. State blocks that hold it, unless it is walked through (a curtain, a raised flap)', file=sys.stderr, flush=True)
         if 'blocksLow' in report and 'underfoot' not in model:  # a set that states it either way has decided
             print(f'note: {name} is a slab {report["blocksLow"]} metres high and a block to walk round: state "underfoot": true if it is walked across, false if it is meant to block', file=sys.stderr, flush=True)
 
