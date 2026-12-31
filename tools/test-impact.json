@@ -804,6 +804,7 @@
       "tools/envkit/convert.py",
       "tools/envkit/sets/ares-depot-game.json",
       "tools/envkit/sets/denver-nexus-game.json",
+      "tools/envkit/sets/free-zone-2-game.json",
       "tools/envkit/sets/free-zone-game.json",
       "tools/envkit/sets/street-fronts-2-game.json",
       "tools/envkit/sets/street-fronts-game.json",
