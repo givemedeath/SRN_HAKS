@@ -82,7 +82,7 @@ def katar():
     def rows(x, a, b):
         T = lerp(x, (10, 1), (200, 9), (1030, 15)); cut = lerp(x, (430, 0), (560, 4), (1030, 6)); y = lambda *p: min(max(lerp(x, *p), a + .02 * (b - a)), b - .02 * (b - a)); u, u2, l2, l = y((10, 301), (200, 298), (1030, 222)), y((10, 301.5), (450, 299), (1030, 249)), y((10, 302.5), (450, 304), (1030, 352)), y((10, 303), (200, 306), (1030, 377)); return [(a, .8), (u, T), (u2, T - cut), (302, T - cut * .3), (l2, T - cut), (l, T), (b, .8)]
     w.sheet(grid(w, at, low, high, rows, extra=(200, 450, 560), tip=(8.2, 302)), 'blade')
-    top, end = 9.5, 583; w.cross(np.arange(top, end, 3.), None, (0, 999), (lambda y: lerp(y, (top, 1100), (60, 1040), (75, 1031), (515, 1031), (530, 1040), (end, 1095)), lambda y: lerp(y, (top, 1185), (76, 1185), (92, 1162), (118, 1150), (475, 1150), (500, 1160), (518, 1185), (end, 1185))), lambda y: 62, 'frame', 'steel', off=1.5)
+    top, end = 12, 580; w.cross(np.arange(top, end, 3.), None, (0, 999), (lambda y: lerp(y, (top, 1100), (60, 1040), (75, 1031), (515, 1031), (530, 1040), (end, 1095)), lambda y: lerp(y, (top, 1185), (76, 1185), (92, 1162), (118, 1150), (475, 1150), (500, 1160), (518, 1185), (end, 1185))), lambda y: 62, 'frame', 'steel', off=1.5)
     for near, side in ((45, 0), (545, 1)):
         at, low, high = w.outline(1150, 2036, 1, 1.5, near=near)
         if side: low = np.maximum(np.where(at < 1205, 518, low), 463)
