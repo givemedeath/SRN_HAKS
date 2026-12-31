@@ -4449,6 +4449,9 @@ garage's lowest deck and under the canopy arrived, and so did those sent under t
 beside its stair tower, which a longer walk from the area's corner reached. After the first look the garage's P, the hotel's neon and shop windows, the station's signs and the
 platform's signs were lit whole, their white parts with them.
 
+On 2026-12-31 a review found that the Coffin Hotel's and the DocWagon station's placeables also blocked open ground, the strip beside the hotel's stair and the ground before
+the station's bays: both state what they block since (`blocks`), and only their walkmeshes changed. Walkers have not been sent there yet.
+
 ## The Chop Shop, a Free Zone building built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)
 
 A two-storey garage of rusted corrugated steel with one open bay, a small annexe with the office on it and a steel stair up to the office: the tile group `FZ_ChopShop` (`ek_fz_chop`,
