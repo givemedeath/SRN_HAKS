@@ -125,13 +125,24 @@ def staff():
     return w, held(1.18, .192, 52, slim=w.slim)
 
 
+def cage(w, group, place, mid=63.):
+    """The Stun Staff's open head: four bars around a rod, the picture's slot between them. place(x) mirrors it to the other end."""
+    w.loft([(place(x), mid, r, None, r) for x, r in ((56, 13), (262, 13), (270, 24), (330, 27))], group, 12, cap='dark', wrap=.2)
+    for a in (45, 135, 225, 315):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); rings = [[(place(x), mid + q * s + t * c, q * c - t * s) for q, t in ((low, -12), (out, -9), (out, 9), (low, 12))] for x, low, out in ((58, 20, 31), (80, 32, 46), (318, 32, 46), (336, 24, 36))]; tris = []
+        for i in range(3):
+            for j in range(4): k = (j + 1) % 4; tris += [(rings[i][j], rings[i][k], rings[i + 1][k]), (rings[i][j], rings[i + 1][k], rings[i + 1][j])]
+        tris += [(rings[0][2], rings[0][1], rings[0][0]), (rings[0][3], rings[0][2], rings[0][0]), (rings[3][0], rings[3][1], rings[3][2]), (rings[3][0], rings[3][2], rings[3][3])]
+        w.add(tris, [[q[:2] for q in t] for t in tris], group)
+
+
 def stunstaff():
     w = Weapon('stunstaff'); w.slim = .8; w.swatch('dark', (44, 45, 47), .12); w.swatch('steel', (128, 129, 131), .1); more = 336      # the grip has five ribs more than the picture's
     even = lambda at, low, high: (np.maximum(low, 126 - high), np.minimum(high, 126 - low))      # without the catch that stands out on one side
-    turned(w, 9, 38, 'head', smooth=.6, off=.7, sides=12, cap='steel'); turned(w, 35, 410, 'head', smooth=1.2, off=1.2, cap='dark', cut=even); turned(w, 402, 476, 'collar', smooth=.8, off=1., cap='steel'); turned(w, 470, 662, 'collar', smooth=2, off=1.5, cap='dark')
+    turned(w, 9, 38, 'head', smooth=.6, off=.7, sides=12, cap='steel'); turned(w, 35, 74, 'head', smooth=1.2, off=1.2, cap='steel', cut=even); cage(w, 'head', lambda x: x); turned(w, 322, 410, 'head', smooth=1.2, off=1.2, cap='dark', cut=even); turned(w, 402, 476, 'collar', smooth=.8, off=1., cap='steel'); turned(w, 470, 662, 'collar', smooth=2, off=1.5, cap='dark')
     w.loft([(341, 16, 6, None, 9), (346, 16, 7, None, 12), (384, 16, 7, None, 12), (389, 16, 6, None, 9)], 'head', shape='box', cap='dark', wrap=.2)
     turned(w, 656, 1095, 'grip', smooth=1, off=1.4, sides=16, cap='dark'); count = len(w.p); turned(w, 759, 1400, 'grip', smooth=1, off=1.4, sides=16, cap='dark')
-    turned(w, 1394, 1578, 'low', smooth=2, off=1.5, cap='dark'); turned(w, 1572, 1646, 'low', smooth=.8, off=1., cap='steel'); turned(w, 1638, 2014, 'end', smooth=1.2, off=1.2, cap='dark', cut=even); turned(w, 2011, 2039, 'end', smooth=.6, off=.7, sides=12, cap='steel')
+    turned(w, 1394, 1578, 'low', smooth=2, off=1.5, cap='dark'); turned(w, 1572, 1646, 'low', smooth=.8, off=1., cap='steel'); turned(w, 1638, 1726, 'end', smooth=1.2, off=1.2, cap='dark', cut=even); cage(w, 'end', lambda x: 2048 - x); turned(w, 1974, 2014, 'end', smooth=1.2, off=1.2, cap='steel', cut=even); turned(w, 2011, 2039, 'end', smooth=.6, off=.7, sides=12, cap='steel')
     w.loft([(1659, 16, 6, None, 9), (1664, 16, 7, None, 12), (1702, 16, 7, None, 12), (1707, 16, 6, None, 9)], 'end', shape='box', cap='dark', wrap=.2)
     moved(w, count, more); return w, held(1.9, .707, 63, slim=w.slim)
 
@@ -153,6 +164,6 @@ SHAFTS = {
     'polearm': {'build': polearm, 'item': 'sr4-pole-arm-68ca996c08', 'models': [('wdbqs', '091')], 'texture': 'src3ccd3b0_09', 'parts': (['butt', 'low'], ['grip', 'ferrule'], ['haft', 'sleeve', 'block', 'blade'])},
     'spear': {'build': spear, 'item': 'sr4-spear-2febc2a88a', 'models': [('wdbqs', '071')], 'texture': 'sr2febc2a8_07', 'parts': (['butt'], ['shaft'], ['fore', 'neck', 'hub', 'blade'])},
     'staff': {'build': staff, 'item': 'sr4-staff-dc4c1668ea', 'models': [('wdbqs', '061')], 'texture': 'srdc4c1668_06', 'parts': (['lower'], ['grip'], ['upper'])},
-    'stunstaff': {'build': stunstaff, 'item': 'sr4-stun-staff-00af501c83', 'models': [('wdbqs', '081')], 'texture': 'sr05afd23e_08', 'parts': (['end', 'low'], ['grip'], ['collar', 'head'])},
+    'stunstaff': {'build': stunstaff, 'item': 'sr4-stun-staff-00af501c83', 'models': [('wdbqs', '081')], 'texture': 'sr05afd23e_08', 'parts': (['end', 'low'], ['grip'], ['collar', 'head']), 'solid': ('head', 'end')},
     'telestaff': {'build': telestaff, 'item': 'sr4-telescopic-staff-323c015a0e', 'models': [('wdbqs', '101')], 'texture': 'sr893e13e4_10', 'parts': (['end', 'low'], ['grip'], ['lock', 'head'])},
 }
