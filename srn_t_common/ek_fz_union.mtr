@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_fz_union
+texture1 ek_fz_union_n
+texture2 ek_fz_union_s
+texture3 ek_fz_union_r
+texture4 null
+texture5 ek_fz_union_i

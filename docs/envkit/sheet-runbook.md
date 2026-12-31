@@ -1436,7 +1436,9 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   the `.pwk` changes. Every prop that spans something is asked this when its set is written, and so is one that
   leans out over the ground (a street light's arm). One whose opening is under 2.2 m high, or whose lanes are 0.6 m or
   less, comes out as one block all the same (`walkBlocks` 1: a scanner arch 2.1 m high, 2026-12-23): build it higher, or
-  say that it blocks. A counter with a wall behind it states both as `blocks`, or its staff's space is shut. A thing that hangs states no `walkUnder`: it is walked under by
+  say that it blocks. A counter with a wall behind it states both as `blocks`, or its staff's space is shut. A block
+  holds the whole of what stands there, not its ends alone: `envkit game` notes `openFaces`, where a face is left to walk into between
+  its blocked corners (the box beside the Coffin Hotel's shop, 2026-12-31), which only a curtain or a raised flap is meant to have. A thing that hangs states no `walkUnder`: it is walked under by
   itself from 2.2 m up (`convert.OVERHEAD`), and hung lower it blocks the floor below it (a drone at 1.9 m, 2026-12-22).
 - **A floor marking, a slab or a cover cannot be walked across** (the Talismonger ritual circle, 2026-12-04, packed
   as a block 2.6 metres across until a reviewer read its `.pwk`). A placeable is a block the size of its footprint
@@ -1608,7 +1610,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   2026-11-24). A hak is not built past 2 GiB. Envkit props have their own pack since, `srn_envprop`, and `envkit
   placeables` refuses a pack it would fill past 1,900 MiB (`additions.PACK_ROOM`) before it copies anything: when it
   does, the next sheets need another pack (`--pack`, registered in `hakbuilder.json`, with `ek_off` and the palette
-  left where they are), which is the operator's decision.
+  left where they are), which is the operator's decision. The second pack is `srn_envbuild` (user, 2026-12-30).
 - **Saving an area in the Toolset turns a group's tiles into another tile** (the Motorpool Garage, each tile saved as
   tile 512; SRN_SPRAWLER, 2026-12-02). The Toolset (v89.8193.37) mishandles a tile model whose name is a full 16
   characters. A tile model is named in 15 at most (`tilekit.TILE_MODEL`), so a tile group in 11

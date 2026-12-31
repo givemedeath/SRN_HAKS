@@ -27,7 +27,7 @@ from . import PARTS, require
 from .client_settings import settings
 
 TILE = 10.0
-HAKS = ('srn_t_dgt04', 'srn_t_udp1', 'srn_t_common', 'srn_door', 'srn_plc_pbr', 'srn_placeable', 'srn_envprop', 'srn_2da')  # as a module lists them, first wins
+HAKS = ('srn_t_dgt04', 'srn_t_udp1', 'srn_t_common', 'srn_door', 'srn_plc_pbr', 'srn_placeable', 'srn_envprop', 'srn_envbuild', 'srn_2da')  # as a module lists them, first wins
 # Packs a review loads once hakbuilder.json registers them: the PBR companion (docs/pbr/plan.md), whose materials the
 # compiled tiles are pinned to (`compiled.BORROW`) from the day it ships.
 UNTIL_REGISTERED = ('srn_plc_pbr',)

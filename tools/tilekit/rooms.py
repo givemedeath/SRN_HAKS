@@ -56,7 +56,7 @@ from .unique import unique
 VARIANTS = (('u', ''), ('f', ', furnished'))
 SHOWN = 'Prefab: {category}: {name}'  # what the palette calls a room
 COMPASS = {name: angle for name, angle in zip(('e', 'ne', 'n', 'nw', 'w', 'sw', 's', 'se'), range(0, 360, 45))}
-PROPS = ('srn_placeable', 'srn_envprop')  # the packs whose placeables are baked: a module loads both
+PROPS = ('srn_placeable', 'srn_envprop', 'srn_envbuild')  # the packs whose placeables are baked: a module loads all
 AHEAD = 0.4  # metres in front of a piece that must be floor
 STEP = 0.125  # metres: the walk grid's cells, finer than geometry's, which a partition a hand thick slips through
 SLACK = 5e-4  # metres: a cell's middle may lie in the crack between two faces of a cut floor

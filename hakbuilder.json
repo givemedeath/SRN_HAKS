@@ -154,6 +154,11 @@
       "CompileModels": false
     },
     {
+      "Name": "srn_envbuild",
+      "Path": "./srn_envbuild/",
+      "CompileModels": false
+    },
+    {
       "Name": "srn_head",
       "Path": "./srn_head/",
       "CompileModels": false

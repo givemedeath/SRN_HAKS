@@ -82,6 +82,34 @@ TABLE = ('2DA V2.0\n\n      Label                    StrRef ModelName     LightC
 
 
 class RelightTests(unittest.TestCase):
+    def test_a_face_left_open_between_its_blocked_ends_is_told(self):
+        # A box a metre wide with a block at each end: its corners are held and its front is walked into (review of PR 337, 2026-12-31).
+        box = np.array([[x, y, z] for z in (0.0, 1.75) for y in (0.0, 0.5) for x in (0.0, 1.0)]); front = [[0, 1, 5], [0, 5, 4]]
+        ends = [[[0, 0], [0.04, 0], [0.04, 0.5], [0, 0.5]], [[0.96, 0], [1, 0], [1, 0.5], [0.96, 0.5]]]; whole = [[[0, 0], [1, 0], [1, 0.5], [0, 0.5]]]
+        def text(corners, node='ek_x_m0'):
+            rows = [f'node trimesh {node}', '  bitmap ek_x', '  verts 8', *(f'    {x} {y} {z}' for x, y, z in corners), '  tverts 1', '    0 0 0']
+            return '\n'.join([*rows, '  faces 2', *(f'    {a} {b} {c} 1 0 0 0 0' for a, b, c in front), 'endnode', 'endmodelgeom ek_x'])
+        self.assertEqual(len(convert.outside(box, ends, convert.BLOCK_SLACK)), 0)
+        found = relight.open_faces(text(box), 'ek_x', ends); self.assertLess(found[0], 0.25); self.assertGreater(found[2], 0.75); self.assertEqual((found[1], found[3]), (0.0, 0.0))
+        self.assertIsNone(relight.open_faces(text(box), 'ek_x', whole))
+        self.assertIsNone(relight.open_faces(text(box * [1, 1, 0.2]), 'ek_x', ends))  # a sill under the knee is stepped over
+        self.assertIsNone(relight.open_faces(text(box + [0, 0, 3]), 'ek_x', ends))  # and what hangs over head height is walked under
+        self.assertIsNone(relight.open_faces(text(box), 'ek_x', [[[0, 0.08], [1, 0.08], [1, 0.5], [0, 0.5]]]))  # a face a hand out of its block
+        self.assertIsNone(relight.open_faces(text(box, 'ek_x_halo0'), 'ek_x', ends))  # the glow round a lamp is no wall
+
+    def test_the_conversion_notes_a_face_left_open(self):
+        from tools.envkit import __main__ as command
+        models = {name: {'source': 'local/a', 'height': 1.0, **said} for name, said in (('ek_a', {'blocks': [[[0, 0], [1, 0], [1, 1]]]}), ('ek_b', {}))}
+        def placeable(name, model, maps, source, *rest, **said):
+            source.mkdir(parents=True); (source / f'{name}.mdl').write_text('', encoding='cp1252'); return {'blankPanels': []}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(convert, 'load_models', return_value=models), mock.patch.object(command, '_generated', return_value=(Path(folder), {})), \
+                mock.patch.object(command, '_crunch', return_value=None), mock.patch.object(convert, 'placeable', side_effect=placeable), mock.patch.object(convert, 'compile_placeable', return_value=[]), \
+                mock.patch.object(relight, 'open_faces', return_value=[0.2, 0.0, 0.8, 0.0]) as asked, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as noted:
+            command.command_game(Namespace(models='set.json', root=folder, output=str(Path(folder) / 'out'), model=[]))
+            told = {name: json.loads((Path(folder) / 'out' / name / 'report.json').read_text(encoding='utf-8')) for name in models}
+        self.assertEqual((told['ek_a']['openFaces'], 'openFaces' in told['ek_b'], asked.call_count), ([0.2, 0.0, 0.8, 0.0], False, 1))
+        self.assertEqual(noted.getvalue().count('note: '), 1); self.assertIn('note: part of ek_a stands outside its blocks, within x 0.2 to 0.8', noted.getvalue())
+
     def test_a_model_is_the_same_whatever_order_its_vertices_are_listed_in(self):
         before, after = relight.meshes(MODEL), relight.meshes(BACK)
         self.assertEqual(sum(before['ek_x_m0']['triangles'].values()), 2); self.assertEqual(relight.differences(before, after), [])
