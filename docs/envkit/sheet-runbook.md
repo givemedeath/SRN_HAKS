@@ -1607,7 +1607,7 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   2026-11-24). A hak is not built past 2 GiB. Envkit props have their own pack since, `srn_envprop`, and `envkit
   placeables` refuses a pack it would fill past 1,900 MiB (`additions.PACK_ROOM`) before it copies anything: when it
   does, the next sheets need another pack (`--pack`, registered in `hakbuilder.json`, with `ek_off` and the palette
-  left where they are), which is the operator's decision.
+  left where they are), which is the operator's decision. The second pack is `srn_envbuild` (user, 2026-12-30).
 - **Saving an area in the Toolset turns a group's tiles into another tile** (the Motorpool Garage, each tile saved as
   tile 512; SRN_SPRAWLER, 2026-12-02). The Toolset (v89.8193.37) mishandles a tile model whose name is a full 16
   characters. A tile model is named in 15 at most (`tilekit.TILE_MODEL`), so a tile group in 11

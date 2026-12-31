@@ -15,14 +15,14 @@ For a model whose material is `<name>`:
 | `<name>_o.mtr` | the lights-out material: the same maps without the glow map |
 | `<name>_o.dds` | a 16-pixel black texture; it gives `<name>_o` a texture of its own name, and stands in for the glow map |
 | `<name>_h.mtr`, `.dds`, `.txi` | the halo, where the model has one: the light drawn round a sign, added to what is behind it |
-| `ek_off.mtr`, `.dds`, `.txi` | the dark halo: one black additive sheet shared by every model, in `srn_envprop` only |
+| `ek_off.mtr`, `.dds`, `.txi` | the dark halo: one black additive sheet shared by every model, in `srn_envprop` only, which a module loads with `srn_envbuild` |
 
 `<name>` is the model's own name for a placeable (`ek_ss_vending`). For a tile group it is the name the tiles
 share, without the `_t00` that numbers them (`ek_ss_shack`). A group made of several models (a building in
 pieces, a yard's fence and booth placed with it) has a material for each: its own, and `<group>p1`, `<group>p2`
 and so on for the models placed in it, each with its own set of these files where it is lit.
 
-The files are in the model's pack: `srn_envprop` for placeables, `srn_t_common` for tile groups. A model with
+The files are in the model's pack: `srn_envprop` for placeables (`srn_envbuild` for buildings since 2026-12-30), `srn_t_common` for tile groups. A model with
 no lit parts has none of them.
 
 ## Which models have lights

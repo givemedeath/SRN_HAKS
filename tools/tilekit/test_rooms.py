@@ -13,7 +13,7 @@ from tools.tilekit import cuts, geometry, inventory, joins, merge, rooms
 from tools.tilekit.test_strip import box, room
 
 REPO = Path(__file__).resolve().parents[2]
-PACKS = ('srn_t_srx02', 'srn_t_udp2', 'srn_t_tfb01', 'srn_t_tbx78', 'srn_t_nac01', 'srn_t_common', 'srn_door', 'srn_placeable', 'srn_envprop', 'srn_2da')  # what this reads: named so the test selector runs it when one changes
+PACKS = ('srn_t_srx02', 'srn_t_udp2', 'srn_t_tfb01', 'srn_t_tbx78', 'srn_t_nac01', 'srn_t_common', 'srn_door', 'srn_placeable', 'srn_envprop', 'srn_envbuild', 'srn_2da')  # what this reads: named so the test selector runs it when one changes
 SPEC_PATH = REPO / 'docs' / 'tilesets' / 'srx02' / 'merge.json'
 SPEC = json.loads(SPEC_PATH.read_text(encoding='utf-8'))
 SET = ('[TILES]\r\nCount=1\r\n\r\n[TILE0]\r\nModel=tst\r\nTopLeft=Wall\r\nTopRight=Wall\r\nBottomLeft=Wall\r\nBottomRight=Wall\r\nTop=\r\nRight=\r\nBottom=\r\nLeft=\r\n\r\n'
