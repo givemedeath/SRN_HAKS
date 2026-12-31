@@ -44,7 +44,6 @@ curves; that comes from the published model.
 
    `melee_build OUT WEAPON... --blender ... --addon ... --package` writes OUT/packages/WEAPON, an archive with the new models, picture, icons
    and the published blueprint; `publish --replace ITEM=OUT/packages/WEAPON` puts it in. The old picture's material and maps leave with it.
-   Then `compress_pictures`.
 
 Kept as they are: names, slots, blueprints, stats and sounds.
 
