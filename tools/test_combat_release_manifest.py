@@ -220,15 +220,16 @@ class RepositoryManifestTests(unittest.TestCase):
         self.assertEqual(gun(manifest)['closureMissing'], [case])
 
     def test_missing_material_map_fails_closure(self):
-        original = crm.list_weapon_files
-        crm.list_weapon_files = lambda: [p for p in original() if p.name.lower() != 'sr_cfk_07_n.dds']
+        # any weapon that still has one: the maps leave with the picture when a code-built weapon takes a published one's place
+        original = crm.list_weapon_files; owner, relief = next((i['id'], n) for i in self.manifest['items'] for n in i['resourceClosure'] if n.endswith('_n.dds'))
+        crm.list_weapon_files = lambda: [p for p in original() if p.name.lower() != relief]
         try:
             manifest = crm.build(check_git=False)
         finally:
             crm.list_weapon_files = original
-        knife = next(i for i in manifest['items'] if i['id'] == 'cougar-fineblade-knife')
-        self.assertIn('sr_cfk_07_n.dds', knife['closureMissing'])
-        self.assertIn('closure-missing-cougar-fineblade-knife', [g['id'] for g in manifest['gaps']])
+        weapon = next(i for i in manifest['items'] if i['id'] == owner)
+        self.assertIn(relief, weapon['closureMissing'])
+        self.assertIn(f'closure-missing-{owner}', [g['id'] for g in manifest['gaps']])
 
     def test_dds_twins_join_their_tga_in_the_item_closure(self):
         import hashlib, tempfile

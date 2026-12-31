@@ -17,8 +17,10 @@ User decision, 2026-12-23: "We will replace all firearms creation using the new 
 recreate all our existing published guns using it". New firearms are built by `tools/itemkit/procgun.py` and
 `procgun_traced.py`, with moving parts and a modelled case, not from a generated mesh. Published firearms are recreated
 the same way under their existing names; until its replacement is approved and published, each stays as it is. See
-`docs/items/procedural-pistol-experiment.md`. The grip standard below still applies. Melee weapons keep the generated
-route.
+`docs/items/procedural-pistol-experiment.md`. The grip standard below still applies. The other weapons
+follow in sets (user, 2026-12-31: "Start planning replacement of the remaining weapons with procedurally generated
+variants. Make sure to show the a/b comparisons for each set as they are completed for review."); see
+`docs/items/procedural-melee-plan.md`. Each published one stays as it is until its set's look is approved.
 
 ## Weapon grip sizing
 
