@@ -539,6 +539,11 @@ def rim(picture, inside, wide=14):
 BLACK = 16                                                     # a picture's openings are darker than this in every channel; blackened steel is not
 
 
+def dimmed(picture):
+    """A picture's colours as the texture has them: the game's light lifts bright metal by about a fifth (client 2026-12-23)."""
+    value = picture.max(-1, keepdims=True) / 255; return (picture * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)
+
+
 def skin(picture, mask, out, size=2048):
     """The catalogue picture as a traced gun's texture: its foreground from edge to edge, the outside filled with the
     nearest inside colour, and five plain squares for what the picture does not show (procgun_traced.SWATCH). A gun
@@ -551,8 +556,7 @@ def skin(picture, mask, out, size=2048):
     solid = ndimage.binary_erosion(inside, iterations=5) & ~rim(picture, inside)      # the outermost pixels are the picture's bright or black rim
     source = solid & ~ndimage.binary_dilation(solid & (picture.max(-1) < BLACK), iterations=4); source = source if source.any() else solid      # a black slot close under the edge is not the edge's colour: the Antioch-2's ran up over its rail
     nearest = ndimage.distance_transform_edt(~source, return_distances=False, return_indices=True); filled = np.where(solid[..., None], picture, picture[tuple(nearest)])[box]
-    value = filled.max(-1, keepdims=True) / 255; filled = (filled * (1 - .20 * np.clip((value - .2) / .35, 0, 1))).astype(np.uint8)      # the game's light lifts bright metal by about a fifth (client 2026-12-23)
-    filled = Image.fromarray(filled).resize((round(size / sheet_width(tall)), round(size * tall / sheet_width(tall))), Image.LANCZOS)
+    filled = Image.fromarray(dimmed(filled)).resize((round(size / sheet_width(tall)), round(size * tall / sheet_width(tall))), Image.LANCZOS)
     rng = np.random.default_rng(3); sheet = np.zeros((size, size, 3)); fifth = size // 5; grain = ndimage.gaussian_filter1d(rng.normal(0, 1, (size, size)), 9, axis=1) * 3
     for i, colour in enumerate(((20, 20, 22), (44, 45, 48), (128, 98, 52), (128, 74, 48), (142, 144, 148))): sheet[:, i * fifth:(i + 1) * fifth] = colour
     sheet = Image.fromarray((sheet * (1 + .12 * grain[..., None])).clip(0, 255).astype(np.uint8)); sheet.paste(filled, (0, 0)); Path(out).mkdir(parents=True, exist_ok=True); sheet.save(Path(out) / 'diffuse.png'); return sheet
@@ -588,6 +592,13 @@ def described(item, part, title):
     return f'{title} {kind}.' if kind else f'{title}.'
 
 
+def own_files(folder, part, texture):
+    """The names of the files a gun's package holds, by what its compiled model in this folder shows and throws; other guns' files may lie beside them."""
+    model = resref(part); shown = Path(folder) / f'{model}.mdl'; body = shown.read_bytes() if shown.is_file() else b''; own = {f'{model}.mdl', f'i{model}.tga', f'{texture}.tga'}
+    if CHROME.encode() in body: own.add(f'{CHROME}.tga')
+    return own | {f'{case}.{kind}' for case in CASES.values() if case.encode() in body for kind in ('mdl', 'tga')}      # not every gun throws cases
+
+
 def package(resources, out, part, item, title, replaces=()):
     """OUT/native: the compiled files and the item's blueprint in one HAK, and the record `publish.survey_firearm` reads. `replaces`: the package's files
     whose names the base game uses too (allowed by the user, 2026-11-15), which `publish` wants declared."""
@@ -595,9 +606,7 @@ def package(resources, out, part, item, title, replaces=()):
     from .moving_gun_fixture import blueprint
     from .publish import REPO, Tools
     name = names(item, part); model = resref(part); native_dir = Path(out).resolve() / 'native'
-    expected = {f'{model}.mdl', f'i{model}.tga', f'{name["texture"]}.tga'}; shown = Path(resources) / f'{model}.mdl'; body = shown.read_bytes() if shown.is_file() else b''
-    if CHROME.encode() in body: expected.add(f'{CHROME}.tga')
-    thrown = [case for case in CASES.values() if case.encode() in body]; expected |= {f'{case}.{kind}' for case in thrown for kind in ('mdl', 'tga')}      # not every gun throws cases
+    expected = own_files(resources, part, name['texture']); thrown = [case for case in CASES.values() if f'{case}.mdl' in expected]
     found = {p.name for p in Path(resources).iterdir()}
     if found != expected: raise ValueError(f'The package holds exactly {sorted(expected)}, not {sorted(found)}')
     if name['texture'].encode() not in (Path(resources) / f'{model}.mdl').read_bytes(): raise ValueError(f'The model does not name its texture {name["texture"]}')
