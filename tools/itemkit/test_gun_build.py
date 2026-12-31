@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -78,6 +79,16 @@ class Steps(unittest.TestCase):
     def test_blender_does_not_see_this_pythons_packages(self):
         with mock.patch.dict(B.os.environ, {'PYTHONPATH': 'x', 'KEPT': 'y'}), mock.patch.object(B, 'ran', return_value=None) as ran: B.mesh(Path('out'), 'blender')
         command, log, env = ran.call_args[0]; self.assertNotIn('PYTHONPATH', env); self.assertEqual(env['KEPT'], 'y'); self.assertEqual(command[:4], ['blender', '-b', '-t', '4']); self.assertEqual(command[-4:], list(B.SHOTS))
+
+    def test_relative_paths_are_the_callers_not_the_repositorys(self):
+        here = os.getcwd()
+        with tempfile.TemporaryDirectory() as made, mock.patch.object(B, 'ran', return_value=None) as ran, mock.patch.multiple(B, write=mock.DEFAULT, compiled=mock.DEFAULT):
+            made = Path(made).resolve(); (made / 'mine').mkdir()
+            for name in ('mine/colt.png', 'mine/colt-mask.png', 'blender.exe'): (made / name).write_text('x')
+            try: os.chdir(made); B.build('new', ['colt'], 'blender.exe', 'compiler', 'old', 'addon', 'mine')
+            finally: os.chdir(here)      # Windows cannot delete the current folder
+            traced, meshed = (call.args[0] for call in ran.call_args_list)
+            self.assertEqual(traced[-3:], [made / 'mine/colt.png', made / 'mine/colt-mask.png', made / 'new/colt']); self.assertEqual(meshed[0], made / 'blender.exe')
 
     def test_a_failed_command_leaves_its_last_lines(self):
         with tempfile.TemporaryDirectory() as made:

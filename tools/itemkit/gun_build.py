@@ -51,7 +51,7 @@ def plan(gun):
 
 
 def pictures(gun, folder=PICTURES):
-    base = plan(gun)[0]; pair = Path(folder) / f'{base}.png', Path(folder) / f'{base}-mask.png'
+    base = plan(gun)[0]; folder = Path(folder).resolve(); pair = folder / f'{base}.png', folder / f'{base}-mask.png'
     lost = [str(p) for p in pair if not p.is_file()]
     if lost: raise FileNotFoundError(f'{gun}: no picture {", ".join(lost)}')
     return pair
@@ -137,6 +137,7 @@ def build(out, guns, blender=None, compiler=None, old=None, addon=None, folder=P
     last = STEPS.index(until); needed = {'mesh': {'blender': blender}, 'model': {'old': old}, 'compile': {'compiler': compiler, 'addon': addon}}
     lost = [f'--{name}' for step in STEPS[1:last + 1] for name, value in needed[step].items() if not value]
     if lost: raise ValueError(f'{", ".join(lost)} must be given to go on to `{until}`')
+    if blender and Path(blender).is_file(): blender = Path(blender).resolve()      # the steps run in the repository's folder, not the caller's
     out = Path(out).resolve(); guns = list(dict.fromkeys(guns)); parts = {}
     if out.exists() and any(out.iterdir()): raise FileExistsError(f'{out} is not empty: give a new folder')
     for gun in guns: pictures(gun, folder); parts.setdefault(procgun.resref(plan(gun)[2]), []).append(gun)
