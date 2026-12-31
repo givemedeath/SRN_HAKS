@@ -274,6 +274,14 @@ class MeleeReplacementTests(unittest.TestCase):
         self.assertEqual({r['sourceResource'] for r in record['resources']}, set(self.old)); self.assertEqual({r['sourceArchive'] for r in record['resources']}, {'srbladeh.hak'})
         self.assertEqual(set(record['items'][0]['replacements'][0]['replaced']), set(self.old) - {'srblade.uti'})
 
+    def test_a_replacement_still_says_which_names_override_the_base_game(self):
+        """Found in review on 2026-12-31: the AZ-150's rows lost the mark when its models were replaced."""
+        pub, plain = P.load_exact(self.repo/P.PUBLICATION); marked = {'wswdg_b_081.mdl', 'wswdg_t_081.mdl'}
+        for r in pub['resources']: r.update({'replacesStock': True} if r['sourceResource'] in marked else {})
+        P.dump(self.repo/P.PUBLICATION, pub, plain); blade, = P.plan(self.repo, [('blade', self.package())], replace=True)[0]; blade.replaces_stock = ['wswdg_m_081.mdl']
+        record = P.replace_publication(self.repo, [blade], ['yes'], 'Seen.', '2026-12-31')
+        self.assertEqual({r['sourceResource'] for r in record['resources'] if r.get('replacesStock')}, marked | {'wswdg_m_081.mdl'})
+
     def test_a_package_that_would_show_the_old_blade_or_nothing_is_refused(self):
         for i, (why, change) in enumerate({'does not carry': {'wswdg_t_081__mdl': None}, 'not compiled': {'wswdg_t_081__mdl': b'newmodel srblade_07'}, 'without an inventory icon': {'iwswdg_m_081__tga': None}, 'name no picture': {'wswss_b_071__mdl': b'\0\0\0\0 other'},
                                             'unexpected resources': {'srblade_07__dds': b'x'}}.items()):

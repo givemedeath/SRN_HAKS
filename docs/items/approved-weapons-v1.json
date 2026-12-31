@@ -8261,7 +8261,8 @@
       "path": "srn_weapon/wswls_b_091.mdl",
       "sha256": "91baae5b2c5b43b4c088580f6f1c9d35566cbafcc291caf92e8fc76904b0c0e1",
       "bytes": 106884,
-      "resourceType": 2002
+      "resourceType": 2002,
+      "replacesStock": true
     },
     {
       "item": "sr4-az-150-stun-baton-6814da7647",
@@ -8271,7 +8272,8 @@
       "path": "srn_weapon/wswls_m_091.mdl",
       "sha256": "a054ee744afb0a38315538620872257da2169752cb0b6f67c33198e31d267b14",
       "bytes": 68864,
-      "resourceType": 2002
+      "resourceType": 2002,
+      "replacesStock": true
     },
     {
       "item": "sr4-az-150-stun-baton-6814da7647",
@@ -8281,7 +8283,8 @@
       "path": "srn_weapon/wswls_t_091.mdl",
       "sha256": "4cc5783df360e69fc7cfd99b9eae0929e7c2f09450f0ade074db98166bb54efe",
       "bytes": 163248,
-      "resourceType": 2002
+      "resourceType": 2002,
+      "replacesStock": true
     },
     {
       "item": "sr4-az-150-stun-baton-6814da7647",

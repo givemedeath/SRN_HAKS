@@ -772,7 +772,8 @@ def replace_publication(repo, packages, statements, review, today, maps=None):
         for name, (body, archive) in sorted(p.files.items(), key=lambda f: (f[0].endswith('.uti'), f[0])):
             shared = SHARED_CASE.match(name); require(not shared or SHARED_EFFECTS in pub.get('sharedResourceItems', []), f'The record has no shared owner {SHARED_EFFECTS} for {name}')
             row = {'item': SHARED_EFFECTS if shared else p.item, 'sourceArchive': archive, 'sourceResource': name, 'approvedSourceSha256': sha(body),
-                   'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(body), 'bytes': len(body), 'resourceType': TYPE[name.rsplit('.', 1)[1]]}
+                   'path': f'{WEAPONS.as_posix()}/{name}', 'sha256': sha(body), 'bytes': len(body), 'resourceType': TYPE[name.rsplit('.', 1)[1]],
+                   **({'replacesStock': True} if name in p.replaces_stock or rows.get(name, {}).get('replacesStock') else {})}       # the name still overrides the base game's
             if name in same: old = rows[name]; old.clear(); old.update(row)       # no note about the old model's effects outlives it
             else: pub['resources'].append(row)
         for r in pub['resources']:       # a row that stays came from the old archive, whose name the new one takes over
