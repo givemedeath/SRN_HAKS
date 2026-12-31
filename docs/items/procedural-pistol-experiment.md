@@ -278,6 +278,25 @@ slide and not worth it for revolvers or guns with a closed top.
 
 ## Rebuild
 
+One command builds any of the code-drawn guns from what the repository holds (user, 2026-12-30: "get these into the repo after PR 334
+merges"):
+
+    python -m tools.itemkit.gun_build OUT GUN... --blender BLENDER40 --compiler BLENDER52 --addon NEVERBLENDER --old OLD_ASSETS
+
+It traces the gun's picture (`sources/srn_weapon/firearm-pictures`), builds the mesh in Blender 4.0, writes the ASCII models and icons, and
+compiles them with NeverBlender in Blender 5.2. `OUT/converted/resources` is then the folder that `moving_gun_fixture --gun` films and
+`procgun package` packs. `--until trace` needs no Blender. NEVERBLENDER is the add-on
+folder with its bundled cleanmodels; the shared tool root's older copy has none.
+
+Checked 2026-12-30: all 143 guns built this way and compared with `srn_weapon`. 74 models are the published bytes. The other 69 are older:
+the tool has since given every gun the 15 `ready_psg` clips, and it cuts the inside of the Beretta 101T, Light Fire 70, Guardian, Steyr TMP
+and Panther a little differently, at the same outer size. No clip that both versions have differs. The guns' own surfaces are the published ones; only the colour filled in around them changed. A rebuilt older gun is
+therefore a new version: film it before it replaces the published one.
+
+The Shrike below is not in it: it was the first trial and has no picture.
+
+By hand, step by step, for the Shrike and the first Hammerli:
+
 `procgun sheets`, then `procgun_blender bake`, `procgun_blender show`, `procgun model`, `procgun icon`, and
 `tools/phenotypes/native_compile.py` for the two models. The design's numbers are the `DESIGN` tables in the two files.
 Start Blender with `--python-exit-code 1`: without it a worker that failed exits 0 and the next step uses the old parts.

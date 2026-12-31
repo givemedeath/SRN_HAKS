@@ -4,6 +4,8 @@ The packs ship compiled tile models whose ASCII sources are kept here (user, 202
 
 - **Tile model layout:** `sources/<pack>/<model>.mdl` is the source of `<pack>/<model>.mdl`.
 - **PBR companion bases:** `sources/srn_plc_pbr/bases.json` (`"kind": "pbr-companion-bases"`) pins each `srn_placeable` base texture to its generated companion `.dds` and `.mtr` outputs in `srn_plc_pbr` by SHA-256.
+- **Firearm pictures:** `sources/srn_weapon/firearm-pictures` holds the side picture and mask that each code-built firearm of `srn_weapon` is made from
+  (`python -m tools.itemkit.gun_build`).
 - **Who uses which:**
   - the game loads the binary in the pack;
   - the tile tools (`tools/tilekit`) read and write the source.
