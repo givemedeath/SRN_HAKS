@@ -27,8 +27,9 @@ The pilot's sickle is the design the published Kusarigama uses, so it goes into 
 ## Pictures
 
 Every weapon but the two crossbows has a catalogue picture that can be traced: a flat view on a transparent
-background, 2048 px. Slanted ones are turned level first. The Cougar Knife uses the catalogue's "Short Blade"; the
-Longblade and the Longsword use its "Long Blade". The shield's picture is its inner face and does not show how much it
+background, 2048 px. Slanted ones are turned level first. The three Cougar blades are published from the user's own
+pictures, not from the catalogue's; the Longblade and Longsword originals are in the shared tool root under
+`itemkit-assets/cougar-fineblade-*`, and the Knife's still has to be found. The shield's picture is its inner face and does not show how much it
 curves; that comes from the published model.
 
 ## Steps for each set
@@ -42,13 +43,20 @@ curves; that comes from the published model.
 
 Kept as they are: names, slots, blueprints, stats, sounds, and each weapon's place in the hand unless a look shows it wrong.
 
+## Progress
+
+| Set | State |
+|---|---|
+| 1. Swords | all nine built, A/B sheets made 2026-12-31, waiting for the user's look |
+| 2-7 | not started, apart from the pilot's tomahawk, mace and sickle |
+
 ## What the published ones measure
 
 Read from the compiled models on 2026-12-31. Triangles are the visible ones.
 
-| | Published | Pilot |
+| | Published | New |
 |---|---|---|
-| Swords | 9,900-22,200 | katana 2,208, vibro sword 6,040 |
+| Swords | 5,000-22,200 | 1,470-6,040 (all nine) |
 | Knives | 4,900-9,500 | - |
 | Clubs and batons | 6,000-22,500 | mace 5,136 |
 | Axes and long shafts | 10,000-22,300 | tomahawk 2,822 |
