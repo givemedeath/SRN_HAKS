@@ -42,7 +42,7 @@ def knife():
     w.sheet(grid(w, at, low, high, rows, extra=(900, 960, 998, 1022), tip=(8.2, 117)), 'blade')
     w.cross(np.arange(11, 336, 3.), None, (0, 999), (lambda y: lerp(y, (11, 1040), (45, 1020), (100, 1040), (240, 1088), (300, 1117), (335, 1136)), lambda y: lerp(y, (11, 1062), (28, 1114), (45, 1126), (150, 1148), (250, 1171), (290, 1175), (325, 1163), (335, 1158))), lambda y: lerp(y, (11, 40), (45, 66), (170, 76), (290, 58), (335, 24)), 'guard', 'steel', off=1.5)
     grip(w, 1130, 1916, cap='dark', keep=lambda x, l, h: (max(l, lerp(x, (1130, 42), (1200, 0))), min(h, lerp(x, (1130, 246), (1205, 252), (1225, 999)))))
-    grip(w, 1912, 2036, 'pommel', .66, cap='steel'); return w, held(.509, .109, 165)
+    grip(w, 1912, 2036, 'pommel', .66, cap='steel'); return w, held(.407, .087, 165)
 
 
 def survival():
@@ -53,7 +53,7 @@ def survival():
     w.sheet(grid(w, at, low, high, rows, extra=(1004, 1030, 1040, 1075), tip=(8.2, 223)), 'blade')
     w.cross(np.arange(84, 491, 3.), None, (0, 999), (lambda y: lerp(y, (84, 1086), (100, 1069), (130, 1073), (250, 1121), (395, 1140), (412, 1118), (450, 1127), (480, 1142), (490, 1155)), lambda y: lerp(y, (84, 1106), (110, 1138), (150, 1163), (250, 1174), (340, 1200), (400, 1210), (450, 1194), (480, 1180), (490, 1170))), lambda y: lerp(y, (84, 34), (130, 76), (250, 94), (400, 72), (490, 22)), 'guard', 'steel', off=1.5)
     grip(w, 1160, 1900, deep=.6, cap='dark', smooth=3, keep=lambda x, l, h: (max(l, lerp(x, (1160, 150), (1200, 124), (1250, 121), (1700, 123), (1870, 135), (1900, 0))), min(h, lerp(x, (1160, 370), (1235, 384), (1245, 999))))); grip(w, 1896, 2036, 'pommel', .64, cap='steel')
-    w.loft([(1245, 95, 68, None, 20), (1263, 95, 84, None, 25), (1422, 95, 84, None, 25), (1440, 95, 68, None, 20)], 'screen', shape='box', cap='dark', edge='dark', wrap=.1); w.loft([(1524, 146, 28, None, 24), (1536, 146, 33, None, 28), (1664, 148, 33, None, 28), (1684, 152, 24, None, 24)], 'screen', shape='box', cap='dark', edge='dark', wrap=.1); return w, held(.469, .141, 258)
+    w.loft([(1245, 95, 68, None, 20), (1263, 95, 84, None, 25), (1422, 95, 84, None, 25), (1440, 95, 68, None, 20)], 'screen', shape='box', cap='dark', edge='dark', wrap=.1); w.loft([(1524, 146, 28, None, 24), (1536, 146, 33, None, 28), (1664, 148, 33, None, 28), (1684, 152, 24, None, 24)], 'screen', shape='box', cap='dark', edge='dark', wrap=.1); return w, held(.375, .113, 258)
 
 
 def vibroknife():

@@ -50,6 +50,11 @@ below to 6.6 cm above the hand's point (male) and 4.4 to 4.6 cm (female), so a g
 left fist's middle is 7 to 15 cm behind the right one's, so its grip reaches at least 20 cm back. A cross grip (katar, tonfa) is centred on the
 fist. Every new weapon is filmed close in both Human hands before its set is shown.
 
+**Sizes** (user, 2026-12-31: "review the sizes of all the final assembled melee weapons first"). Each new weapon keeps the published length,
+but for the tonfa (60 cm, was 54) and two knives the user had made smaller ("Shrink both"): the Knife 41 cm (was 51) and the Survival Knife
+37 cm (was 47), both to 80%, because their grips were a fifth to a quarter thicker than `cougar-approved-grip-v1`. For scale, the base game's
+daggers are 57 to 61 cm, short swords 74 to 76, longswords 111 to 116, greatswords 159 to 161, clubs 61 to 75.
+
 ## Progress
 
 | Set | State |
