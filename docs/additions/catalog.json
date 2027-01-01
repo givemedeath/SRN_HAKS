@@ -11129,13 +11129,30 @@
    "model": "ek_fz_chavx",
    "label": "[envkit]Chavez Casino",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_chavx",
-    "out": "ek_fz_chavx_o",
-    "glow": "ek_fz_chavx_i",
-    "halo": "ek_fz_chavx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_chavx",
+     "out": "ek_fz_chavx_o",
+     "glow": "ek_fz_chavx_i",
+     "halo": "ek_fz_chavx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_chavxq2",
+     "out": "ek_fz_chavxq2_o",
+     "glow": "ek_fz_chavxq2_i"
+    },
+    {
+     "lit": "ek_fz_chavxq3",
+     "out": "ek_fz_chavxq3_o",
+     "glow": "ek_fz_chavxq3_i"
+    },
+    {
+     "lit": "ek_fz_chavxq4",
+     "out": "ek_fz_chavxq4_o",
+     "glow": "ek_fz_chavxq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -11148,13 +11165,30 @@
    "model": "ek_fz_ctowx",
    "label": "[envkit]Airport Control Tower",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_ctowx",
-    "out": "ek_fz_ctowx_o",
-    "glow": "ek_fz_ctowx_i",
-    "halo": "ek_fz_ctowx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_ctowx",
+     "out": "ek_fz_ctowx_o",
+     "glow": "ek_fz_ctowx_i",
+     "halo": "ek_fz_ctowx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_ctowxq2",
+     "out": "ek_fz_ctowxq2_o",
+     "glow": "ek_fz_ctowxq2_i"
+    },
+    {
+     "lit": "ek_fz_ctowxq3",
+     "out": "ek_fz_ctowxq3_o",
+     "glow": "ek_fz_ctowxq3_i"
+    },
+    {
+     "lit": "ek_fz_ctowxq4",
+     "out": "ek_fz_ctowxq4_o",
+     "glow": "ek_fz_ctowxq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -11167,13 +11201,30 @@
    "model": "ek_fz_cexex",
    "label": "[envkit]Airport Exec Terminal",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_cexex",
-    "out": "ek_fz_cexex_o",
-    "glow": "ek_fz_cexex_i",
-    "halo": "ek_fz_cexex_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_cexex",
+     "out": "ek_fz_cexex_o",
+     "glow": "ek_fz_cexex_i",
+     "halo": "ek_fz_cexex_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_cexexq2",
+     "out": "ek_fz_cexexq2_o",
+     "glow": "ek_fz_cexexq2_i"
+    },
+    {
+     "lit": "ek_fz_cexexq3",
+     "out": "ek_fz_cexexq3_o",
+     "glow": "ek_fz_cexexq3_i"
+    },
+    {
+     "lit": "ek_fz_cexexq4",
+     "out": "ek_fz_cexexq4_o",
+     "glow": "ek_fz_cexexq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -11186,13 +11237,30 @@
    "model": "ek_fz_koshx",
    "label": "[envkit]Koshari Trading House",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_koshx",
-    "out": "ek_fz_koshx_o",
-    "glow": "ek_fz_koshx_i",
-    "halo": "ek_fz_koshx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_koshx",
+     "out": "ek_fz_koshx_o",
+     "glow": "ek_fz_koshx_i",
+     "halo": "ek_fz_koshx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_koshxq2",
+     "out": "ek_fz_koshxq2_o",
+     "glow": "ek_fz_koshxq2_i"
+    },
+    {
+     "lit": "ek_fz_koshxq3",
+     "out": "ek_fz_koshxq3_o",
+     "glow": "ek_fz_koshxq3_i"
+    },
+    {
+     "lit": "ek_fz_koshxq4",
+     "out": "ek_fz_koshxq4_o",
+     "glow": "ek_fz_koshxq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -11205,13 +11273,30 @@
    "model": "ek_fz_wuxtx",
    "label": "[envkit]Wuxing Freight Terminal",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_wuxtx",
-    "out": "ek_fz_wuxtx_o",
-    "glow": "ek_fz_wuxtx_i",
-    "halo": "ek_fz_wuxtx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_wuxtx",
+     "out": "ek_fz_wuxtx_o",
+     "glow": "ek_fz_wuxtx_i",
+     "halo": "ek_fz_wuxtx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_wuxtxq2",
+     "out": "ek_fz_wuxtxq2_o",
+     "glow": "ek_fz_wuxtxq2_i"
+    },
+    {
+     "lit": "ek_fz_wuxtxq3",
+     "out": "ek_fz_wuxtxq3_o",
+     "glow": "ek_fz_wuxtxq3_i"
+    },
+    {
+     "lit": "ek_fz_wuxtxq4",
+     "out": "ek_fz_wuxtxq4_o",
+     "glow": "ek_fz_wuxtxq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -11224,13 +11309,20 @@
    "model": "ek_fz_aztcx",
    "label": "[envkit]Aztechnology Annex",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_aztcx",
-    "out": "ek_fz_aztcx_o",
-    "glow": "ek_fz_aztcx_i",
-    "halo": "ek_fz_aztcx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_aztcx",
+     "out": "ek_fz_aztcx_o",
+     "glow": "ek_fz_aztcx_i",
+     "halo": "ek_fz_aztcx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_aztcxq3",
+     "out": "ek_fz_aztcxq3_o",
+     "glow": "ek_fz_aztcxq3_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -11243,32 +11335,72 @@
    "model": "ek_fz_tbrdx",
    "label": "[envkit]Old Hangar",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_tbrdx",
-    "out": "ek_fz_tbrdx_o",
-    "glow": "ek_fz_tbrdx_i",
-    "halo": "ek_fz_tbrdx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_tbrdx",
+     "out": "ek_fz_tbrdx_o",
+     "glow": "ek_fz_tbrdx_i",
+     "halo": "ek_fz_tbrdx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_tbrdxq4",
+     "out": "ek_fz_tbrdxq4_o",
+     "glow": "ek_fz_tbrdxq4_i"
+    },
+    {
+     "lit": "ek_fz_tbrdxq7",
+     "out": "ek_fz_tbrdxq7_o",
+     "glow": "ek_fz_tbrdxq7_i"
+    },
+    {
+     "lit": "ek_fz_tbrdxq8",
+     "out": "ek_fz_tbrdxq8_o",
+     "glow": "ek_fz_tbrdxq8_i"
+    },
+    {
+     "lit": "ek_fz_tbrdxq9",
+     "out": "ek_fz_tbrdxq9_o",
+     "glow": "ek_fz_tbrdxq9_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "blueprint": "ek_fz_tbrdx",
-   "category": 217
+   "category": 217,
+   "cast": "ek_fz_tbrdx_l0"
   },
   {
    "row": 23515,
    "model": "ek_fz_renrx",
    "label": "[envkit]Renraku Matrix Node",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_renrx",
-    "out": "ek_fz_renrx_o",
-    "glow": "ek_fz_renrx_i",
-    "halo": "ek_fz_renrx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_renrx",
+     "out": "ek_fz_renrx_o",
+     "glow": "ek_fz_renrx_i",
+     "halo": "ek_fz_renrx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_renrxq2",
+     "out": "ek_fz_renrxq2_o",
+     "glow": "ek_fz_renrxq2_i"
+    },
+    {
+     "lit": "ek_fz_renrxq3",
+     "out": "ek_fz_renrxq3_o",
+     "glow": "ek_fz_renrxq3_i"
+    },
+    {
+     "lit": "ek_fz_renrxq4",
+     "out": "ek_fz_renrxq4_o",
+     "glow": "ek_fz_renrxq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -11281,13 +11413,55 @@
    "model": "ek_fz_penrx",
    "label": "[envkit]Penrose Library",
    "pack": "srn_envbuild",
-   "lights": {
-    "lit": "ek_fz_penrx",
-    "out": "ek_fz_penrx_o",
-    "glow": "ek_fz_penrx_i",
-    "halo": "ek_fz_penrx_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_penrx",
+     "out": "ek_fz_penrx_o",
+     "glow": "ek_fz_penrx_i",
+     "halo": "ek_fz_penrx_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_penrxq2",
+     "out": "ek_fz_penrxq2_o",
+     "glow": "ek_fz_penrxq2_i"
+    },
+    {
+     "lit": "ek_fz_penrxq3",
+     "out": "ek_fz_penrxq3_o",
+     "glow": "ek_fz_penrxq3_i"
+    },
+    {
+     "lit": "ek_fz_penrxq4",
+     "out": "ek_fz_penrxq4_o",
+     "glow": "ek_fz_penrxq4_i"
+    },
+    {
+     "lit": "ek_fz_penrxq5",
+     "out": "ek_fz_penrxq5_o",
+     "glow": "ek_fz_penrxq5_i"
+    },
+    {
+     "lit": "ek_fz_penrxq6",
+     "out": "ek_fz_penrxq6_o",
+     "glow": "ek_fz_penrxq6_i"
+    },
+    {
+     "lit": "ek_fz_penrxq7",
+     "out": "ek_fz_penrxq7_o",
+     "glow": "ek_fz_penrxq7_i"
+    },
+    {
+     "lit": "ek_fz_penrxq8",
+     "out": "ek_fz_penrxq8_o",
+     "glow": "ek_fz_penrxq8_i"
+    },
+    {
+     "lit": "ek_fz_penrxq9",
+     "out": "ek_fz_penrxq9_o",
+     "glow": "ek_fz_penrxq9_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
@@ -13119,20 +13293,37 @@
     "ek_fz_chav_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_chav",
-    "out": "ek_fz_chav_o",
-    "glow": "ek_fz_chav_i",
-    "halo": "ek_fz_chav_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_chav",
+     "out": "ek_fz_chav_o",
+     "glow": "ek_fz_chav_i",
+     "halo": "ek_fz_chav_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_chavq2",
+     "out": "ek_fz_chavq2_o",
+     "glow": "ek_fz_chavq2_i"
+    },
+    {
+     "lit": "ek_fz_chavq3",
+     "out": "ek_fz_chavq3_o",
+     "glow": "ek_fz_chavq3_i"
+    },
+    {
+     "lit": "ek_fz_chavq4",
+     "out": "ek_fz_chavq4_o",
+     "glow": "ek_fz_chavq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "f18bfcc53cbf68b4",
-    "converter": "b4164b857a0650db"
+    "set": "e9585b793b2e52ef",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13149,20 +13340,37 @@
     "ek_fz_ctow_t00"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_ctow",
-    "out": "ek_fz_ctow_o",
-    "glow": "ek_fz_ctow_i",
-    "halo": "ek_fz_ctow_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_ctow",
+     "out": "ek_fz_ctow_o",
+     "glow": "ek_fz_ctow_i",
+     "halo": "ek_fz_ctow_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_ctowq2",
+     "out": "ek_fz_ctowq2_o",
+     "glow": "ek_fz_ctowq2_i"
+    },
+    {
+     "lit": "ek_fz_ctowq3",
+     "out": "ek_fz_ctowq3_o",
+     "glow": "ek_fz_ctowq3_i"
+    },
+    {
+     "lit": "ek_fz_ctowq4",
+     "out": "ek_fz_ctowq4_o",
+     "glow": "ek_fz_ctowq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "c63d642c2c2c98cf",
-    "converter": "b4164b857a0650db"
+    "set": "4ab5ef5c129731a5",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13193,20 +13401,37 @@
     "ek_fz_cexe_t13"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_cexe",
-    "out": "ek_fz_cexe_o",
-    "glow": "ek_fz_cexe_i",
-    "halo": "ek_fz_cexe_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_cexe",
+     "out": "ek_fz_cexe_o",
+     "glow": "ek_fz_cexe_i",
+     "halo": "ek_fz_cexe_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_cexeq2",
+     "out": "ek_fz_cexeq2_o",
+     "glow": "ek_fz_cexeq2_i"
+    },
+    {
+     "lit": "ek_fz_cexeq3",
+     "out": "ek_fz_cexeq3_o",
+     "glow": "ek_fz_cexeq3_i"
+    },
+    {
+     "lit": "ek_fz_cexeq4",
+     "out": "ek_fz_cexeq4_o",
+     "glow": "ek_fz_cexeq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "7374119462824a80",
-    "converter": "b4164b857a0650db"
+    "set": "36adb4be2e82233d",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13245,20 +13470,37 @@
     "ek_fz_kosh_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_kosh",
-    "out": "ek_fz_kosh_o",
-    "glow": "ek_fz_kosh_i",
-    "halo": "ek_fz_kosh_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_kosh",
+     "out": "ek_fz_kosh_o",
+     "glow": "ek_fz_kosh_i",
+     "halo": "ek_fz_kosh_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_koshq2",
+     "out": "ek_fz_koshq2_o",
+     "glow": "ek_fz_koshq2_i"
+    },
+    {
+     "lit": "ek_fz_koshq3",
+     "out": "ek_fz_koshq3_o",
+     "glow": "ek_fz_koshq3_i"
+    },
+    {
+     "lit": "ek_fz_koshq4",
+     "out": "ek_fz_koshq4_o",
+     "glow": "ek_fz_koshq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "0b4af515fd3f19cc",
-    "converter": "b4164b857a0650db"
+    "set": "dbcab5b28d0a7c06",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13297,20 +13539,37 @@
     "ek_fz_wuxt_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_wuxt",
-    "out": "ek_fz_wuxt_o",
-    "glow": "ek_fz_wuxt_i",
-    "halo": "ek_fz_wuxt_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_wuxt",
+     "out": "ek_fz_wuxt_o",
+     "glow": "ek_fz_wuxt_i",
+     "halo": "ek_fz_wuxt_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_wuxtq2",
+     "out": "ek_fz_wuxtq2_o",
+     "glow": "ek_fz_wuxtq2_i"
+    },
+    {
+     "lit": "ek_fz_wuxtq3",
+     "out": "ek_fz_wuxtq3_o",
+     "glow": "ek_fz_wuxtq3_i"
+    },
+    {
+     "lit": "ek_fz_wuxtq4",
+     "out": "ek_fz_wuxtq4_o",
+     "glow": "ek_fz_wuxtq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "52bfcafabfe92d0b",
-    "converter": "b4164b857a0650db"
+    "set": "35d706d7927da2e3",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13333,20 +13592,27 @@
     "ek_fz_aztc_t11"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_aztc",
-    "out": "ek_fz_aztc_o",
-    "glow": "ek_fz_aztc_i",
-    "halo": "ek_fz_aztc_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_aztc",
+     "out": "ek_fz_aztc_o",
+     "glow": "ek_fz_aztc_i",
+     "halo": "ek_fz_aztc_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_aztcq3",
+     "out": "ek_fz_aztcq3_o",
+     "glow": "ek_fz_aztcq3_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "124eb0cfc2481aa7",
-    "converter": "b4164b857a0650db"
+    "set": "b41a2a4704fa9dfe",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13379,20 +13645,42 @@
     "ek_fz_tbrd_t22"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_tbrd",
-    "out": "ek_fz_tbrd_o",
-    "glow": "ek_fz_tbrd_i",
-    "halo": "ek_fz_tbrd_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_tbrd",
+     "out": "ek_fz_tbrd_o",
+     "glow": "ek_fz_tbrd_i",
+     "halo": "ek_fz_tbrd_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_tbrdq4",
+     "out": "ek_fz_tbrdq4_o",
+     "glow": "ek_fz_tbrdq4_i"
+    },
+    {
+     "lit": "ek_fz_tbrdq7",
+     "out": "ek_fz_tbrdq7_o",
+     "glow": "ek_fz_tbrdq7_i"
+    },
+    {
+     "lit": "ek_fz_tbrdq8",
+     "out": "ek_fz_tbrdq8_o",
+     "glow": "ek_fz_tbrdq8_i"
+    },
+    {
+     "lit": "ek_fz_tbrdq9",
+     "out": "ek_fz_tbrdq9_o",
+     "glow": "ek_fz_tbrdq9_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "ac0ea5735de07a7a",
-    "converter": "b4164b857a0650db"
+    "set": "c09f9d8a122a70bc",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13419,20 +13707,37 @@
     "ek_fz_renr_t12"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_renr",
-    "out": "ek_fz_renr_o",
-    "glow": "ek_fz_renr_i",
-    "halo": "ek_fz_renr_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_renr",
+     "out": "ek_fz_renr_o",
+     "glow": "ek_fz_renr_i",
+     "halo": "ek_fz_renr_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_renrq2",
+     "out": "ek_fz_renrq2_o",
+     "glow": "ek_fz_renrq2_i"
+    },
+    {
+     "lit": "ek_fz_renrq3",
+     "out": "ek_fz_renrq3_o",
+     "glow": "ek_fz_renrq3_i"
+    },
+    {
+     "lit": "ek_fz_renrq4",
+     "out": "ek_fz_renrq4_o",
+     "glow": "ek_fz_renrq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "55cbcb201d3b639f",
-    "converter": "b4164b857a0650db"
+    "set": "db7b6085aad194ec",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -13471,20 +13776,62 @@
     "ek_fz_penr_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_penr",
-    "out": "ek_fz_penr_o",
-    "glow": "ek_fz_penr_i",
-    "halo": "ek_fz_penr_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_penr",
+     "out": "ek_fz_penr_o",
+     "glow": "ek_fz_penr_i",
+     "halo": "ek_fz_penr_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_penrq2",
+     "out": "ek_fz_penrq2_o",
+     "glow": "ek_fz_penrq2_i"
+    },
+    {
+     "lit": "ek_fz_penrq3",
+     "out": "ek_fz_penrq3_o",
+     "glow": "ek_fz_penrq3_i"
+    },
+    {
+     "lit": "ek_fz_penrq4",
+     "out": "ek_fz_penrq4_o",
+     "glow": "ek_fz_penrq4_i"
+    },
+    {
+     "lit": "ek_fz_penrq5",
+     "out": "ek_fz_penrq5_o",
+     "glow": "ek_fz_penrq5_i"
+    },
+    {
+     "lit": "ek_fz_penrq6",
+     "out": "ek_fz_penrq6_o",
+     "glow": "ek_fz_penrq6_i"
+    },
+    {
+     "lit": "ek_fz_penrq7",
+     "out": "ek_fz_penrq7_o",
+     "glow": "ek_fz_penrq7_i"
+    },
+    {
+     "lit": "ek_fz_penrq8",
+     "out": "ek_fz_penrq8_o",
+     "glow": "ek_fz_penrq8_i"
+    },
+    {
+     "lit": "ek_fz_penrq9",
+     "out": "ek_fz_penrq9_o",
+     "glow": "ek_fz_penrq9_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "cfc6bb8603f441d2",
-    "converter": "b4164b857a0650db"
+    "set": "2aa6f2d81d471b57",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15201,20 +15548,37 @@
     "ek_fz_chav_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_chav",
-    "out": "ek_fz_chav_o",
-    "glow": "ek_fz_chav_i",
-    "halo": "ek_fz_chav_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_chav",
+     "out": "ek_fz_chav_o",
+     "glow": "ek_fz_chav_i",
+     "halo": "ek_fz_chav_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_chavq2",
+     "out": "ek_fz_chavq2_o",
+     "glow": "ek_fz_chavq2_i"
+    },
+    {
+     "lit": "ek_fz_chavq3",
+     "out": "ek_fz_chavq3_o",
+     "glow": "ek_fz_chavq3_i"
+    },
+    {
+     "lit": "ek_fz_chavq4",
+     "out": "ek_fz_chavq4_o",
+     "glow": "ek_fz_chavq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "f18bfcc53cbf68b4",
-    "converter": "b4164b857a0650db"
+    "set": "e9585b793b2e52ef",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15231,20 +15595,37 @@
     "ek_fz_ctow_t00"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_ctow",
-    "out": "ek_fz_ctow_o",
-    "glow": "ek_fz_ctow_i",
-    "halo": "ek_fz_ctow_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_ctow",
+     "out": "ek_fz_ctow_o",
+     "glow": "ek_fz_ctow_i",
+     "halo": "ek_fz_ctow_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_ctowq2",
+     "out": "ek_fz_ctowq2_o",
+     "glow": "ek_fz_ctowq2_i"
+    },
+    {
+     "lit": "ek_fz_ctowq3",
+     "out": "ek_fz_ctowq3_o",
+     "glow": "ek_fz_ctowq3_i"
+    },
+    {
+     "lit": "ek_fz_ctowq4",
+     "out": "ek_fz_ctowq4_o",
+     "glow": "ek_fz_ctowq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "c63d642c2c2c98cf",
-    "converter": "b4164b857a0650db"
+    "set": "4ab5ef5c129731a5",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15275,20 +15656,37 @@
     "ek_fz_cexe_t13"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_cexe",
-    "out": "ek_fz_cexe_o",
-    "glow": "ek_fz_cexe_i",
-    "halo": "ek_fz_cexe_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_cexe",
+     "out": "ek_fz_cexe_o",
+     "glow": "ek_fz_cexe_i",
+     "halo": "ek_fz_cexe_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_cexeq2",
+     "out": "ek_fz_cexeq2_o",
+     "glow": "ek_fz_cexeq2_i"
+    },
+    {
+     "lit": "ek_fz_cexeq3",
+     "out": "ek_fz_cexeq3_o",
+     "glow": "ek_fz_cexeq3_i"
+    },
+    {
+     "lit": "ek_fz_cexeq4",
+     "out": "ek_fz_cexeq4_o",
+     "glow": "ek_fz_cexeq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "7374119462824a80",
-    "converter": "b4164b857a0650db"
+    "set": "36adb4be2e82233d",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15327,20 +15725,37 @@
     "ek_fz_kosh_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_kosh",
-    "out": "ek_fz_kosh_o",
-    "glow": "ek_fz_kosh_i",
-    "halo": "ek_fz_kosh_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_kosh",
+     "out": "ek_fz_kosh_o",
+     "glow": "ek_fz_kosh_i",
+     "halo": "ek_fz_kosh_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_koshq2",
+     "out": "ek_fz_koshq2_o",
+     "glow": "ek_fz_koshq2_i"
+    },
+    {
+     "lit": "ek_fz_koshq3",
+     "out": "ek_fz_koshq3_o",
+     "glow": "ek_fz_koshq3_i"
+    },
+    {
+     "lit": "ek_fz_koshq4",
+     "out": "ek_fz_koshq4_o",
+     "glow": "ek_fz_koshq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/lakeside-game.json",
    "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "0b4af515fd3f19cc",
-    "converter": "b4164b857a0650db"
+    "set": "dbcab5b28d0a7c06",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15379,20 +15794,37 @@
     "ek_fz_wuxt_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_wuxt",
-    "out": "ek_fz_wuxt_o",
-    "glow": "ek_fz_wuxt_i",
-    "halo": "ek_fz_wuxt_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_wuxt",
+     "out": "ek_fz_wuxt_o",
+     "glow": "ek_fz_wuxt_i",
+     "halo": "ek_fz_wuxt_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_wuxtq2",
+     "out": "ek_fz_wuxtq2_o",
+     "glow": "ek_fz_wuxtq2_i"
+    },
+    {
+     "lit": "ek_fz_wuxtq3",
+     "out": "ek_fz_wuxtq3_o",
+     "glow": "ek_fz_wuxtq3_i"
+    },
+    {
+     "lit": "ek_fz_wuxtq4",
+     "out": "ek_fz_wuxtq4_o",
+     "glow": "ek_fz_wuxtq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "52bfcafabfe92d0b",
-    "converter": "b4164b857a0650db"
+    "set": "35d706d7927da2e3",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15415,20 +15847,27 @@
     "ek_fz_aztc_t11"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_aztc",
-    "out": "ek_fz_aztc_o",
-    "glow": "ek_fz_aztc_i",
-    "halo": "ek_fz_aztc_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_aztc",
+     "out": "ek_fz_aztc_o",
+     "glow": "ek_fz_aztc_i",
+     "halo": "ek_fz_aztc_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_aztcq3",
+     "out": "ek_fz_aztcq3_o",
+     "glow": "ek_fz_aztcq3_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "124eb0cfc2481aa7",
-    "converter": "b4164b857a0650db"
+    "set": "b41a2a4704fa9dfe",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15461,20 +15900,42 @@
     "ek_fz_tbrd_t22"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_tbrd",
-    "out": "ek_fz_tbrd_o",
-    "glow": "ek_fz_tbrd_i",
-    "halo": "ek_fz_tbrd_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_tbrd",
+     "out": "ek_fz_tbrd_o",
+     "glow": "ek_fz_tbrd_i",
+     "halo": "ek_fz_tbrd_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_tbrdq4",
+     "out": "ek_fz_tbrdq4_o",
+     "glow": "ek_fz_tbrdq4_i"
+    },
+    {
+     "lit": "ek_fz_tbrdq7",
+     "out": "ek_fz_tbrdq7_o",
+     "glow": "ek_fz_tbrdq7_i"
+    },
+    {
+     "lit": "ek_fz_tbrdq8",
+     "out": "ek_fz_tbrdq8_o",
+     "glow": "ek_fz_tbrdq8_i"
+    },
+    {
+     "lit": "ek_fz_tbrdq9",
+     "out": "ek_fz_tbrdq9_o",
+     "glow": "ek_fz_tbrdq9_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "ac0ea5735de07a7a",
-    "converter": "b4164b857a0650db"
+    "set": "c09f9d8a122a70bc",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15501,20 +15962,37 @@
     "ek_fz_renr_t12"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_renr",
-    "out": "ek_fz_renr_o",
-    "glow": "ek_fz_renr_i",
-    "halo": "ek_fz_renr_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_renr",
+     "out": "ek_fz_renr_o",
+     "glow": "ek_fz_renr_i",
+     "halo": "ek_fz_renr_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_renrq2",
+     "out": "ek_fz_renrq2_o",
+     "glow": "ek_fz_renrq2_i"
+    },
+    {
+     "lit": "ek_fz_renrq3",
+     "out": "ek_fz_renrq3_o",
+     "glow": "ek_fz_renrq3_i"
+    },
+    {
+     "lit": "ek_fz_renrq4",
+     "out": "ek_fz_renrq4_o",
+     "glow": "ek_fz_renrq4_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "55cbcb201d3b639f",
-    "converter": "b4164b857a0650db"
+    "set": "db7b6085aad194ec",
+    "converter": "7f8b0795744d918b"
    }
   },
   {
@@ -15553,20 +16031,62 @@
     "ek_fz_penr_t23"
    ],
    "pack": "srn_t_common",
-   "lights": {
-    "lit": "ek_fz_penr",
-    "out": "ek_fz_penr_o",
-    "glow": "ek_fz_penr_i",
-    "halo": "ek_fz_penr_h",
-    "dark": "ek_off"
-   },
+   "lights": [
+    {
+     "lit": "ek_fz_penr",
+     "out": "ek_fz_penr_o",
+     "glow": "ek_fz_penr_i",
+     "halo": "ek_fz_penr_h",
+     "dark": "ek_off"
+    },
+    {
+     "lit": "ek_fz_penrq2",
+     "out": "ek_fz_penrq2_o",
+     "glow": "ek_fz_penrq2_i"
+    },
+    {
+     "lit": "ek_fz_penrq3",
+     "out": "ek_fz_penrq3_o",
+     "glow": "ek_fz_penrq3_i"
+    },
+    {
+     "lit": "ek_fz_penrq4",
+     "out": "ek_fz_penrq4_o",
+     "glow": "ek_fz_penrq4_i"
+    },
+    {
+     "lit": "ek_fz_penrq5",
+     "out": "ek_fz_penrq5_o",
+     "glow": "ek_fz_penrq5_i"
+    },
+    {
+     "lit": "ek_fz_penrq6",
+     "out": "ek_fz_penrq6_o",
+     "glow": "ek_fz_penrq6_i"
+    },
+    {
+     "lit": "ek_fz_penrq7",
+     "out": "ek_fz_penrq7_o",
+     "glow": "ek_fz_penrq7_i"
+    },
+    {
+     "lit": "ek_fz_penrq8",
+     "out": "ek_fz_penrq8_o",
+     "glow": "ek_fz_penrq8_i"
+    },
+    {
+     "lit": "ek_fz_penrq9",
+     "out": "ek_fz_penrq9_o",
+     "glow": "ek_fz_penrq9_i"
+    }
+   ],
    "madeBy": "envkit",
    "source": "tools/envkit/sets/company-sites-game.json",
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "cfc6bb8603f441d2",
-    "converter": "b4164b857a0650db"
+    "set": "2aa6f2d81d471b57",
+    "converter": "7f8b0795744d918b"
    }
   }
  ],

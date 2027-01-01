@@ -1655,8 +1655,8 @@ def card_normal_line(card):
     return f'    {x:g} {y:g} {z:g}'
 
 
-def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass=None, fire=None, embers=None, light=None):
-    """The ASCII model. `wire` is a fence's sheets (`sheets`), which show `name`_w, a plain picture with gaps.
+def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass=None, fire=None, embers=None, light=None, pages=()):
+    """The ASCII model. `pages` are the parts of it that show another page of its picture, [(texture, vertices, normals, uvs, faces)] (`paged`). `wire` is a fence's sheets (`sheets`), which show `name`_w, a plain picture with gaps.
     `embers` is its beds of embers (`ember_beds`), one node that shows `name`_e as a halo's cards show theirs: it
     takes no light and its picture is in the glow slot of its own material file, so it is as bright by night as by day.
     `fire` is the fires the game draws on it ([{at, width}], `fire_lines`), each an emitter node.
@@ -1673,9 +1673,10 @@ def model_text(name, vertices, normals, uvs, faces, cards=None, wire=None, glass
     require(all(np.isfinite(values).all() for values in (vertices, normals, uvs)), name + ': a coordinate is not a number')
     lines = ['#MAXMODEL ASCII', f'newmodel {name}', 'classification CHARACTER', f'setsupermodel {name} NULL', 'setanimationscale 1',
              f'beginmodelgeom {name}', f'node dummy {name}', '  parent NULL', 'endnode']
-    for number, (used, part) in enumerate(split(faces)):
+    number = 0
+    for texture, vertices, normals, uvs, used, part in [(texture, *mesh, *run) for texture, *mesh, polygons in [(name, vertices, normals, uvs, faces), *pages] for run in split(polygons)]:
         lines += [f'node trimesh {name}_m{number}', f'  parent {name}', '  ambient 1 1 1', '  diffuse 1 1 1', '  specular 0 0 0',
-                  '  shininess 1', f'  bitmap {name}', '  render 1', '  shadow 0', f'  verts {len(used)}']
+                  '  shininess 1', f'  bitmap {texture}', '  render 1', '  shadow 0', f'  verts {len(used)}']; number += 1
         lines += [f'    {x:.5f} {y:.5f} {z:.5f}' for x, y, z in vertices[used].tolist()]
         lines += [f'  tverts {len(used)}'] + [f'    {u:.5f} {v:.5f} 0' for u, v in uvs[used].tolist()]
         lines += [f'  normals {len(used)}'] + [f'    {x:.5f} {y:.5f} {z:.5f}' for x, y, z in normals[used].tolist()]
@@ -2355,14 +2356,14 @@ def textures(name, maps, folder, crunch, *, colour=1024, illumination=None, base
     the relief map is levelled, `plain` the parts whose roughness and metal are smoothed as the colour was (`_levelled`)."""
     from PIL import Image
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); half = max(colour // 2, 256)
+    opened = lambda one: one if isinstance(one, Image.Image) else Image.open(one)  # a page's maps (`paged`) are pictures already
     if base is None:
-        with Image.open(maps['base_color']) as own:
-            base = own.convert('RGB' if open_texels(own) is None else 'RGBA')
+        own = opened(maps['base_color']); base = own.convert('RGB' if open_texels(own) is None else 'RGBA')
     shown = base
-    base = shown.convert('RGB'); relief = Image.open(maps['normal']).convert('RGB')
+    base = shown.convert('RGB'); relief = opened(maps['normal']).convert('RGB')
     if flat is not None:
         relief.paste((128, 128, 255), mask=flat.resize(relief.size, Image.NEAREST))
-    read = lambda key: np.asarray(Image.open(maps[key]).convert('L').resize(base.size), float) / 255
+    read = lambda key: np.asarray(opened(maps[key]).convert('L').resize(base.size), float) / 255
     grey = read if plain is None else lambda key: _levelled(read(key), plain)
     shine = np.clip(specular(np.asarray(base, float) / 255, grey('metallic')), 0, 1)
     channel = lambda values: Image.fromarray(np.repeat((values * 255).round().astype(np.uint8)[..., None], 4, axis=2), 'RGBA')
@@ -2470,7 +2471,7 @@ def load_models(path):
         require(name == name.lower() and name.isidentifier() and len(name) <= NAME_LENGTH, f'Model names are lowercase, at most {NAME_LENGTH} characters: {name}')
         if isinstance(model, dict) and 'perimeter' in model:  # a fence stated in a few lines, built as the parts it is made of
             made, hung = perimeter(model['perimeter']); model['frame'] = [*model.get('frame', []), *made]; model['fence'] = [*model.get('fence', []), *hung]
-        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'reskin', 'perimeter', 'source', 'height', 'length', 'depth', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks'},
+        require(isinstance(model, dict) and {'source', 'height'} <= set(model) <= {'reskin', 'perimeter', 'source', 'height', 'length', 'depth', 'colour', 'signTilt', 'lift', 'turn', 'tone', 'recolour', 'paint', 'decal', 'press', 'board', 'copy', 'smooth', 'mesh', 'fence', 'frame', 'close', 'clear', 'fill', 'built', 'move', 'inside', 'wheels', 'glass', 'embers', 'lit', 'halo', 'tiles', 'placeable', 'measuredAt', 'underfoot', 'level', 'fire', 'walkUnder', 'square', 'skin', 'blocks', 'pages'},
                 'Model needs source and height: ' + name)
         number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool)
         box = lambda part: np.asarray(part.get('box', 0), float).shape == (2, 3)
@@ -2617,6 +2618,8 @@ def load_models(path):
         source = Path(model['source'])
         require(not source.is_absolute() and '..' not in source.parts and ':' not in model['source'], 'Model source is a folder under the output root: ' + name)
         require(model['height'] > 0 and model.get('colour', 1024) in (512, 1024, 2048, 4096), 'Model height or colour size is out of range: ' + name)
+        require('pages' not in model or type(model['pages']) is int and 2 <= model['pages'] <= MAX_PAGES and model.get('colour') == PAGE and not set(model) & set(UNPAGED) and len(f'{name}q{model["pages"] ** 2}') <= NAME_LENGTH,
+                f'pages cuts a picture into 2 to {MAX_PAGES} files across and up, each of colour {PAGE}, on a model with none of {", ".join(UNPAGED)} and a name that leaves room for theirs: ' + name)
         for region in model.get('lit', []):
             require(isinstance(region, dict) and 'box' in region and set(region) <= {'part', 'box', 'gain', 'saturation', 'value', 'hue', 'reach', 'halo'}
                     and np.asarray(region['box'], float).shape == (2, 3), 'A lit part needs a box of two corners: ' + name)
@@ -2750,7 +2753,7 @@ def load_models(path):
     # of the office's own shine map (2026-11-13).
     names = set(data['models'])
     for name, model in data['models'].items():
-        taken = {name + suffix for suffix in MAP_SUFFIXES}
+        taken = {name + suffix for suffix in MAP_SUFFIXES} | {f'{name}q{number}' for number in range(2, model.get('pages', 0) ** 2 + 1)}
         if model.get('tiles'):
             taken |= set(part_textures(name, model['tiles'].get('parts', [])).values())
         clash = sorted(names & taken) + sorted(other for other in names if model.get('tiles') and re.fullmatch(re.escape(name) + r'_t\d+', other))
@@ -2835,6 +2838,22 @@ def lights_out(name, folder, crunch, halo, maps=None):
     return written
 
 
+def page_colour(colour, pages):
+    """Pixels across the whole picture of a model, for what reads it whole (`shape`): all its pages without their rims."""
+    return (PAGE - 2 * PAGE_EDGE) * pages if pages else colour
+
+
+def shown_textures(name, report):
+    """The materials a built model shows, by its build's report: its own, its other pages' (`paged`) and its parts' (`part_textures`)."""
+    return [name, *report.get('pages', []), *report.get('parts', {}).values()]
+
+
+def all_lights(textures, folder):
+    """`lights` of each of a model's materials that is lit: None, the one there is, or a list of them."""
+    found = [one for texture in textures if (one := lights(texture, folder))]
+    return found if len(found) > 1 else found[0] if found else None
+
+
 def lights(name, folder):
     """What a script swaps to put a built model's lights out, read off the files in `folder`: {lit, out, glow}, the
     material, its lights-out twin and the glow map, and for a model with a halo {halo, dark} too. None for a model
@@ -2854,12 +2873,12 @@ def scripted(model):
     return bool(model.get('lit') or model.get('fire') or (model.get('placeable') or {}).get('light'))
 
 
-def lights_script(name, target, on, halo=True, light=False, fire=False, glow=True):
+def lights_script(name, target, on, halo=True, light=False, fire=False, glow=True, pages=()):
     """One line of NWScript that puts the lights of the object `target` (an expression) out, or back on. `glow` False:
     the model has no lit parts of its own (a fire barrel: only its fire and its light go out). `light`: it casts a
     light (`light_lines`), a node of its model that lights what stands round it and is put out by its animations.
-    `fire`: the model has fires the game draws (`fire_lines`), put out and lit again by its animations (`fire_anim_lines`)."""
-    swaps = ([(name, f'{name}_o')] if glow else []) + ([(f'{name}_h', HALO_OUT)] if halo and glow else [])
+    `pages`: its other materials that are lit (`paged`). `fire`: the model has fires the game draws (`fire_lines`), put out and lit again by its animations (`fire_anim_lines`)."""
+    swaps = [(one, f'{one}_o') for one in (name, *pages) if glow] + ([(f'{name}_h', HALO_OUT)] if halo and glow else [])
     # One animation switches a cast light and a fire together: both are nodes of the model, keyed in the same four.
     switch = f'AssignCommand({target},PlayAnimation(ANIMATION_PLACEABLE_{"" if on else "DE"}ACTIVATE));' if light or fire else ''
     return ''.join(f'ReplaceObjectTexture({target},"{old}"' + ('' if on else f',"{new}"') + ');' for old, new in swaps) + switch
@@ -3010,6 +3029,100 @@ def _hung(vertices, faces, fences, frame=None):
 SKIN_OWN = ('tone', 'recolour', 'paint', 'decal', 'copy', 'smooth', 'mesh')  # what of a game set changes a model's pictures: a model with one of these has pictures no other shows, and shows no other's
 
 
+PAGE, PAGE_EDGE = 2048, 16  # a page's pixels, and how many of them on each side are its neighbours': what the game blends in from past the line where a picture is cut
+MAX_PAGES = 4  # pages across a picture: `<name>q2` to `q16`
+UNPAGED = ('tone', 'recolour', 'paint', 'decal', 'copy', 'smooth', 'mesh', 'skin', 'reskin', 'fence', 'glass', 'embers')  # what of a game set works on a whole picture or brings one of its own: not with `pages`
+
+
+def _triangulated(points):
+    """Three corners each, by place in `points`, of the triangles a flat convex outline is cut into: those whose narrowest is widest.
+    Some corners may lie along a side (`page_lines`), and a triangle of three in a line has no width."""
+    count = len(points); points = np.asarray(points, float)
+
+    def width(a, b, c):
+        one, two, three = points[a], points[b], points[c]; longest = max(np.dot(two - one, two - one), np.dot(three - two, three - two), np.dot(one - three, one - three))
+        return float(np.linalg.norm(np.cross(two - one, three - one))) / max(float(longest), 1e-18)
+    best = {(start, start + 1): (np.inf, ()) for start in range(count - 1)}
+    for reach in range(2, count):
+        for start in range(count - reach):
+            end = start + reach
+            best[start, end] = max(((min(width(start, middle, end), best[start, middle][0], best[middle, end][0]), (*best[start, middle][1], (start, middle, end), *best[middle, end][1]))
+                                    for middle in range(start + 1, end)), key=lambda one: one[0])
+    return best[0, count - 1][1]
+
+
+def page_lines(vertices, normals, uvs, faces, pages):
+    """(vertices, normals, uvs, faces, page of each face) of a model whose picture is cut into `pages` by `pages` pictures: every
+    face that crosses a line between two is cut there. An edge is cut for all the faces that share it, whatever they show, so
+    the surface stays closed. Pages are counted along the rows from the picture's top left."""
+    points, ways, places = ([np.array(row) for row in np.asarray(values, float)] for values in (vertices, normals, uvs)); every = [tuple(face) for face in np.asarray(faces).tolist()]
+    spots = [tuple((row.round(5) + 0.0).tolist()) for row in points]; near = 2e-5  # of the picture's width, a twelfth of a texel: a corner that close to a line is on it
+    for axis, line in [(axis, line / pages) for axis in (0, 1) for line in range(1, pages)]:
+        side = lambda index: 0 if abs(off := places[index][axis] - line) <= near else 1 if off > 0 else -1
+        across = lambda a, b: side(a) * side(b) < 0; cuts = {}
+        for face in every:  # where each edge is cut, as how far it is from the lesser of its ends
+            for a, b in zip(face, face[1:] + face[:1]):
+                if across(a, b):
+                    share = (line - places[a][axis]) / (places[b][axis] - places[a][axis])
+                    cuts.setdefault((min(spots[a], spots[b]), max(spots[a], spots[b])), {})[round(share if spots[a] <= spots[b] else 1 - share, 6)] = None
+        if not cuts:
+            continue
+        made = []
+        for face in every:
+            outline = []
+            for a, b in zip(face, face[1:] + face[:1]):
+                outline.append(a); ahead = spots[a] <= spots[b]
+                for share in sorted(cuts.get((min(spots[a], spots[b]), max(spots[a], spots[b])), ()), reverse=not ahead):
+                    along = share if ahead else 1 - share; low, high = (a, b) if ahead else (b, a); way = ways[a] + (ways[b] - ways[a]) * along
+                    place = places[a] + (places[b] - places[a]) * along; point = points[low] + (points[high] - points[low]) * share; spot = tuple((point.round(5) + 0.0).tolist())
+                    if spot in (spots[outline[-1]], spots[b]):
+                        continue
+                    if across(a, b) and abs(place[axis] - line) < 2 * near:
+                        place[axis] = line  # its own cut, and no longer a hair to one side of it
+                    outline.append(len(points)); points.append(point); spots.append(spot); ways.append(way / max(float(np.linalg.norm(way)), 1e-12)); places.append(place)
+            if len(outline) == 3:
+                made.append(face); continue
+            sides = [side(index) for index in outline]
+            for half in ([index for index, which in zip(outline, sides) if which <= 0], [index for index, which in zip(outline, sides) if which >= 0]) if -1 in sides and 1 in sides else (outline,):
+                made += [tuple(half[corner] for corner in three) for three in _triangulated([points[index] for index in half])] if len(half) > 2 else []
+        every = made
+    places = np.array(places); cells = np.clip((places[np.array(every)].mean(1) * pages).astype(int), 0, pages - 1)
+    return np.array(points), np.array(ways), places, np.array(every), cells[:, 1] * pages + cells[:, 0]
+
+
+def paged(name, made, maps, pages):
+    """[(texture, finished model, maps)]: a model (`shape`) as the several it is drawn as where its picture is too large for one file:
+    `pages` by `pages` files of PAGE pixels, `name` and `name`q2 on, each with the faces that show it. A building of 20 metres
+    on one picture of 2048 had 30 to 50 texels a metre of the 150 it was drawn at (user, 2027-01-01: "some of the textures are a
+    little blurry", "we can use more than one texture file if needed"). The first holds the halo and has a glow map if any has."""
+    from PIL import Image
+    core = PAGE - 2 * PAGE_EDGE; vertices, normals, uvs, faces, page = page_lines(made['vertices'], made['normals'], made['uvs'], made['faces'], pages); found = []
+
+    def cut(image, row, column, size):
+        """A page of a picture, `size` pixels across, with its neighbours' texels round it, and its own again past the picture's edge."""
+        rim = PAGE_EDGE * size // PAGE; inner = size - 2 * rim
+        spread = np.pad(np.asarray(image), ((rim, rim), (rim, rim), *([(0, 0)] if len(image.getbands()) > 1 else [])), mode='edge')
+        return Image.fromarray(spread[row * inner:row * inner + size, column * inner:column * inner + size])
+    pictures = {}
+    for key, path in maps.items():
+        with Image.open(path) as image:
+            require(key != 'base_color' or open_texels(image) is None, f'{name}: a picture that is see-through somewhere is not cut into pages')
+            image = image.convert('RGB' if key in ('base_color', 'normal') else 'L'); pictures[key] = image if image.size == (core * pages,) * 2 else image.resize((core * pages,) * 2, Image.LANCZOS)
+    lit = made['illumination']; half = core // 2 * pages
+    lit = lit if lit is None or isinstance(lit, Image.Image) else Image.open(lit)
+    lit = lit if lit is None else lit.convert('RGB') if lit.size == (half, half) else lit.convert('RGB').resize((half, half), Image.BOX)
+    for number in range(pages * pages):
+        own = faces[page == number]
+        if not len(own) and number:
+            continue
+        require(len(own), f'{name}: the first page of its picture is on no face'); row, column = divmod(number, pages); used, renumbered = np.unique(own, return_inverse=True)
+        glow_ = None if lit is None else cut(lit, row, column, PAGE // 2); glow_ = glow_ if glow_ is not None and (number == 0 or np.asarray(glow_).any()) else None
+        one = {**made, 'vertices': vertices[used], 'normals': normals[used], 'uvs': ((uvs[used] * pages - [column, row]) * core + PAGE_EDGE) / PAGE, 'faces': renumbered.reshape(-1, 3),
+               'illumination': glow_, 'card': made['card'] if number == 0 else None, 'placed': None}
+        found.append((f'{name}q{number + 1}' if number else name, one, {key: cut(image, row, column, PAGE) for key, image in pictures.items()}))
+    return found
+
+
 def same_pictures(maps, other):
     """Whether two generated models have the same four pictures, byte for byte: what lets one show the other's (`skin`)."""
     return all(Path(maps[key]).read_bytes() == Path(other[key]).read_bytes() for key in maps)
@@ -3073,10 +3186,10 @@ def stated(model):
     return hashlib.sha256(json.dumps({key: value for key, value in model.items() if key != 'placeable'}, sort_keys=True, default=str).encode('utf-8')).hexdigest()[:16]
 
 
-def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, shared=None, blocks=None, **keywords):
+def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_tilt=None, light=None, fire=None, underfoot=False, walk_under=False, shared=None, blocks=None, pages=None, **keywords):
     """Write `name`.mdl (ASCII), .mtr, .pwk and the DDS maps into `folder`; returns what was measured. The keywords are
     `shape`'s. A model lifted clear of a standing character's head gets no block to walk into, and nor does one laid
-    `underfoot` (track, a floor marking), which is walked across. One to `walk_under` gets a block for each part of it
+    `underfoot` (track, a floor marking), which is walked across. `pages` cuts its picture into that many files across and up (`paged`). One to `walk_under` gets a block for each part of it
     that stands on the ground (`standing`) and the report tells how many, `walkBlocks`; `blocksLow` is the height of one
     that lies on the ground as a slab no higher than the knee and is still a block, for the set to state `underfoot` or leave, and `underfoot` (true) says it was laid so, which `envkit placeables` holds against the set. `light` is the light
     its row of the placeables table casts ({colour, at}), refused further than LIGHT_NEAR from the model (`light_gap`).
@@ -3084,8 +3197,8 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     light is: a fire stated before a turn or at another height would burn in the air. The report's `blankPanels` are
     the door-sized panels its picture draws in one flat colour (`blank_panels`)."""
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
-    made = shape(model, maps, height=height, colour=colour, sign_tilt=sign_tilt, **keywords)
-    vertices, card = made['vertices'], made['card']; gap = light_gap(vertices, made['faces'], light['at']) if light else None
+    made = shape(model, maps, height=height, colour=page_colour(colour, pages), sign_tilt=sign_tilt, **keywords)
+    vertices, card = made['vertices'], made['card']; shown = paged(name, made, maps, pages) if pages else [(name, made, maps)]; first = shown[0][1]; gap = light_gap(vertices, made['faces'], light['at']) if light else None
     require(gap is None or gap <= LIGHT_NEAR, f'The light of {name} stands {gap or 0:.2f} metres from the model, in the '
             f'air beside the lamps, and lights the ground from there: set it at a lamp\'s lens or inside the model (a beam, a housing), within {LIGHT_NEAR} metres')
     for part in fire or []:
@@ -3096,7 +3209,8 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
         away = light_gap(vertices, made['faces'], part['at'])
         require(away <= LIGHT_NEAR + float(part['radius']), f'A bed of embers of {name} lies {away:.2f} metres from the model, in the air: state it on the finished model '
                 f'({part.get("part", part["at"])})')
-    (folder / f'{name}.mdl').write_text(model_text(name, vertices, made['normals'], made['uvs'], made['faces'], card.cards if card else None, made['wire'], made.get('glass'), fire, made.get('embers'), light),
+    (folder / f'{name}.mdl').write_text(model_text(name, first['vertices'], first['normals'], first['uvs'], first['faces'], card.cards if card else None, made['wire'], made.get('glass'), fire, made.get('embers'), light,
+                                                   [(texture, one['vertices'], one['normals'], one['uvs'], one['faces']) for texture, one, _ in shown[1:]]),
                                         encoding='cp1252', newline='\n')
     stated = [hull(one) for one in blocks] if blocks else None; blocks = standing(vertices, made['faces']) if walk_under else None
     if stated:  # they are the model's: blocks measured on another build of it would leave part of it to walk through
@@ -3115,5 +3229,5 @@ def placeable(name, model, maps, folder, crunch, *, height, colour=1024, sign_ti
     top = float(vertices[:, 2].max()); across = float(min(np.ptp(vertices[:, 0]), np.ptp(vertices[:, 1])))
     low = not underfoot and not walk_under and float(vertices[:, 2].min()) < LOW_FOOT and top <= UNDERFOOT_MOST + 1e-6 and across >= SLAB * top
     # `lightAt`, `lightColour` and `lightNode` are the light this conversion wrote into the model: `envkit placeables` ships the model for no other (`additions.command_placeables`).
-    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None and not stated else {'walkBlocks': len(stated or blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **measured(name, made, skin(name, maps, folder, crunch, made, colour=colour, shared=shared), sign_tilt),
+    return {'blankPanels': panels, 'fires': len(fire or []), **({} if blocks is None and not stated else {'walkBlocks': len(stated or blocks)}), **({'blocksLow': round(top, 3)} if low else {}), **({'underfoot': True} if underfoot else {}), **({'pages': [texture for texture, _, _ in shown[1:]]} if pages else {}), **measured(name, made, [path for texture, one, own in shown for path in skin(texture, own, folder, crunch, one, colour=colour, shared=shared)], sign_tilt),
             **({} if gap is None else {'lightFromModel': round(gap, 3), 'lightAt': [float(value) for value in light['at']], 'lightColour': light['colour'], 'lightNode': light_node(name)})}

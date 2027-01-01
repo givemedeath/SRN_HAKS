@@ -740,7 +740,7 @@ class TileTests(unittest.TestCase):
             self.assertEqual(sorted(run()['removed']), sorted(lit))
             self.assertNotIn('lights', catalog.load(listed)['tileGroups'][0]); self.assertFalse(any((pack / name).exists() for name in lit))
             # A part the group placed when it was installed before, and places no longer, takes its pictures with it.
-            dropped = ('ek_testp2.mtr', 'ek_testp2.dds', 'ek_testp2_n.dds', 'ek_testp2_i.dds')
+            dropped = ('ek_testp2.mtr', 'ek_testp2.dds', 'ek_testp2_n.dds', 'ek_testp2_i.dds', 'ek_testq2.mtr', 'ek_testq2_i.dds', 'ek_testq16.dds')  # and the pages of a picture that was cut into several files
             others = ('ek_testp3.dds', 'ek_testp3_t00.mdl')  # another set's group that happens to be called so keeps its maps
             for name in (*dropped, *others, 'ek_testp1.dds'):
                 (pack / name).write_bytes(b'old')

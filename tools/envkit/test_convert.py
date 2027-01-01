@@ -690,6 +690,54 @@ class ConvertTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'none retouched'):
                 convert.skin('ek_b', {}, out, None, {**made, 'colour': Image.new('RGB', (8, 8))}, shared='ek_a')
 
+    def test_a_large_picture_ships_as_several_files(self):
+        """Group 3's buildings (user, 2027-01-01: "we can use more than one texture file if needed"): a picture cut into pages, every face on one, the surface still closed."""
+        from unittest import mock
+        from PIL import Image
+        vertices, normals, faces = [], [], []
+        for axis in range(3):  # a closed box of 4 by 3 by 4 metres, each side with corners and a picture place of its own
+            for end in (0, 1):
+                one, two = [other for other in range(3) if other != axis]; start = len(vertices)
+                for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                    corner = np.zeros(3); corner[[axis, one, two]] = end, a, b; vertices.append(corner * [4, 3, 4]); normals.append(np.eye(3)[axis] * (2 * end - 1))
+                faces += [[start, start + 1, start + 2], [start, start + 2, start + 3]]
+        vertices, normals, faces = np.array(vertices), np.array(normals), np.array(faces); every = len(faces); area = lambda points, polygons: np.linalg.norm(np.cross(points[polygons[:, 1]] - points[polygons[:, 0]], points[polygons[:, 2]] - points[polygons[:, 0]]), axis=1).sum() / 2
+        places = np.array([[0.02, 0.03], [0.97, 0.05], [0.95, 0.96], [0.04, 0.94]]); order = np.arange(len(vertices)) % 4; uvs = places[order]
+        def rims(points, polygons):
+            import collections
+            return collections.Counter(frozenset(tuple(points[one].round(5) + 0.0) for one in (a, b)) for face in polygons for a, b in zip(face, np.roll(face, -1)))
+        open_before = {edge for edge, count in rims(vertices, faces).items() if count != 2}
+        for pages in (2, 3):
+            points, ways, spots, polygons, page = convert.page_lines(vertices, normals, uvs, faces, pages)
+            self.assertGreater(len(polygons), every); self.assertAlmostEqual(area(points, polygons), area(vertices, faces), places=6); self.assertTrue(np.allclose(np.linalg.norm(ways, axis=1), 1))
+            low, high = (spots[polygons] * pages).min(1), (spots[polygons] * pages).max(1); cell = np.stack([page % pages, page // pages], 1)
+            self.assertTrue((low >= cell - 1e-5).all() and (high <= cell + 1 + 1e-5).all()); self.assertEqual({edge for edge, count in rims(points, polygons).items() if count != 2}, open_before)
+        # Small pages, each texel telling where it lies: what a face shows is what it showed, and past its line lies its neighbour's.
+        with mock.patch.object(convert, 'PAGE', 64), mock.patch.object(convert, 'PAGE_EDGE', 8):
+            across = convert.page_colour(64, 2); self.assertEqual(across, 96); ramp = np.arange(across); picture = np.zeros((across, across, 3), np.uint8); picture[..., 0], picture[..., 1] = ramp[None] * 2, ramp[:, None] * 2
+            maps = {key: self.root / f'{key}.png' for key in ('base_color', 'normal', 'metallic', 'roughness')}
+            for key, path in maps.items():
+                Image.fromarray(picture if key in ('base_color', 'normal') else picture[..., 0]).save(path)
+            lit = np.zeros((48, 48, 3), np.uint8); lit[40:44, 40:44] = 255
+            made = {'vertices': vertices, 'normals': normals, 'uvs': uvs, 'faces': faces, 'illumination': Image.fromarray(lit), 'card': 'the halo', 'placed': 1}
+            shown = convert.paged('ek_x', made, maps, 2); self.assertEqual([name for name, _, _ in shown], ['ek_x', 'ek_xq2', 'ek_xq3', 'ek_xq4'])
+            self.assertEqual([(one['card'], one['illumination'] is not None) for _, one, _ in shown], [('the halo', True), (None, False), (None, False), (None, True)])  # the first always, for the halo's lights-out files
+            for index, (_, one, own) in enumerate(shown):
+                self.assertTrue(all(image.size == (64, 64) for image in own.values())); self.assertTrue((one['uvs'] >= 0.12).all() and (one['uvs'] <= 0.88).all()); row, column = divmod(index, 2)
+                here = np.asarray(own['base_color'])[np.clip((one['uvs'][:, 1] * 64).astype(int), 0, 63), np.clip((one['uvs'][:, 0] * 64).astype(int), 0, 63)][:, :2] / 2 / 96
+                self.assertLess(np.abs(here - (one['uvs'] * 64 - 8 + [column * 48, row * 48]) / 96).max(), 0.02)
+            self.assertEqual(np.asarray(shown[0][2]['base_color'])[30, 56:, 0].tolist(), [2 * one for one in range(48, 56)])
+            text = convert.model_text('ek_x', *[shown[0][1][key] for key in ('vertices', 'normals', 'uvs', 'faces')], pages=[(name, *[one[key] for key in ('vertices', 'normals', 'uvs', 'faces')]) for name, one, _ in shown[1:]])
+            self.assertEqual(re.findall(r'bitmap (\S+)', text), ['ek_x', 'ek_xq2', 'ek_xq3', 'ek_xq4']); self.assertEqual(len(set(re.findall(r'node trimesh (\S+)', text))), 4)
+        self.assertEqual(convert.lights_script('ek_x', 'oWall', on=False, halo=True, pages=('ek_xq4',)), ''.join(f'ReplaceObjectTexture(oWall,"{old}","{new}");' for old, new in (('ek_x', 'ek_x_o'), ('ek_xq4', 'ek_xq4_o'), ('ek_x_h', 'ek_off'))))
+        model = {'source': 'blocks/x', 'height': 3.0, 'colour': 2048, 'pages': 2}; path = self.root / 'set.json'
+        for more, others, message in (({}, {}, None), ({'pages': 5}, {}, 'pages cuts'), ({'pages': True}, {}, 'pages cuts'), ({'colour': 1024}, {}, 'pages cuts'), ({'tone': [1, 1, 1]}, {}, 'pages cuts'), ({}, {'ek_xq4': {'source': 'blocks/y', 'height': 1.0}}, 'named like a file of ek_x')):
+            path.write_text(json.dumps({'models': {'ek_x': {**model, **more}, **others}}), encoding='utf-8')
+            if message is None:
+                self.assertEqual(convert.load_models(path)['ek_x']['pages'], 2); continue
+            with self.assertRaisesRegex(ValueError, message):
+                convert.load_models(path)
+
     def test_a_face_seen_from_behind_is_turned_round(self):
         """The rail yard (2026-11-13): faces wound inward were holes onto whatever stood behind them."""
         corners = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)

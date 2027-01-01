@@ -76,7 +76,7 @@ bays to fit four tiles.
 | Koshari trading house | the Koshari hold Lakewood's smuggling (F-003); RUN-11 | code | 38 x 24 | 4x3 | short; soft adobe edges |
 | Wuxing terminal | canon Wuxing offices in Englewood (D-03) | code | 29 x 24 | 4x3 | |
 | Aztechnology annex | canon Aztechnology ruins in Englewood (D-03) | code | 19 x 14 | 2x2 | stepped portal; carving is shallow |
-| T-Bird hangar | smugglers at Stapleton (D-07); the made hangar can stand in | code | 24 x 20 | 3x3 | broken-slope roof, side office |
+| T-Bird hangar | smugglers at Stapleton (D-07); the made hangar can stand in | code | 24 x 20 | 3x3 | broken-slope roof, side office; open, its hall walked from both the placeable and the tile group (user, 2027-01-01) |
 | Renraku node | outside of the first job's Renraku site, which is an interior today | code | 24 x 17 | 3x2 | sloped bunker |
 | Penrose Library | the university campus (D-03); not named itself | code | 38 x 22 | 4x3 | short; glass dome |
 

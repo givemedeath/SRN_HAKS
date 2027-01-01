@@ -2470,7 +2470,8 @@
     "block": "hall",
     "on": "front",
     "at": 6.0
-   }
+   },
+   "pages": 2
   },
   "centennial-tower": {
    "shape": "building",
@@ -4230,7 +4231,8 @@
     "block": "base",
     "on": "front",
     "at": 3.8
-   }
+   },
+   "pages": 2
   },
   "centennial-terminal": {
    "shape": "building",
@@ -6388,7 +6390,8 @@
     "block": "hall",
     "on": "front",
     "at": 6.5
-   }
+   },
+   "pages": 2
   },
   "koshari-trading-house": {
    "shape": "building",
@@ -12648,7 +12651,8 @@
     "block": "gate",
     "on": "front",
     "at": 4.5
-   }
+   },
+   "pages": 2
   }
  }
 }

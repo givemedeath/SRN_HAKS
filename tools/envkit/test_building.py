@@ -498,6 +498,28 @@ class BuildingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'names the pictures it shows'):
             building.check('hangar', spec(parts=[{**plate, 'top': 'nothing'}]))
 
+    def test_a_deep_plate_shows_a_ceiling_of_its_own_on_its_underside(self):
+        """The T-Bird hangar (user, 2027-01-01: "the inside ceiling textures don't line up well either in the hangar"): a strip of the roof's edge was drawn out over each length of it."""
+        gable = Image.new('RGB', (440, 240), 'white'); ImageDraw.Draw(gable).polygon([(20, 220), (20, 180), (220, 20), (420, 180), (420, 220), (220, 60)], fill='navy'); shown = []
+        for near in (-6.0, -3.0):  # a length alone, and the front one of two whose ceiling runs on
+            one = spec(parts=[{'on': 'front', 'plate': [0.5, 4.6, 8.5, 6.6], 'out': [near, 0], 'front': 'sign', 'top': 'sheet', 'under': 'ceiling'}]); one['pictures'] = {**one['pictures'], 'sheet': {'colour': [90, 60, 50], 'size': [9.0, -near]}, 'ceiling': {'colour': [70, 60, 50], 'size': [9.0, -near]}}; building.check('hangar', one)
+            vertices, normals, uvs, faces, spans = building.mesh(one, {**pictures(), 'sign': gable}); low, high = spans[0]; own = faces[(faces[:, 0] >= low) & (faces[:, 0] < high)]; way = np.cross(vertices[own[:, 1]] - vertices[own[:, 0]], vertices[own[:, 2]] - vertices[own[:, 0]]); below = own[way[:, 2] < -0.3 * np.linalg.norm(way, axis=1)]
+            x, y, wide, high = building.layout(one)[0]['ceiling']; at = (uvs[below.ravel()] * building.SIZE - [x, y]) / [wide, high]; self.assertTrue((at > -0.02).all() and (at < 1.02).all() and (np.ptp(at, axis=0) > 0.95).all())
+            self.assertTrue((normals[below.ravel()][:, 2] < 0).all()); shown.append(np.corrcoef(at[:, 1], vertices[below.ravel()][:, 1])[0, 1])
+        self.assertTrue((np.abs(shown) > 0.99).all() and shown[0] * shown[1] > 0)  # from the front back, the way the upper side runs
+
+    def test_a_building_of_several_pages_is_drawn_that_much_finer(self):
+        """Group 3 (user, 2027-01-01: "some of the textures are a little blurry"): walls drawn at 150 texels a metre shipped at 30 to 50."""
+        whole = building.layout(spec())[1]
+        for pages in (2, 3):
+            one = spec(pages=pages); building.check('shop', one); places, scale = building.layout(one); self.assertAlmostEqual(scale / whole, building.PAGE * pages / building.SIZE, delta=0.03)
+            _, _, uvs, _, _ = building.mesh(one); x, y, wide, high = places['front']; self.assertTrue((uvs >= 0).all() and (uvs <= 1).all()); self.assertLess(x + wide, building.PAGE * pages)
+        with mock.patch.object(building, 'PAGE', 256):
+            self.assertEqual({key: value.shape[:2] for key, value in building.maps(spec(pages=2), pictures()).items()}, dict.fromkeys(('base_color', 'metallic', 'roughness', 'normal'), (512, 512)))
+        for wrong in (1, 5, 2.0, True):
+            with self.assertRaisesRegex(ValueError, 'pages is 2 to 4'):
+                building.check('shop', spec(pages=wrong))
+
     def test_no_side_of_a_plate_is_drawn_out(self):
         gable = Image.new('RGB', (440, 240), 'white'); ImageDraw.Draw(gable).polygon([(20, 220), (220, 20), (420, 220)], fill='navy'); plate = {'on': 'front', 'plate': [0.5, 4.6, 8.5, 6.6], 'front': 'sign'}
         for more in ({'out': [-0.1, 0.1], 'skin': 'steel'}, {'out': [-6.0, 0], 'top': 'sheet'}):  # a board's back, and the underside of a roof

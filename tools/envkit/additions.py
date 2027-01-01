@@ -135,12 +135,13 @@ def _unlit(pack, name, built, models):
 def _dropped_parts(pack, name, kept, models):
     """Remove from a pack the pictures of the models a group placed when it was installed before and no longer places
     (`convert.part_textures` names them `name`p1 to p9), and return their names: a group built again with fewer parts
-    would leave a part's maps behind, and a glow map among them would read as lit with no lights recorded. A part is
+    would leave a part's maps behind, and a glow map among them would read as lit with no lights recorded. So with the
+    other pages of its picture (`convert.paged`, `name`q2 on), and a placeable's. A part is
     drawn inside the group's tiles and has no model of its own, so a name with a model in the pack (a placeable or a
     group of another set that happens to be called so) is somebody else's and is left alone."""
-    from .convert import MAX_PARTS
-    pack = Path(pack)
-    gone = [path for index in range(1, MAX_PARTS + 1) if (stem := f'{name}p{index}') not in kept and stem not in models
+    from .convert import MAX_PAGES, MAX_PARTS
+    pack = Path(pack); stems = [*(f'{name}p{index}' for index in range(1, MAX_PARTS + 1)), *(f'{name}q{index}' for index in range(2, MAX_PAGES ** 2 + 1))]
+    gone = [path for stem in stems if stem not in kept and stem not in models
             and not (pack / f'{stem}.mdl').is_file() and not (pack / f'{stem}_t00.mdl').is_file()
             for path in sorted(pack.glob(stem + '*')) if path.suffix in ('.mtr', '.dds', '.txi', '.tga')
             and (path.stem == stem or path.stem.startswith(stem + '_'))]
@@ -210,8 +211,8 @@ def command_install(args):
                 'tiles': [first + index for index in range(len(made['tiles']))], 'models': [one['model'] for one in made['tiles']], 'pack': args.pack}
         require(name in data['baseline']['tilesets'], f'The catalog has no baseline for {name}: add its imported tile and group counts first')
         # Each lit material the tiles show: the group's own and each placed model's; one is stated alone, as before parts were.
-        lit = [found for texture in [args.model, *made.get('parts', {}).values()] if (found := convert.lights(texture, built / 'shared'))]
-        catalog.put_group(data, {**_entry(old, _lit(old, core, lit[0] if len(lit) == 1 else lit), origin, f'{tiles["group"]} in {name}'), **by})  # what built it, last
+        lit = convert.all_lights(convert.shown_textures(args.model, made), built / 'shared')
+        catalog.put_group(data, {**_entry(old, _lit(old, core, lit), origin, f'{tiles["group"]} in {name}'), **by})  # what built it, last
     copied = []
     for one in made['tiles']:
         copied += [shutil.copyfile(built / 'compiled' / f'{one["model"]}.mdl', shared / f'{one["model"]}.mdl'),
@@ -219,8 +220,8 @@ def command_install(args):
     copied += [shutil.copyfile(path, shared / path.name) for path in sorted((built / 'source').glob('*.tga'))]  # area-map pictures and the lid's texture
     # The lights-out set goes with the tiles as it goes with a placeable: one standard for whoever scripts them.
     copied += [shutil.copyfile(path, _home(args, path)) for path in sorted((built / 'shared').iterdir())]
-    removed = [name for texture in [args.model, *made.get('parts', {}).values()] for name in _unlit(shared, texture, built / 'shared', models)]
-    removed += _dropped_parts(shared, args.model, set(made.get('parts', {}).values()), models)
+    shown = convert.shown_textures(args.model, made); removed = [name for texture in shown for name in _unlit(shared, texture, built / 'shared', models)]
+    removed += _dropped_parts(shared, args.model, set(shown), models)
     placed = {name: tile.commit(one) for name, one in prepared.items()}
     catalog.save(record, data)
     merged = merge.refresh(repo, joined, district=tiles.get('district'))
@@ -392,12 +393,13 @@ def command_placeables(args):
         # Converted again into another pack than its own, a model would have files in two and an entry naming the wrong one.
         require(not old or old[0].get('pack', args.pack) == args.pack, f'{name} (row {row}) is in {old[0].get("pack") if old else None} in the catalog, not {args.pack}: '
                 'name its pack with --pack; a model changes pack by hand, its files and its entry together')
-        core = _lit(old, {'row': row, 'model': name, 'label': label, 'pack': args.pack}, convert.lights(name, built / name / 'source'))
+        core = _lit(old, {'row': row, 'model': name, 'label': label, 'pack': args.pack}, convert.all_lights(convert.shown_textures(name, {'pages': told(name).get('pages', [])}), built / name / 'source'))
         core = _cast(old, core, convert.light_node(name) if chosen[name].get('light') else None)
         catalog.put_placeable(data, _entry(old, core, origin, name))
     copied, removed = 0, []
     for name in chosen:
-        removed += _unlit(pack, name, built / name / 'source', models)
+        shown = [name, *told(name).get('pages', [])]; removed += [gone for texture in shown for gone in _unlit(pack, texture, built / name / 'source', models)]
+        removed += _dropped_parts(pack, name, {*shown, *(f'{name}p{index}' for index in range(1, convert.MAX_PARTS + 1))}, models)  # its pages alone: it has no parts
         shutil.copyfile(built / name / 'compiled' / f'{name}.mdl', pack / f'{name}.mdl'); copied += 1
         for path in sorted((built / name / 'source').iterdir()):
             if path.suffix in ('.pwk', '.mtr', '.dds', '.txi'):
@@ -631,7 +633,7 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
     if own or len(prefix) >= 4:  # found from the names, it must be long enough to be the set's own and not the kit's (`ek_`)
         wrong += [f'{resref}: listed in the palette and not catalogued' for resref in sorted(palette or {}) if resref.startswith(prefix) and resref not in entries]
         known = set(models) | set(entries) | {convert.HALO_OUT}
-        parts = {f'{name}p{index}' for name in models for index in range(1, convert.MAX_PARTS + 1)}
+        parts = {f'{name}p{index}' for name in models for index in range(1, convert.MAX_PARTS + 1)} | {f'{name}q{index}' for name in models for index in range(2, models[name].get('pages', 0) ** 2 + 1)}
         stray = sorted({path.name for path in pack.iterdir() if path.is_file() and path.stem.lower().startswith(prefix)
                         and not any(_owned(path.stem.lower(), name, ()) for name in known | parts)})
         wrong += [f'{name}: a file in {pack.name} that is no known model\'s' for name in stray]

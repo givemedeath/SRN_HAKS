@@ -59,11 +59,12 @@ class CatalogTests(unittest.TestCase):
             path.write_text(json.dumps({**again, 'placeables': [{**PLACED, 'lights': {**lights, 'halo': 'ek_a_h'}}]}), encoding='utf-8')  # a halo with nothing to darken it
             with self.assertRaisesRegex(ValueError, 'lights name its material'):
                 catalog.load(path)
-            # A group whose tiles show several lit materials, its own and its parts' (2026-11-12), lists each; a placeable never does.
+            # A group whose tiles show several lit materials, its own and its parts' (2026-11-12), lists each; so does a placeable whose picture is cut into several files (2027-01-01).
             several = [{'lit': 'ek_shop', 'out': 'ek_shop_o', 'glow': 'ek_shop_i'}, {'lit': 'ek_shopp1', 'out': 'ek_shopp1_o', 'glow': 'ek_shopp1_i'}]
             path.write_text(json.dumps({**again, 'tileGroups': [{**GROUP, 'lights': several}]}), encoding='utf-8')
             self.assertEqual(catalog.load(path)['tileGroups'][0]['lights'], several)
-            for entries in ({**again, 'tileGroups': [{**GROUP, 'lights': [several[0], several[0]]}]}, {**again, 'placeables': [{**PLACED, 'lights': several}]}):
+            path.write_text(json.dumps({**again, 'placeables': [{**PLACED, 'lights': several}]}), encoding='utf-8'); self.assertEqual(catalog.load(path)['placeables'][0]['lights'], several)
+            for entries in ({**again, 'tileGroups': [{**GROUP, 'lights': [several[0], several[0]]}]}, {**again, 'placeables': [{**PLACED, 'lights': several[:1]}]}):
                 path.write_text(json.dumps(entries), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, 'lights name its material'):
                     catalog.load(path)

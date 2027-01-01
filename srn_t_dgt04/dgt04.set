@@ -24125,10 +24125,10 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=U
-Orientation=180
-VisibilityNode=U
-VisibilityOrientation=180
+PathNode=Y
+Orientation=0
+VisibilityNode=Y
+VisibilityOrientation=0
 ImageMap2D=ek_fz_tbrd_m00
 
 [TILE797]
@@ -24155,10 +24155,10 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=I
-Orientation=90
-VisibilityNode=I
-VisibilityOrientation=90
+PathNode=Y
+Orientation=0
+VisibilityNode=Y
+VisibilityOrientation=0
 ImageMap2D=ek_fz_tbrd_m01
 
 [TILE798]
@@ -24185,10 +24185,10 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=U
-Orientation=0
-VisibilityNode=U
-VisibilityOrientation=0
+PathNode=N
+Orientation=180
+VisibilityNode=N
+VisibilityOrientation=180
 ImageMap2D=ek_fz_tbrd_m02
 
 [TILE799]
@@ -24215,9 +24215,9 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=I
+PathNode=U
 Orientation=0
-VisibilityNode=I
+VisibilityNode=U
 VisibilityOrientation=0
 ImageMap2D=ek_fz_tbrd_m10
 
@@ -24245,9 +24245,9 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=T
+PathNode=A
 Orientation=0
-VisibilityNode=T
+VisibilityNode=A
 VisibilityOrientation=0
 ImageMap2D=ek_fz_tbrd_m11
 
@@ -24275,10 +24275,10 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=I
-Orientation=180
-VisibilityNode=I
-VisibilityOrientation=180
+PathNode=Y
+Orientation=90
+VisibilityNode=Y
+VisibilityOrientation=90
 ImageMap2D=ek_fz_tbrd_m12
 
 [TILE802]
@@ -24305,10 +24305,10 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=U
-Orientation=90
-VisibilityNode=U
-VisibilityOrientation=90
+PathNode=Y
+Orientation=0
+VisibilityNode=Y
+VisibilityOrientation=0
 ImageMap2D=ek_fz_tbrd_m20
 
 [TILE803]
@@ -24335,10 +24335,10 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=0
 Sounds=0
-PathNode=I
-Orientation=270
-VisibilityNode=I
-VisibilityOrientation=270
+PathNode=L
+Orientation=0
+VisibilityNode=L
+VisibilityOrientation=0
 ImageMap2D=ek_fz_tbrd_m21
 
 [TILE804]
@@ -24365,9 +24365,9 @@ AnimLoop2=0
 AnimLoop3=0
 Doors=1
 Sounds=0
-PathNode=U
+PathNode=N
 Orientation=0
-VisibilityNode=U
+VisibilityNode=N
 VisibilityOrientation=0
 ImageMap2D=ek_fz_tbrd_m22
 

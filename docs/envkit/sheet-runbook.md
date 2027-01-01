@@ -1519,6 +1519,13 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   walk is planned from tile to tile inside the fence: with a vehicle gateway before the roller door and a personnel
   gateway before the tunnel door, every walker arrived. Fit the site to as few tiles as hold it first: at three tiles
   wide the fences ran through the middles of the end tiles.
+- **Walkers stop at the jamb of an open hall, whatever nodes were chosen** (the T-Bird hangar, 2027-01-01, a hall over three by
+  three tiles with one doorway). Every walk that arrived had been a straight line through the doorway: none was planned. The
+  engine searches from tile to tile and gives up after trying ways that lead nowhere, so leave it none. State the nodes
+  as a tree: the doorway's tile joins only its outer side to the hall (`L`), the hall's middle tile joins all its own, the
+  others join the hall by one side, and the ground outside in each tile is a part of its own with one exit (`Y`, `N`), never
+  joined round the building. Sixteen walks of sixteen then arrived, into and out of the hall's corners from every side. Test a
+  doorway from starts to one side of it, two tiles off as well as next door: from straight ahead a walker arrives unplanned.
 - **A walk check that passed fails after a rebuild that changed nothing walkable** (an underfoot part, a `clear`).
   A rebuild can draw every tile's walkmesh faces a little differently, and a walk the engine can only just plan
   comes out either way. The depot's crane rails and the crane's own stub rails taken away left `walk.png` the same,
@@ -1606,6 +1613,16 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   building at `colour` 4096 keeps its relief at 4096 too, and that map is over the 15 MiB the repository takes a
   file at. `envkit tiles` says so in the report's notes: state a `srn-size-exception` for the file's path in the
   pack in PROVENANCE.md, with the reason, in the commit that adds it.
+- **A large building looks blurry close up** (group 3, user, 2027-01-01: "some of the textures are a little blurry ... we can
+  use more than one texture file if needed"). One 2048 picture leaves a building of 20 metres 30 to 50 texels a metre,
+  whatever its walls were drawn at. State `pages` (2 to 4) in the building's entry and in its game set's, with `colour` 2048:
+  its picture is then that many files across and up, each under the 15 MiB limit, and every face shows the one it lies on
+  (`convert.paged`). 2 gives a whole 4,000-pixel drawing and adds some 17 MiB to each pack the building is in, 3 some 45.
+  Raise `fine` on the walls seen closest before adding files. A placeable's `lights` is then a list, as a group's is (lights.md).
+- **A hall's ceiling is smeared** (the T-Bird hangar, 2027-01-01). The underside of a roof made as a deep `plate` shows its
+  edge's picture drawn out unless the plate names one of its own (`under`). Of a roof in several lengths, draw one ceiling and
+  give each length its share of it by `corners`, as its sheets are, so the ribs run on. Keep chimneys and roof units from
+  reaching through: their feet end inside the roof's thickness.
 - **A pack will not build: "ERF will exceed 2GB limit"** (`srn_placeable` with the Happenstance props, 2,103 MB,
   2026-11-24). A hak is not built past 2 GiB. Envkit props have their own pack since, `srn_envprop`, and `envkit
   placeables` refuses a pack it would fill past 1,900 MiB (`additions.PACK_ROOM`) before it copies anything: when it

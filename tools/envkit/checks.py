@@ -295,11 +295,11 @@ def lit_props(models):
     return [model for model, stated in models.items() if convert.scripted(stated) and stated.get('placeable')]
 
 
-def rows_of_lights(models, sizes, tags, halos):
+def rows_of_lights(models, sizes, tags, halos, pages=None):
     """(props, shots, people) for the lit props of a game set in rows, by night: every row with its lights on, then
     put out by script, then on again. A row holds `ROW` props at most and ends where its view does (`ROW_END`), so
     wide props stand fewer to a row. tags: {model: script expression for the placed object}; halos: the models that
-    have a halo sheet."""
+    have a halo sheet; pages: {model: its other lit materials (`convert.paged`)}."""
     lit = lit_props(models)
     require(lit, 'The game set has no lit props'); rows, x = [[]], 10.0
     for model in lit:
@@ -316,7 +316,7 @@ def rows_of_lights(models, sizes, tags, halos):
             people.append({'position': [x + size[0] / 2 + 0.8, y - size[1] / 2 - 0.3], 'facing': 270.0})
             x += size[0] / 2 + 3.5
     swap = lambda on: ''.join(convert.lights_script(model, tags[model], on, halo=model in halos, light=bool(models[model].get('placeable', {}).get('light')),
-                                                     fire=bool(models[model].get('fire')), glow=bool(models[model].get('lit'))) for model in lit)
+                                                     fire=bool(models[model].get('fire')), glow=bool(models[model].get('lit')), pages=(pages or {}).get(model, ())) for model in lit)
     view = lambda index: {'stand': [28.0, 62.0 - 16.0 * index - 9.0], 'distance': 24.0, 'pitch': 62, 'height': 1.0}
     shots = []
     for stage_name, run in (('lit', None), ('out', swap(False)), ('on-again', swap(True))):
@@ -342,7 +342,8 @@ def lights(game, repo, base, name, models_path, built, *, packs=PROP_PACKS):
         sizes[model] = json.loads(reports[0].read_text(encoding='utf-8'))['size']
     _shaders(resources, '', repo)  # the dark halo's material is the pack's too
     tags = {model: f'GetObjectByTag("{name}_p{index}")' for index, model in enumerate(lit)}  # as `prop_fixture.build` tags them
-    placed, shots, people = rows_of_lights(models, sizes, tags, {model for model in lit if (home[model] / f'{model}_h.mtr').is_file()})
+    placed, shots, people = rows_of_lights(models, sizes, tags, {model for model in lit if (home[model] / f'{model}_h.mtr').is_file()},
+                                           {model: sorted(path.stem[:-2] for path in home[model].glob(f'{model}q*_o.mtr')) for model in lit})
     record = fixture.build(name, resources, placed, shots, base / 'fixtures' / name, game, repo / 'srn_2da/placeables.2da', people=people, night=True)
     return _run(game, record, base / 'fixtures' / name)
 
@@ -617,7 +618,7 @@ def group(game, repo, base, name, models_path, built, model, tileset, mode='day'
         shots = views = group_shots(made['columns'], made['rows'], door, mode, column0=column0, row0=row0, facing=facing)
     tail = []
     if night:
-        lit = [(texture, 'halo' in found) for texture in [model, *made.get('parts', {}).values()] if (found := convert.lights(texture, folder / 'shared'))]
+        lit = [(texture, 'halo' in found) for texture in convert.shown_textures(model, made) if (found := convert.lights(texture, folder / 'shared'))]
         tail = blackout_shots(made['columns'], made['rows'], lit, column0=column0, row0=row0); shots = shots + tail
     extra = f'[graphics.second-story-tiles]\nmode = {second_storey}\n' if mode == 'near' else ''
 
