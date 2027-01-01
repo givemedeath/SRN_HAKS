@@ -3,7 +3,7 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "weaponDesigns": 190,
   "blueprints": 192,
   "weaponResources": 1050,
@@ -19,7 +19,7 @@
     {
       "archive": "srn_weapon.hak",
       "resources": 1050,
-      "sha256": "6ea7fe52aca35b5deca4ac860eb873939285a4e724ea725186903db938e47458",
+      "sha256": "ae802ff2e72c737d5b028e38efe988675c12717681306f461a0bc42559f7bb3d",
       "exactPayload": true
     },
     {
@@ -1643,6 +1643,18 @@
         "sr4-weighted-chain-6f538ad7fb",
         "sr4-whip-eab35fc25c",
         "sr4-monofilament-whip-c44bfed9d4"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        "sr4-whip-eab35fc25c"
       ],
       "payloadsByteIdenticalToNativePackages": true,
       "rebuiltArchivesPayloadExact": true,

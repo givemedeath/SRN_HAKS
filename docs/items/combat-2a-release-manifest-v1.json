@@ -10,8 +10,8 @@
     "projectileTarget": "sling (SR_NWN decisions D376-D378)"
   },
   "authorities": {
-    "docs/items/approved-weapons-v1.json": "692f29ffe95c9be864de05b083f67eb8868277d428d7ff694d9f1a0f144db82f",
-    "docs/items/approved-weapon-waves-release-validation.json": "bda344d5ee4600f300fd5421c42c54c2d6f135ac5424425e33a0ea7bbed62686",
+    "docs/items/approved-weapons-v1.json": "e7b05a18f09c6b6272e2c91d867b84c72e1605ef546e41c46cd906797ab55d62",
+    "docs/items/approved-weapon-waves-release-validation.json": "07cf5933a0b1ace207f03fe54aca220c57c395734a3467b244c23725feba2632",
     "docs/items/firearm-grip-standard-v1.json": "e9fb2841225d3903fa01d4017875d2ddc87bac100a56be67ca54ced37ef79cd2",
     "docs/items/weapon-grip-standard-v1.json": "8d30d19ec7beb24ffc91946f1462148bce729becb391703815dcdc4b6a52f988",
     "PROVENANCE.md#approved-cougar-blades-and-colt-l36": "section record (srn_weapon, 2026-10-24)"
@@ -30864,8 +30864,8 @@
       "resRef": "wwhip_m_021",
       "type": "mdl",
       "resourceType": 2002,
-      "bytes": 314944,
-      "sha256": "e87523a3c6ff1d3d33b4c504dcf4a0c2487ae5b7835b0f86e0cdfcee8502156b",
+      "bytes": 336284,
+      "sha256": "8c0008fd5bc06574d928a61f5c392302f5633c26cc9224df84ff8ee7a447163b",
       "pack": "srn_weapon",
       "item": "sr4-whip-eab35fc25c",
       "publicationSha256Match": true,
@@ -31639,7 +31639,8 @@
         "Sizes are right",
         "Approve and replace",
         "Yes",
-        "Yes (2026-12-31, to \"Do you approve the looks and sizes of all ten weapons, and should I replace the published ones in srn_weapon with them?\", the ten of melee sets 5 and 6)"
+        "Yes (2026-12-31, to \"Do you approve the looks and sizes of all ten weapons, and should I replace the published ones in srn_weapon with them?\", the ten of melee sets 5 and 6)",
+        "keep the monofilament whip on it's old clips (2027-01-01, to \"Put the new motion for both whips in srn_weapon?\", offered as both whips or only the Whip, which leaves the Monofilament Whip as it is; so the Whip gets its new motion; its look and size were approved 2026-12-31)"
       ]
     },
     "productionDeploymentPerformed": false,
