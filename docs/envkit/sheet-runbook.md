@@ -1526,6 +1526,10 @@ spacing alone: `envkit onboard layout --set <set file>` writes it again as the k
   others join the hall by one side, and the ground outside in each tile is a part of its own with one exit (`Y`, `N`), never
   joined round the building. Sixteen walks of sixteen then arrived, into and out of the hall's corners from every side. Test a
   doorway from starts to one side of it, two tiles off as well as next door: from straight ahead a walker arrives unplanned.
+- **Wedges of wall stand round a player inside a building** whose top the game has hidden (the T-Bird hangar, 2027-01-01). A
+  face hid or stayed whole, by its middle, and a code-built wall is two large triangles. The converter now cuts every face at
+  the tile's `fade` height and, above it, along the lines between tiles, which hide one by one: convert the group again. Look at any building one walks
+  into with the game's own camera (`check group --mode near`), from inside the hall as well as from behind the building.
 - **A walk check that passed fails after a rebuild that changed nothing walkable** (an underfoot part, a `clear`).
   A rebuild can draw every tile's walkmesh faces a little differently, and a walk the engine can only just plan
   comes out either way. The depot's crane rails and the crane's own stub rails taken away left `walk.png` the same,

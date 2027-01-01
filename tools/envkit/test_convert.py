@@ -690,6 +690,24 @@ class ConvertTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'none retouched'):
                 convert.skin('ek_b', {}, out, None, {**made, 'colour': Image.new('RGB', (8, 8))}, shared='ek_a')
 
+    def test_a_wall_is_cut_at_the_height_its_top_is_hidden_above(self):
+        """Two triangles of a wall hid by their middles and left wedges standing (the T-Bird hangar, client, 2027-01-01)."""
+        corners = np.array([[0, 0, 0], [10, 0, 0], [10, 0, 9], [0, 0, 9], [10, 4, 0], [10, 4, 9]], float); uvs = np.column_stack([corners[:, 0] / 10, corners[:, 2] / 9]); faces = np.array([[0, 1, 2], [0, 2, 3], [1, 4, 5], [1, 5, 2]])
+        wall = {'vertices': corners, 'normals': np.tile([0.0, -1.0, 0.0], (6, 1)), 'uvs': uvs, 'faces': faces, 'card': None}; made = convert.level_cut(wall, 3.0); cut = made['vertices'][made['faces']]
+        self.assertTrue(((cut[:, :, 2].max(1) <= 3.0) | (cut[:, :, 2].min(1) >= 3.0)).all()); self.assertIn('card', made)
+        area = lambda faces: np.linalg.norm(np.cross(faces[:, 1] - faces[:, 0], faces[:, 2] - faces[:, 0]), axis=1).sum() / 2
+        self.assertAlmostEqual(area(cut), 126.0); self.assertAlmostEqual(area(cut[cut[:, :, 2].max(1) <= 3.0]), 42.0)
+        np.testing.assert_allclose(made['uvs'][:, 1], made['vertices'][:, 2] / 9, atol=1e-5)
+        edges = {}
+        for face in cut.round(4).tolist():  # every edge but the sheet's own rim lies between two faces
+            for one, other in zip(face, face[1:] + face[:1]):
+                key = tuple(sorted((tuple(one), tuple(other)))); edges[key] = edges.get(key, 0) + 1
+        self.assertTrue(all(count == 2 for (one, other), count in edges.items() if not (one[2] == other[2] in (0.0, 9.0) or (one[0], one[1]) == (other[0], other[1]) != (10.0, 0.0))))
+        self.assertEqual(len(convert.level_cut(wall, 9.0)['faces']), 4)  # nothing crosses it
+        tiled = convert.level_cut(wall, 3.0, [(0, 4.0)]); cut = tiled['vertices'][tiled['faces']]; high = cut[:, :, 2].min(1) >= 3.0  # and the top along a line between tiles
+        self.assertTrue(((cut[high][:, :, 0].max(1) <= 4.0) | (cut[high][:, :, 0].min(1) >= 4.0)).all()); self.assertTrue(((cut[~high][:, :, 0].min(1) < 4.0) & (cut[~high][:, :, 0].max(1) > 4.0)).any())
+        self.assertAlmostEqual(area(cut), 126.0); self.assertAlmostEqual(area(cut[high]), 84.0); self.assertAlmostEqual(area(cut[high & (cut[:, :, 0].max(1) <= 4.0)]), 24.0)
+
     def test_a_large_picture_ships_as_several_files(self):
         """Group 3's buildings (user, 2027-01-01: "we can use more than one texture file if needed"): a picture cut into pages, every face on one, the surface still closed."""
         from unittest import mock

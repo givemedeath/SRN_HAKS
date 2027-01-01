@@ -3051,43 +3051,75 @@ def _triangulated(points):
     return best[0, count - 1][1]
 
 
-def page_lines(vertices, normals, uvs, faces, pages):
-    """(vertices, normals, uvs, faces, page of each face) of a model whose picture is cut into `pages` by `pages` pictures: every
-    face that crosses a line between two is cut there. An edge is cut for all the faces that share it, whatever they show, so
-    the surface stays closed. Pages are counted along the rows from the picture's top left."""
-    points, ways, places = ([np.array(row) for row in np.asarray(values, float)] for values in (vertices, normals, uvs)); every = [tuple(face) for face in np.asarray(faces).tolist()]
-    spots = [tuple((row.round(5) + 0.0).tolist()) for row in points]; near = 2e-5  # of the picture's width, a twelfth of a texel: a corner that close to a line is on it
-    for axis, line in [(axis, line / pages) for axis in (0, 1) for line in range(1, pages)]:
-        side = lambda index: 0 if abs(off := places[index][axis] - line) <= near else 1 if off > 0 else -1
-        across = lambda a, b: side(a) * side(b) < 0; cuts = {}
-        for face in every:  # where each edge is cut, as how far it is from the lesser of its ends
+class _Cutter:
+    """A model's corners and faces while faces are cut along lines and planes: an edge is cut for all the faces that share it,
+    so the surface stays closed."""
+
+    def __init__(self, vertices, normals, uvs, faces):
+        self.points, self.ways, self.places = ([np.array(row) for row in np.asarray(values, float)] for values in (vertices, normals, uvs))
+        self.faces = [tuple(face) for face in np.asarray(faces).tolist()]; self.spots = [self._spot(point) for point in self.points]
+
+    @staticmethod
+    def _spot(point):
+        return tuple((point.round(5) + 0.0).tolist())
+
+    def cut(self, off, near, snap, among=lambda points: True):
+        """Cut every face that crosses where `off` (of a corner's point and place) is 0. A corner within `near` of it is on it,
+        and `snap` (of a new corner's point and place) puts one exactly there. among: of a face's points, whether it is to be
+        cut; one that is not only takes the new corners on its edges."""
+        points, ways, places, spots = self.points, self.ways, self.places, self.spots
+        signed = [off(point, place) for point, place in zip(points, places)]; side = lambda index: 0 if abs(signed[index]) <= near else 1 if signed[index] > 0 else -1
+        across = lambda a, b: side(a) * side(b) < 0; key = lambda a, b: (min(spots[a], spots[b]), max(spots[a], spots[b])); cuts = {}; chosen = {face for face in self.faces if among([points[index] for index in face])}
+        for face in chosen:  # where each edge is cut, as how far it is from the lesser of its ends
             for a, b in zip(face, face[1:] + face[:1]):
                 if across(a, b):
-                    share = (line - places[a][axis]) / (places[b][axis] - places[a][axis])
-                    cuts.setdefault((min(spots[a], spots[b]), max(spots[a], spots[b])), {})[round(share if spots[a] <= spots[b] else 1 - share, 6)] = None
+                    share = signed[a] / (signed[a] - signed[b]); cuts.setdefault(key(a, b), {})[round(share if spots[a] <= spots[b] else 1 - share, 6)] = None
         if not cuts:
-            continue
+            return
         made = []
-        for face in every:
+        for face in self.faces:
             outline = []
             for a, b in zip(face, face[1:] + face[:1]):
                 outline.append(a); ahead = spots[a] <= spots[b]
-                for share in sorted(cuts.get((min(spots[a], spots[b]), max(spots[a], spots[b])), ()), reverse=not ahead):
+                for share in sorted(cuts.get(key(a, b), ()), reverse=not ahead):
                     along = share if ahead else 1 - share; low, high = (a, b) if ahead else (b, a); way = ways[a] + (ways[b] - ways[a]) * along
-                    place = places[a] + (places[b] - places[a]) * along; point = points[low] + (points[high] - points[low]) * share; spot = tuple((point.round(5) + 0.0).tolist())
-                    if spot in (spots[outline[-1]], spots[b]):
+                    place = places[a] + (places[b] - places[a]) * along; point = points[low] + (points[high] - points[low]) * share
+                    if self._spot(point) in (spots[outline[-1]], spots[b]):
                         continue
-                    if across(a, b) and abs(place[axis] - line) < 2 * near:
-                        place[axis] = line  # its own cut, and no longer a hair to one side of it
-                    outline.append(len(points)); points.append(point); spots.append(spot); ways.append(way / max(float(np.linalg.norm(way)), 1e-12)); places.append(place)
+                    if across(a, b) and abs(off(point, place)) < 2 * near:
+                        snap(point, place)  # its own cut, and no longer a hair to one side of it
+                    outline.append(len(points)); points.append(point); spots.append(self._spot(point)); ways.append(way / max(float(np.linalg.norm(way)), 1e-12))
+                    places.append(place); signed.append(off(point, place))
             if len(outline) == 3:
                 made.append(face); continue
             sides = [side(index) for index in outline]
-            for half in ([index for index, which in zip(outline, sides) if which <= 0], [index for index, which in zip(outline, sides) if which >= 0]) if -1 in sides and 1 in sides else (outline,):
+            for half in ([index for index, which in zip(outline, sides) if which <= 0], [index for index, which in zip(outline, sides) if which >= 0]) if face in chosen and -1 in sides and 1 in sides else (outline,):
                 made += [tuple(half[corner] for corner in three) for three in _triangulated([points[index] for index in half])] if len(half) > 2 else []
-        every = made
-    places = np.array(places); cells = np.clip((places[np.array(every)].mean(1) * pages).astype(int), 0, pages - 1)
-    return np.array(points), np.array(ways), places, np.array(every), cells[:, 1] * pages + cells[:, 0]
+        self.faces = made
+
+    def arrays(self):
+        return np.array(self.points), np.array(self.ways), np.array(self.places), np.array(self.faces)
+
+
+def page_lines(vertices, normals, uvs, faces, pages):
+    """(vertices, normals, uvs, faces, page of each face) of a model whose picture is cut into `pages` by `pages` pictures: every
+    face that crosses a line between two is cut there (`_Cutter`). Pages are counted along the rows from the picture's top left."""
+    cutter = _Cutter(vertices, normals, uvs, faces)
+    for axis, line in [(axis, line / pages) for axis in (0, 1) for line in range(1, pages)]:
+        cutter.cut(lambda point, place: place[axis] - line, 2e-5, lambda point, place: place.__setitem__(axis, line))  # within a twelfth of a texel a corner is on the line
+    points, ways, places, every = cutter.arrays(); cells = np.clip((places[every].mean(1) * pages).astype(int), 0, pages - 1)
+    return points, ways, places, every, cells[:, 1] * pages + cells[:, 0]
+
+
+def level_cut(one, height, lines=()):
+    """A model ({vertices, normals, uvs, faces, ...}) with every face that crosses `height` cut there, so what stands above it can
+    be hidden and leaves a straight edge. The T-Bird hangar's walls, two triangles each, hid by their middles and left
+    wedges standing round a player in its hall (client, 2027-01-01). lines: (axis, where) of the lines between tiles, which what
+    stands above the height is cut along as well: the game hides one tile's top and leaves the next."""
+    cutter = _Cutter(one['vertices'], one['normals'], one['uvs'], one['faces']); cutter.cut(lambda point, place: point[2] - height, 1e-4, lambda point, place: point.__setitem__(2, height))
+    for axis, line in lines:
+        cutter.cut(lambda point, place: point[axis] - line, 1e-4, lambda point, place: point.__setitem__(axis, line), among=lambda points: min(point[2] for point in points) >= height - 1e-4)
+    return {**one, **dict(zip(('vertices', 'normals', 'uvs', 'faces'), cutter.arrays()))}
 
 
 def paged(name, made, maps, pages):
