@@ -781,6 +781,61 @@
      "halo": false,
      "saturation": 0.3,
      "value": 0.55
+    },
+    {
+     "part": "casino sign",
+     "box": [
+      [
+       -3.97,
+       10.3,
+       5.08
+      ],
+      [
+       3.97,
+       10.45,
+       8.24
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.7,
+     "halo": false
+    },
+    {
+     "part": "roulette wheel",
+     "box": [
+      [
+       -4.85,
+       8.1,
+       7.3
+      ],
+      [
+       4.85,
+       8.25,
+       12.05
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.6,
+     "gain": 0.8,
+     "halo": false
+    },
+    {
+     "part": "marquee bulbs",
+     "box": [
+      [
+       -5.75,
+       7.3,
+       4.03
+      ],
+      [
+       5.75,
+       10.28,
+       4.94
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.8,
+     "halo": false
     }
    ],
    "halo": {
@@ -1707,6 +1762,61 @@
      "halo": false,
      "saturation": 0.3,
      "value": 0.55
+    },
+    {
+     "part": "casino sign",
+     "box": [
+      [
+       -3.97,
+       10.3,
+       5.08
+      ],
+      [
+       3.97,
+       10.45,
+       8.24
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.7,
+     "halo": false
+    },
+    {
+     "part": "roulette wheel",
+     "box": [
+      [
+       -4.85,
+       8.1,
+       7.3
+      ],
+      [
+       4.85,
+       8.25,
+       12.05
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.6,
+     "gain": 0.8,
+     "halo": false
+    },
+    {
+     "part": "marquee bulbs",
+     "box": [
+      [
+       -5.75,
+       7.3,
+       4.03
+      ],
+      [
+       5.75,
+       10.28,
+       4.94
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.8,
+     "halo": false
     }
    ],
    "halo": {

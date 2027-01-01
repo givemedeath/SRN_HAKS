@@ -550,6 +550,18 @@ class BuildingTests(unittest.TestCase):
             with small(), self.assertRaisesRegex(ValueError, r'under the ground.*\(step\)'):
                 building.build('shop', spec(parts=[{'on': 'front', 'box': [1, -0.5, 2, 1], 'out': [0, 0.2], 'skin': 'steel', 'part': 'step'}]), folder, Path(folder) / 'out')
 
+    def test_the_converter_leaves_a_buildings_faces_as_they_are_wound(self):
+        """The ledges of the Chavez Casino's wings (2026-12-31): turned over as seen from behind, each was a crack."""
+        over = lambda vertices, faces: (np.asarray(faces)[:, [0, 2, 1]], len(faces))  # a look from outside that takes every face for one seen from behind
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); made = Path(folder) / 'out'
+            with small():
+                building.build('shop', spec(), folder, made)
+            shape = lambda: convert.shape(made / 'model.glb', {'base_color': made / 'texture_0_base_color.png'}, height=4.6, square=False)
+            with mock.patch.object(convert, 'turn_faces', over):
+                self.assertEqual(shape()['facesTurned'], 0)
+                (made / 'built.json').unlink(); self.assertGreater(shape()['facesTurned'], 0)  # a model from elsewhere is still looked over
+
     def test_the_record_tells_the_game_set_its_height_door_and_lights(self):
         lamp = {'on': 'front', 'box': [7, 2.5, 7.4, 2.7], 'out': [0, 0.4], 'skin': 'steel', 'glow': True, 'part': 'lamp'}; mast = {'on': 'roof', 'pipe': [[1, 0, -1], [1, 3, -1]], 'thick': 0.1, 'skin': 'steel'}
         with tempfile.TemporaryDirectory() as folder:

@@ -6457,16 +6457,8 @@
      ],
      "fine": 1.0
     },
-    "side": {
-     "reference": "k-side.png",
-     "size": [
-      16.0,
-      5.6
-     ],
-     "fine": 0.9
-    },
     "dock": {
-     "reference": "k-dock2.png",
+     "reference": "k-dock3.png",
      "size": [
       27.0,
       5.0
@@ -7840,9 +7832,9 @@
      ],
      "walls": {
       "front": "wing",
-      "right": "side",
-      "rear": "side",
-      "left": "side"
+      "right": "plain",
+      "rear": "plain",
+      "left": "plain"
      },
      "roof": {
       "picture": "tar",
@@ -7864,8 +7856,7 @@
         "glass": true,
         "part": "trading room window"
        }
-      ],
-      "left": []
+      ]
      },
      "parts": [
       {

@@ -238,6 +238,15 @@ def _turn_faces(vertices, faces, cells=SIGHT_CELLS, views=SIGHT_VIEWS):
     return faces, int(wrong.sum())
 
 
+def wound(model):
+    """Whether code wound a model's faces (`building`, as the built.json beside it says), so that none is turned. On a
+    building 38 metres long a pixel of `seen` is 15 cm, more than the ledge under a cornice is deep: the spots of what lies
+    over it miss, it is taken to be seen from behind, and turned it was a crack with the sky in it (the Chavez Casino's
+    wings, 2026-12-31)."""
+    record = Path(model).parent / 'built.json'
+    return record.is_file() and json.loads(record.read_text(encoding='utf-8')).get('kind') == 'envkit-building'
+
+
 def turn_normals(vertices, normals, faces):
     """(normals, turned): a shading normal that points against its faces' winding turned round. The game draws a face
     by its winding and lights it by its normals, so such a face shades dark in daylight: about a sixth of the rail yard's
@@ -2890,7 +2899,7 @@ def shape(model, maps, *, height, colour=1024, illumination=None, sign_tilt=None
             vertices, normals = stretched(vertices, normals, float(length), longer)
         if depth is not None:
             vertices, normals = stretched(vertices, normals, float(depth), 1 - longer)
-    faces, faces_turned = turn_faces(vertices, faces)
+    faces, faces_turned = (faces, 0) if wound(model) else turn_faces(vertices, faces)
     normals, repaired = repair_normals(vertices, normals, faces); normals, turned = turn_normals(vertices, normals, faces)
     if level is not None:  # a floor marking that came back a wedge, laid flat (`levelled`): after its faces are wound right, before anything is measured on it
         vertices, normals = levelled(vertices, faces, float(level))
