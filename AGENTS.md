@@ -14,8 +14,9 @@
 ## Game clients
 
 Start the game only through `tools/armorkit/client.py`, on a user folder made for the run, and stop only the process you
-started. One client runs at a time unless `SRN_CLIENT_LIMIT=2` is set and the other can be told apart; never three. Every run
-on the user's PC needs their yes. See `docs/armorkit/two-clients.md`.
+started. Two may run at once (user, 2027-01-01), never three: for an ordinary capture run ask neither the user nor another
+session, and don't wait for another's run to end; the tool refuses where a second would do harm. Keep off while somebody says
+they need the only game (a sitting, a frame rate run). See `docs/armorkit/two-clients.md`.
 
 ## Firearms are built in code
 

@@ -1,8 +1,8 @@
 """Whether one more game client may run on this PC, and what keeps two of them apart.
 
-`client.start` asks here before it starts a client. By default one client runs at a time, as before. With
-`SRN_CLIENT_LIMIT=2` in the environment a second one may start beside a client this module can name: its process,
-start time, program, owner and user folder. What it cannot name, it does not run beside.
+`client.start` asks here before it starts a client. A second one may start beside a client this module can name: its
+process, start time, program, owner and user folder. What it cannot name, it does not run beside, nor beside the game the
+user plays on their own folder. `SRN_CLIENT_LIMIT=1` in the environment asks for one client at a time.
 
     python -m tools.armorkit.client_guard            what runs now, and whether another may start
 
@@ -38,8 +38,8 @@ WINDOWS = sys.platform == 'win32'
 
 
 def limit():
-    """How many clients may run at once: 1, or 2 where the environment says so."""
-    text = os.environ.get(LIMIT, '').strip() or '1'
+    """How many clients may run at once: 2 (the user, 2027-01-01), or 1 where the environment says so."""
+    text = os.environ.get(LIMIT, '').strip() or str(MOST)
     require(text in ('1', '2'), f'{LIMIT} is {text!r}: only 1 and 2 are allowed')
     return int(text)
 
@@ -55,6 +55,7 @@ class Seen:
     program: str = ''
     folder: Path | None = None
     problem: str | None = None
+    default: bool = False     # on the folder in Documents, where the user plays
 
 
 def folder_of(arguments, documents):
@@ -123,8 +124,9 @@ def name(pid, native, documents, known=None):
         require(ours, 'another user of this PC runs it')
         require(PureWindowsPath(program).name.lower() == CLIENT, 'its program is not the game')
         folder, default = folder_of(native.arguments(pid), documents); contained(folder, default)
+        default = default or documents is not None and same(folder) == same(Path(documents) / 'Neverwinter Nights')
         require(native.identity(pid)[:2] == (born, program), 'it closed while it was looked at')
-        seen = Seen(pid, born, program, folder)
+        seen = Seen(pid, born, program, folder, default=default)
     except (OSError, ValueError) as error:
         return Seen(pid, born, program, problem=str(error))   # not kept: the next look may be able to tell
     if known is not None: known[key] = seen
@@ -176,6 +178,7 @@ def problem(others, strangers=(), folder=None, *, free=None, busy=(), unlocked=T
     if not others: return None
     if len(others) >= MOST: return f'{len(others)} clients run already, and more than {MOST} were never tried'
     if wrong := clash(others, folder): return wrong
+    if any(one.default for one in others): return "the user's own game runs, on the folder in Documents"
     if strangers: return f'{" and ".join(strangers)} runs on this PC'
     if not unlocked: return 'the desktop is locked'
     if busy: return f'an SR_NWN gate, build or lab server is running ({", ".join(busy)})'
@@ -601,7 +604,7 @@ def main():
     for one in clients: print(f'client {one.pid}: {one.problem or one.folder}')
     for one in strangers: print(one)
     if not clients: print('No client runs.')
-    wrong = ('one runs already, and ' + LIMIT + ' is not 2' if clients else None) if most == 1 else beside(native=native)
+    wrong = (f'one runs already, and {LIMIT} is 1' if clients else None) if most == 1 else beside(native=native)
     print(f'Another may not start: {wrong}' if wrong else 'Another may start.')
     return int(bool(wrong))
 

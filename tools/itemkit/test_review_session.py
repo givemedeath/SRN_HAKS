@@ -115,7 +115,7 @@ class BuildTests(unittest.TestCase):
                 self.assertFalse((root/'session').exists())
                 (root/'odd').mkdir(); (root/'odd'/'a_name_longer_than_sixteen.mdl').write_bytes(b'x')
                 with self.assertRaisesRegex(ValueError, 'Not resource file names'): R.build(root/'session', [root], root, resources=root/'odd')
-            with mock.patch('tools.armorkit.client.running', return_value=[]):
+            with mock.patch('tools.armorkit.client.busy', return_value=None):
                 with self.assertRaisesRegex(ValueError, 'burst must end inside a shot'): R.capture(root, root, root, frames=5, gap=.6)
 
 
@@ -133,7 +133,7 @@ class ResumeTests(unittest.TestCase):
             def start(*_):
                 tables.append((user/'override'/'itk_items.2da').read_bytes()); raise AssertionError('no client')
             with mock.patch('tools.armorkit.client.start', side_effect=start), \
-                 mock.patch('tools.armorkit.client.running', return_value=[]):
+                 mock.patch('tools.armorkit.client.busy', return_value=None):
                 self.assertEqual(R.capture(session, captures, root, only=['sr_a']), {'captured': [], 'alreadyCaptured': ['sr_a'], 'unfinished': []})
                 with self.assertRaisesRegex(ValueError, 'Not in this session'): R.capture(session, captures, root, only=['sr_c'])
                 with self.assertRaisesRegex(ValueError, 'Name the items'): R.capture(session, captures, root, again=True)
