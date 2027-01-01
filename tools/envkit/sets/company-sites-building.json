@@ -5268,6 +5268,32 @@
      "wear": 2.0,
      "fine": 0.5
     },
+    "gutter": {
+     "colour": [
+      66,
+      70,
+      78
+     ],
+     "size": [
+      18.66,
+      0.34
+     ],
+     "wear": 2.0,
+     "fine": 0.5
+    },
+    "guttertop": {
+     "colour": [
+      66,
+      70,
+      78
+     ],
+     "size": [
+      0.1,
+      18.66
+     ],
+     "wear": 2.0,
+     "fine": 0.5
+    },
     "ceil0": {
      "reference": "t-ceiling.png",
      "size": [
@@ -5953,6 +5979,42 @@
        ],
        "skin": "rust",
        "part": "pipe hat"
+      },
+      {
+       "on": "front",
+       "box": [
+        -0.34,
+        5.34,
+        -0.24,
+        5.68
+       ],
+       "out": [
+        -18.5,
+        0.16
+       ],
+       "side": "gutter",
+       "top": "guttertop",
+       "under": "guttertop",
+       "skin": "steel",
+       "part": "gutter"
+      },
+      {
+       "on": "front",
+       "box": [
+        20.24,
+        5.34,
+        20.34,
+        5.68
+       ],
+       "out": [
+        -18.5,
+        0.16
+       ],
+       "side": "gutter",
+       "top": "guttertop",
+       "under": "guttertop",
+       "skin": "steel",
+       "part": "gutter"
       },
       {
        "on": "roof",

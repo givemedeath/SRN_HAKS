@@ -4509,7 +4509,7 @@ The pictures as drawn, by sha256: `a-hall-s11-b0.png` (1216 x 864) `9cf4b14d7c73
 
 Seen in the game client on 2026-12-31 and 2027-01-01, all four as placeables and as tile groups in the city tileset, by day and by night. Walkers reached each entrance and went round the
 outside from the south and the north. A first look had cracks under ledges, the casino's sign dark at night and two doors of the trading house cut off; all were set right and seen again,
-the trading house once more by day after its leaning walls were cut finer. All four now ship their pictures as four files each.
+the trading house once more by day after its leaning walls were cut finer. All four now ship their pictures as four files each. They were seen again by day, the casino and the tower by night too.
 
 ## Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)
 
@@ -4529,4 +4529,5 @@ The pictures as drawn, by sha256: `p-banner-s11-b0.png` (608 x 1760) `da9c096e73
 Seen in the game client on 2027-01-01, all five as placeables and as tile groups in the city tileset, by day and by night. Walkers reached each entrance and went round the outside from
 the south and the north, and along the west and east where the group leaves room. A first look had Wuxing's small lettering lit in patches and its customs sign dark, and the rear
 door of the Renraku node bent; both were set right and seen again. The annex, the node and the library were rebuilt with their leaning walls cut finer and seen again by day. All five now ship their
-pictures as several files (four each, nine for the hangar and the library), and the hangar stands open with a hall one walks into.
+pictures as several files (four each, nine for the hangar and the library) and were seen again by day, the library by night too. The hangar stands open with a hall one walks into: as a tile
+group walkers came and went from every side, as a placeable from every side but straight behind it. Its hall has a white light of its own as a placeable.
