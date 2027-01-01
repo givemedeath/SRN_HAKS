@@ -256,6 +256,28 @@ class WatchTests(Folders):
         native = FakeNative(two, windows=[(10, 1, (1616, 0, 3232, 939)), (20, 2, (0, 0, 1616, 939))]); self.watch(native); self.assertEqual(native.moved, [])
         native = FakeNative(two, windows=[(10, 1, (0, 0, 3000, 2000)), (20, 2, (0, 0, 1616, 939))]); self.watch(native); self.assertEqual(native.moved, [])   # no room: it stays
 
+    def test_the_first_game_opens_in_a_corner_so_that_a_second_has_room(self):
+        centred = (1112, 592, 2728, 1531)        # where the game opens by itself on a 3840 x 2160 screen (2026-12-31)
+        native = FakeNative({1: game(self.a)}, windows=[(10, 1, centred)]); process = Process(); watch = guard.Watch(process, self.a, native=native)
+        first = [guard.Seen(1, folder=self.a)]; self.assertFalse(guard.fits((1600, 900), first, native))
+        watch.look_once(); self.assertEqual(native.moved, [(10, 0, 0)])
+        native.windows = [(10, 1, (0, 0, 1616, 939))]; self.assertTrue(guard.fits((1600, 900), first, native))
+        native.windows = [(10, 1, centred)]; watch.look_once(); self.assertEqual(len(native.moved), 1)      # somebody moved it back: it is theirs to place
+        native.windows = [(11, 1, centred)]; watch.look_once(); self.assertEqual(native.moved[1:], [(11, 0, 0)])        # the game made its window anew
+        self.assertEqual((watch.problem, process.kills), (None, 0))
+
+    def test_a_window_that_shows_late_or_fits_nowhere_ends_nothing(self):
+        native = FakeNative({1: game(self.a)}); process = Process(); watch = guard.Watch(process, self.a, native=native)
+        watch.look_once(); self.assertEqual(native.moved, [])
+        native.windows = [(10, 1, (50, 50, 1666, 989))]; watch.look_once(); self.assertEqual(native.moved, [(10, 0, 0)])
+        native = FakeNative({1: game(self.a)}, windows=[(10, 1, (-8, -8, 3848, 2160))]); self.watch(native); self.assertEqual(native.moved, [])
+        native = FakeNative({1: game(self.a)}, windows=[(10, 1, (0, 0, 1616, 939))]); self.watch(native); self.assertEqual(native.moved, [])      # there already
+
+    def test_a_first_move_that_fails_is_made_at_the_next_look(self):
+        native = FakeNative({1: game(self.a)}, windows=[(10, 1, (1112, 592, 2728, 1531))]); move = native.move; watch = guard.Watch(Process(), self.a, native=native)
+        native.move = mock.Mock(side_effect=OSError('no such window')); self.assertIsNone(watch.look_once())
+        native.move = move; watch.look_once(); self.assertEqual(native.moved, [(10, 0, 0)])
+
     def test_it_runs_until_it_is_ended(self):
         native = FakeNative({1: game(self.a)}); process = Process(); watch = guard.Watch(process, self.a, native=native, every=.01); watch.start(); watch.end(); self.assertFalse(watch.is_alive())
         watch = guard.Watch(process, self.a, native=native, every=.01); watch.start(); native.clients[3] = game(self.a)
