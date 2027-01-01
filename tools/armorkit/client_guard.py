@@ -290,14 +290,15 @@ def admitted(folder, size, running, *, alone=False, native=None):
 # ---- while it runs -----------------------------------------------------------------------------------------------
 
 class Watch(threading.Thread):
-    """Looks round every `every` seconds while our client runs, and moves its window clear of another client's. A shared
+    """Looks round every `every` seconds while our client runs, puts its new window in a corner, so that a second one has
+    room beside it, and moves it clear of another client's. A shared
     folder ends our own client at once; a client it cannot name, or a look that fails, ends it when `SURE` looks in a row
     say so. No other client is ever ended. A third one that somebody starts by hand ends nothing: it was not let in here."""
 
     def __init__(self, process, folder, *, native=None, every=EVERY):
         super().__init__(daemon=True)
         self.process, self.folder, self.every = process, folder, every
-        self.native = native or Native(); self.known = {}; self.over = threading.Event(); self.problem = None; self.unsure = 0
+        self.native = native or Native(); self.known = {}; self.over = threading.Event(); self.problem = None; self.unsure = 0; self.placed = None
 
     def step(self):
         clients, _ = look(self.native, self.known)
@@ -311,17 +312,21 @@ class Watch(threading.Thread):
         return None
 
     def aside(self):
-        """Move our own window clear of every other game's. A window that is made anew meanwhile spoils one try, no more."""
+        """Put our own window in its place, clear of every other game's. A window that is made anew meanwhile spoils one try, no more."""
         try: self.place([rect for _, rect in shown(self.process.pid, self.native)])
         except OSError: pass
 
     def place(self, taken):
         """Move our own window where it touches no other client's. Where there is no such place it stays, and `covered`
-        refuses the pictures it would spoil."""
-        mine = self.native.outer(self.process.pid) if taken else None
-        if not mine or not any(crosses(mine[1], rect) for rect in taken): return
-        left, top, right, bottom = mine[1]; spot = room((right - left, bottom - top), taken, self.native.screens())
-        if spot: self.native.move(mine[0], *spot)
+        refuses the pictures it would spoil. Where no other game shows a window, a new one of ours goes to a corner, once:
+        the game opens in the middle, which leaves a second no room on a 3840 pixel screen (2026-12-31)."""
+        mine = self.native.outer(self.process.pid)
+        if not mine: return
+        (left, top, right, bottom), new = mine[1], mine[0] != self.placed
+        if any(crosses(mine[1], rect) for rect in taken) or (new and not taken):
+            spot = room((right - left, bottom - top), taken, self.native.screens())
+            if spot and spot != (left, top): self.native.move(mine[0], *spot)
+        self.placed = mine[0]
 
     def look_once(self):
         """What ends our own client now, or None. Says what `step` does; whatever that raised, it told nothing."""

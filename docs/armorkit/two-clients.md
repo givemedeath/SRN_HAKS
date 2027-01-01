@@ -7,9 +7,9 @@ Sessions share one PC. By default a capture tool still starts the game only whil
 in the environment, a second client may start beside one that can be told apart from it. The code is
 `tools/armorkit/client_guard.py`; every tool that starts the game through `tools/armorkit/client.py` follows it.
 
-**Not yet tried on the PC with this code.** The switch stays off until the test below has passed there. An earlier recorder,
-which is not in this repository, ran beside another client for 76 seconds on 2026-12-31. A whole run beside another, three
-clients, and how the game behaves when it is not in front have not been tried by either.
+The switch is off by default, and nobody sets it for good: each session sets it in its own window, for its own run. Two
+`wear` runs of 32 pictures each ran beside each other for 4 min 45 s on 2026-12-31 (see the test below). Three clients, a
+full-length run, sound and frame rates beside another client have not been tried.
 
 ## What a session does
 
@@ -47,6 +47,9 @@ the user before a run beside one. An SR_NWN sitting needs the only client on the
 * A watch looks round every two seconds. A shared folder closes our own client at once and says why; a client that cannot be
   told apart, or a look that fails, does so the third time in a row. It never closes another. A third client that somebody
   starts by hand is not stopped either.
+* The first client's window is put in the top left corner of the main screen as soon as it shows, once, so that a second one
+  has room beside it. The game opens in the middle by itself, and on a 3840 pixel screen that leaves room on neither side. A
+  first client started without the switch is not moved: a second one then waits for it, or for somebody to move it.
 * Our window is moved clear of the other's, without taking the focus.
 * A picture is thrown away when another game's window lies over ours before or after the grab, or came, went or moved
   during it. Ours is moved aside and, where the tool has time for it, the grab is made once more. If that fails too, `wear`
@@ -71,13 +74,14 @@ No tool here records sound.
 
 ## The test on the PC
 
-It needs the user's yes, nothing else running, and about ten minutes. Two sessions, each with `SRN_CLIENT_LIMIT=2`:
+Run on 2026-12-31 with the code of PR 340, on one 3840 x 2160 screen: `wear` of outfit 3010 (A) and of 6020 (B), four bodies,
+32 pictures each, 10 seconds a picture.
 
-1. Start a short `poses` run (A) and, once it takes pictures, a `moving_gun_fixture` run (B) with `--wait 120`. Let both finish.
-2. Look at every picture: each shows its own game. Both runs report every shot. Both `nwclientLog1.txt` hold their own lines only.
-3. Note whether starting B took the focus, whether A stalled, the least free memory, and each run's frame rate.
-4. Drag B's window over A's a few times: A moves aside or ends its run, and no picture shows B.
-5. Check whether both games opened a network port, and whether the second one said it could not.
-
-Stop at once if either tool closes a client it did not start. If all is well, set the switch for good (`setx SRN_CLIENT_LIMIT 2`).
-Step 4 also shows whether a covered window can be read after all; if it can, the rule about room on a screen may go.
+* No picture showed the other game, none was missed, both runs closed their own game only, and each log held its own lines.
+* Typing in another program went on while B opened, and A kept its pace.
+* B's window was dragged over A's twice: A moved aside within about a second.
+* At least 11.6 GB of memory stayed free. A held the network ports 5121 and 64413, B held 65382; neither log named a port error.
+* A opened in the middle of the screen and was moved to the corner by hand, or B would have had no room. A's first two
+  pictures, taken before B was started, showed the loading screen and bare ground: the shots were counted from the player's
+  entry, and the server stood still while the area loaded. Both are mended since: the window goes to the corner by itself,
+  and `armorkit`'s fixture counts from when the player stands in the loaded area.
