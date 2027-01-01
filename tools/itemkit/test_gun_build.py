@@ -140,12 +140,18 @@ doneanim fire wbwsl_b_001
 
 
 class Compiled(unittest.TestCase):
-    def checked(self, values, **row):
-        row = {'structure': True, 'metadata': True, 'positionMetres': 0., 'rotationDegrees': 0., 'otherMax': 0., 'invalidControllers': {'published': [], 'source': []}, 'notComparedControllers': ['controller88'], **row}
+    def checked(self, values, number=88, text=KEYED, **row):
+        row = {'structure': True, 'metadata': True, 'positionMetres': 0., 'rotationDegrees': 0., 'otherMax': 0., 'invalidControllers': {'published': [], 'source': []}, 'notComparedControllers': [f'controller{number}'], **row}
         told = {'tolerances': rig_native.DEFAULT_TOLERANCES, 'headerDifferences': {}, 'staticRig': {'differences': []}, 'failures': ['fire'], 'clips': {'fire': row}}
-        model = {'clips': {'fire': {'nodes': {'srn_flash01': {'controls': {88: {'times': [0., .25, 1.], 'values': values}}}, 'srn_top': {'controls': {}}}}}}
+        model = {'clips': {'fire': {'nodes': {'srn_flash01': {'controls': {number: {'times': [0., .25, 1.], 'values': values}}}, 'srn_top': {'controls': {}}}}}}
         with tempfile.TemporaryDirectory() as made, mock.patch.object(rig_native, 'compare', return_value=told), mock.patch.object(rig_native, 'load_model', return_value=model):
-            source = Path(made) / 'a.mdl'; source.write_text(KEYED); return B.wrong('binary', source)
+            source = Path(made) / 'a.mdl'; source.write_text(text); return B.wrong('binary', source)
+
+    def test_a_thrown_knife_s_trail_keys_are_read_too(self):
+        """Seen on 2026-12-31: the flying Throwing Knife was refused, because its clips also time the trail's lifetime, speed and frame rate."""
+        for number, name in B.TIMED.items():
+            source = KEYED.replace('birthratekey', f'{name}key'); self.assertEqual(B.birthrates(source, name), {('fire', 'srn_flash01'): [(0, 0), (.25, 40), (1, 0)]})
+            with self.subTest(name): self.assertEqual(self.checked([[0.], [40.], [0.]], number=number, text=source), []); self.assertEqual(self.checked([[0.], [30.], [0.]], number=number, text=source), [f'fire: {name} of srn_flash01'])
 
     def test_birthrate_keys_are_read(self): self.assertEqual(B.birthrates(KEYED), {('fire', 'srn_flash01'): [(0, 0), (.25, 40), (1, 0)]})
 

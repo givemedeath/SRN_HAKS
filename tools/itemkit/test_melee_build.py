@@ -8,9 +8,10 @@ import unittest
 import numpy as np
 from PIL import Image
 
-from tools.itemkit import melee_build, melee_native
+from tools.itemkit import melee_build, melee_chains, melee_native, melee_shield
 from tools.itemkit.melee_shapes import PICTURES, Weapon, chosen
 from tools.itemkit.melee_swords import SWORDS
+from tools.itemkit.melee_thrown import THROWN
 
 
 def open_edges(tris):
@@ -85,11 +86,13 @@ class Weapons(unittest.TestCase):
     # A few cm more than melee_build.SIZE where a grip was stretched for the fist.
     LENGTH = {'katana': .98, 'vibro': .7, 'nodachi': 1.35, 'claymore': 1.3, 'sword': .964, 'mono': .82, 'rapier': 1.035, 'cougarshort': .68, 'cougarsword': 1.08,
               'knife': .33, 'ceramic': .317, 'survival': .334, 'vibroknife': .34, 'cougarknife': .4, 'victorinox': .449, 'kris': .479, 'sai': .519, 'katar': .475,
-              'mace': .64, 'club': .62, 'bat': .84, 'baton': .55, 'stunbaton': .54, 'az150': .62, 'taserclub': .62, 'tonfa': .54, 'rattan': .64}
+              'mace': .64, 'club': .62, 'bat': .84, 'baton': .55, 'stunbaton': .54, 'az150': .62, 'taserclub': .62, 'tonfa': .54, 'rattan': .64,
+              'tomahawk': .48, 'combataxe': .9, 'macauitl': .92, 'polearm': 1.8, 'spear': 1.95, 'staff': 1.7, 'stunstaff': 1.75, 'telestaff': 1.75,
+              'throwknife': .28, 'shuriken': .16, 'boomerang': .34, 'harpoon': 1.4}
 
     @classmethod
     def setUpClass(cls):
-        cls.folder = tempfile.TemporaryDirectory(); cls.addClassCleanup(cls.folder.cleanup); cls.out = Path(cls.folder.name) / 'out'; cls.told = melee_build.build(cls.out, ascii_only=True)
+        cls.folder = tempfile.TemporaryDirectory(); cls.addClassCleanup(cls.folder.cleanup); cls.out = Path(cls.folder.name) / 'out'; cls.told = melee_build.build(cls.out, list(melee_build.WEAPONS), ascii_only=True)
 
     def test_every_weapon_has_its_size_and_closed_shapes(self):
         self.assertEqual(set(SWORDS), set(self.FACES)); self.assertEqual(set(melee_build.WEAPONS), set(self.LENGTH))
@@ -104,6 +107,7 @@ class Weapons(unittest.TestCase):
         """Found in the game on 2026-12-31: copied from the published models one by one, the guards began 1 to 19 cm above the hand."""
         low, high = melee_build.FIST; loose = set(melee_build.WEAPONS) - set(melee_build.HOLD); self.assertEqual(loose, {'rapier', 'katar', 'bat', 'rattan'})
         for name, told in melee_build.WEAPONS.items():
+            if name in THROWN: continue      # held by the end or the middle, to throw
             with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
                 p, back = made['p'], made['p'][..., 1].min(); self.assertLess(back, -.2 if told['models'][0][0] == 'wswgs' else low - .01)      # the left fist's middle is up to .15 behind
                 shape, start = melee_build.HOLD.get(name, (None, None))
@@ -115,7 +119,20 @@ class Weapons(unittest.TestCase):
         self.assertEqual(set(melee_build.SIZE), set(melee_build.WEAPONS))
         for name, told in melee_build.WEAPONS.items():
             with self.subTest(name):
-                self.assertLessEqual(self.LENGTH[name], melee_build.SIZE[name] + .025); prefix = told['models'][0][0]; self.assertLessEqual(self.LENGTH[name], {'wswdg': .68, 'wswgs': 1.36}.get(prefix, 1.08))
+                self.assertLessEqual(self.LENGTH[name], melee_build.SIZE[name] + .025); prefix = told['models'][0][0]; self.assertLessEqual(self.LENGTH[name], {'wswdg': .68, 'wswgs': 1.36, 'wdbqs': 1.96, 'wthax': 1.41}.get(prefix, 1.08))
+
+    def test_a_pole_reaches_both_hands_and_its_head_clears_the_left_one(self):
+        """Measured in the stock pole stance on 2026-12-31: the left hand is .63 to .73 m towards the tip. A staff's grip lies under both."""
+        for name, told in melee_build.WEAPONS.items():
+            if told['models'][0][0] != 'wdbqs': continue
+            with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
+                p, shape = made['p'], made['shape']; self.assertLess(p[..., 1].min(), -.2)
+                first = min((p[shape == s][..., 1].min() for s in ('head', 'blade', 'hub', 'block') if (shape == s).any()), default=1.); self.assertGreater(first, .73 + .066)
+                if name in ('stunstaff', 'telestaff'): grip = p[shape == 'grip'][..., 1]; self.assertLess(grip.min(), -.03); self.assertGreater(grip.max(), .72)
+
+    def test_an_axe_s_blade_points_the_way_the_published_one_did(self):
+        for name, blade in (('tomahawk', 'head'), ('combataxe', 'blade'), ('polearm', 'blade')):
+            with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made: self.assertLess(made['p'][made['shape'] == blade][..., 2].min(), -.14)
 
     def test_no_part_floats(self):
         """Found on the size sheet on 2026-12-31: the claymore's pommel hung 9 mm behind its grip, the vibro sword's blade 2 mm before its guard."""
@@ -127,7 +144,7 @@ class Weapons(unittest.TestCase):
 
     def test_a_slow_taper_has_no_stairs(self):
         """Seen on the club's sheet on 2026-12-31: the outline's one-pixel steps stood out as a staircase along the shaft."""
-        for name, shape, a, b in (('club', 'shaft', .08, .89), ('bat', 'barrel', -.01, .83), ('baton', 'thick', .02, .99)):      # which part of the shape, along it
+        for name, shape, a, b in (('club', 'shaft', .08, .89), ('bat', 'barrel', -.01, .83), ('baton', 'thick', .02, .99), ('staff', 'grip', -.01, 1.01)):      # which part of the shape, along it
             with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
                 p = made['p'][made['shape'] == shape].reshape(-1, 3); at = np.unique(p[:, 1].round(5)); low, long = at[0], np.ptp(at); at = at[(at > low + a * long) & (at < low + b * long)]; self.assertGreaterEqual(len(at), 2)
                 wide = [np.ptp(p[abs(p[:, 1] - y) < 2e-5][:, 2]) for y in at]; self.assertLess(np.abs(np.diff(np.diff(wide) / np.diff(at))).max(initial=0), .07)
@@ -148,19 +165,93 @@ class Weapons(unittest.TestCase):
 
     def test_a_package_carries_every_model_and_the_published_blueprint(self):
         from tools.itemkit import publish
-        for name in ('cougarshort', 'katana', 'az150'):
+        for name in ('cougarshort', 'katana', 'az150', 'throwknife'):
             told = melee_build.WEAPONS[name]
             with self.subTest(name), tempfile.TemporaryDirectory() as folder:
                 out = Path(folder); (out / 'resources').mkdir()
                 for f in (self.out / 'resources').iterdir(): (out / 'resources' / f.name).write_bytes(f.read_bytes())
                 for f in (self.out / 'ascii').iterdir(): (out / 'resources' / f.name).write_bytes(b'\0\0\0\0' + f.read_bytes())       # stands for the compiled one
-                stock = {f'wswls_{s}_091.mdl' for s in 'bmt'}       # the base game's: the published AZ-150 already takes them, and the new one says so too
-                package, = publish.plan(melee_build.REPO, [(told['item'], melee_build.package(name, out))], stock, replace=True)[0]; self.assertEqual(set(package.replaces_stock), stock if name == 'az150' else set())
-                self.assertEqual(len(package.files), 6 * len(told['models']) + 2); self.assertEqual(package.files[f'{package.blueprint}.uti'][0], (melee_build.REPO / f'srn_weapon/{package.blueprint}.uti').read_bytes())
+                stock = {f'wswls_{s}_091.mdl' for s in 'bmt'} | {'wthax_001.mdl'}       # the base game's: the published AZ-150 already takes them, and the new one says so too
+                package, = publish.plan(melee_build.REPO, [(told['item'], melee_build.package(name, out))], stock, replace=True)[0]; self.assertEqual(set(package.replaces_stock), {n for n in stock if n in package.files})
+                self.assertEqual(len(package.files), 6 * len(told['models']) + 2 + ('flying' in told)); self.assertEqual(package.files[f'{package.blueprint}.uti'][0], (melee_build.REPO / f'srn_weapon/{package.blueprint}.uti').read_bytes())
         with self.assertRaisesRegex(ValueError, 'leave --ascii out'), tempfile.TemporaryDirectory() as folder: melee_build.build(Path(folder) / 'new', ['katana'], ascii_only=True, packages=True)
 
     def test_every_weapon_has_its_picture_and_mask(self):
-        self.assertEqual({p.name for p in PICTURES.glob('*.png')}, {n for name in melee_build.WEAPONS for n in (f'{name}.png', f'{name}-mask.png')})
+        self.assertEqual({p.name for p in PICTURES.glob('*.png')}, {n for name, told in {**melee_build.WEAPONS, **melee_build.RIGGED}.items() for g in told.get('pictures', [name]) for n in (f'{g}.png', f'{g}-mask.png')})
+
+
+class Rigged(unittest.TestCase):
+    """The shield, the flying knife and the jointed weapons: new meshes on the published joints and clips (user, 2026-12-31: all ten of sets 5 and 6 approved)."""
+    FACES = {'riotshield': 3472, 'nunchaku': 2916, 'kusarigama': 3822, 'chain': 4064, 'whip': 1856, 'monowhip': 1456}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory(); cls.addClassCleanup(cls.folder.cleanup); cls.out = Path(cls.folder.name) / 'out'; cls.told = melee_build.build(cls.out, ['throwknife', *melee_build.RIGGED], ascii_only=True)
+
+    def text(self, name): return (self.out / f'ascii/{melee_build.model_names(name)[0]}.mdl').read_text(encoding='latin-1')
+
+    def nodes(self, text): return dict(re.findall(r'(?ms)^[ \t]*node (?:trimesh|skin|dummy|emitter) (\S+)(.*?)^[ \t]*endnode', text.split('endmodelgeom')[0]))
+
+    def test_every_shape_is_closed_and_as_many_triangles_as_approved(self):
+        self.assertEqual(set(self.FACES), set(melee_build.RIGGED))
+        for name, count in self.FACES.items():
+            with self.subTest(name), np.load(self.out / f'mesh/{name}.npz') as made:
+                self.assertEqual(len(made['p']), count); self.assertGreaterEqual(made['uv'].min(), -.001); self.assertLessEqual(made['uv'].max(), 1.001); bones = made['bone'] if 'bone' in made else np.zeros(count)
+                for bone in np.unique(bones):
+                    own = bones == bone
+                    for piece in melee_native.pieces(made['p'][own], made['shape'][own]): self.assertEqual(open_edges(piece), 0)
+
+    def test_the_joints_and_clips_of_the_published_model_stay(self):
+        for name in ('throwknife', *melee_build.RIGGED):
+            with self.subTest(name):
+                flying = name == 'throwknife'; rig = (melee_build.RIGS / (f'{name}-flying.mdl' if flying else f'{name}.mdl')).read_text(encoding='latin-1'); text = (self.out / 'ascii/wthax_001.mdl').read_text(encoding='latin-1') if flying else self.text(name)
+                self.assertEqual(text.split('endmodelgeom', 1)[1], rig.split('endmodelgeom', 1)[1]); old, new = self.nodes(rig), self.nodes(text); self.assertLess(set(old), set(new))
+                for node in set(old) - {'v_line'}: self.assertEqual(old[node], new[node])
+                moved = set(re.findall(r'(?m)^[ \t]*node \S+ (\S+)', rig.split('endmodelgeom', 1)[1])); self.assertLessEqual(moved, set(new))      # a clip that moves a node the model lacks stops the compiler
+                for node, body in new.items():
+                    parent = re.search(r'parent (\S+)', body)[1]; self.assertTrue(parent == 'NULL' or parent in new, (node, parent))
+
+    def test_only_hidden_meshes_cast_a_shadow_and_they_are_light(self):
+        for name in melee_build.RIGGED:
+            for node, body in self.nodes(self.text(name)).items():
+                if 'bitmap' not in body or node in ('v_line', 'v_halo') and name == 'monowhip': continue
+                with self.subTest(node=node, weapon=name):
+                    dark = 'bitmap null' in body; self.assertIn('render 0' if dark else 'render 1', body); self.assertIn('shadow 1' if dark else 'shadow 0', body)
+                    if dark: self.assertLessEqual(int(re.search(r'faces (\d+)', body)[1]), melee_native.FACES)
+
+    def test_the_links_of_a_chain_hang_together(self):
+        """At rest, along the joints: every joint's part touches the part of the joint before it."""
+        for name in ('nunchaku', 'kusarigama', 'chain'):
+            nodes = self.nodes(self.text(name)); root = melee_build.model_names(name)[0]; at = {root: np.zeros(3)}
+            for node, body in nodes.items():
+                if 'bitmap' in body or node == root: continue
+                turn = re.search(r'orientation (.*)', body); self.assertTrue(turn is None or float(turn[1].split()[3]) == 0, node); at[node] = at[re.search(r'parent (\S+)', body)[1]] + np.array(re.search(r'position (.*)', body)[1].split(), float)
+            with np.load(self.out / f'mesh/{name}.npz') as made: box = {bone: (q.min(0), q.max(0)) for bone in np.unique(made['bone']).tolist() for q in [made['p'][made['bone'] == bone].reshape(-1, 3) + at[root if bone == 'body' else bone]]}
+            for bone, (low, high) in box.items():
+                if bone == 'body': continue
+                before = re.search(r'parent (\S+)', nodes[bone])[1]; before = 'body' if before == root else before
+                with self.subTest(name, bone=bone): self.assertTrue((box[before][0] <= high + 1e-4).all() and (low <= box[before][1] + 1e-4).all())
+
+    def test_the_shield_s_handle_stays_behind_its_pane_and_round_the_arm(self):
+        """Found in the game on 2026-12-31: the grip's arms showed as two dark slivers through the clear pane, and the strap stood 3 cm off the forearm."""
+        with np.load(self.out / 'mesh/riotshield.npz') as made: p, shape = made['p'], made['shape']
+        handle = p[shape == 'handle'].reshape(-1, 3); self.assertGreater((handle[:, 0] - melee_shield.back(handle[:, 2])).min(), -.0045)      # the pane is 5 mm thick
+        strap = handle[abs(handle[:, 2] - melee_shield.STRAP) < .03]; arm = (.064, .062)      # the larger Human forearm there: x and y
+        self.assertGreater(strap[:, 0].max(), arm[0]); self.assertLess(strap[:, 0].max(), arm[0] + .016); sides = strap[strap[:, 0] > 0][:, 1]; self.assertGreater(sides.max(), arm[1]); self.assertLess(sides.max(), arm[1] + .025)
+        size = np.ptp(p.reshape(-1, 3), 0); self.assertAlmostEqual(size[1], melee_shield.HIGH, 2); self.assertAlmostEqual(size[2], melee_shield.WIDE, 2)
+        text = self.text('riotshield'); self.assertIn('alpha 0.35', text); icon = Image.open(self.out / 'resources/iashlw_014.tga'); self.addCleanup(icon.close); self.assertEqual(icon.size, (64, 128))
+
+    def test_a_package_carries_what_the_published_weapon_owns(self):
+        from tools.itemkit import publish
+        for name in melee_build.RIGGED:
+            told = melee_build.RIGGED[name]
+            with self.subTest(name), tempfile.TemporaryDirectory() as folder:
+                out = Path(folder); (out / 'resources').mkdir()
+                for f in (self.out / 'resources').iterdir(): (out / 'resources' / f.name).write_bytes(f.read_bytes())
+                for f in (self.out / 'ascii').iterdir(): (out / 'resources' / f.name).write_bytes(b'\0\0\0\0' + f.read_bytes())
+                made = melee_build.package(name, out); package, = publish.plan(melee_build.REPO, [(told['item'], made)], set(), replace=True)[0]
+                for file in melee_build.kept(name): self.assertEqual(package.files[file][0], (melee_build.REPO / 'srn_weapon' / file).read_bytes())
+                with self.assertRaisesRegex(publish.PublishError, 'Already in srn_weapon'): publish.plan(melee_build.REPO, [(told['item'], made)], set())
 
 
 if __name__ == '__main__': unittest.main()

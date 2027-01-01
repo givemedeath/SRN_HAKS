@@ -1,0 +1,25 @@
+# Rewritten by cleanmodels
+#MAXMODEL ASCII
+newmodel ashlw_014
+        classification OTHER
+        setsupermodel ashlw_014 null
+        setanimationscale 1
+#MAXGEOM ASCII
+beginmodelgeom ashlw_014
+    node dummy ashlw_014
+        parent NULL
+    endnode
+    node dummy imp_shield_1
+        parent ashlw_014
+        #part-number 1
+        position -0.047040116 -0.1016 0.0776264
+        orientation -0 1 -0 0.0872665
+    endnode
+    node dummy imp_shield_2
+        parent ashlw_014
+        #part-number 2
+        position -0.04896089 0.0248255 -0.052034
+        orientation -0 -1 -0 0.261799
+    endnode
+endmodelgeom ashlw_014
+donemodel ashlw_014

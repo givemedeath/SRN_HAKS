@@ -51,7 +51,9 @@ Kept as they are: names, slots, blueprints, stats and sounds.
 guards began 1 to 19 cm above the hand. `melee_build.HOLD` now places them all by one rule, measured on the Human fists: they reach 5.7 cm
 below to 6.6 cm above the hand's point (male) and 4.4 to 4.6 cm (female), so a guard starts 6.6 to 9 cm above it. On a two-handed weapon the
 left fist's middle is 7 to 15 cm behind the right one's, so its grip reaches at least 20 cm back. A cross grip (katar, tonfa) is centred on the
-fist. Every new weapon is filmed close in both Human hands before its set is shown.
+fist. In the pole stance the left hand is 63 to 73 cm further towards the tip (measured in the stock clips on 2026-12-31): a staff's middle lies
+between the two hands, its grip reaches under both (the Stun Staff's and the Telescopic Staff's are longer than drawn for that), and a spear's or
+pole arm's head begins beyond the left one. Every new weapon is filmed close in both Human hands before its set is shown.
 
 **Sizes** (user, 2026-12-31: "review the sizes of all the final assembled melee weapons first", "Shrink both" of the Knife and the Survival
 Knife, then "size and scaling still needs review and adjustments. many look too large"). The first builds kept the published lengths, which are
@@ -62,6 +64,15 @@ Grips are therefore thinner than `cougar-approved-grip-v1`, the Cougar Knife's o
 answered "Sizes are right" on 2026-12-31, for all 27.
 The bat is also thinner than its picture, and the katar's blade shorter, because its frame has to clear the fist.
 
+**What sets 5 and 6 keep from the published models.** The text files in `sources/srn_weapon/melee-rigs` are the published models without the
+meshes built here. They hold the joints and every clip of the chains and whips, the glowing line of the Monofilament Whip, the two points
+where a blow lands on the shield, and the turning node, clips and trail of the Throwing Knife's flying copy (`wthax_001`, the game's own thrown-axe
+projectile). A chain is one model, the middle part; the two empty parts beside it and the icons stay as published.
+
+**The shield on the arm.** The game hangs it on the left forearm, which runs along z. Measured on both Human bodies on 2026-12-31: the forearm
+is 10 to 11 cm wide at the strap, and the fists' middles are 16 and 21 cm behind the hook. The grip stands between the two, the strap goes round
+the larger arm, and nothing of the handle reaches through the clear pane (a test holds both).
+
 ## Progress
 
 | Set | State |
@@ -69,7 +80,10 @@ The bat is also thinner than its picture, and the katar's blade shorter, because
 | 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"), sizes too ("Sizes are right"); in `srn_weapon` in place of the published nine ("Replace the swords") |
 | 2. Knives | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
 | 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
-| 4-7 | not started, apart from the pilot's tomahawk and sickle |
+| 4. Axes and long shafts | all eight built 2026-12-31 (`melee_shafts.py`), at real lengths from the start, A/B sheets made the same day; look and sizes approved and in `srn_weapon` the same day ("Yes", to "Approve the look and sizes of set 4, and replace all eight?") |
+| 5. Thrown and shield | all five built 2026-12-31 (`melee_thrown.py`, `melee_shield.py`), A/B sheets and both Human hands in the game shown the same day; look and sizes approved ("Yes", to "Do you approve the looks and sizes of all ten weapons, and should I replace the published ones in `srn_weapon` with them?"); in `srn_weapon` the same day, after the Throwing Knife was seen in flight |
+| 6. Chains and whips | all five built 2026-12-31 (`melee_chains.py`), A/B sheets, hands and blows in the game shown the same day; look and sizes approved with set 5's; in `srn_weapon` the same day. New motion for seven blows of the Whip (`whip_motion.py`), which stood up at the sky in the base game's own clips (user: "the whip stretches up to the sky", then "Change the blow", 2026-12-31 and 2027-01-01). The game plays a weapon's clip about 0.035 s behind the body's, so the blows are searched and tested at every delay up to 0.07 s. Filmed beside the current motion and in `srn_weapon` 2027-01-01. The same motion was tried on the Monofilament Whip, and the user kept its clips: "keep the monofilament whip on it's old clips" (2027-01-01) |
+| 7. Bow and crossbows | not started |
 
 ## What the published ones measure
 
@@ -80,8 +94,9 @@ Read from the compiled models on 2026-12-31. Triangles are the visible ones.
 | Swords | 5,000-22,200 | 1,470-6,040 (all nine) |
 | Knives | 4,900-9,500 | 1,570-3,580 (all nine) |
 | Clubs and batons | 6,000-22,500 | 770-5,140 (all nine) |
-| Axes and long shafts | 10,000-22,300 | tomahawk 2,822 |
-| Chains and whips | 2,300-11,400 | sickle with chain 4,432 |
+| Axes and long shafts | 10,000-22,300 | 770-5,860 (all eight) |
+| Thrown weapons and the shield | 4,200-10,000 | 1,040-3,470 (all five) |
+| Chains and whips | 2,300-11,400 | 1,860-4,060 (all five) |
 
 ## Known weak points
 

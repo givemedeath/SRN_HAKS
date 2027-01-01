@@ -73,12 +73,13 @@ def ascii_model(name, texture, p, n, uv, shapes):
     return note + mesh_node(name + 'v', name, p, n, uv, texture) + mesh_node(name + 's', name, dark, flat(dark), np.zeros((len(dark), 3, 2)), 'null', shadow=1, render=0) + f'endmodelgeom {name}\ndonemodel {name}\n'
 
 
-def pieces(p, shape):
-    """The separate closed shapes among triangles: those that share corners, never across two names."""
+def pieces(p, shape, solid=()):
+    """The separate closed shapes among triangles: those that share corners, never across two names. A name in `solid` is one shape."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     key = np.unique(np.round(p.reshape(-1, 3) / 2e-6).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1, 3); m = len(p); n = key.max() + 1
     graph = coo_matrix((np.ones(3 * m), (np.repeat(np.arange(m), 3), m + key.reshape(-1))), (m + n, m + n)); label = connected_components(graph, False)[1][:m]
+    for s in solid: label[shape == s] = -1
     return [p[(label == k) & (shape == s)] for k, s in sorted(set(zip(label.tolist(), shape.tolist())))]
 
 
@@ -106,16 +107,17 @@ def placed(p, old):
     scale = min((bottom - top) / (hi[1] - lo[1]), (canvas.width - 2) / (hi[2] - lo[2])); return scale, (canvas.width / 2 - (lo[2] + hi[2]) / 2 * scale, (top + bottom) / 2 + (lo[1] + hi[1]) / 2 * scale)
 
 
-def model(out, prefix, number, texture, mesh, picture, parts, icons):
+def model(out, prefix, number, texture, mesh, picture, parts, icons, solid=()):
     """The weapon's ASCII models in OUT/ascii, its picture and icons in OUT/resources. `mesh`: p, n, uv (triangles by corner)
-    and `shape`, a name for every triangle; `icons`: the published icons of the three parts, for their canvas and place."""
+    and `shape`, a name for every triangle; `icons`: the published icons of the three parts, for their canvas and place;
+    `solid`: the shapes of many small pieces that cast one block's shadow."""
     p, n, uv, shape = (np.asarray(mesh[k]) for k in ('p', 'n', 'uv', 'shape')); part = split(shape.tolist(), parts); slot = np.array([part[s] for s in shape.tolist()])
     for name in ('ascii', 'resources'): (out / name).mkdir(parents=True, exist_ok=True)
     upright = np.stack((p[..., 0], p[..., 2], -p[..., 1]), -1) if np.ptp(p[..., 2]) > np.ptp(p[..., 1]) else p      # a katar's blade lies along z
     scale, at = placed(upright, icons); told = {}
     for i, letter in enumerate(SLOTS):
         own = slot == i; name = f'{prefix}_{letter}_{number}'; assert len(name) < 17
-        text = ascii_model(name, texture, p[own], n[own], uv[own], pieces(p[own], shape[own])); (out / 'ascii' / f'{name}.mdl').write_text(text, encoding='ascii', newline='\n')
+        text = ascii_model(name, texture, p[own], n[own], uv[own], pieces(p[own], shape[own], solid)); (out / 'ascii' / f'{name}.mdl').write_text(text, encoding='ascii', newline='\n')
         seen(upright[own], uv[own], picture, scale, icons[i].size, at).save(out / 'resources' / f'i{name}.tga'); told[name] = int(own.sum())
     picture.convert('RGB').save(out / 'resources' / f'{texture}.tga')
     return told

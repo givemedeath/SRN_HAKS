@@ -2629,15 +2629,25 @@
     ],
     "tools/itemkit/melee_build.py": [
       "tools/itemkit/gun_build.py",
+      "tools/itemkit/melee_chains.py",
       "tools/itemkit/melee_clubs.py",
       "tools/itemkit/melee_knives.py",
       "tools/itemkit/melee_native.py",
+      "tools/itemkit/melee_shafts.py",
       "tools/itemkit/melee_shapes.py",
+      "tools/itemkit/melee_shield.py",
       "tools/itemkit/melee_swords.py",
+      "tools/itemkit/melee_thrown.py",
       "tools/itemkit/native.py",
       "tools/itemkit/publish.py",
       "tools/phenomorpher/phenomorpher/engine/__init__.py",
       "tools/phenomorpher/phenomorpher/engine/neverblender_mdl.py"
+    ],
+    "tools/itemkit/melee_chains.py": [
+      "tools/itemkit/jointed.py",
+      "tools/itemkit/melee_native.py",
+      "tools/itemkit/melee_shapes.py",
+      "tools/itemkit/procgun.py"
     ],
     "tools/itemkit/melee_clubs.py": [
       "tools/itemkit/melee_shapes.py"
@@ -2648,11 +2658,26 @@
     "tools/itemkit/melee_native.py": [
       "tools/itemkit/procgun.py"
     ],
+    "tools/itemkit/melee_shafts.py": [
+      "tools/itemkit/melee_clubs.py",
+      "tools/itemkit/melee_shapes.py"
+    ],
     "tools/itemkit/melee_shapes.py": [
+      "tools/itemkit/procgun.py"
+    ],
+    "tools/itemkit/melee_shield.py": [
+      "tools/itemkit/melee_native.py",
+      "tools/itemkit/melee_shapes.py",
+      "tools/itemkit/melee_thrown.py",
       "tools/itemkit/procgun.py"
     ],
     "tools/itemkit/melee_swords.py": [
       "tools/itemkit/melee_shapes.py"
+    ],
+    "tools/itemkit/melee_thrown.py": [
+      "tools/itemkit/melee_native.py",
+      "tools/itemkit/melee_shapes.py",
+      "tools/itemkit/procgun.py"
     ],
     "tools/itemkit/miss_patch.py": [
       "tools/headkit/common.py",
@@ -3051,9 +3076,12 @@
     "tools/itemkit/test_melee_build.py": [
       "tools/itemkit/__init__.py",
       "tools/itemkit/melee_build.py",
+      "tools/itemkit/melee_chains.py",
       "tools/itemkit/melee_native.py",
       "tools/itemkit/melee_shapes.py",
+      "tools/itemkit/melee_shield.py",
       "tools/itemkit/melee_swords.py",
+      "tools/itemkit/melee_thrown.py",
       "tools/itemkit/publish.py"
     ],
     "tools/itemkit/test_metal_treatment.py": [
@@ -3247,6 +3275,10 @@
       "tools/itemkit/shadow.py",
       "tools/itemkit/shell_repair.py"
     ],
+    "tools/itemkit/test_whip_motion.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/whip_motion.py"
+    ],
     "tools/itemkit/test_workflow.py": [
       "tools/headkit/common.py",
       "tools/itemkit/__init__.py",
@@ -3285,6 +3317,11 @@
     ],
     "tools/itemkit/verification.py": [
       "tools/headkit/common.py"
+    ],
+    "tools/itemkit/whip_motion.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/chain_motion.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
     "tools/itemkit/workspace.py": [],
     "tools/pbr/__init__.py": [],
@@ -7787,10 +7824,16 @@
     "tools/itemkit/melee_knives.py": [
       "srn_weapon"
     ],
+    "tools/itemkit/melee_shafts.py": [
+      "srn_weapon"
+    ],
     "tools/itemkit/melee_shapes.py": [
       "srn_weapon"
     ],
     "tools/itemkit/melee_swords.py": [
+      "srn_weapon"
+    ],
+    "tools/itemkit/melee_thrown.py": [
       "srn_weapon"
     ],
     "tools/itemkit/moving_gun_fixture.py": [
@@ -7859,6 +7902,10 @@
       "srn_weapon"
     ],
     "tools/itemkit/test_traced_pistols.py": [
+      "srn_weapon"
+    ],
+    "tools/itemkit/whip_motion.py": [
+      "srn_body",
       "srn_weapon"
     ],
     "tools/pbr/check.py": [
@@ -8510,6 +8557,7 @@
     "tools/itemkit/test_traced_pistols.py",
     "tools/itemkit/test_trial_policy.py",
     "tools/itemkit/test_visible_only_probe.py",
+    "tools/itemkit/test_whip_motion.py",
     "tools/itemkit/test_workflow.py",
     "tools/pbr/test_check.py",
     "tools/pbr/test_inventory.py",

@@ -10,16 +10,16 @@ import numpy as np
 from .melee_shapes import Weapon, lerp, spans
 
 
-def turned(w, a, b, group, deep=1., smooth=1.2, off=1.1, sides=20, cap=None, shape='round', cut=None):
-    """What a lathe makes of the outline from a to b; `cut(at, low, high)` corrects the outline first."""
-    at, low, high = w.outline(a, b, 1, smooth)
+def turned(w, a, b, group, deep=1., smooth=1.2, off=1.1, sides=20, cap=None, shape='round', cut=None, near=None):
+    """What a lathe makes of the outline from a to b; `cut(at, low, high)` corrects the outline first; `near`: a row in it, where an axe's blade runs beside the shaft."""
+    at, low, high = w.outline(a, b, 1, smooth, near)
     if cut: low, high = cut(at, low, high)
     w.loft(spans(at, low, high, off, deep=lambda x, h: h * deep * getattr(w, 'slim', 1.)), group, sides, shape, cap=None if a < 10 or b > 2035 else cap, fit=.92)      # short of the picture's rim light; the weapon's own ends keep the picture's colour
 
 
-def calm(w, a, b, s=16, ramp=24, tube=False):
+def calm(w, a, b, s=16, ramp=24, tube=False, near=None):
     """For `turned`'s cut: between a and b the outline of the picture without its one-pixel steps, which a slow taper would show as a staircase. A `tube` is straight."""
-    at, low, high = w.outline(max(9, a - 4 * s), min(2039, b + 4 * s), 1, s)
+    at, low, high = w.outline(max(9, a - 4 * s), min(2039, b + 4 * s), 1, s, near)
     if tube: inner = (at >= a) & (at <= b); at = at[inner]; low, high = (np.polyval(np.polyfit(at, v[inner], 1), at) for v in (low, high))
     return lambda x, lo, hi: tuple(v + (np.interp(x, at, u) - v) * np.interp(x, (a, a + ramp, b - ramp, b), (0, 1, 1, 0)) for v, u in ((lo, low), (hi, high)))
 
