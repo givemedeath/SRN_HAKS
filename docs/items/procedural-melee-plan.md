@@ -82,7 +82,7 @@ the larger arm, and nothing of the handle reaches through the clear pane (a test
 | 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
 | 4. Axes and long shafts | all eight built 2026-12-31 (`melee_shafts.py`), at real lengths from the start, A/B sheets made the same day; look and sizes approved and in `srn_weapon` the same day ("Yes", to "Approve the look and sizes of set 4, and replace all eight?") |
 | 5. Thrown and shield | all five built 2026-12-31 (`melee_thrown.py`, `melee_shield.py`), A/B sheets and both Human hands in the game shown the same day; look and sizes approved ("Yes", to "Do you approve the looks and sizes of all ten weapons, and should I replace the published ones in `srn_weapon` with them?"); in `srn_weapon` the same day, after the Throwing Knife was seen in flight |
-| 6. Chains and whips | all five built 2026-12-31 (`melee_chains.py`), A/B sheets, hands and blows in the game shown the same day; look and sizes approved with set 5's; in `srn_weapon` the same day |
+| 6. Chains and whips | all five built 2026-12-31 (`melee_chains.py`), A/B sheets, hands and blows in the game shown the same day; look and sizes approved with set 5's; in `srn_weapon` the same day. New motion for seven blows of the Whip (`whip_motion.py`), which stood up at the sky in the base game's own clips (user: "the whip stretches up to the sky", then "Change the blow", 2026-12-31 and 2027-01-01); waits for the user's approval |
 | 7. Bow and crossbows | not started |
 
 ## What the published ones measure

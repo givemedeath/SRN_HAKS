@@ -3270,6 +3270,10 @@
       "tools/itemkit/shadow.py",
       "tools/itemkit/shell_repair.py"
     ],
+    "tools/itemkit/test_whip_motion.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/whip_motion.py"
+    ],
     "tools/itemkit/test_workflow.py": [
       "tools/headkit/common.py",
       "tools/itemkit/__init__.py",
@@ -3308,6 +3312,11 @@
     ],
     "tools/itemkit/verification.py": [
       "tools/headkit/common.py"
+    ],
+    "tools/itemkit/whip_motion.py": [
+      "tools/itemkit/__init__.py",
+      "tools/itemkit/chain_motion.py",
+      "tools/phenomorpher/phenomorpher/engine/anim_library.py"
     ],
     "tools/itemkit/workspace.py": [],
     "tools/pbr/__init__.py": [],
@@ -7890,6 +7899,10 @@
     "tools/itemkit/test_traced_pistols.py": [
       "srn_weapon"
     ],
+    "tools/itemkit/whip_motion.py": [
+      "srn_body",
+      "srn_weapon"
+    ],
     "tools/pbr/check.py": [
       "srn_body_tex",
       "srn_parts",
@@ -8539,6 +8552,7 @@
     "tools/itemkit/test_traced_pistols.py",
     "tools/itemkit/test_trial_policy.py",
     "tools/itemkit/test_visible_only_probe.py",
+    "tools/itemkit/test_whip_motion.py",
     "tools/itemkit/test_workflow.py",
     "tools/pbr/test_check.py",
     "tools/pbr/test_inventory.py",
