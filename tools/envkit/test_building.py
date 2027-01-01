@@ -245,6 +245,14 @@ class JoinedTests(unittest.TestCase):
         way = np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]]); way /= np.linalg.norm(way, axis=1, keepdims=True); leans = (vertices[faces][:, :, 0] < -11.9).all(1) & (np.abs(way[:, 2]) < 0.5); self.assertGreater(float((way[leans] * normals[faces[leans, 0]]).sum(1).min()), 0.999)  # each looks the way it lies
         spots = np.array([[-15 + 2.9, 0, 0.1], [-15 + 2.9, 0, 3.0], [-15 + 2.2, 0, 2.7]]) - [-15, 0, 0]; block = building.blocks(self.spec)[1][1]; np.testing.assert_array_equal(building._filled(block, spots), [True, False, True])
 
+    def test_a_picture_on_a_long_leaning_wall_stays_straight(self):
+        """The Renraku node's rear door (2027-01-01): each half-metre trapezium of its 24-metre wall bent its frame by five centimetres."""
+        block = {'size': [24.0, 14.0, 6.0], 'lean': 1.3, 'walls': {wall: 'side' for wall in building.WALLS}, 'roof': {'picture': 'tar'}}; across, heights, _ = building.grid(block)
+        for wall, wide in (('front', 24.0), ('right', 14.0)):
+            shrink = 2 * 1.3 * np.diff(heights).max() / 6.0  # metres a whole row narrows by, its cells each by their share; a place half way along one is off by a quarter of that
+            self.assertLessEqual(np.diff(across[wall]).max() / wide * shrink / 4, building.BEND + 1e-6)
+        self.assertEqual(len(building.grid({**block, 'lean': 0.0})[0]['front']), 2)
+
     def test_a_tall_lamp_on_a_wall_that_leans_is_refused_for_the_bare_wall_in_its_light(self):
         # Review of PR 335, 2026-12-30: its box is square to the axes, and as wide as the lamp is slanted.
         def spilt(lean, box, on='front', more=()):
@@ -479,6 +487,54 @@ class BuildingTests(unittest.TestCase):
     def test_a_plate_is_cut_to_its_outline(self):
         tops, feet = building._profile(pictures()['sign']); self.assertAlmostEqual(tops[0], 0.5, delta=0.03); self.assertAlmostEqual(tops[len(tops) // 2], 0, delta=0.03); self.assertTrue((feet > 0.97).all())
 
+    def test_a_deep_plate_shows_a_roof_of_its_own_on_its_slopes(self):
+        gable = Image.new('RGB', (440, 240), 'white'); ImageDraw.Draw(gable).polygon([(20, 220), (220, 20), (420, 220)], fill='navy'); plate = {'on': 'front', 'plate': [0.5, 4.6, 8.5, 6.6], 'out': [-6.0, 0], 'front': 'sign'}
+        for top in (None, 'sheet'):
+            one = spec(parts=[{**plate, **({'top': top} if top else {})}]); one['pictures'] = {**one['pictures'], 'sheet': {'colour': [90, 60, 50], 'size': [9.0, 6.0]}}; building.check('hangar', one)
+            vertices, _, uvs, faces, spans = building.mesh(one, {**pictures(), 'sign': gable}); low, high = spans[0]; own = faces[(faces[:, 0] >= low) & (faces[:, 0] < high)]; way = np.cross(vertices[own[:, 1]] - vertices[own[:, 0]], vertices[own[:, 2]] - vertices[own[:, 0]]); slopes = own[way[:, 2] > 0.3 * np.linalg.norm(way, axis=1)]
+            self.assertGreater(len(slopes), 100); place = building.layout(one)[0].get('sheet'); self.assertEqual(place is not None, top is not None)
+            if place:  # all of it, from the left eave to the right one and from the front back
+                shown = uvs[slopes.ravel()] * building.SIZE - place[:2]; self.assertTrue((shown > -1).all() and (shown < np.array(place[2:4]) + 1).all()); self.assertTrue((np.ptp(shown, axis=0) > 0.95 * np.array(place[2:4])).all())
+        with self.assertRaisesRegex(ValueError, 'names the pictures it shows'):
+            building.check('hangar', spec(parts=[{**plate, 'top': 'nothing'}]))
+
+    def test_a_deep_plate_shows_a_ceiling_of_its_own_on_its_underside(self):
+        """The T-Bird hangar (user, 2027-01-01: "the inside ceiling textures don't line up well either in the hangar"): a strip of the roof's edge was drawn out over each length of it."""
+        gable = Image.new('RGB', (440, 240), 'white'); ImageDraw.Draw(gable).polygon([(20, 220), (20, 180), (220, 20), (420, 180), (420, 220), (220, 60)], fill='navy'); shown = []
+        for near in (-6.0, -3.0):  # a length alone, and the front one of two whose ceiling runs on
+            one = spec(parts=[{'on': 'front', 'plate': [0.5, 4.6, 8.5, 6.6], 'out': [near, 0], 'front': 'sign', 'top': 'sheet', 'under': 'ceiling'}]); one['pictures'] = {**one['pictures'], 'sheet': {'colour': [90, 60, 50], 'size': [9.0, -near]}, 'ceiling': {'colour': [70, 60, 50], 'size': [9.0, -near]}}; building.check('hangar', one)
+            vertices, normals, uvs, faces, spans = building.mesh(one, {**pictures(), 'sign': gable}); low, high = spans[0]; own = faces[(faces[:, 0] >= low) & (faces[:, 0] < high)]; way = np.cross(vertices[own[:, 1]] - vertices[own[:, 0]], vertices[own[:, 2]] - vertices[own[:, 0]]); below = own[way[:, 2] < -0.3 * np.linalg.norm(way, axis=1)]
+            x, y, wide, high = building.layout(one)[0]['ceiling']; at = (uvs[below.ravel()] * building.SIZE - [x, y]) / [wide, high]; self.assertTrue((at > -0.02).all() and (at < 1.02).all() and (np.ptp(at, axis=0) > 0.95).all())
+            self.assertTrue((normals[below.ravel()][:, 2] < 0).all()); shown.append(np.corrcoef(at[:, 1], vertices[below.ravel()][:, 1])[0, 1])
+        self.assertTrue((np.abs(shown) > 0.99).all() and shown[0] * shown[1] > 0)  # from the front back, the way the upper side runs
+
+    def test_a_building_of_several_pages_is_drawn_that_much_finer(self):
+        """Group 3 (user, 2027-01-01: "some of the textures are a little blurry"): walls drawn at 150 texels a metre shipped at 30 to 50."""
+        whole = building.layout(spec())[1]
+        for pages in (2, 3):
+            one = spec(pages=pages); building.check('shop', one); places, scale = building.layout(one); self.assertAlmostEqual(scale / whole, building.PAGE * pages / building.SIZE, delta=0.03)
+            _, _, uvs, _, _ = building.mesh(one); x, y, wide, high = places['front']; self.assertTrue((uvs >= 0).all() and (uvs <= 1).all()); self.assertLess(x + wide, building.PAGE * pages)
+        with mock.patch.object(building, 'PAGE', 256):
+            self.assertEqual({key: value.shape[:2] for key, value in building.maps(spec(pages=2), pictures()).items()}, dict.fromkeys(('base_color', 'metallic', 'roughness', 'normal'), (512, 512)))
+        for wrong in (1, 5, 2.0, True):
+            with self.assertRaisesRegex(ValueError, 'pages is 2 to 4'):
+                building.check('shop', spec(pages=wrong))
+
+    def test_no_side_of_a_plate_is_drawn_out(self):
+        gable = Image.new('RGB', (440, 240), 'white'); ImageDraw.Draw(gable).polygon([(20, 220), (220, 20), (420, 220)], fill='navy'); plate = {'on': 'front', 'plate': [0.5, 4.6, 8.5, 6.6], 'front': 'sign'}
+        for more in ({'out': [-0.1, 0.1], 'skin': 'steel'}, {'out': [-6.0, 0], 'top': 'sheet'}):  # a board's back, and the underside of a roof
+            one = spec(parts=[{**plate, **more}]); one['pictures'] = {**one['pictures'], 'sheet': {'colour': [90, 60, 50], 'size': [9.0, 6.0]}}; vertices, _, uvs, faces, spans = building.mesh(one, {**pictures(), 'sign': gable})
+            low, high = spans[0]; own = (faces[:, 0] >= low) & (faces[:, 0] < high); least, _, area, _ = convert.picture_grain(vertices, uvs, faces); usual = np.median(least[area > 1e-8])
+            self.assertFalse((own & (area >= convert.STRETCH_AREA) & (least < usual * convert.STRETCH_SHARE)).any()); self.assertEqual(building._drawn(one, vertices, uvs, faces), {})
+
+    def test_a_building_the_converter_would_cut_to_pieces_is_refused(self):
+        one = spec(); one['pictures'] = {key: {**picture, 'fine': 0.1} if key == 'tar' else picture for key, picture in one['pictures'].items()}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(building, 'DRAWN', 100):
+            pictures(folder)
+            with self.assertRaisesRegex(ValueError, r'so little of their picture.*tar \('):
+                building.build('hut', one, folder, Path(folder) / 'out')
+            self.assertFalse((Path(folder) / 'out').exists())
+
     def test_a_part_that_hangs_in_the_air_is_refused(self):
         adrift = spec(parts=[{'on': 'front', 'box': [1, 1, 2, 2], 'out': [0.5, 0.8], 'skin': 'steel', 'part': 'lamp'}])
         with tempfile.TemporaryDirectory() as folder:
@@ -523,6 +579,18 @@ class BuildingTests(unittest.TestCase):
             pictures(folder)
             with small(), self.assertRaisesRegex(ValueError, r'under the ground.*\(step\)'):
                 building.build('shop', spec(parts=[{'on': 'front', 'box': [1, -0.5, 2, 1], 'out': [0, 0.2], 'skin': 'steel', 'part': 'step'}]), folder, Path(folder) / 'out')
+
+    def test_the_converter_leaves_a_buildings_faces_as_they_are_wound(self):
+        """The ledges of the Chavez Casino's wings (2026-12-31): turned over as seen from behind, each was a crack."""
+        over = lambda vertices, faces: (np.asarray(faces)[:, [0, 2, 1]], len(faces))  # a look from outside that takes every face for one seen from behind
+        with tempfile.TemporaryDirectory() as folder:
+            pictures(folder); made = Path(folder) / 'out'
+            with small():
+                building.build('shop', spec(), folder, made)
+            shape = lambda: convert.shape(made / 'model.glb', {'base_color': made / 'texture_0_base_color.png'}, height=4.6, square=False)
+            with mock.patch.object(convert, 'turn_faces', over):
+                self.assertEqual(shape()['facesTurned'], 0)
+                (made / 'built.json').unlink(); self.assertGreater(shape()['facesTurned'], 0)  # a model from elsewhere is still looked over
 
     def test_the_record_tells_the_game_set_its_height_door_and_lights(self):
         lamp = {'on': 'front', 'box': [7, 2.5, 7.4, 2.7], 'out': [0, 0.4], 'skin': 'steel', 'glow': True, 'part': 'lamp'}; mast = {'on': 'roof', 'pipe': [[1, 0, -1], [1, 3, -1]], 'thick': 0.1, 'skin': 'steel'}

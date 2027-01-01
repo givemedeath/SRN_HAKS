@@ -71,12 +71,12 @@ bays to fit four tiles.
 | Building | Why it is needed | Method | About (m) | Tiles | Note |
 | --- | --- | --- | --- | --- | --- |
 | Chavez Casino | canon Lakeside casino, Pueblo's busiest venue (L-006); RUN-14 | code | 38 x 20 | 4x3 | curved wings, neon |
-| Centennial control tower | canon Centennial Airport (D-05); also the Stapleton tower (C-020) | code | 7 x 7 | 2x2 | tapered eight-sided cabin |
+| Centennial control tower | canon Centennial Airport (D-05); also the Stapleton tower (C-020) | code | 7 x 7 | 1x1 | tapered eight-sided cabin |
 | Centennial executive terminal | the same airport; its hangar and customs hall are made | code | 38 x 18 | 4x2 | |
 | Koshari trading house | the Koshari hold Lakewood's smuggling (F-003); RUN-11 | code | 38 x 24 | 4x3 | short; soft adobe edges |
-| Wuxing terminal | canon Wuxing offices in Englewood (D-03) | code | 29 x 24 | 3x3 | |
-| Aztechnology annex | canon Aztechnology ruins in Englewood (D-03) | code | 19 x 14 | 3x2 | stepped portal; carving is shallow |
-| T-Bird hangar | smugglers at Stapleton (D-07); the made hangar can stand in | code | 24 x 20 | 3x3 | broken-slope roof, side office |
+| Wuxing terminal | canon Wuxing offices in Englewood (D-03) | code | 29 x 24 | 4x3 | |
+| Aztechnology annex | canon Aztechnology ruins in Englewood (D-03) | code | 19 x 14 | 2x2 | stepped portal; carving is shallow |
+| T-Bird hangar | smugglers at Stapleton (D-07); the made hangar can stand in | code | 24 x 20 | 3x3 | broken-slope roof, side office; open, its hall walked from both the placeable and the tile group (user, 2027-01-01) |
 | Renraku node | outside of the first job's Renraku site, which is an interior today | code | 24 x 17 | 3x2 | sloped bunker |
 | Penrose Library | the university campus (D-03); not named itself | code | 38 x 22 | 4x3 | short; glass dome |
 

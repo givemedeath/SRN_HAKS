@@ -2583,6 +2583,150 @@
    "category": "Corporate",
    "display": "Corporate: Mitsuhama Lab 3x2 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_ChavezCasino",
+   "was": "Chavez Casino 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Chavez Casino 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_ChavezCasino",
+   "was": "Chavez Casino 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Chavez Casino 4x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CentennialTower",
+   "was": "Centennial Control Tower 1x1",
+   "category": "Civic",
+   "display": "Civic: Centennial Control Tower 1x1",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CentennialTower",
+   "was": "Centennial Control Tower 1x1",
+   "category": "Civic",
+   "display": "Civic: Centennial Control Tower 1x1 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CentennialTerminal",
+   "was": "Centennial Executive Terminal 4x2",
+   "category": "Civic",
+   "display": "Civic: Centennial Executive Terminal 4x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CentennialTerminal",
+   "was": "Centennial Executive Terminal 4x2",
+   "category": "Civic",
+   "display": "Civic: Centennial Executive Terminal 4x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Koshari",
+   "was": "Koshari Trading House 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Koshari Trading House 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Koshari",
+   "was": "Koshari Trading House 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Koshari Trading House 4x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_WuxingTerminal",
+   "was": "Wuxing Freight Terminal 4x3",
+   "category": "Corporate",
+   "display": "Corporate: Wuxing Freight Terminal 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_WuxingTerminal",
+   "was": "Wuxing Freight Terminal 4x3",
+   "category": "Corporate",
+   "display": "Corporate: Wuxing Freight Terminal 4x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_AztechAnnex",
+   "was": "Aztechnology Annex 2x2",
+   "category": "Corporate",
+   "display": "Corporate: Aztechnology Annex 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_AztechAnnex",
+   "was": "Aztechnology Annex 2x2",
+   "category": "Corporate",
+   "display": "Corporate: Aztechnology Annex 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_TBirdHangar",
+   "was": "Old Hangar 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Old Hangar 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_TBirdHangar",
+   "was": "Old Hangar 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Old Hangar 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_RenrakuNode",
+   "was": "Renraku Matrix Node 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Renraku Matrix Node 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_RenrakuNode",
+   "was": "Renraku Matrix Node 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Renraku Matrix Node 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_PenroseLibrary",
+   "was": "Penrose Library 4x3",
+   "category": "Civic",
+   "display": "Civic: Penrose Library 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_PenroseLibrary",
+   "was": "Penrose Library 4x3",
+   "category": "Civic",
+   "display": "Civic: Penrose Library 4x3 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2627,7 +2771,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 108
+    "blueprints": 117
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6385,6 +6529,51 @@
    {
     "resref": "ek_fz_labx",
     "name": "Mitsuhama Lab",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_chavx",
+    "name": "Chavez Casino",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_ctowx",
+    "name": "Airport Control Tower",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_cexex",
+    "name": "Airport Exec Terminal",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_koshx",
+    "name": "Koshari Trading House",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_wuxtx",
+    "name": "Wuxing Freight Terminal",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_aztcx",
+    "name": "Aztechnology Annex",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_tbrdx",
+    "name": "Old Hangar",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_renrx",
+    "name": "Renraku Matrix Node",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_penrx",
+    "name": "Penrose Library",
     "to": "Shadowrun City > Building Parts"
    }
   ]

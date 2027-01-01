@@ -22,6 +22,10 @@ share, without the `_t00` that numbers them (`ek_ss_shack`). A group made of sev
 pieces, a yard's fence and booth placed with it) has a material for each: its own, and `<group>p1`, `<group>p2`
 and so on for the models placed in it, each with its own set of these files where it is lit.
 
+A large building's picture is cut into several files (since 2027-01-01), so its model shows several materials: `<name>`, and
+`<name>q2`, `<name>q3` and so on for the other pieces. Each piece with something lit on it has its own set of these files; the
+halo is the first's. This holds for placeables as well as tile groups.
+
 The files are in the model's pack: `srn_envprop` for placeables (`srn_envbuild` for buildings since 2026-12-30), `srn_t_common` for tile groups. A model with
 no lit parts has none of them.
 
@@ -34,8 +38,8 @@ names to use:
 "lights": {"lit": "ek_ss_vending", "out": "ek_ss_vending_o", "glow": "ek_ss_vending_i", "halo": "ek_ss_vending_h", "dark": "ek_off"}
 ```
 
-`halo` and `dark` are absent for a model without a halo. A group with more than one lit material has a list of
-these objects, one for each, and a blackout of the group swaps each. Repository verification holds the catalog and the packs
+`halo` and `dark` are absent for a model without a halo. A group or placeable with more than one lit material has a list of
+these objects, one for each, and a blackout of it swaps each: a script reads `lights` as one object or as a list. Repository verification holds the catalog and the packs
 together: a model with a glow map and no `lights`, or `lights` whose files are missing, fails it.
 
 ## One object: `ReplaceObjectTexture`
@@ -43,7 +47,8 @@ together: a model with a glow map and no `lights`, or `lights` whose files are m
 For one placed object, leaving every other copy of the model lit:
 
 ```c
-// Puts the lights of one envkit placeable out, or back on. sName is its model name; bHalo whether it has a halo.
+// Puts the lights of one envkit placeable out, or back on. sName is its `lit` name, its model's (call once for each where
+// `lights` is a list); bHalo whether that one has a halo.
 void EkLights(object oThing, string sName, int bOn, int bHalo = TRUE)
 {
     ReplaceObjectTexture(oThing, sName, bOn ? "" : sName + "_o");

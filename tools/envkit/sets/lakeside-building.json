@@ -1,0 +1,12658 @@
+{
+ "buildings": {
+  "chavez-casino": {
+   "shape": "building",
+   "pictures": {
+    "hall": {
+     "reference": "a-hall.png",
+     "size": [
+      12.0,
+      8.6
+     ],
+     "fine": 1.3
+    },
+    "hallside": {
+     "reference": "a-high.png",
+     "size": [
+      15.0,
+      8.6
+     ],
+     "fine": 0.6
+    },
+    "pylon": {
+     "reference": "a-pylon.png",
+     "size": [
+      2.0,
+      11.4
+     ],
+     "fine": 1.3
+    },
+    "fan": {
+     "reference": "a-fan.png",
+     "size": [
+      9.6,
+      5.0
+     ],
+     "fine": 1.6,
+     "trim": true
+    },
+    "sign": {
+     "reference": "a-sign.png",
+     "size": [
+      8.2,
+      3.41
+     ],
+     "fine": 1.9,
+     "trim": true
+    },
+    "marquee": {
+     "reference": "a-marquee2.png",
+     "size": [
+      15.092,
+      1.0
+     ],
+     "fine": 1.2
+    },
+    "west": {
+     "reference": "a-west.png",
+     "size": [
+      26.398,
+      6.0
+     ],
+     "fine": 1.0
+    },
+    "east": {
+     "reference": "a-east.png",
+     "size": [
+      26.398,
+      6.0
+     ],
+     "fine": 1.0
+    },
+    "rear": {
+     "reference": "a-rear2.png",
+     "size": [
+      37.0,
+      6.2
+     ],
+     "fine": 0.8
+    },
+    "banner": {
+     "reference": "a-banner.png",
+     "size": [
+      1.8,
+      3.8
+     ],
+     "fine": 1.5,
+     "trim": true
+    },
+    "core": {
+     "colour": [
+      128,
+      120,
+      108
+     ],
+     "size": [
+      11.4,
+      5.59
+     ],
+     "fine": 0.25,
+     "wear": 1.0
+    },
+    "goldstrip": {
+     "colour": [
+      172,
+      132,
+      64
+     ],
+     "size": [
+      0.3,
+      8.6
+     ],
+     "wear": 1.5,
+     "fine": 0.6
+    },
+    "warmstrip": {
+     "colour": [
+      255,
+      226,
+      168
+     ],
+     "size": [
+      0.14,
+      8.4
+     ],
+     "wear": 0.2,
+     "fine": 0.6
+    },
+    "acwall": {
+     "reference": "k-acwall.png",
+     "size": [
+      1.0,
+      0.7
+     ],
+     "trim": true
+    },
+    "cabinet": {
+     "reference": "k-cabinet.png",
+     "size": [
+      1.0,
+      1.75
+     ],
+     "trim": true
+    },
+    "ceil": {
+     "reference": "a-ceil.png",
+     "size": [
+      3.0,
+      3.0
+     ]
+    },
+    "galv": {
+     "colour": [
+      118,
+      119,
+      116
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
+    "gold": {
+     "colour": [
+      172,
+      132,
+      64
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 1.5
+    },
+    "goldlining": {
+     "colour": [
+      172,
+      132,
+      64
+     ],
+     "size": [
+      2.0,
+      1.2
+     ],
+     "wear": 1.5
+    },
+    "hvac": {
+     "reference": "k-hvac.png",
+     "size": [
+      2.4,
+      1.34
+     ],
+     "trim": true
+    },
+    "hvactop": {
+     "reference": "k-hvactop.png",
+     "size": [
+      2.4,
+      1.6
+     ],
+     "trim": true
+    },
+    "iron": {
+     "colour": [
+      46,
+      52,
+      60
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
+    "lining": {
+     "colour": [
+      128,
+      120,
+      108
+     ],
+     "size": [
+      37.0,
+      1.2
+     ],
+     "fine": 0.3,
+     "wear": 2.0
+    },
+    "metal": {
+     "reference": "k-metal.png",
+     "size": [
+      2.0,
+      2.0
+     ]
+    },
+    "pale": {
+     "colour": [
+      172,
+      172,
+      168
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 1.5
+    },
+    "pipe": {
+     "colour": [
+      52,
+      53,
+      57
+     ],
+     "size": [
+      0.6,
+      1.5
+     ],
+     "wear": 2.0
+    },
+    "plum": {
+     "colour": [
+      62,
+      36,
+      50
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 1.5
+    },
+    "plumlining": {
+     "colour": [
+      62,
+      36,
+      50
+     ],
+     "size": [
+      17.0,
+      1.2
+     ],
+     "fine": 0.4,
+     "wear": 1.5
+    },
+    "red": {
+     "colour": [
+      255,
+      60,
+      50
+     ],
+     "size": [
+      0.1,
+      0.1
+     ],
+     "wear": 0.2
+    },
+    "seam": {
+     "reference": "n-roof.png",
+     "size": [
+      4.0,
+      4.0
+     ]
+    },
+    "tar": {
+     "reference": "k-tar.png",
+     "size": [
+      4.0,
+      4.0
+     ],
+     "fine": 0.7
+    },
+    "warm": {
+     "colour": [
+      255,
+      226,
+      168
+     ],
+     "size": [
+      0.4,
+      0.2
+     ],
+     "wear": 0.2
+    }
+   },
+   "blocks": {
+    "hall": {
+     "at": [
+      13.0,
+      2.4,
+      0
+     ],
+     "size": [
+      12.0,
+      15.0,
+      8.6
+     ],
+     "walls": {
+      "front": "hall",
+      "right": "hallside",
+      "rear": "hallside",
+      "left": "hallside"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.5,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         8.35,
+         12.0,
+         8.6
+        ],
+        "out": 0.1
+       },
+       {
+        "at": [
+         2.08,
+         0.04,
+         9.92,
+         2.98
+        ],
+        "out": -0.25,
+        "glass": true,
+        "part": "casino doors"
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         8.35,
+         15.0,
+         8.6
+        ],
+        "out": 0.1
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         8.35,
+         12.0,
+         8.6
+        ],
+        "out": 0.1
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         8.35,
+         15.0,
+         8.6
+        ],
+        "out": 0.1
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "plate": [
+        1.2,
+        7.0,
+        10.8,
+        12.0
+       ],
+       "out": [
+        0.05,
+        0.4
+       ],
+       "front": "fan",
+       "skin": "plum",
+       "part": "roulette wheel"
+      },
+      {
+       "on": "front",
+       "plate": [
+        1.9,
+        4.95,
+        10.1,
+        8.36
+       ],
+       "out": [
+        2.42,
+        2.62
+       ],
+       "front": "sign",
+       "skin": "plum",
+       "part": "casino sign"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         3.4,
+         8.5,
+         -0.6
+        ],
+        [
+         3.4,
+         10.2,
+         0.1
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "iron",
+       "part": "wheel brace"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         3.4,
+         5.0,
+         1.2
+        ],
+        [
+         3.4,
+         6.8,
+         2.45
+        ]
+       ],
+       "thick": 0.1,
+       "skin": "iron",
+       "part": "sign brace"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         8.6,
+         8.5,
+         -0.6
+        ],
+        [
+         8.6,
+         10.2,
+         0.1
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "iron",
+       "part": "wheel brace"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         8.6,
+         5.0,
+         1.2
+        ],
+        [
+         8.6,
+         6.8,
+         2.45
+        ]
+       ],
+       "thick": 0.1,
+       "skin": "iron",
+       "part": "sign brace"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         5.2
+        ],
+        [
+         0.35,
+         5.1
+        ],
+        [
+         0.8,
+         4.5
+        ],
+        [
+         1.25,
+         3.5
+        ],
+        [
+         1.6,
+         2.2
+        ],
+        [
+         1.8,
+         0.9
+        ],
+        [
+         1.84,
+         0
+        ]
+       ],
+       "at": [
+        6.0,
+        0,
+        -8.6
+       ],
+       "sides": 28,
+       "skin": "seam",
+       "part": "hall dome"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.7
+        ],
+        [
+         0.5,
+         0.7
+        ],
+        [
+         0.55,
+         0.85
+        ],
+        [
+         0.7,
+         0.85
+        ],
+        [
+         0.95,
+         0
+        ]
+       ],
+       "at": [
+        6.0,
+        1.75,
+        -8.6
+       ],
+       "skin": "gold",
+       "part": "dome cap"
+      }
+     ]
+    },
+    "west pylon": {
+     "at": [
+      11.1,
+      1.3,
+      0
+     ],
+     "size": [
+      2.0,
+      2.0,
+      11.4
+     ],
+     "walls": {
+      "front": "pylon",
+      "right": "pylon",
+      "rear": "pylon",
+      "left": "pylon"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.1,
+      "thick": 0.3,
+      "inside": "goldlining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "box": [
+        0.85,
+        1.2,
+        1.15,
+        9.8
+       ],
+       "out": [
+        -0.02,
+        0.12
+       ],
+       "skin": "goldstrip",
+       "part": "pylon light frame"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.93,
+        1.3,
+        1.07,
+        9.7
+       ],
+       "out": [
+        0.11,
+        0.17
+       ],
+       "skin": "warmstrip",
+       "glow": true,
+       "part": "pylon light"
+      }
+     ]
+    },
+    "east pylon": {
+     "at": [
+      24.9,
+      1.3,
+      0
+     ],
+     "size": [
+      2.0,
+      2.0,
+      11.4
+     ],
+     "walls": {
+      "front": "pylon",
+      "right": "pylon",
+      "rear": "pylon",
+      "left": "pylon"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.1,
+      "thick": 0.3,
+      "inside": "goldlining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         0,
+         2.0,
+         0.8
+        ],
+        "out": 0.06
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "box": [
+        0.85,
+        1.2,
+        1.15,
+        9.8
+       ],
+       "out": [
+        -0.02,
+        0.12
+       ],
+       "skin": "goldstrip",
+       "part": "pylon light frame"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.93,
+        1.3,
+        1.07,
+        9.7
+       ],
+       "out": [
+        0.11,
+        0.17
+       ],
+       "skin": "warmstrip",
+       "glow": true,
+       "part": "pylon light"
+      }
+     ]
+    },
+    "marquee": {
+     "at": [
+      13.3,
+      0,
+      4.0
+     ],
+     "under": "ceil",
+     "line": [
+      [
+       0,
+       2.8
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       11.4,
+       0
+      ],
+      [
+       11.4,
+       2.8
+      ]
+     ],
+     "round": [
+      2.2,
+      2.2
+     ],
+     "high": 1.0,
+     "wall": "marquee",
+     "roof": {
+      "picture": "tar",
+      "deep": 0.15,
+      "thick": 0.2,
+      "inside": "plumlining"
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.42
+        ],
+        [
+         0.06,
+         0.42
+        ],
+        [
+         0.1,
+         0
+        ]
+       ],
+       "at": [
+        2.0,
+        -0.95,
+        -1.3
+       ],
+       "axis": [
+        0,
+        1,
+        0
+       ],
+       "sides": 16,
+       "skin": "warm",
+       "glow": true,
+       "part": "marquee lamp"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.42
+        ],
+        [
+         0.06,
+         0.42
+        ],
+        [
+         0.1,
+         0
+        ]
+       ],
+       "at": [
+        4.5,
+        -0.95,
+        -1.3
+       ],
+       "axis": [
+        0,
+        1,
+        0
+       ],
+       "sides": 16,
+       "skin": "warm",
+       "glow": true,
+       "part": "marquee lamp"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.42
+        ],
+        [
+         0.06,
+         0.42
+        ],
+        [
+         0.1,
+         0
+        ]
+       ],
+       "at": [
+        6.9,
+        -0.95,
+        -1.3
+       ],
+       "axis": [
+        0,
+        1,
+        0
+       ],
+       "sides": 16,
+       "skin": "warm",
+       "glow": true,
+       "part": "marquee lamp"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.42
+        ],
+        [
+         0.06,
+         0.42
+        ],
+        [
+         0.1,
+         0
+        ]
+       ],
+       "at": [
+        9.4,
+        -0.95,
+        -1.3
+       ],
+       "axis": [
+        0,
+        1,
+        0
+       ],
+       "sides": 16,
+       "skin": "warm",
+       "glow": true,
+       "part": "marquee lamp"
+      }
+     ]
+    },
+    "west wing": {
+     "at": [
+      0,
+      3.2,
+      0
+     ],
+     "line": [
+      [
+       1.6,
+       12.0
+      ],
+      [
+       0,
+       12.0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       13.4,
+       0
+      ],
+      [
+       13.4,
+       2.0
+      ]
+     ],
+     "round": [
+      0,
+      6.0,
+      0
+     ],
+     "high": 6.0,
+     "wall": "west",
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": [
+      {
+       "at": [
+        0,
+        5.8,
+        26.398,
+        6.0
+       ],
+       "out": 0.08
+      },
+      {
+       "at": [
+        1.6,
+        5.24,
+        22.0,
+        5.4
+       ],
+       "out": 0.05,
+       "glass": true,
+       "part": "neon line"
+      },
+      {
+       "at": [
+        2.56,
+        0.82,
+        6.6,
+        3.42
+       ],
+       "out": -0.1,
+       "glass": true,
+       "part": "gaming hall window"
+      },
+      {
+       "at": [
+        8.5,
+        0.82,
+        12.6,
+        3.42
+       ],
+       "out": -0.1,
+       "glass": true,
+       "part": "gaming hall window"
+      },
+      {
+       "at": [
+        14.56,
+        0.82,
+        18.6,
+        3.42
+       ],
+       "out": -0.1,
+       "glass": true,
+       "part": "gaming hall window"
+      }
+     ],
+     "parts": [
+      {
+       "on": "front",
+       "plate": [
+        19.7,
+        0.95,
+        21.5,
+        4.75
+       ],
+       "out": [
+        0.02,
+        0.1
+       ],
+       "front": "banner",
+       "skin": "plum",
+       "part": "dice banner"
+      },
+      {
+       "on": "front",
+       "plate": [
+        6.7,
+        0.95,
+        8.5,
+        4.75
+       ],
+       "out": [
+        0.02,
+        0.1
+       ],
+       "front": "banner",
+       "skin": "plum",
+       "part": "dice banner"
+      }
+     ]
+    },
+    "west core": {
+     "at": [
+      1.9,
+      5.1,
+      0
+     ],
+     "size": [
+      11.4,
+      10.0,
+      5.59
+     ],
+     "walls": {
+      "front": "core",
+      "right": "core",
+      "rear": "core",
+      "left": "core"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.03,
+      "thick": 0.05
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.0,
+        5.8,
+        0.12
+       ],
+       "out": [
+        -4.52,
+        -3.08
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.1,
+        5.8,
+        1.4
+       ],
+       "out": [
+        -4.6,
+        -3.0
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.08,
+        0.0,
+        8.72,
+        0.1
+       ],
+       "out": [
+        -6.32,
+        -5.08
+       ],
+       "skin": "pipe",
+       "part": "roof box foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.0,
+        0.08,
+        8.8,
+        0.94
+       ],
+       "out": [
+        -6.4,
+        -5.0
+       ],
+       "skin": "metal",
+       "part": "roof box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        6.95,
+        0.93,
+        8.85,
+        1.0
+       ],
+       "out": [
+        -6.45,
+        -4.95
+       ],
+       "skin": "metal",
+       "part": "roof box lid"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.4,
+        0.13,
+        8.4,
+        0.83
+       ],
+       "out": [
+        -5.02,
+        -4.96
+       ],
+       "front": "acwall",
+       "skin": "metal",
+       "part": "roof box fan"
+      }
+     ]
+    },
+    "east wing": {
+     "at": [
+      24.6,
+      3.2,
+      0
+     ],
+     "line": [
+      [
+       0,
+       2.0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       13.4,
+       0
+      ],
+      [
+       13.4,
+       12.0
+      ],
+      [
+       11.8,
+       12.0
+      ]
+     ],
+     "round": [
+      0,
+      6.0,
+      0
+     ],
+     "high": 6.0,
+     "wall": "east",
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": [
+      {
+       "at": [
+        0,
+        5.8,
+        26.398,
+        6.0
+       ],
+       "out": 0.08
+      },
+      {
+       "at": [
+        4.398,
+        5.24,
+        24.798,
+        5.4
+       ],
+       "out": 0.05,
+       "glass": true,
+       "part": "neon line"
+      },
+      {
+       "at": [
+        19.798,
+        0.82,
+        23.838,
+        3.42
+       ],
+       "out": -0.1,
+       "glass": true,
+       "part": "gaming hall window"
+      },
+      {
+       "at": [
+        13.798,
+        0.82,
+        17.898,
+        3.42
+       ],
+       "out": -0.1,
+       "glass": true,
+       "part": "gaming hall window"
+      },
+      {
+       "at": [
+        7.798,
+        0.82,
+        11.838,
+        3.42
+       ],
+       "out": -0.1,
+       "glass": true,
+       "part": "gaming hall window"
+      }
+     ],
+     "parts": [
+      {
+       "on": "front",
+       "plate": [
+        4.898,
+        0.95,
+        6.698,
+        4.75
+       ],
+       "out": [
+        0.02,
+        0.1
+       ],
+       "front": "banner",
+       "skin": "plum",
+       "part": "dice banner"
+      },
+      {
+       "on": "front",
+       "plate": [
+        17.898,
+        0.95,
+        19.698,
+        4.75
+       ],
+       "out": [
+        0.02,
+        0.1
+       ],
+       "front": "banner",
+       "skin": "plum",
+       "part": "dice banner"
+      }
+     ]
+    },
+    "east core": {
+     "at": [
+      24.7,
+      5.1,
+      0
+     ],
+     "size": [
+      11.4,
+      10.0,
+      5.59
+     ],
+     "walls": {
+      "front": "core",
+      "right": "core",
+      "rear": "core",
+      "left": "core"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.03,
+      "thick": 0.05
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.0,
+        5.8,
+        0.12
+       ],
+       "out": [
+        -5.52,
+        -4.08
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.1,
+        5.8,
+        1.4
+       ],
+       "out": [
+        -5.6,
+        -4.0
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.08,
+         0.224
+        ],
+        [
+         0.12,
+         0.16
+        ],
+        [
+         0.9,
+         0.16
+        ],
+        [
+         0.93,
+         0.272
+        ],
+        [
+         1.1,
+         0.24
+        ],
+        [
+         1.2,
+         0.08
+        ],
+        [
+         1.22,
+         0
+        ]
+       ],
+       "at": [
+        7.4,
+        0,
+        -3.0
+       ],
+       "skin": "pipe",
+       "part": "vent"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.08,
+         0.224
+        ],
+        [
+         0.12,
+         0.16
+        ],
+        [
+         0.9,
+         0.16
+        ],
+        [
+         0.93,
+         0.272
+        ],
+        [
+         1.1,
+         0.24
+        ],
+        [
+         1.2,
+         0.08
+        ],
+        [
+         1.22,
+         0
+        ]
+       ],
+       "at": [
+        8.2,
+        0,
+        -3.0
+       ],
+       "skin": "pipe",
+       "part": "vent"
+      }
+     ]
+    },
+    "back": {
+     "at": [
+      0.5,
+      14.4,
+      0
+     ],
+     "size": [
+      37.0,
+      5.6,
+      6.2
+     ],
+     "walls": {
+      "front": "rear",
+      "right": "rear",
+      "rear": "rear",
+      "left": "rear"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.45,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         5.95,
+         37.0,
+         6.2
+        ],
+        "out": 0.08
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         5.95,
+         5.6,
+         6.2
+        ],
+        "out": 0.08
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         5.95,
+         37.0,
+         6.2
+        ],
+        "out": 0.08
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         5.95,
+         5.6,
+         6.2
+        ],
+        "out": 0.08
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.0,
+        0.0,
+        5.8,
+        0.12
+       ],
+       "out": [
+        -3.32,
+        -1.68
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.0,
+        0.1,
+        5.8,
+        1.5
+       ],
+       "out": [
+        -3.4,
+        -1.6
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.2,
+        0.0,
+        9.6,
+        0.12
+       ],
+       "out": [
+        -3.32,
+        -1.88
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.2,
+        0.1,
+        9.6,
+        1.4
+       ],
+       "out": [
+        -3.4,
+        -1.8
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        28.08,
+        0.0,
+        29.92,
+        0.1
+       ],
+       "out": [
+        -2.92,
+        -1.68
+       ],
+       "skin": "pipe",
+       "part": "roof box foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        28.0,
+        0.08,
+        30.0,
+        1.04
+       ],
+       "out": [
+        -3.0,
+        -1.6
+       ],
+       "skin": "metal",
+       "part": "roof box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        27.95,
+        1.03,
+        30.05,
+        1.1
+       ],
+       "out": [
+        -3.05,
+        -1.55
+       ],
+       "skin": "metal",
+       "part": "roof box lid"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        28.5,
+        0.13,
+        29.5,
+        0.83
+       ],
+       "out": [
+        -1.62,
+        -1.56
+       ],
+       "front": "acwall",
+       "skin": "metal",
+       "part": "roof box fan"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        31.5,
+        0.0,
+        34.3,
+        0.12
+       ],
+       "out": [
+        -3.32,
+        -1.68
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        31.5,
+        0.1,
+        34.3,
+        1.5
+       ],
+       "out": [
+        -3.4,
+        -1.6
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.35,
+         0.21
+        ],
+        [
+         0.36,
+         0.3
+        ],
+        [
+         0.5,
+         0.345
+        ],
+        [
+         0.66,
+         0.315
+        ],
+        [
+         0.78,
+         0.195
+        ],
+        [
+         0.83,
+         0
+        ]
+       ],
+       "at": [
+        25.6,
+        0,
+        -4.4
+       ],
+       "skin": "galv",
+       "part": "turbine vent"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.35,
+         0.21
+        ],
+        [
+         0.36,
+         0.3
+        ],
+        [
+         0.5,
+         0.345
+        ],
+        [
+         0.66,
+         0.315
+        ],
+        [
+         0.78,
+         0.195
+        ],
+        [
+         0.83,
+         0
+        ]
+       ],
+       "at": [
+        26.8,
+        0,
+        -4.4
+       ],
+       "skin": "galv",
+       "part": "turbine vent"
+      },
+      {
+       "on": "roof",
+       "box": [
+        35.4,
+        0,
+        35.8,
+        0.1
+       ],
+       "out": [
+        -4.0,
+        -3.6
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         35.6,
+         0,
+         -3.8
+        ],
+        [
+         35.6,
+         3.0,
+         -3.8
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         35.6,
+         1.45,
+         -3.8
+        ],
+        [
+         35.3,
+         1.45,
+         -3.8
+        ],
+        [
+         35.3,
+         2.4,
+         -3.8
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         35.6,
+         1.6,
+         -3.8
+        ],
+        [
+         35.9,
+         1.6,
+         -3.8
+        ],
+        [
+         35.9,
+         2.76,
+         -3.8
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        35.6,
+        3.0,
+        -3.8
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "box": [
+        1.3,
+        0,
+        1.9,
+        0.12
+       ],
+       "out": [
+        -3.9,
+        -3.3
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.6,
+         0,
+         -3.6
+        ],
+        [
+         1.6,
+         1.33,
+         -3.6
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.1
+        ],
+        [
+         0.02,
+         0.28
+        ],
+        [
+         0.1,
+         0.56
+        ],
+        [
+         0.24,
+         0.8
+        ],
+        [
+         0.27,
+         0.8
+        ],
+        [
+         0.13,
+         0.544
+        ],
+        [
+         0.05,
+         0.264
+        ],
+        [
+         0.04,
+         0
+        ]
+       ],
+       "at": [
+        1.6,
+        1.3,
+        -3.6
+       ],
+       "axis": [
+        0.462,
+        0.693,
+        0.554
+       ],
+       "skin": "pale",
+       "part": "dish"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.6,
+         1.3,
+         -3.6
+        ],
+        [
+         1.896,
+         1.743,
+         -3.245
+        ]
+       ],
+       "thick": 0.05,
+       "skin": "pipe",
+       "part": "feed"
+      },
+      {
+       "on": "rear",
+       "pipe": [
+        [
+         0.5,
+         0.05,
+         0.1
+        ],
+        [
+         0.5,
+         6.35,
+         0.1
+        ],
+        [
+         0.5,
+         6.35,
+         -0.7
+        ],
+        [
+         0.5,
+         5.77,
+         -0.7
+        ]
+       ],
+       "thick": 0.13,
+       "skin": "pipe",
+       "part": "pipe"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.405,
+        1.28,
+        0.595,
+        1.34
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.405,
+        2.54,
+        0.595,
+        2.6
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.405,
+        3.8,
+        0.595,
+        3.86
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.405,
+        5.06,
+        0.595,
+        5.12
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "pipe": [
+        [
+         19.0,
+         0.05,
+         0.1
+        ],
+        [
+         19.0,
+         6.35,
+         0.1
+        ],
+        [
+         19.0,
+         6.35,
+         -0.7
+        ],
+        [
+         19.0,
+         5.77,
+         -0.7
+        ]
+       ],
+       "thick": 0.13,
+       "skin": "pipe",
+       "part": "pipe"
+      },
+      {
+       "on": "rear",
+       "box": [
+        18.905,
+        1.28,
+        19.095,
+        1.34
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        18.905,
+        2.54,
+        19.095,
+        2.6
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        18.905,
+        3.8,
+        19.095,
+        3.86
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        18.905,
+        5.06,
+        19.095,
+        5.12
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        5.2,
+        0,
+        6.201,
+        1.75
+       ],
+       "out": [
+        -0.02,
+        0.5
+       ],
+       "front": "cabinet",
+       "skin": "metal",
+       "part": "cabinet"
+      },
+      {
+       "on": "rear",
+       "box": [
+        6.6,
+        1.1,
+        7.0,
+        1.65
+       ],
+       "out": [
+        -0.02,
+        0.2
+       ],
+       "skin": "metal",
+       "part": "meter box"
+      },
+      {
+       "on": "rear",
+       "box": [
+        2.28,
+        2.5,
+        2.72,
+        2.66
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        2.32,
+        2.45,
+        2.68,
+        2.52
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        12.28,
+        3.6,
+        12.72,
+        3.76
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        12.32,
+        3.55,
+        12.68,
+        3.62
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        26.78,
+        3.2,
+        27.22,
+        3.36
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        26.82,
+        3.15,
+        27.18,
+        3.22
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        8.94,
+        3.4,
+        9.06,
+        3.6
+       ],
+       "out": [
+        -0.02,
+        0.04
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "rear",
+       "pipe": [
+        [
+         9.0,
+         3.5,
+         0.03
+        ],
+        [
+         9.0,
+         3.5,
+         0.24
+        ]
+       ],
+       "thick": 0.05,
+       "skin": "pipe"
+      },
+      {
+       "on": "rear",
+       "box": [
+        8.93,
+        3.45,
+        9.07,
+        3.59
+       ],
+       "out": [
+        0.2,
+        0.58
+       ],
+       "skin": "pale",
+       "part": "camera"
+      },
+      {
+       "on": "rear",
+       "box": [
+        8.975,
+        3.49,
+        9.025,
+        3.54
+       ],
+       "out": [
+        0.57,
+        0.59
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "camera light"
+      },
+      {
+       "on": "rear",
+       "pipe": [
+        [
+         16.4,
+         0.05,
+         0.2
+        ],
+        [
+         16.4,
+         6.9,
+         0.2
+        ],
+        [
+         16.4,
+         6.9,
+         -1.6
+        ],
+        [
+         16.4,
+         5.77,
+         -1.6
+        ]
+       ],
+       "thick": 0.3,
+       "skin": "pipe",
+       "part": "pipe"
+      },
+      {
+       "on": "rear",
+       "box": [
+        16.22,
+        1.39,
+        16.58,
+        1.45
+       ],
+       "out": [
+        -0.02,
+        0.365
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        16.22,
+        2.76,
+        16.58,
+        2.82
+       ],
+       "out": [
+        -0.02,
+        0.365
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        16.22,
+        4.13,
+        16.58,
+        4.19
+       ],
+       "out": [
+        -0.02,
+        0.365
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        16.22,
+        5.5,
+        16.58,
+        5.56
+       ],
+       "out": [
+        -0.02,
+        0.365
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      }
+     ]
+    }
+   },
+   "door": {
+    "block": "hall",
+    "on": "front",
+    "at": 6.0
+   },
+   "pages": 2
+  },
+  "centennial-tower": {
+   "shape": "building",
+   "pictures": {
+    "base": {
+     "reference": "b-base.png",
+     "size": [
+      7.6,
+      3.6
+     ],
+     "fine": 1.4
+    },
+    "baseside": {
+     "reference": "b-baseside.png",
+     "size": [
+      7.6,
+      3.6
+     ],
+     "fine": 1.0
+    },
+    "shaft": {
+     "reference": "b-shaft.png",
+     "size": [
+      4.4,
+      12.4
+     ],
+     "fine": 1.2
+    },
+    "flare": {
+     "reference": "b-flare.png",
+     "size": [
+      40.0,
+      1.6
+     ],
+     "fine": 0.7
+    },
+    "cabin": {
+     "reference": "b-ring.png",
+     "size": [
+      18.32,
+      2.4
+     ],
+     "fine": 1.3
+    },
+    "edge": {
+     "reference": "e-edge2.png",
+     "size": [
+      40.0,
+      0.7
+     ],
+     "fine": 0.7
+    },
+    "aconc": {
+     "reference": "b-conc.png",
+     "size": [
+      4.0,
+      4.0
+     ]
+    },
+    "acwall": {
+     "reference": "k-acwall.png",
+     "size": [
+      1.0,
+      0.7
+     ],
+     "trim": true
+    },
+    "cabinet": {
+     "reference": "k-cabinet.png",
+     "size": [
+      1.0,
+      1.75
+     ],
+     "trim": true
+    },
+    "iron": {
+     "colour": [
+      46,
+      52,
+      60
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
+    "lining": {
+     "colour": [
+      150,
+      152,
+      152
+     ],
+     "size": [
+      8.0,
+      1.2
+     ],
+     "fine": 0.3,
+     "wear": 2.0
+    },
+    "metal": {
+     "reference": "k-metal.png",
+     "size": [
+      2.0,
+      2.0
+     ]
+    },
+    "pale": {
+     "colour": [
+      172,
+      172,
+      168
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 1.5
+    },
+    "pipe": {
+     "colour": [
+      52,
+      53,
+      57
+     ],
+     "size": [
+      0.6,
+      1.5
+     ],
+     "wear": 2.0
+    },
+    "red": {
+     "colour": [
+      255,
+      60,
+      50
+     ],
+     "size": [
+      0.1,
+      0.1
+     ],
+     "wear": 0.2
+    },
+    "rim": {
+     "colour": [
+      62,
+      66,
+      72
+     ],
+     "size": [
+      40.0,
+      1.2
+     ],
+     "fine": 0.2,
+     "wear": 2.0
+    },
+    "soffit": {
+     "reference": "u-soffit.png",
+     "size": [
+      3.0,
+      3.0
+     ]
+    },
+    "steel": {
+     "colour": [
+      66,
+      70,
+      78
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
+    "tar": {
+     "reference": "k-tar.png",
+     "size": [
+      4.0,
+      4.0
+     ],
+     "fine": 0.7
+    },
+    "warm": {
+     "colour": [
+      255,
+      226,
+      168
+     ],
+     "size": [
+      0.4,
+      0.2
+     ],
+     "wear": 0.2
+    },
+    "yellow": {
+     "colour": [
+      190,
+      145,
+      30
+     ],
+     "size": [
+      0.5,
+      1.0
+     ],
+     "wear": 2.0
+    }
+   },
+   "blocks": {
+    "base": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      7.6,
+      7.6,
+      3.6
+     ],
+     "walls": {
+      "front": "base",
+      "right": "baseside",
+      "rear": "baseside",
+      "left": "baseside"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.55,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         3.1,
+         7.6,
+         3.6
+        ],
+        "out": 0.08
+       },
+       {
+        "at": [
+         2.9,
+         0.05,
+         4.7,
+         2.2
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "lobby door"
+       },
+       {
+        "at": [
+         0.76,
+         1.06,
+         2.04,
+         2.34
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "base window"
+       },
+       {
+        "at": [
+         5.56,
+         1.06,
+         6.84,
+         2.34
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "base window"
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         3.1,
+         7.6,
+         3.6
+        ],
+        "out": 0.08
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         3.1,
+         7.6,
+         3.6
+        ],
+        "out": 0.08
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         3.1,
+         7.6,
+         3.6
+        ],
+        "out": 0.08
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "box": [
+        3.1,
+        2.5,
+        4.5,
+        2.6
+       ],
+       "out": [
+        -0.05,
+        0.5
+       ],
+       "skin": "metal",
+       "part": "lamp hood"
+      },
+      {
+       "on": "front",
+       "box": [
+        3.15,
+        2.45,
+        4.45,
+        2.51
+       ],
+       "out": [
+        0.3,
+        0.46
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "lamp"
+      },
+      {
+       "on": "right",
+       "box": [
+        1.08,
+        2.4,
+        1.52,
+        2.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "right",
+       "box": [
+        1.12,
+        2.35,
+        1.48,
+        2.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        1.08,
+        2.4,
+        1.52,
+        2.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        1.12,
+        2.35,
+        1.48,
+        2.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        1.08,
+        2.4,
+        1.52,
+        2.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        1.12,
+        2.35,
+        1.48,
+        2.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        2.2,
+        1.1,
+        2.6,
+        1.65
+       ],
+       "out": [
+        -0.02,
+        0.2
+       ],
+       "skin": "metal",
+       "part": "meter box"
+      },
+      {
+       "on": "right",
+       "box": [
+        6.2,
+        0,
+        7.201,
+        1.75
+       ],
+       "out": [
+        -0.02,
+        0.5
+       ],
+       "front": "cabinet",
+       "skin": "metal",
+       "part": "cabinet"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.29,
+        2.6,
+        0.41,
+        2.8
+       ],
+       "out": [
+        -0.02,
+        0.04
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         0.35,
+         2.7,
+         0.03
+        ],
+        [
+         0.35,
+         2.7,
+         0.24
+        ]
+       ],
+       "thick": 0.05,
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.28,
+        2.65,
+        0.42,
+        2.79
+       ],
+       "out": [
+        0.2,
+        0.58
+       ],
+       "skin": "pale",
+       "part": "camera"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.325,
+        2.69,
+        0.375,
+        2.74
+       ],
+       "out": [
+        0.57,
+        0.59
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "camera light"
+      },
+      {
+       "on": "roof",
+       "rail": [
+        [
+         0.15,
+         -0.15
+        ],
+        [
+         7.45,
+         -0.15
+        ],
+        [
+         7.45,
+         -7.45
+        ],
+        [
+         0.15,
+         -7.45
+        ],
+        [
+         0.15,
+         -0.15
+        ]
+       ],
+       "high": 1.5,
+       "thick": 0.05,
+       "skin": "yellow",
+       "part": "handrail"
+      }
+     ]
+    },
+    "shaft": {
+     "at": [
+      1.6,
+      1.6,
+      3.0
+     ],
+     "under": "aconc",
+     "size": [
+      4.4,
+      4.4,
+      12.4
+     ],
+     "walls": {
+      "front": "shaft",
+      "right": "shaft",
+      "rear": "shaft",
+      "left": "shaft"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.1,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         1.7,
+         0.62,
+         2.7,
+         11.6
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "shaft light"
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         1.7,
+         0.62,
+         2.7,
+         11.6
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "shaft light"
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         1.7,
+         0.62,
+         2.7,
+         11.6
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "shaft light"
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         1.7,
+         0.62,
+         2.7,
+         11.6
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "shaft light"
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "rear",
+       "pipe": [
+        [
+         0.7,
+         0.05,
+         0.1
+        ],
+        [
+         0.7,
+         12.2,
+         0.1
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "pipe",
+       "part": "pipe"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        1.37,
+        0.79,
+        1.43
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        2.72,
+        0.79,
+        2.78
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        4.07,
+        0.79,
+        4.13
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        5.42,
+        0.79,
+        5.48
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        6.77,
+        0.79,
+        6.83
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        8.12,
+        0.79,
+        8.18
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        9.47,
+        0.79,
+        9.53
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        0.61,
+        10.82,
+        0.79,
+        10.88
+       ],
+       "out": [
+        -0.02,
+        0.175
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      }
+     ]
+    },
+    "flare": {
+     "at": [
+      1.4,
+      1.4,
+      15.1
+     ],
+     "under": "aconc",
+     "line": [
+      [
+       2.4,
+       4.8
+      ],
+      [
+       0,
+       4.8
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       4.8,
+       0
+      ],
+      [
+       4.8,
+       4.8
+      ],
+      [
+       2.4,
+       4.8
+      ]
+     ],
+     "round": 0.9,
+     "strips": 1,
+     "high": 1.6,
+     "lean": -0.9,
+     "wall": "flare",
+     "roof": {
+      "picture": "tar",
+      "deep": 0.1,
+      "thick": 0.3,
+      "inside": "rim",
+      "cap": "rim"
+     }
+    },
+    "gallery": {
+     "at": [
+      0.4,
+      0.4,
+      16.4
+     ],
+     "under": "aconc",
+     "line": [
+      [
+       3.5,
+       7.0
+      ],
+      [
+       0,
+       7.0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       7.0,
+       0
+      ],
+      [
+       7.0,
+       7.0
+      ],
+      [
+       3.5,
+       7.0
+      ]
+     ],
+     "round": 1.3,
+     "strips": 1,
+     "high": 0.7,
+     "wall": "edge",
+     "roof": {
+      "picture": "tar",
+      "deep": 0.06,
+      "thick": 0.2,
+      "inside": "rim",
+      "cap": "rim"
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "rail": [
+        [
+         1.4,
+         -0.12
+        ],
+        [
+         5.6,
+         -0.12
+        ],
+        [
+         6.88,
+         -1.4
+        ],
+        [
+         6.88,
+         -5.6
+        ],
+        [
+         5.6,
+         -6.88
+        ],
+        [
+         1.4,
+         -6.88
+        ],
+        [
+         0.12,
+         -5.6
+        ],
+        [
+         0.12,
+         -1.4
+        ],
+        [
+         1.4,
+         -0.12
+        ]
+       ],
+       "high": 1.05,
+       "thick": 0.05,
+       "skin": "yellow",
+       "part": "handrail"
+      }
+     ]
+    },
+    "cabin": {
+     "at": [
+      1.1,
+      1.1,
+      17.0
+     ],
+     "under": "steel",
+     "line": [
+      [
+       2.7,
+       5.4
+      ],
+      [
+       0,
+       5.4
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       5.4,
+       0
+      ],
+      [
+       5.4,
+       5.4
+      ],
+      [
+       2.7,
+       5.4
+      ]
+     ],
+     "round": 1.4,
+     "strips": 1,
+     "high": 2.4,
+     "lean": -0.4,
+     "wall": "cabin",
+     "roof": {
+      "picture": "tar",
+      "deep": 0.2,
+      "thick": 0.2,
+      "inside": "rim",
+      "cap": "rim"
+     },
+     "relief": [
+      {
+       "at": [
+        0.1,
+        0.64,
+        1.2,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        1.4,
+        0.64,
+        1.993,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        1.993,
+        0.64,
+        2.587,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        2.587,
+        0.64,
+        3.18,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        3.38,
+        0.64,
+        5.78,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        5.98,
+        0.64,
+        6.573,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        6.573,
+        0.64,
+        7.166,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        7.166,
+        0.64,
+        7.76,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        7.96,
+        0.64,
+        10.36,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        10.56,
+        0.64,
+        11.153,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        11.153,
+        0.64,
+        11.746,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        11.746,
+        0.64,
+        12.34,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        12.54,
+        0.64,
+        14.94,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        15.14,
+        0.64,
+        15.733,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        15.733,
+        0.64,
+        16.326,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        16.326,
+        0.64,
+        16.92,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      },
+      {
+       "at": [
+        17.12,
+        0.64,
+        18.22,
+        2.16
+       ],
+       "out": -0.05,
+       "glass": true,
+       "part": "cabin window"
+      }
+     ]
+    },
+    "lid": {
+     "at": [
+      0.25,
+      0.25,
+      19.3
+     ],
+     "under": "soffit",
+     "line": [
+      [
+       3.65,
+       7.3
+      ],
+      [
+       0,
+       7.3
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       7.3,
+       0
+      ],
+      [
+       7.3,
+       7.3
+      ],
+      [
+       3.65,
+       7.3
+      ]
+     ],
+     "round": 1.9,
+     "strips": 1,
+     "high": 0.7,
+     "wall": "edge",
+     "roof": {
+      "picture": "tar",
+      "deep": 0.2,
+      "thick": 0.3,
+      "inside": "rim",
+      "cap": "rim"
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.68,
+        0.0,
+        3.12,
+        0.1
+       ],
+       "out": [
+        -3.12,
+        -2.08
+       ],
+       "skin": "pipe",
+       "part": "roof box foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.6,
+        0.08,
+        3.2,
+        0.94
+       ],
+       "out": [
+        -3.2,
+        -2.0
+       ],
+       "skin": "metal",
+       "part": "roof box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.55,
+        0.93,
+        3.25,
+        1.0
+       ],
+       "out": [
+        -3.25,
+        -1.95
+       ],
+       "skin": "metal",
+       "part": "roof box lid"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.9,
+        0.13,
+        2.9,
+        0.83
+       ],
+       "out": [
+        -2.02,
+        -1.96
+       ],
+       "front": "acwall",
+       "skin": "metal",
+       "part": "roof box fan"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.55
+        ],
+        [
+         0.6,
+         0.55
+        ],
+        [
+         0.62,
+         0.8
+        ],
+        [
+         0.95,
+         1.0
+        ],
+        [
+         1.4,
+         1.08
+        ],
+        [
+         1.9,
+         0.95
+        ],
+        [
+         2.25,
+         0.6
+        ],
+        [
+         2.42,
+         0.2
+        ],
+        [
+         2.45,
+         0
+        ]
+       ],
+       "at": [
+        4.7,
+        0,
+        -2.6
+       ],
+       "sides": 20,
+       "skin": "pale",
+       "part": "radome"
+      },
+      {
+       "on": "roof",
+       "box": [
+        2.0,
+        0,
+        2.4,
+        0.1
+       ],
+       "out": [
+        -5.4,
+        -5.0
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.2,
+         0,
+         -5.2
+        ],
+        [
+         2.2,
+         4.2,
+         -5.2
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.2,
+         1.99,
+         -5.2
+        ],
+        [
+         1.9,
+         1.99,
+         -5.2
+        ],
+        [
+         1.9,
+         3.36,
+         -5.2
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.2,
+         2.2,
+         -5.2
+        ],
+        [
+         2.5,
+         2.2,
+         -5.2
+        ],
+        [
+         2.5,
+         3.864,
+         -5.2
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        2.2,
+        4.2,
+        -5.2
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "box": [
+        5.2,
+        0,
+        5.6,
+        0.1
+       ],
+       "out": [
+        -5.4,
+        -5.0
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         5.4,
+         0,
+         -5.2
+        ],
+        [
+         5.4,
+         3.2,
+         -5.2
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         5.4,
+         1.54,
+         -5.2
+        ],
+        [
+         5.1,
+         1.54,
+         -5.2
+        ],
+        [
+         5.1,
+         2.56,
+         -5.2
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         5.4,
+         1.7,
+         -5.2
+        ],
+        [
+         5.7,
+         1.7,
+         -5.2
+        ],
+        [
+         5.7,
+         2.944,
+         -5.2
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        5.4,
+        3.2,
+        -5.2
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "box": [
+        3.5,
+        0,
+        3.9,
+        0.1
+       ],
+       "out": [
+        -6.6,
+        -6.2
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.7,
+         0,
+         -6.4
+        ],
+        [
+         3.7,
+         2.4,
+         -6.4
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.7,
+         1.18,
+         -6.4
+        ],
+        [
+         3.4,
+         1.18,
+         -6.4
+        ],
+        [
+         3.4,
+         1.92,
+         -6.4
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.7,
+         1.3,
+         -6.4
+        ],
+        [
+         4.0,
+         1.3,
+         -6.4
+        ],
+        [
+         4.0,
+         2.208,
+         -6.4
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        3.7,
+        2.4,
+        -6.4
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.7,
+         0,
+         -4.4
+        ],
+        [
+         3.7,
+         1.7,
+         -4.4
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "iron"
+      },
+      {
+       "on": "roof",
+       "box": [
+        3.0,
+        1.62,
+        4.4,
+        1.86
+       ],
+       "out": [
+        -4.46,
+        -4.34
+       ],
+       "skin": "pale",
+       "part": "radar bar"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.09
+        ],
+        [
+         0.14,
+         0.09
+        ],
+        [
+         0.2,
+         0
+        ]
+       ],
+       "at": [
+        2.0,
+        0.205,
+        -0.16
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "tower beacon"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.09
+        ],
+        [
+         0.14,
+         0.09
+        ],
+        [
+         0.2,
+         0
+        ]
+       ],
+       "at": [
+        5.3,
+        0.205,
+        -0.16
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "tower beacon"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.09
+        ],
+        [
+         0.14,
+         0.09
+        ],
+        [
+         0.2,
+         0
+        ]
+       ],
+       "at": [
+        2.0,
+        0.205,
+        -7.14
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "tower beacon"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.09
+        ],
+        [
+         0.14,
+         0.09
+        ],
+        [
+         0.2,
+         0
+        ]
+       ],
+       "at": [
+        5.3,
+        0.205,
+        -7.14
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "tower beacon"
+      }
+     ]
+    }
+   },
+   "door": {
+    "block": "base",
+    "on": "front",
+    "at": 3.8
+   },
+   "pages": 2
+  },
+  "centennial-terminal": {
+   "shape": "building",
+   "pictures": {
+    "west": {
+     "reference": "e-west.png",
+     "size": [
+      11.5,
+      7.4
+     ],
+     "fine": 1.2
+    },
+    "side": {
+     "reference": "e-side.png",
+     "size": [
+      14.0,
+      7.4
+     ],
+     "fine": 1.0
+    },
+    "hall": {
+     "reference": "e-hall.png",
+     "size": [
+      13.0,
+      9.2
+     ],
+     "fine": 1.4
+    },
+    "hallrear": {
+     "reference": "e-rear.png",
+     "size": [
+      13.0,
+      9.2
+     ],
+     "fine": 1.0
+    },
+    "hallside": {
+     "reference": "e-high.png",
+     "size": [
+      15.4,
+      9.2
+     ],
+     "fine": 0.5
+    },
+    "eastlow": {
+     "reference": "e-eastlow.png",
+     "size": [
+      14.0,
+      4.2
+     ],
+     "fine": 1.2
+    },
+    "eastup": {
+     "reference": "e-eastup.png",
+     "size": [
+      13.0,
+      3.4
+     ],
+     "fine": 1.2
+    },
+    "edge": {
+     "reference": "e-edge2.png",
+     "size": [
+      40.0,
+      0.7
+     ],
+     "fine": 0.8
+    },
+    "upside": {
+     "reference": "e-eastside.png",
+     "size": [
+      9.6,
+      3.4
+     ],
+     "fine": 1.0
+    },
+    "edgeplain": {
+     "colour": [
+      150,
+      152,
+      152
+     ],
+     "size": [
+      14.0,
+      4.2
+     ],
+     "fine": 0.2,
+     "wear": 1.0
+    },
+    "pent": {
+     "reference": "e-pent.png",
+     "size": [
+      9.0,
+      2.6
+     ],
+     "fine": 0.8
+    },
+    "acwall": {
+     "reference": "k-acwall.png",
+     "size": [
+      1.0,
+      0.7
+     ],
+     "trim": true
+    },
+    "boards": {
+     "reference": "e-wood.png",
+     "size": [
+      3.0,
+      3.0
+     ]
+    },
+    "cabinet": {
+     "reference": "k-cabinet.png",
+     "size": [
+      1.0,
+      1.75
+     ],
+     "trim": true
+    },
+    "galv": {
+     "colour": [
+      118,
+      119,
+      116
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
+    "hvac": {
+     "reference": "k-hvac.png",
+     "size": [
+      2.4,
+      1.34
+     ],
+     "trim": true
+    },
+    "hvactop": {
+     "reference": "k-hvactop.png",
+     "size": [
+      2.4,
+      1.6
+     ],
+     "trim": true
+    },
+    "lining": {
+     "colour": [
+      140,
+      142,
+      142
+     ],
+     "size": [
+      20.0,
+      1.2
+     ],
+     "fine": 0.3,
+     "wear": 2.0
+    },
+    "metal": {
+     "reference": "k-metal.png",
+     "size": [
+      2.0,
+      2.0
+     ]
+    },
+    "pale": {
+     "colour": [
+      172,
+      172,
+      168
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 1.5
+    },
+    "pipe": {
+     "colour": [
+      52,
+      53,
+      57
+     ],
+     "size": [
+      0.6,
+      1.5
+     ],
+     "wear": 2.0
+    },
+    "red": {
+     "colour": [
+      255,
+      60,
+      50
+     ],
+     "size": [
+      0.1,
+      0.1
+     ],
+     "wear": 0.2
+    },
+    "soffit": {
+     "reference": "u-soffit.png",
+     "size": [
+      3.0,
+      3.0
+     ]
+    },
+    "steel": {
+     "colour": [
+      66,
+      70,
+      78
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
+    "tar": {
+     "reference": "k-tar.png",
+     "size": [
+      4.0,
+      4.0
+     ],
+     "fine": 0.7
+    },
+    "warm": {
+     "colour": [
+      255,
+      226,
+      168
+     ],
+     "size": [
+      0.4,
+      0.2
+     ],
+     "wear": 0.2
+    },
+    "yellow": {
+     "colour": [
+      190,
+      145,
+      30
+     ],
+     "size": [
+      0.5,
+      1.0
+     ],
+     "wear": 2.0
+    }
+   },
+   "blocks": {
+    "west": {
+     "at": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      11.5,
+      14.0,
+      7.4
+     ],
+     "walls": {
+      "front": "west",
+      "right": "side",
+      "rear": {
+       "picture": "side",
+       "from": 1.0
+      },
+      "left": "side"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.5,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         7.1,
+         11.5,
+         7.4
+        ],
+        "out": 0.08
+       },
+       {
+        "at": [
+         0.86,
+         0.38,
+         10.64,
+         2.52
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "lounge window"
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         7.1,
+         14.0,
+         7.4
+        ],
+        "out": 0.08
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         7.1,
+         11.5,
+         7.4
+        ],
+        "out": 0.08
+       },
+       {
+        "at": [
+         0.06,
+         4.48,
+         7.94,
+         5.72
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "side window"
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         7.1,
+         14.0,
+         7.4
+        ],
+        "out": 0.08
+       },
+       {
+        "at": [
+         1.06,
+         4.48,
+         8.94,
+         5.72
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "side window"
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.0,
+        0.0,
+        3.8,
+        0.12
+       ],
+       "out": [
+        -3.12,
+        -1.48
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.0,
+        0.1,
+        3.8,
+        1.5
+       ],
+       "out": [
+        -3.2,
+        -1.4
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.0,
+        0.0,
+        3.4,
+        0.12
+       ],
+       "out": [
+        -5.92,
+        -4.48
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.0,
+        0.1,
+        3.4,
+        1.4
+       ],
+       "out": [
+        -6.0,
+        -4.4
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.08,
+         0.224
+        ],
+        [
+         0.12,
+         0.16
+        ],
+        [
+         0.9,
+         0.16
+        ],
+        [
+         0.93,
+         0.272
+        ],
+        [
+         1.1,
+         0.24
+        ],
+        [
+         1.2,
+         0.08
+        ],
+        [
+         1.22,
+         0
+        ]
+       ],
+       "at": [
+        5.2,
+        0,
+        -1.6
+       ],
+       "skin": "pipe",
+       "part": "vent"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.08,
+         0.224
+        ],
+        [
+         0.12,
+         0.16
+        ],
+        [
+         0.9,
+         0.16
+        ],
+        [
+         0.93,
+         0.272
+        ],
+        [
+         1.1,
+         0.24
+        ],
+        [
+         1.2,
+         0.08
+        ],
+        [
+         1.22,
+         0
+        ]
+       ],
+       "at": [
+        6.0,
+        0,
+        -1.6
+       ],
+       "skin": "pipe",
+       "part": "vent"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.38,
+        6.3,
+        2.82,
+        6.46
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.42,
+        6.25,
+        2.78,
+        6.32
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        8.38,
+        6.3,
+        8.82,
+        6.46
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        8.42,
+        6.25,
+        8.78,
+        6.32
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        11.18,
+        3.2,
+        11.62,
+        3.36
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        11.22,
+        3.15,
+        11.58,
+        3.22
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        10.18,
+        2.4,
+        10.62,
+        2.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        10.22,
+        2.35,
+        10.58,
+        2.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        10.6,
+        1.1,
+        11.0,
+        1.65
+       ],
+       "out": [
+        -0.02,
+        0.2
+       ],
+       "skin": "metal",
+       "part": "meter box"
+      },
+      {
+       "on": "left",
+       "box": [
+        1.2,
+        0,
+        2.201,
+        1.75
+       ],
+       "out": [
+        -0.02,
+        0.5
+       ],
+       "front": "cabinet",
+       "skin": "metal",
+       "part": "cabinet"
+      },
+      {
+       "on": "left",
+       "pipe": [
+        [
+         0.35,
+         0.05,
+         0.1
+        ],
+        [
+         0.35,
+         7.55,
+         0.1
+        ],
+        [
+         0.35,
+         7.55,
+         -0.7
+        ],
+        [
+         0.35,
+         6.92,
+         -0.7
+        ]
+       ],
+       "thick": 0.13,
+       "skin": "pipe",
+       "part": "pipe"
+      },
+      {
+       "on": "left",
+       "box": [
+        0.255,
+        1.27,
+        0.445,
+        1.33
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        0.255,
+        2.52,
+        0.445,
+        2.58
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        0.255,
+        3.77,
+        0.445,
+        3.83
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        0.255,
+        5.02,
+        0.445,
+        5.08
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "left",
+       "box": [
+        0.255,
+        6.27,
+        0.445,
+        6.33
+       ],
+       "out": [
+        -0.02,
+        0.18
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.44,
+        5.6,
+        0.56,
+        5.8
+       ],
+       "out": [
+        -0.02,
+        0.04
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         0.5,
+         5.699999999999999,
+         0.03
+        ],
+        [
+         0.5,
+         5.699999999999999,
+         0.24
+        ]
+       ],
+       "thick": 0.05,
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.43,
+        5.65,
+        0.57,
+        5.79
+       ],
+       "out": [
+        0.2,
+        0.58
+       ],
+       "skin": "pale",
+       "part": "camera"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.475,
+        5.69,
+        0.525,
+        5.74
+       ],
+       "out": [
+        0.57,
+        0.59
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "camera light"
+      }
+     ]
+    },
+    "hall": {
+     "at": [
+      11.4,
+      1.3,
+      0
+     ],
+     "size": [
+      13.0,
+      15.4,
+      9.2
+     ],
+     "walls": {
+      "front": "hall",
+      "right": "hallside",
+      "rear": "hallrear",
+      "left": "hallside"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.1,
+      "thick": 0.3,
+      "inside": "lining",
+      "cap": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0.06,
+         0.06,
+         12.94,
+         3.94
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "lobby"
+       },
+       {
+        "at": [
+         0.06,
+         4.56,
+         12.94,
+         9.1
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "upper lobby"
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         1.06,
+         5.48,
+         11.94,
+         6.72
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "rear window"
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "rear",
+       "box": [
+        3.08,
+        3.4,
+        3.52,
+        3.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        3.12,
+        3.35,
+        3.48,
+        3.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        10.88,
+        2.4,
+        11.32,
+        2.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        10.92,
+        2.35,
+        11.28,
+        2.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        7.0,
+        1.1,
+        7.4,
+        1.65
+       ],
+       "out": [
+        -0.02,
+        0.2
+       ],
+       "skin": "metal",
+       "part": "meter box"
+      },
+      {
+       "on": "rear",
+       "box": [
+        8.0,
+        0,
+        9.001,
+        1.75
+       ],
+       "out": [
+        -0.02,
+        0.5
+       ],
+       "front": "cabinet",
+       "skin": "metal",
+       "part": "cabinet"
+      },
+      {
+       "on": "front",
+       "box": [
+        3.0,
+        3.22,
+        5.4,
+        3.32
+       ],
+       "out": [
+        0.3,
+        0.5
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "portal lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        7.6,
+        3.22,
+        10.0,
+        3.32
+       ],
+       "out": [
+        0.3,
+        0.5
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "portal lamp"
+      }
+     ]
+    },
+    "balcony": {
+     "at": [
+      11.7,
+      0.1,
+      3.3
+     ],
+     "under": "boards",
+     "size": [
+      12.4,
+      1.5,
+      0.7
+     ],
+     "walls": {
+      "front": "edge",
+      "right": "edge",
+      "rear": "edge",
+      "left": "edge"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.05,
+      "thick": 0.12
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "rail": [
+        [
+         0.1,
+         -1.2
+        ],
+        [
+         0.1,
+         -0.1
+        ],
+        [
+         12.3,
+         -0.1
+        ],
+        [
+         12.3,
+         -1.2
+        ]
+       ],
+       "high": 1.0,
+       "thick": 0.05,
+       "skin": "yellow",
+       "part": "handrail"
+      },
+      {
+       "on": "front",
+       "box": [
+        0.35,
+        -3.3,
+        0.65,
+        0.02
+       ],
+       "out": [
+        -0.45,
+        -0.15
+       ],
+       "skin": "steel",
+       "part": "balcony post"
+      },
+      {
+       "on": "front",
+       "box": [
+        11.75,
+        -3.3,
+        12.05,
+        0.02
+       ],
+       "out": [
+        -0.45,
+        -0.15
+       ],
+       "skin": "steel",
+       "part": "balcony post"
+      }
+     ]
+    },
+    "roof": {
+     "at": [
+      10.6,
+      -1.4,
+      9.04
+     ],
+     "under": "boards",
+     "size": [
+      15.0,
+      18.4,
+      0.7
+     ],
+     "walls": {
+      "front": "edge",
+      "right": "edge",
+      "rear": "edge",
+      "left": "edge"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.15,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "box": [
+        2.6,
+        0,
+        11.6,
+        2.6
+       ],
+       "out": [
+        -14.0,
+        -8.0
+       ],
+       "front": "pent",
+       "rear": "pent",
+       "side": "pent",
+       "top": "tar",
+       "skin": "steel",
+       "part": "penthouse"
+      },
+      {
+       "on": "roof",
+       "box": [
+        2.5,
+        2.55,
+        11.7,
+        2.75
+       ],
+       "out": [
+        -14.1,
+        -7.9
+       ],
+       "skin": "steel",
+       "part": "penthouse lid"
+      },
+      {
+       "on": "roof",
+       "box": [
+        1.2,
+        0,
+        1.6,
+        0.1
+       ],
+       "out": [
+        -9.2,
+        -8.8
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.4,
+         0,
+         -9.0
+        ],
+        [
+         1.4,
+         4.4,
+         -9.0
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.4,
+         2.08,
+         -9.0
+        ],
+        [
+         1.1,
+         2.08,
+         -9.0
+        ],
+        [
+         1.1,
+         3.52,
+         -9.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.4,
+         2.3,
+         -9.0
+        ],
+        [
+         1.7,
+         2.3,
+         -9.0
+        ],
+        [
+         1.7,
+         4.048,
+         -9.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        1.4,
+        4.4,
+        -9.0
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "box": [
+        1.2,
+        0,
+        1.6,
+        0.1
+       ],
+       "out": [
+        -12.2,
+        -11.8
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.4,
+         0,
+         -12.0
+        ],
+        [
+         1.4,
+         3.4,
+         -12.0
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.4,
+         1.63,
+         -12.0
+        ],
+        [
+         1.1,
+         1.63,
+         -12.0
+        ],
+        [
+         1.1,
+         2.72,
+         -12.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         1.4,
+         1.8,
+         -12.0
+        ],
+        [
+         1.7,
+         1.8,
+         -12.0
+        ],
+        [
+         1.7,
+         3.128,
+         -12.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        1.4,
+        3.4,
+        -12.0
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "box": [
+        12.9,
+        0,
+        13.5,
+        0.12
+       ],
+       "out": [
+        -10.3,
+        -9.7
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         13.2,
+         0,
+         -10.0
+        ],
+        [
+         13.2,
+         1.43,
+         -10.0
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.1
+        ],
+        [
+         0.02,
+         0.315
+        ],
+        [
+         0.1,
+         0.63
+        ],
+        [
+         0.24,
+         0.9
+        ],
+        [
+         0.27,
+         0.9
+        ],
+        [
+         0.13,
+         0.612
+        ],
+        [
+         0.05,
+         0.297
+        ],
+        [
+         0.04,
+         0
+        ]
+       ],
+       "at": [
+        13.2,
+        1.4,
+        -10.0
+       ],
+       "axis": [
+        0.462,
+        0.693,
+        0.554
+       ],
+       "skin": "pale",
+       "part": "dish"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         13.2,
+         1.4,
+         -10.0
+        ],
+        [
+         13.532,
+         1.899,
+         -9.601
+        ]
+       ],
+       "thick": 0.05,
+       "skin": "pipe",
+       "part": "feed"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        4.0,
+        0.0,
+        6.4,
+        0.12
+       ],
+       "out": [
+        -16.52,
+        -15.08
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        4.0,
+        0.1,
+        6.4,
+        1.4
+       ],
+       "out": [
+        -16.6,
+        -15.0
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.35,
+         0.21
+        ],
+        [
+         0.36,
+         0.3
+        ],
+        [
+         0.5,
+         0.345
+        ],
+        [
+         0.66,
+         0.315
+        ],
+        [
+         0.78,
+         0.195
+        ],
+        [
+         0.83,
+         0
+        ]
+       ],
+       "at": [
+        9.0,
+        0,
+        -16.0
+       ],
+       "skin": "galv",
+       "part": "turbine vent"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.35,
+         0.21
+        ],
+        [
+         0.36,
+         0.3
+        ],
+        [
+         0.5,
+         0.345
+        ],
+        [
+         0.66,
+         0.315
+        ],
+        [
+         0.78,
+         0.195
+        ],
+        [
+         0.83,
+         0
+        ]
+       ],
+       "at": [
+        10.0,
+        0,
+        -16.0
+       ],
+       "skin": "galv",
+       "part": "turbine vent"
+      },
+      {
+       "on": "front",
+       "box": [
+        1.4,
+        -0.09,
+        2.8,
+        0.01
+       ],
+       "out": [
+        -1.4,
+        -1.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "eave lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        4.9,
+        -0.09,
+        6.3,
+        0.01
+       ],
+       "out": [
+        -1.4,
+        -1.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "eave lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        8.7,
+        -0.09,
+        10.1,
+        0.01
+       ],
+       "out": [
+        -1.4,
+        -1.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "eave lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        12.2,
+        -0.09,
+        13.6,
+        0.01
+       ],
+       "out": [
+        -1.4,
+        -1.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "eave lamp"
+      }
+     ]
+    },
+    "east low": {
+     "at": [
+      24.0,
+      2.8,
+      0
+     ],
+     "size": [
+      14.0,
+      13.0,
+      4.2
+     ],
+     "walls": {
+      "front": "eastlow",
+      "right": {
+       "picture": "eastlow",
+       "from": 0.5
+      },
+      "rear": "eastlow",
+      "left": "edgeplain"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.3,
+      "thick": 0.25,
+      "inside": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         3.95,
+         14.0,
+         4.2
+        ],
+        "out": 0.08
+       },
+       {
+        "at": [
+         0.66,
+         0.48,
+         13.34,
+         2.92
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "waiting room"
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         3.95,
+         13.0,
+         4.2
+        ],
+        "out": 0.08
+       },
+       {
+        "at": [
+         0.16,
+         0.48,
+         12.84,
+         2.92
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "waiting room"
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         3.95,
+         14.0,
+         4.2
+        ],
+        "out": 0.08
+       },
+       {
+        "at": [
+         0.66,
+         0.48,
+         13.34,
+         2.92
+        ],
+        "out": -0.12,
+        "glass": true,
+        "part": "waiting room"
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         3.95,
+         13.0,
+         4.2
+        ],
+        "out": 0.08
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "rail": [
+        [
+         0.6,
+         -0.12
+        ],
+        [
+         13.88,
+         -0.12
+        ],
+        [
+         13.88,
+         -12.88
+        ],
+        [
+         0.6,
+         -12.88
+        ]
+       ],
+       "high": 1.2,
+       "thick": 0.05,
+       "skin": "yellow",
+       "part": "handrail"
+      }
+     ]
+    },
+    "east up": {
+     "at": [
+      24.0,
+      4.6,
+      3.95
+     ],
+     "under": "soffit",
+     "size": [
+      13.0,
+      9.6,
+      3.4
+     ],
+     "walls": {
+      "front": "eastup",
+      "right": "upside",
+      "rear": "eastup",
+      "left": "upside"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.35,
+      "thick": 0.3,
+      "inside": "lining"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         0,
+         3.15,
+         13.0,
+         3.4
+        ],
+        "out": 0.1
+       },
+       {
+        "at": [
+         0.56,
+         0.78,
+         12.44,
+         2.52
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "office window"
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         0,
+         3.15,
+         9.6,
+         3.4
+        ],
+        "out": 0.1
+       },
+       {
+        "at": [
+         0.56,
+         0.78,
+         9.04,
+         2.52
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "office window"
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         0,
+         3.15,
+         13.0,
+         3.4
+        ],
+        "out": 0.1
+       },
+       {
+        "at": [
+         0.56,
+         0.78,
+         12.44,
+         2.52
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "office window"
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         0,
+         3.15,
+         9.6,
+         3.4
+        ],
+        "out": 0.1
+       },
+       {
+        "at": [
+         0.56,
+         0.78,
+         9.04,
+         2.52
+        ],
+        "out": -0.1,
+        "glass": true,
+        "part": "office window"
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.0,
+        6.2,
+        0.12
+       ],
+       "out": [
+        -3.72,
+        -2.08
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.1,
+        6.2,
+        1.5
+       ],
+       "out": [
+        -3.8,
+        -2.0
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.68,
+        0.0,
+        9.32,
+        0.1
+       ],
+       "out": [
+        -3.52,
+        -2.28
+       ],
+       "skin": "pipe",
+       "part": "roof box foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.6,
+        0.08,
+        9.4,
+        0.94
+       ],
+       "out": [
+        -3.6,
+        -2.2
+       ],
+       "skin": "metal",
+       "part": "roof box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        7.55,
+        0.93,
+        9.45,
+        1.0
+       ],
+       "out": [
+        -3.65,
+        -2.15
+       ],
+       "skin": "metal",
+       "part": "roof box lid"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        8.0,
+        0.13,
+        9.0,
+        0.83
+       ],
+       "out": [
+        -2.22,
+        -2.16
+       ],
+       "front": "acwall",
+       "skin": "metal",
+       "part": "roof box fan"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.0,
+        5.8,
+        0.12
+       ],
+       "out": [
+        -6.92,
+        -5.48
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.4,
+        0.1,
+        5.8,
+        1.4
+       ],
+       "out": [
+        -7.0,
+        -5.4
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "box": [
+        11.0,
+        0,
+        11.4,
+        0.1
+       ],
+       "out": [
+        -6.6,
+        -6.2
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         11.2,
+         0,
+         -6.4
+        ],
+        [
+         11.2,
+         3.0,
+         -6.4
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         11.2,
+         1.45,
+         -6.4
+        ],
+        [
+         10.9,
+         1.45,
+         -6.4
+        ],
+        [
+         10.9,
+         2.4,
+         -6.4
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         11.2,
+         1.6,
+         -6.4
+        ],
+        [
+         11.5,
+         1.6,
+         -6.4
+        ],
+        [
+         11.5,
+         2.76,
+         -6.4
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        11.2,
+        3.0,
+        -6.4
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      }
+     ]
+    }
+   },
+   "door": {
+    "block": "hall",
+    "on": "front",
+    "at": 6.5
+   },
+   "pages": 2
+  },
+  "koshari-trading-house": {
+   "shape": "building",
+   "pictures": {
+    "gate": {
+     "reference": "k-gate.png",
+     "size": [
+      9.0,
+      9.8
+     ],
+     "fine": 1.3
+    },
+    "gateside": {
+     "reference": "k-gateside.png",
+     "size": [
+      9.0,
+      9.8
+     ],
+     "fine": 0.7
+    },
+    "wing": {
+     "reference": "k-wing.png",
+     "size": [
+      9.5,
+      5.6
+     ],
+     "fine": 1.3
+    },
+    "wingeast": {
+     "reference": "k-wing2.png",
+     "size": [
+      9.5,
+      5.6
+     ],
+     "fine": 1.3
+    },
+    "end": {
+     "reference": "k-end.png",
+     "size": [
+      9.0,
+      4.4
+     ],
+     "fine": 1.0
+    },
+    "plain": {
+     "reference": "k-plain.png",
+     "size": [
+      16.5,
+      5.6
+     ],
+     "fine": 0.8
+    },
+    "endlong": {
+     "reference": "k-endlong.png",
+     "size": [
+      15.0,
+      4.4
+     ],
+     "fine": 1.0
+    },
+    "upper": {
+     "reference": "k-upper.png",
+     "size": [
+      20.0,
+      3.4
+     ],
+     "fine": 1.0
+    },
+    "dock": {
+     "reference": "k-dock3.png",
+     "size": [
+      27.0,
+      5.0
+     ],
+     "fine": 0.9
+    },
+    "dockside": {
+     "reference": "k-dockside.png",
+     "size": [
+      5.4,
+      5.0
+     ],
+     "fine": 0.8
+    },
+    "top": {
+     "reference": "k-top.png",
+     "size": [
+      10.0,
+      2.6
+     ],
+     "fine": 0.7
+    },
+    "banner": {
+     "reference": "k-banner.png",
+     "size": [
+      4.0,
+      5.2
+     ],
+     "fine": 1.6,
+     "trim": true
+    },
+    "acwall": {
+     "reference": "k-acwall.png",
+     "size": [
+      1.0,
+      0.7
+     ],
+     "trim": true
+    },
+    "adobe": {
+     "reference": "k-adobe.png",
+     "size": [
+      4.0,
+      4.0
+     ]
+    },
+    "adobecap": {
+     "colour": [
+      190,
+      134,
+      86
+     ],
+     "size": [
+      27.0,
+      1.2
+     ],
+     "fine": 0.4,
+     "wear": 2.0
+    },
+    "cabinet": {
+     "reference": "k-cabinet.png",
+     "size": [
+      1.0,
+      1.75
+     ],
+     "trim": true
+    },
+    "galv": {
+     "colour": [
+      118,
+      119,
+      116
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 2.0
+    },
+    "hvac": {
+     "reference": "k-hvac.png",
+     "size": [
+      2.4,
+      1.34
+     ],
+     "trim": true
+    },
+    "hvactop": {
+     "reference": "k-hvactop.png",
+     "size": [
+      2.4,
+      1.6
+     ],
+     "trim": true
+    },
+    "metal": {
+     "reference": "k-metal.png",
+     "size": [
+      2.0,
+      2.0
+     ]
+    },
+    "pale": {
+     "colour": [
+      172,
+      172,
+      168
+     ],
+     "size": [
+      1.0,
+      1.0
+     ],
+     "wear": 1.5
+    },
+    "pane": {
+     "reference": "k-pane.png",
+     "size": [
+      0.36,
+      0.36
+     ],
+     "fine": 1.5
+    },
+    "pipe": {
+     "colour": [
+      52,
+      53,
+      57
+     ],
+     "size": [
+      0.6,
+      1.5
+     ],
+     "wear": 2.0
+    },
+    "red": {
+     "colour": [
+      255,
+      60,
+      50
+     ],
+     "size": [
+      0.1,
+      0.1
+     ],
+     "wear": 0.2
+    },
+    "tar": {
+     "reference": "k-tar.png",
+     "size": [
+      4.0,
+      4.0
+     ],
+     "fine": 0.7
+    },
+    "warm": {
+     "colour": [
+      255,
+      226,
+      168
+     ],
+     "size": [
+      0.4,
+      0.2
+     ],
+     "wear": 0.2
+    },
+    "wood": {
+     "reference": "k-wood.png",
+     "size": [
+      2.0,
+      2.0
+     ]
+    },
+    "yellow": {
+     "colour": [
+      190,
+      145,
+      30
+     ],
+     "size": [
+      0.5,
+      1.0
+     ],
+     "wear": 2.0
+    }
+   },
+   "blocks": {
+    "gate": {
+     "at": [
+      14.4,
+      0,
+      0
+     ],
+     "size": [
+      9.0,
+      9.0,
+      9.8
+     ],
+     "lean": 0.55,
+     "walls": {
+      "front": "gate",
+      "right": "gateside",
+      "rear": "gateside",
+      "left": "gateside"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.5,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         3.1,
+         0.02,
+         5.9,
+         2.6
+        ],
+        "out": -0.3
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "plate": [
+        2.5,
+        3.75,
+        6.5,
+        8.95
+       ],
+       "out": [
+        0.02,
+        0.08
+       ],
+       "front": "banner",
+       "skin": "wood",
+       "part": "thunderbird banner"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.3,
+        8.74,
+        6.7,
+        8.9
+       ],
+       "out": [
+        0.01,
+        0.17
+       ],
+       "skin": "wood",
+       "part": "banner pole"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.0,
+        8.4,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.7,
+        8.4,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.3,
+        8.4,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        8.0,
+        8.4,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.6,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.05,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.5,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        5.95,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.4,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.6,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.05,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.5,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        5.95,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.4,
+        8.2,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.14,
+        2.62,
+        2.26,
+        3.05
+       ],
+       "out": [
+        -0.02,
+        0.04
+       ],
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         2.2,
+         2.7,
+         0.02
+        ],
+        [
+         2.2,
+         3.2,
+         0.16
+        ],
+        [
+         2.2,
+         3.0,
+         0.32
+        ]
+       ],
+       "thick": 0.04,
+       "bend": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.03,
+        2.4,
+        2.37,
+        2.76
+       ],
+       "out": [
+        0.15,
+        0.49
+       ],
+       "front": "pane",
+       "side": "pane",
+       "rear": "pane",
+       "skin": "warm",
+       "glow": true,
+       "part": "lantern"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.25
+        ],
+        [
+         0.03,
+         0.25
+        ],
+        [
+         0.13,
+         0.1
+        ],
+        [
+         0.2,
+         0.05
+        ],
+        [
+         0.26,
+         0
+        ]
+       ],
+       "at": [
+        2.2,
+        2.75,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern cap"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0.04,
+         0.05
+        ],
+        [
+         0.1,
+         0.05
+        ],
+        [
+         0.17,
+         0.22
+        ],
+        [
+         0.21,
+         0.22
+        ],
+        [
+         0.21,
+         0
+        ]
+       ],
+       "at": [
+        2.2,
+        2.2,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern foot"
+      },
+      {
+       "on": "front",
+       "box": [
+        6.74,
+        2.62,
+        6.86,
+        3.05
+       ],
+       "out": [
+        -0.02,
+        0.04
+       ],
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         6.8,
+         2.7,
+         0.02
+        ],
+        [
+         6.8,
+         3.2,
+         0.16
+        ],
+        [
+         6.8,
+         3.0,
+         0.32
+        ]
+       ],
+       "thick": 0.04,
+       "bend": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "box": [
+        6.63,
+        2.4,
+        6.97,
+        2.76
+       ],
+       "out": [
+        0.15,
+        0.49
+       ],
+       "front": "pane",
+       "side": "pane",
+       "rear": "pane",
+       "skin": "warm",
+       "glow": true,
+       "part": "lantern"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.25
+        ],
+        [
+         0.03,
+         0.25
+        ],
+        [
+         0.13,
+         0.1
+        ],
+        [
+         0.2,
+         0.05
+        ],
+        [
+         0.26,
+         0
+        ]
+       ],
+       "at": [
+        6.8,
+        2.75,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern cap"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0.04,
+         0.05
+        ],
+        [
+         0.1,
+         0.05
+        ],
+        [
+         0.17,
+         0.22
+        ],
+        [
+         0.21,
+         0.22
+        ],
+        [
+         0.21,
+         0
+        ]
+       ],
+       "at": [
+        6.8,
+        2.2,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern foot"
+      },
+      {
+       "on": "roof",
+       "box": [
+        6.3,
+        0,
+        6.9,
+        0.12
+       ],
+       "out": [
+        -5.3,
+        -4.7
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         6.6,
+         0,
+         -5.0
+        ],
+        [
+         6.6,
+         1.73,
+         -5.0
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.1
+        ],
+        [
+         0.02,
+         0.385
+        ],
+        [
+         0.1,
+         0.77
+        ],
+        [
+         0.24,
+         1.1
+        ],
+        [
+         0.27,
+         1.1
+        ],
+        [
+         0.13,
+         0.748
+        ],
+        [
+         0.05,
+         0.363
+        ],
+        [
+         0.04,
+         0
+        ]
+       ],
+       "at": [
+        6.6,
+        1.7,
+        -5.0
+       ],
+       "axis": [
+        0.462,
+        0.693,
+        0.554
+       ],
+       "skin": "pale",
+       "part": "dish"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         6.6,
+         1.7,
+         -5.0
+        ],
+        [
+         7.006,
+         2.31,
+         -4.512
+        ]
+       ],
+       "thick": 0.05,
+       "skin": "pipe",
+       "part": "feed"
+      },
+      {
+       "on": "roof",
+       "box": [
+        1.8,
+        0,
+        2.2,
+        0.1
+       ],
+       "out": [
+        -5.8,
+        -5.4
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.0,
+         0,
+         -5.6
+        ],
+        [
+         2.0,
+         4.6,
+         -5.6
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.0,
+         2.17,
+         -5.6
+        ],
+        [
+         1.7,
+         2.17,
+         -5.6
+        ],
+        [
+         1.7,
+         3.68,
+         -5.6
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.0,
+         2.4,
+         -5.6
+        ],
+        [
+         2.3,
+         2.4,
+         -5.6
+        ],
+        [
+         2.3,
+         4.232,
+         -5.6
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        2.0,
+        4.6,
+        -5.6
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "box": [
+        3.0,
+        0,
+        3.4,
+        0.1
+       ],
+       "out": [
+        -7.2,
+        -6.8
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.2,
+         0,
+         -7.0
+        ],
+        [
+         3.2,
+         3.4,
+         -7.0
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.2,
+         1.63,
+         -7.0
+        ],
+        [
+         2.9,
+         1.63,
+         -7.0
+        ],
+        [
+         2.9,
+         2.72,
+         -7.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.2,
+         1.8,
+         -7.0
+        ],
+        [
+         3.5,
+         1.8,
+         -7.0
+        ],
+        [
+         3.5,
+         3.128,
+         -7.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        3.2,
+        3.4,
+        -7.0
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.68,
+        0.0,
+        3.32,
+        0.1
+       ],
+       "out": [
+        -3.62,
+        -2.48
+       ],
+       "skin": "pipe",
+       "part": "roof box foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.6,
+        0.08,
+        3.4,
+        0.94
+       ],
+       "out": [
+        -3.7,
+        -2.4
+       ],
+       "skin": "metal",
+       "part": "roof box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.55,
+        0.93,
+        3.45,
+        1.0
+       ],
+       "out": [
+        -3.75,
+        -2.35
+       ],
+       "skin": "metal",
+       "part": "roof box lid"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.0,
+        0.13,
+        3.0,
+        0.83
+       ],
+       "out": [
+        -2.42,
+        -2.36
+       ],
+       "front": "acwall",
+       "skin": "metal",
+       "part": "roof box fan"
+      }
+     ]
+    },
+    "west wing": {
+     "at": [
+      5.2,
+      1.7,
+      0
+     ],
+     "size": [
+      9.5,
+      16.0,
+      5.6
+     ],
+     "walls": {
+      "front": "wing",
+      "right": "plain",
+      "rear": "plain",
+      "left": "plain"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         2.8,
+         1.88,
+         6.7,
+         4.0
+        ],
+        "out": -0.3,
+        "glass": true,
+        "part": "trading room window"
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.0,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        2.25,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.5,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.75,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.0,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.25,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        8.5,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.3,
+        4.15,
+        7.2,
+        4.52
+       ],
+       "out": [
+        -0.05,
+        0.28
+       ],
+       "skin": "wood",
+       "part": "window beam"
+      },
+      {
+       "on": "front",
+       "box": [
+        1.14,
+        2.82,
+        1.26,
+        3.25
+       ],
+       "out": [
+        -0.02,
+        0.04
+       ],
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         1.2,
+         2.9,
+         0.02
+        ],
+        [
+         1.2,
+         3.4,
+         0.16
+        ],
+        [
+         1.2,
+         3.2,
+         0.32
+        ]
+       ],
+       "thick": 0.04,
+       "bend": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "box": [
+        1.03,
+        2.6,
+        1.37,
+        2.96
+       ],
+       "out": [
+        0.15,
+        0.49
+       ],
+       "front": "pane",
+       "side": "pane",
+       "rear": "pane",
+       "skin": "warm",
+       "glow": true,
+       "part": "lantern"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.25
+        ],
+        [
+         0.03,
+         0.25
+        ],
+        [
+         0.13,
+         0.1
+        ],
+        [
+         0.2,
+         0.05
+        ],
+        [
+         0.26,
+         0
+        ]
+       ],
+       "at": [
+        1.2,
+        2.95,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern cap"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0.04,
+         0.05
+        ],
+        [
+         0.1,
+         0.05
+        ],
+        [
+         0.17,
+         0.22
+        ],
+        [
+         0.21,
+         0.22
+        ],
+        [
+         0.21,
+         0
+        ]
+       ],
+       "at": [
+        1.2,
+        2.4,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern foot"
+      }
+     ]
+    },
+    "east wing": {
+     "at": [
+      23.1,
+      1.2,
+      0
+     ],
+     "size": [
+      9.5,
+      16.5,
+      5.6
+     ],
+     "walls": {
+      "front": "wingeast",
+      "right": "plain",
+      "rear": "plain",
+      "left": "plain"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         2.8,
+         1.88,
+         6.7,
+         4.0
+        ],
+        "out": -0.3,
+        "glass": true,
+        "part": "trading room window"
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.0,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        2.25,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.5,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.75,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.0,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.25,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        8.5,
+        4.9,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.3,
+        4.15,
+        7.2,
+        4.52
+       ],
+       "out": [
+        -0.05,
+        0.28
+       ],
+       "skin": "wood",
+       "part": "window beam"
+      },
+      {
+       "on": "front",
+       "box": [
+        8.24,
+        2.82,
+        8.36,
+        3.25
+       ],
+       "out": [
+        -0.02,
+        0.04
+       ],
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "pipe": [
+        [
+         8.3,
+         2.9,
+         0.02
+        ],
+        [
+         8.3,
+         3.4,
+         0.16
+        ],
+        [
+         8.3,
+         3.2,
+         0.32
+        ]
+       ],
+       "thick": 0.04,
+       "bend": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "front",
+       "box": [
+        8.13,
+        2.6,
+        8.47,
+        2.96
+       ],
+       "out": [
+        0.15,
+        0.49
+       ],
+       "front": "pane",
+       "side": "pane",
+       "rear": "pane",
+       "skin": "warm",
+       "glow": true,
+       "part": "lantern"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.25
+        ],
+        [
+         0.03,
+         0.25
+        ],
+        [
+         0.13,
+         0.1
+        ],
+        [
+         0.2,
+         0.05
+        ],
+        [
+         0.26,
+         0
+        ]
+       ],
+       "at": [
+        8.3,
+        2.95,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern cap"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0.04,
+         0.05
+        ],
+        [
+         0.1,
+         0.05
+        ],
+        [
+         0.17,
+         0.22
+        ],
+        [
+         0.21,
+         0.22
+        ],
+        [
+         0.21,
+         0
+        ]
+       ],
+       "at": [
+        8.3,
+        2.4,
+        0.32
+       ],
+       "skin": "pipe",
+       "part": "lantern foot"
+      }
+     ]
+    },
+    "west end": {
+     "at": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      6.2,
+      15.0,
+      4.4
+     ],
+     "lean": 0.4,
+     "walls": {
+      "front": "end",
+      "right": "endlong",
+      "rear": {
+       "picture": "end",
+       "from": 1.0
+      },
+      "left": "endlong"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "parts": [
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.5,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.214,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.929,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.643,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        8.357,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        10.071,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        11.786,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        13.5,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.78,
+        3.4,
+        3.22,
+        3.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.82,
+        3.35,
+        3.18,
+        3.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.4,
+        0.0,
+        4.8,
+        0.12
+       ],
+       "out": [
+        -6.52,
+        -5.08
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.4,
+        0.1,
+        4.8,
+        1.4
+       ],
+       "out": [
+        -6.6,
+        -5.0
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.08,
+         0.224
+        ],
+        [
+         0.12,
+         0.16
+        ],
+        [
+         0.9,
+         0.16
+        ],
+        [
+         0.93,
+         0.272
+        ],
+        [
+         1.1,
+         0.24
+        ],
+        [
+         1.2,
+         0.08
+        ],
+        [
+         1.22,
+         0
+        ]
+       ],
+       "at": [
+        1.8,
+        0,
+        -9.6
+       ],
+       "skin": "pipe",
+       "part": "vent"
+      }
+     ]
+    },
+    "east end": {
+     "at": [
+      31.8,
+      2.8,
+      0
+     ],
+     "size": [
+      6.2,
+      15.0,
+      4.4
+     ],
+     "lean": 0.4,
+     "walls": {
+      "front": "end",
+      "right": "endlong",
+      "rear": {
+       "picture": "end",
+       "from": 1.0
+      },
+      "left": "endlong"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "parts": [
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.5,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.214,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.929,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.643,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        8.357,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        10.071,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        11.786,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        13.5,
+        3.75,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.78,
+        3.4,
+        3.22,
+        3.56
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "front",
+       "box": [
+        2.82,
+        3.35,
+        3.18,
+        3.42
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.68,
+        0.0,
+        4.32,
+        0.1
+       ],
+       "out": [
+        -5.32,
+        -4.08
+       ],
+       "skin": "pipe",
+       "part": "roof box foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.6,
+        0.08,
+        4.4,
+        0.94
+       ],
+       "out": [
+        -5.4,
+        -4.0
+       ],
+       "skin": "metal",
+       "part": "roof box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.55,
+        0.93,
+        4.45,
+        1.0
+       ],
+       "out": [
+        -5.45,
+        -3.95
+       ],
+       "skin": "metal",
+       "part": "roof box lid"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.0,
+        0.13,
+        4.0,
+        0.83
+       ],
+       "out": [
+        -4.02,
+        -3.96
+       ],
+       "front": "acwall",
+       "skin": "metal",
+       "part": "roof box fan"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.4,
+        0.0,
+        4.8,
+        0.12
+       ],
+       "out": [
+        -9.52,
+        -8.08
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        2.4,
+        0.1,
+        4.8,
+        1.4
+       ],
+       "out": [
+        -9.6,
+        -8.0
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.35,
+         0.21
+        ],
+        [
+         0.36,
+         0.3
+        ],
+        [
+         0.5,
+         0.345
+        ],
+        [
+         0.66,
+         0.315
+        ],
+        [
+         0.78,
+         0.195
+        ],
+        [
+         0.83,
+         0
+        ]
+       ],
+       "at": [
+        3.0,
+        0,
+        -12.6
+       ],
+       "skin": "galv",
+       "part": "turbine vent"
+      }
+     ]
+    },
+    "upper": {
+     "at": [
+      9.0,
+      6.4,
+      5.0
+     ],
+     "under": "adobe",
+     "size": [
+      20.0,
+      11.4,
+      3.4
+     ],
+     "walls": {
+      "front": "upper",
+      "right": {
+       "picture": "upper",
+       "from": 2.7
+      },
+      "rear": "upper",
+      "left": {
+       "picture": "upper",
+       "from": 2.7
+      }
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "relief": {
+      "front": [
+       {
+        "at": [
+         1.266,
+         1.2,
+         2.274,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         4.594,
+         1.2,
+         5.602,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         7.873,
+         1.2,
+         8.905,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         11.209,
+         1.2,
+         12.16,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         14.561,
+         1.2,
+         15.512,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         17.799,
+         1.2,
+         18.751,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       }
+      ],
+      "right": [
+       {
+        "at": [
+         1.894,
+         1.2,
+         2.902,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         5.173,
+         1.2,
+         6.205,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         8.509,
+         1.2,
+         9.46,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       }
+      ],
+      "rear": [
+       {
+        "at": [
+         1.266,
+         1.2,
+         2.274,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         4.594,
+         1.2,
+         5.602,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         7.873,
+         1.2,
+         8.905,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         11.209,
+         1.2,
+         12.16,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         14.561,
+         1.2,
+         15.512,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         17.799,
+         1.2,
+         18.751,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       }
+      ],
+      "left": [
+       {
+        "at": [
+         1.894,
+         1.2,
+         2.902,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         5.173,
+         1.2,
+         6.205,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       },
+       {
+        "at": [
+         8.509,
+         1.2,
+         9.46,
+         2.13
+        ],
+        "out": -0.2,
+        "glass": true,
+        "part": "upper window"
+       }
+      ]
+     },
+     "parts": [
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        0.9,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        2.2,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.5,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.8,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        15.2,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        16.5,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        17.8,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        19.1,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.2,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.12,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        5.04,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.96,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        8.88,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "left",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        10.8,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.2,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.12,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        5.04,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.96,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        8.88,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "right",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        10.8,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        5.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        9.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        11.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        13.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        15.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        17.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        19.0,
+        2.85,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.4,
+        0.0,
+        3.8,
+        0.12
+       ],
+       "out": [
+        -4.52,
+        -3.08
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        1.4,
+        0.1,
+        3.8,
+        1.4
+       ],
+       "out": [
+        -4.6,
+        -3.0
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        15.6,
+        0.0,
+        18.4,
+        0.12
+       ],
+       "out": [
+        -5.12,
+        -3.48
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        15.6,
+        0.1,
+        18.4,
+        1.5
+       ],
+       "out": [
+        -5.2,
+        -3.4
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "rail": [
+        [
+         14.6,
+         -0.7
+        ],
+        [
+         19.3,
+         -0.7
+        ],
+        [
+         19.3,
+         -5.6
+        ]
+       ],
+       "high": 1.0,
+       "thick": 0.05,
+       "skin": "yellow",
+       "part": "handrail"
+      },
+      {
+       "on": "roof",
+       "box": [
+        17.4,
+        0,
+        17.8,
+        0.1
+       ],
+       "out": [
+        -9.2,
+        -8.8
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         17.6,
+         0,
+         -9.0
+        ],
+        [
+         17.6,
+         4.0,
+         -9.0
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         17.6,
+         1.9,
+         -9.0
+        ],
+        [
+         17.3,
+         1.9,
+         -9.0
+        ],
+        [
+         17.3,
+         3.2,
+         -9.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         17.6,
+         2.1,
+         -9.0
+        ],
+        [
+         17.9,
+         2.1,
+         -9.0
+        ],
+        [
+         17.9,
+         3.68,
+         -9.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        17.6,
+        4.0,
+        -9.0
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.08,
+         0.224
+        ],
+        [
+         0.12,
+         0.16
+        ],
+        [
+         0.9,
+         0.16
+        ],
+        [
+         0.93,
+         0.272
+        ],
+        [
+         1.1,
+         0.24
+        ],
+        [
+         1.2,
+         0.08
+        ],
+        [
+         1.22,
+         0
+        ]
+       ],
+       "at": [
+        2.6,
+        0,
+        -8.4
+       ],
+       "skin": "pipe",
+       "part": "vent"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.24
+        ],
+        [
+         0.08,
+         0.224
+        ],
+        [
+         0.12,
+         0.16
+        ],
+        [
+         0.9,
+         0.16
+        ],
+        [
+         0.93,
+         0.272
+        ],
+        [
+         1.1,
+         0.24
+        ],
+        [
+         1.2,
+         0.08
+        ],
+        [
+         1.22,
+         0
+        ]
+       ],
+       "at": [
+        3.4,
+        0,
+        -8.4
+       ],
+       "skin": "pipe",
+       "part": "vent"
+      }
+     ]
+    },
+    "top": {
+     "at": [
+      14.0,
+      10.0,
+      7.9
+     ],
+     "under": "adobe",
+     "size": [
+      10.0,
+      7.0,
+      2.6
+     ],
+     "lean": 0.2,
+     "walls": {
+      "front": "top",
+      "right": "top",
+      "rear": "top",
+      "left": "top"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "parts": [
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.0,
+        2.0,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        2.333,
+        2.0,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        3.667,
+        2.0,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        5.0,
+        2.0,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.333,
+        2.0,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.667,
+        2.0,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "front",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        9.0,
+        2.0,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "roof",
+       "box": [
+        7.3,
+        0,
+        7.9,
+        0.12
+       ],
+       "out": [
+        -3.7,
+        -3.1
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         7.6,
+         0,
+         -3.4
+        ],
+        [
+         7.6,
+         1.63,
+         -3.4
+        ]
+       ],
+       "thick": 0.12,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.1
+        ],
+        [
+         0.02,
+         0.35
+        ],
+        [
+         0.1,
+         0.7
+        ],
+        [
+         0.24,
+         1.0
+        ],
+        [
+         0.27,
+         1.0
+        ],
+        [
+         0.13,
+         0.68
+        ],
+        [
+         0.05,
+         0.33
+        ],
+        [
+         0.04,
+         0
+        ]
+       ],
+       "at": [
+        7.6,
+        1.6,
+        -3.4
+       ],
+       "axis": [
+        0.462,
+        0.693,
+        0.554
+       ],
+       "skin": "pale",
+       "part": "dish"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         7.6,
+         1.6,
+         -3.4
+        ],
+        [
+         7.969,
+         2.154,
+         -2.957
+        ]
+       ],
+       "thick": 0.05,
+       "skin": "pipe",
+       "part": "feed"
+      },
+      {
+       "on": "roof",
+       "box": [
+        1.8,
+        0,
+        2.2,
+        0.1
+       ],
+       "out": [
+        -3.2,
+        -2.8
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.0,
+         0,
+         -3.0
+        ],
+        [
+         2.0,
+         4.0,
+         -3.0
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.0,
+         1.9,
+         -3.0
+        ],
+        [
+         1.7,
+         1.9,
+         -3.0
+        ],
+        [
+         1.7,
+         3.2,
+         -3.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         2.0,
+         2.1,
+         -3.0
+        ],
+        [
+         2.3,
+         2.1,
+         -3.0
+        ],
+        [
+         2.3,
+         3.68,
+         -3.0
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        2.0,
+        4.0,
+        -3.0
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "box": [
+        3.0,
+        0,
+        3.4,
+        0.1
+       ],
+       "out": [
+        -4.6,
+        -4.2
+       ],
+       "skin": "metal"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.2,
+         0,
+         -4.4
+        ],
+        [
+         3.2,
+         3.0,
+         -4.4
+        ]
+       ],
+       "thick": 0.07,
+       "skin": "pipe",
+       "part": "mast"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.2,
+         1.45,
+         -4.4
+        ],
+        [
+         2.9,
+         1.45,
+         -4.4
+        ],
+        [
+         2.9,
+         2.4,
+         -4.4
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "pipe": [
+        [
+         3.2,
+         1.6,
+         -4.4
+        ],
+        [
+         3.5,
+         1.6,
+         -4.4
+        ],
+        [
+         3.5,
+         2.76,
+         -4.4
+        ]
+       ],
+       "thick": 0.05,
+       "bend": 0.08,
+       "skin": "pipe"
+      },
+      {
+       "on": "roof",
+       "turned": [
+        [
+         0,
+         0.05
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.13,
+         0
+        ]
+       ],
+       "at": [
+        3.2,
+        3.0,
+        -4.4
+       ],
+       "skin": "red",
+       "glow": true,
+       "part": "mast light"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        4.0,
+        0.0,
+        6.4,
+        0.12
+       ],
+       "out": [
+        -6.12,
+        -4.68
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        4.0,
+        0.1,
+        6.4,
+        1.4
+       ],
+       "out": [
+        -6.2,
+        -4.6
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      }
+     ]
+    },
+    "docks": {
+     "at": [
+      5.65,
+      17.35,
+      0
+     ],
+     "size": [
+      26.9,
+      5.4,
+      5.0
+     ],
+     "walls": {
+      "front": "dock",
+      "right": "dockside",
+      "rear": "dock",
+      "left": "dockside"
+     },
+     "roof": {
+      "picture": "tar",
+      "deep": 0.4,
+      "thick": 0.45,
+      "cap": "adobecap",
+      "inside": "adobecap"
+     },
+     "parts": [
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        1.2,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        2.84,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        4.48,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        6.12,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        7.76,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        9.4,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        11.04,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        12.68,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        14.32,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        15.96,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        17.6,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        19.24,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        20.88,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        22.52,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        24.16,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "turned": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0.13
+        ],
+        [
+         0.65,
+         0.13
+        ],
+        [
+         0.65,
+         0
+        ]
+       ],
+       "at": [
+        25.8,
+        4.35,
+        -0.1
+       ],
+       "axis": [
+        0,
+        0,
+        1
+       ],
+       "sides": 10,
+       "skin": "wood",
+       "part": "roof beam"
+      },
+      {
+       "on": "rear",
+       "box": [
+        2.78,
+        3.8,
+        3.22,
+        3.96
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        2.82,
+        3.75,
+        3.18,
+        3.82
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        7.98,
+        3.8,
+        8.42,
+        3.96
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        8.02,
+        3.75,
+        8.38,
+        3.82
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        16.38,
+        3.8,
+        16.82,
+        3.96
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        16.42,
+        3.75,
+        16.78,
+        3.82
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        21.58,
+        3.8,
+        22.02,
+        3.96
+       ],
+       "out": [
+        -0.03,
+        0.24
+       ],
+       "skin": "metal",
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        21.62,
+        3.75,
+        21.98,
+        3.82
+       ],
+       "out": [
+        0.04,
+        0.2
+       ],
+       "skin": "warm",
+       "glow": true,
+       "part": "wall lamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        10.4,
+        0,
+        11.401,
+        1.75
+       ],
+       "out": [
+        -0.02,
+        0.5
+       ],
+       "front": "cabinet",
+       "skin": "metal",
+       "part": "cabinet"
+      },
+      {
+       "on": "rear",
+       "box": [
+        13.3,
+        1.1,
+        13.7,
+        1.65
+       ],
+       "out": [
+        -0.02,
+        0.2
+       ],
+       "skin": "metal",
+       "part": "meter box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.0,
+        0.0,
+        5.4,
+        0.12
+       ],
+       "out": [
+        -3.32,
+        -1.88
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        3.0,
+        0.1,
+        5.4,
+        1.4
+       ],
+       "out": [
+        -3.4,
+        -1.8
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        12.08,
+        0.0,
+        13.72,
+        0.1
+       ],
+       "out": [
+        -3.12,
+        -1.88
+       ],
+       "skin": "pipe",
+       "part": "roof box foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        12.0,
+        0.08,
+        13.8,
+        0.94
+       ],
+       "out": [
+        -3.2,
+        -1.8
+       ],
+       "skin": "metal",
+       "part": "roof box"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        11.95,
+        0.93,
+        13.85,
+        1.0
+       ],
+       "out": [
+        -3.25,
+        -1.75
+       ],
+       "skin": "metal",
+       "part": "roof box lid"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        12.4,
+        0.13,
+        13.4,
+        0.83
+       ],
+       "out": [
+        -1.82,
+        -1.76
+       ],
+       "front": "acwall",
+       "skin": "metal",
+       "part": "roof box fan"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        20.0,
+        0.0,
+        22.8,
+        0.12
+       ],
+       "out": [
+        -3.32,
+        -1.68
+       ],
+       "skin": "metal",
+       "part": "unit foot"
+      },
+      {
+       "on": "roof",
+       "facing": "front",
+       "box": [
+        20.0,
+        0.1,
+        22.8,
+        1.5
+       ],
+       "out": [
+        -3.4,
+        -1.6
+       ],
+       "front": "hvac",
+       "rear": "hvac",
+       "side": "metal",
+       "top": "hvactop",
+       "skin": "metal",
+       "part": "roof unit"
+      },
+      {
+       "on": "rear",
+       "pipe": [
+        [
+         14.2,
+         0.05,
+         0.14
+        ],
+        [
+         14.2,
+         5.6,
+         0.14
+        ],
+        [
+         14.2,
+         5.6,
+         -1.0
+        ],
+        [
+         14.2,
+         4.62,
+         -1.0
+        ]
+       ],
+       "thick": 0.2,
+       "skin": "pipe",
+       "part": "pipe"
+      },
+      {
+       "on": "rear",
+       "box": [
+        14.07,
+        1.407,
+        14.33,
+        1.468
+       ],
+       "out": [
+        -0.02,
+        0.255
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        14.07,
+        2.795,
+        14.33,
+        2.855
+       ],
+       "out": [
+        -0.02,
+        0.255
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      },
+      {
+       "on": "rear",
+       "box": [
+        14.07,
+        4.182,
+        14.33,
+        4.242
+       ],
+       "out": [
+        -0.02,
+        0.255
+       ],
+       "skin": "pipe",
+       "part": "clamp"
+      }
+     ]
+    }
+   },
+   "door": {
+    "block": "gate",
+    "on": "front",
+    "at": 4.5
+   },
+   "pages": 2
+  }
+ }
+}

@@ -156,7 +156,7 @@ def command_game(args):
             report = convert.placeable(name, source / 'model.glb', maps, folder / 'source', crunch, height=model['height'],
                                        colour=model.get('colour', 1024), sign_tilt=model.get('signTilt'), lit=model.get('lit'), halo=model.get('halo'),
                                        lift=model.get('lift', 0.0), light=(model.get('placeable') or {}).get('light'), fire=model.get('fire'),
-                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), shared=model.get('skin'), blocks=model.get('blocks'), **_retouching(model))
+                                       underfoot=model.get('underfoot', False), walk_under=model.get('walkUnder', False), shared=model.get('skin'), blocks=model.get('blocks'), pages=model.get('pages'), **_retouching(model))
             report['compiled'] = {path.name: path.stat().st_size for path in convert.compile_placeable(folder / 'source' / f'{name}.mdl', folder / 'compiled')}
             if model.get('blocks'):  # told here and not by the converter, whose every change asks for the tile groups to be built again
                 from . import relight
@@ -200,7 +200,7 @@ def command_tiles(args):
     def shaped(name):
         """A model of the set as finished, its maps and its picture for the area map (as retouched, which `skin` still has to write)."""
         one = models[name]; source, maps = _generated(args.root, one); _cut_as_built(name, source, maps)
-        made = convert.shape(source / 'model.glb', maps, height=one['height'], colour=one.get('colour', 1024), sign_tilt=one.get('signTilt'),
+        made = convert.shape(source / 'model.glb', maps, height=one['height'], colour=convert.page_colour(one.get('colour', 1024), one.get('pages')), sign_tilt=one.get('signTilt'),
                              lit=one.get('lit'), halo=one.get('halo'), lift=one.get('lift', 0.0), sight=False, **_retouching(one))
         if made['colour'] is not None:
             colour = np.asarray(made['colour'].convert('RGB').resize((512, 512)), float) / 255
@@ -217,16 +217,21 @@ def command_tiles(args):
         require(built <= meshy.BUILDING_TRIANGLES, f'The building of {args.model} is {built} triangles, its own and those of the models placed in it that are '
                 f'no placeables: more than the building budget of {meshy.BUILDING_TRIANGLES}; remesh its pieces lower')
         report_blank = convert.blank_panels_of({args.model: (made, maps), **{name: one[:2] for name, one in shapes.items()}}, models)
-        files = convert.skin(args.model, maps, folder / 'shared', crunch, made, colour=model.get('colour', 1024))
+        # A picture cut into several files (`convert.paged`): the group is then the first page's faces with the other pages' beside it, as the models placed in it are.
+        drawn = lambda texture, one, own, shade: [(name, page, its, shade if page is one else np.asarray(its['base_color'].resize((512, 512)), float) / 255)
+                                                  for name, page, its in (convert.paged(texture, one, own, model['pages']) if model.get('pages') else [(texture, one, own)])]
+        (_, whole, own, shade), *pages = drawn(args.model, made, maps, colour); files = convert.skin(args.model, own, folder / 'shared', crunch, whole, colour=model.get('colour', 1024))
+        for texture, page, its, page_shade in pages:
+            files += convert.skin(texture, its, folder / 'shared', crunch, page, colour=model.get('colour', 1024)); placed.append((texture, page, page_shade))
         for name, texture in textures.items():  # each model placed in the group, once for its pictures, then where it stands
             part, part_maps, part_colour = shapes[name]
             files += convert.skin(texture, part_maps, folder / 'shared', crunch, part, colour=models[name].get('colour', 1024))
             placed += [(texture, convert.place(part, stand['at'], stand.get('turn', 0)), part_colour) for stand in tiles['parts'] if stand['model'] == name]
-        report = tile.group(args.model, made, folder / 'source', ground=tiles['ground'], colour=colour, fade=tiles.get('fade'), door=tiles.get('door'), nodes=tiles.get('nodes'), lamps=tiles.get('lamps', ()), least=tiles.get('least', (1, 1)),
+        report = tile.group(args.model, whole, folder / 'source', ground=tiles['ground'], colour=shade, fade=tiles.get('fade'), door=tiles.get('door'), nodes=tiles.get('nodes'), lamps=tiles.get('lamps', ()), least=tiles.get('least', (1, 1)),
                             ground_colour=_ground_colour(Path(args.repo) / args.pack, tiles['ground']),
                             parts=placed)  # a model placed twice is joined there into one model of the group
         compiled = tile.compile_tiles([folder / 'source' / f'{one["model"]}.mdl' for one in report['tiles']], folder / 'compiled')
-        report['parts'] = textures; report['buildingTriangles'] = built
+        report['parts'] = textures; report['buildingTriangles'] = built; report.update({'pages': [texture for texture, *_ in pages]} if pages else {})
         # The fences built on to the group are drawn by the same tiles and are no part of that count.
         report['fenceTriangles'] = sum(len(one['wire']['faces']) for one in [made, *[one for _, one, _ in placed]] if one.get('wire'))
         report['notes'] += convert.fence_notes(args.model, built, report['fenceTriangles'], meshy.BUILDING_TRIANGLES)

@@ -387,6 +387,9 @@ class WithdrawTests(unittest.TestCase):
             for suffix in ('', '_n', '_s', '_r'):
                 (pack / f'ek_a{suffix}.dds').write_bytes(b'')
             self.assertEqual(check(), []); del models['ek_b']['skin']
+            data['placeables'].append({'model': 'ek_else', 'row': 99, 'source': 'another-game.json'}); (pack / 'ek_elseq2_n.dds').write_bytes(b''); self.assertEqual(check(), [])  # a picture file of another set's building (group 3, 2027-01-01)
+            (pack / 'ek_elseq17.dds').write_bytes(b''); (pack / 'ek_aq2.dds').write_bytes(b''); self.assertEqual(check(), ["ek_aq2.dds: a file in props that is no known model's", "ek_elseq17.dds: a file in props that is no known model's"])
+            data['placeables'].pop(); [(pack / name).unlink() for name in ('ek_elseq2_n.dds', 'ek_elseq17.dds', 'ek_aq2.dds')]
             sound = models['ek_a']['placeable']['sound']; models['ek_a']['placeable']['sound'] = sound + 1  # a row keeps the sound it was registered with (the magic props, 2026-12-04)
             self.assertEqual(check(), [f'ek_a: row 8 sounds as row {sound} of placeableobjsnds.2da, the game set says {sound + 1}'])
             models['ek_a']['placeable']['sound'] = sound; self.assertEqual(placeables.sounds(self.text)['ek_a'], sound)

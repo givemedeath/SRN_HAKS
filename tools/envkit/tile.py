@@ -924,7 +924,7 @@ def group(name, made, folder, *, ground, colour=None, ground_colour=(0.4, 0.4, 0
     reaches, and a tile with more walk faces than any stock one.
 
     colour: the model's colour texture (0-1 array); with it each tile gets its picture for the area map, `image`, drawn
-    over `ground_colour`. fade: the height in metres above which the building may be hidden. door: {at: [x, y, z],
+    over `ground_colour`. fade: the height in metres above which the building may be hidden, its faces cut there (`convert.level_cut`). door: {at: [x, y, z],
     facing, type} on the finished model; it becomes a door record of the tile its hook lies in (`doorstep`). parts: the
     other models of the group as (texture, finished model placed in the group's space, colour), each drawn with its own
     picture, halo and fence sheets, and with the building one ground to walk on, cut into the same tiles; a model placed
@@ -961,6 +961,9 @@ def group(name, made, folder, *, ground, colour=None, ground_colour=(0.4, 0.4, 0
     def shared(points, polygons):  # each face's tile, by its middle, and whether it is above the fade height
         middle = points[polygons].mean(1)
         return np.clip(((middle[:, :2] - corner) // SIZE).astype(int), 0, [columns - 1, rows - 1]), (middle[:, 2] >= fade if fade is not None else np.zeros(len(polygons), bool))
+    if fade is not None:  # a wall that stands from below the height to above it is cut there, or it hides or stays whole
+        lines = [(axis, corner[axis] + SIZE * line) for axis, count in ((0, columns), (1, rows)) for line in range(1, count)]  # and its top along the lines between tiles, each hidden by itself
+        meshes = [(texture, convert.level_cut(one, fade, lines), shade) for texture, one, shade in meshes]; shaped = [one for _, one, _ in meshes]
     homes = [shared(one['vertices'], one['faces']) for one in shaped]; wire_homes = [shared(wire['vertices'], wire['faces']) for _, wire in wires]
     cards = {}
     for texture, one, _ in meshes:
