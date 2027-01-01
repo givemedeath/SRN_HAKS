@@ -95,7 +95,7 @@ Read from the compiled models on 2026-12-31. Triangles are the visible ones.
 | Knives | 4,900-9,500 | 1,570-3,580 (all nine) |
 | Clubs and batons | 6,000-22,500 | 770-5,140 (all nine) |
 | Axes and long shafts | 10,000-22,300 | 770-5,860 (all eight) |
-| Thrown weapons and the shield | 4,200-16,800 | 1,040-3,470 (all five) |
+| Thrown weapons and the shield | 4,200-10,000 | 1,040-3,470 (all five) |
 | Chains and whips | 2,300-11,400 | 1,860-4,060 (all five) |
 
 ## Known weak points
