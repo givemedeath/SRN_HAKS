@@ -85,7 +85,7 @@ class CatalogTests(unittest.TestCase):
                 catalog.load(path)
 
 
-BUILT_SETS = ('tools/envkit/sets/ares-depot-game.json', 'tools/envkit/sets/denver-nexus-game.json', 'tools/envkit/sets/free-zone-game.json', 'tools/envkit/sets/free-zone-2-game.json', 'tools/envkit/sets/free-zone-3-game.json', 'tools/envkit/sets/lakeside-game.json', 'tools/envkit/sets/mitsuhama-lab-buildings-game.json', 'tools/envkit/sets/street-fronts-2-game.json', 'tools/envkit/sets/street-fronts-game.json', 'tools/envkit/sets/union-station-game.json')  # the game sets with a tile group that says what built it
+BUILT_SETS = ('tools/envkit/sets/ares-depot-game.json', 'tools/envkit/sets/company-sites-game.json', 'tools/envkit/sets/denver-nexus-game.json', 'tools/envkit/sets/free-zone-game.json', 'tools/envkit/sets/free-zone-2-game.json', 'tools/envkit/sets/free-zone-3-game.json', 'tools/envkit/sets/lakeside-game.json', 'tools/envkit/sets/mitsuhama-lab-buildings-game.json', 'tools/envkit/sets/street-fronts-2-game.json', 'tools/envkit/sets/street-fronts-game.json', 'tools/envkit/sets/union-station-game.json')  # the game sets with a tile group that says what built it
 
 
 class StaleTests(unittest.TestCase):

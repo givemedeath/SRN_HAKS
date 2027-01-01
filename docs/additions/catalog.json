@@ -11199,6 +11199,101 @@
    "added": "2026-12-31",
    "blueprint": "ek_fz_koshx",
    "category": 217
+  },
+  {
+   "row": 23512,
+   "model": "ek_fz_wuxtx",
+   "label": "[envkit]Wuxing Freight Terminal",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_wuxtx",
+    "out": "ek_fz_wuxtx_o",
+    "glow": "ek_fz_wuxtx_i",
+    "halo": "ek_fz_wuxtx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_wuxtx",
+   "category": 217
+  },
+  {
+   "row": 23513,
+   "model": "ek_fz_aztcx",
+   "label": "[envkit]Aztechnology Annex",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_aztcx",
+    "out": "ek_fz_aztcx_o",
+    "glow": "ek_fz_aztcx_i",
+    "halo": "ek_fz_aztcx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_aztcx",
+   "category": 217
+  },
+  {
+   "row": 23514,
+   "model": "ek_fz_tbrdx",
+   "label": "[envkit]Old Hangar",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_tbrdx",
+    "out": "ek_fz_tbrdx_o",
+    "glow": "ek_fz_tbrdx_i",
+    "halo": "ek_fz_tbrdx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_tbrdx",
+   "category": 217
+  },
+  {
+   "row": 23515,
+   "model": "ek_fz_renrx",
+   "label": "[envkit]Renraku Matrix Node",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_renrx",
+    "out": "ek_fz_renrx_o",
+    "glow": "ek_fz_renrx_i",
+    "halo": "ek_fz_renrx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_renrx",
+   "category": 217
+  },
+  {
+   "row": 23516,
+   "model": "ek_fz_penrx",
+   "label": "[envkit]Penrose Library",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_penrx",
+    "out": "ek_fz_penrx_o",
+    "glow": "ek_fz_penrx_i",
+    "halo": "ek_fz_penrx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_penrx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -13167,6 +13262,232 @@
    }
   },
   {
+   "tileset": "dgt04",
+   "group": 103,
+   "name": "FZ_WuxingTerminal",
+   "label": "Wuxing Freight Terminal 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791
+   ],
+   "models": [
+    "ek_fz_wuxt_t00",
+    "ek_fz_wuxt_t01",
+    "ek_fz_wuxt_t02",
+    "ek_fz_wuxt_t03",
+    "ek_fz_wuxt_t10",
+    "ek_fz_wuxt_t11",
+    "ek_fz_wuxt_t12",
+    "ek_fz_wuxt_t13",
+    "ek_fz_wuxt_t20",
+    "ek_fz_wuxt_t21",
+    "ek_fz_wuxt_t22",
+    "ek_fz_wuxt_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_wuxt",
+    "out": "ek_fz_wuxt_o",
+    "glow": "ek_fz_wuxt_i",
+    "halo": "ek_fz_wuxt_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "b35734559b93164b",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 104,
+   "name": "FZ_AztechAnnex",
+   "label": "Aztechnology Annex 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    792,
+    793,
+    794,
+    795
+   ],
+   "models": [
+    "ek_fz_aztc_t00",
+    "ek_fz_aztc_t01",
+    "ek_fz_aztc_t10",
+    "ek_fz_aztc_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_aztc",
+    "out": "ek_fz_aztc_o",
+    "glow": "ek_fz_aztc_i",
+    "halo": "ek_fz_aztc_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "124eb0cfc2481aa7",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 105,
+   "name": "FZ_TBirdHangar",
+   "label": "Old Hangar 3x2",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    796,
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804
+   ],
+   "models": [
+    "ek_fz_tbrd_t00",
+    "ek_fz_tbrd_t01",
+    "ek_fz_tbrd_t02",
+    "ek_fz_tbrd_t10",
+    "ek_fz_tbrd_t11",
+    "ek_fz_tbrd_t12",
+    "ek_fz_tbrd_t20",
+    "ek_fz_tbrd_t21",
+    "ek_fz_tbrd_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_tbrd",
+    "out": "ek_fz_tbrd_o",
+    "glow": "ek_fz_tbrd_i",
+    "halo": "ek_fz_tbrd_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "ac0ea5735de07a7a",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 106,
+   "name": "FZ_RenrakuNode",
+   "label": "Renraku Matrix Node 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    805,
+    806,
+    807,
+    808,
+    809,
+    810
+   ],
+   "models": [
+    "ek_fz_renr_t00",
+    "ek_fz_renr_t01",
+    "ek_fz_renr_t02",
+    "ek_fz_renr_t10",
+    "ek_fz_renr_t11",
+    "ek_fz_renr_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_renr",
+    "out": "ek_fz_renr_o",
+    "glow": "ek_fz_renr_i",
+    "halo": "ek_fz_renr_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "55cbcb201d3b639f",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 107,
+   "name": "FZ_PenroseLibrary",
+   "label": "Penrose Library 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822
+   ],
+   "models": [
+    "ek_fz_penr_t00",
+    "ek_fz_penr_t01",
+    "ek_fz_penr_t02",
+    "ek_fz_penr_t03",
+    "ek_fz_penr_t10",
+    "ek_fz_penr_t11",
+    "ek_fz_penr_t12",
+    "ek_fz_penr_t13",
+    "ek_fz_penr_t20",
+    "ek_fz_penr_t21",
+    "ek_fz_penr_t22",
+    "ek_fz_penr_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_penr",
+    "out": "ek_fz_penr_o",
+    "glow": "ek_fz_penr_i",
+    "halo": "ek_fz_penr_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "cfc6bb8603f441d2",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -15019,6 +15340,232 @@
    "added": "2026-12-31",
    "built": {
     "set": "0b4af515fd3f19cc",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 151,
+   "name": "FZ_WuxingTerminal",
+   "label": "Wuxing Freight Terminal 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014
+   ],
+   "models": [
+    "ek_fz_wuxt_t00",
+    "ek_fz_wuxt_t01",
+    "ek_fz_wuxt_t02",
+    "ek_fz_wuxt_t03",
+    "ek_fz_wuxt_t10",
+    "ek_fz_wuxt_t11",
+    "ek_fz_wuxt_t12",
+    "ek_fz_wuxt_t13",
+    "ek_fz_wuxt_t20",
+    "ek_fz_wuxt_t21",
+    "ek_fz_wuxt_t22",
+    "ek_fz_wuxt_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_wuxt",
+    "out": "ek_fz_wuxt_o",
+    "glow": "ek_fz_wuxt_i",
+    "halo": "ek_fz_wuxt_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "b35734559b93164b",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 152,
+   "name": "FZ_AztechAnnex",
+   "label": "Aztechnology Annex 2x2",
+   "rows": 2,
+   "columns": 2,
+   "tiles": [
+    1015,
+    1016,
+    1017,
+    1018
+   ],
+   "models": [
+    "ek_fz_aztc_t00",
+    "ek_fz_aztc_t01",
+    "ek_fz_aztc_t10",
+    "ek_fz_aztc_t11"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_aztc",
+    "out": "ek_fz_aztc_o",
+    "glow": "ek_fz_aztc_i",
+    "halo": "ek_fz_aztc_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "124eb0cfc2481aa7",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 153,
+   "name": "FZ_TBirdHangar",
+   "label": "Old Hangar 3x2",
+   "rows": 3,
+   "columns": 3,
+   "tiles": [
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027
+   ],
+   "models": [
+    "ek_fz_tbrd_t00",
+    "ek_fz_tbrd_t01",
+    "ek_fz_tbrd_t02",
+    "ek_fz_tbrd_t10",
+    "ek_fz_tbrd_t11",
+    "ek_fz_tbrd_t12",
+    "ek_fz_tbrd_t20",
+    "ek_fz_tbrd_t21",
+    "ek_fz_tbrd_t22"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_tbrd",
+    "out": "ek_fz_tbrd_o",
+    "glow": "ek_fz_tbrd_i",
+    "halo": "ek_fz_tbrd_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "ac0ea5735de07a7a",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 154,
+   "name": "FZ_RenrakuNode",
+   "label": "Renraku Matrix Node 3x2",
+   "rows": 2,
+   "columns": 3,
+   "tiles": [
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033
+   ],
+   "models": [
+    "ek_fz_renr_t00",
+    "ek_fz_renr_t01",
+    "ek_fz_renr_t02",
+    "ek_fz_renr_t10",
+    "ek_fz_renr_t11",
+    "ek_fz_renr_t12"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_renr",
+    "out": "ek_fz_renr_o",
+    "glow": "ek_fz_renr_i",
+    "halo": "ek_fz_renr_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "55cbcb201d3b639f",
+    "converter": "b4164b857a0650db"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 155,
+   "name": "FZ_PenroseLibrary",
+   "label": "Penrose Library 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045
+   ],
+   "models": [
+    "ek_fz_penr_t00",
+    "ek_fz_penr_t01",
+    "ek_fz_penr_t02",
+    "ek_fz_penr_t03",
+    "ek_fz_penr_t10",
+    "ek_fz_penr_t11",
+    "ek_fz_penr_t12",
+    "ek_fz_penr_t13",
+    "ek_fz_penr_t20",
+    "ek_fz_penr_t21",
+    "ek_fz_penr_t22",
+    "ek_fz_penr_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_penr",
+    "out": "ek_fz_penr_o",
+    "glow": "ek_fz_penr_i",
+    "halo": "ek_fz_penr_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/company-sites-game.json",
+   "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "cfc6bb8603f441d2",
     "converter": "b4164b857a0650db"
    }
   }

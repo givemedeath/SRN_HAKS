@@ -2647,6 +2647,86 @@
    "category": "Commercial",
    "display": "Commercial: Koshari Trading House 4x3 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_WuxingTerminal",
+   "was": "Wuxing Freight Terminal 4x3",
+   "category": "Corporate",
+   "display": "Corporate: Wuxing Freight Terminal 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_WuxingTerminal",
+   "was": "Wuxing Freight Terminal 4x3",
+   "category": "Corporate",
+   "display": "Corporate: Wuxing Freight Terminal 4x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_AztechAnnex",
+   "was": "Aztechnology Annex 2x2",
+   "category": "Corporate",
+   "display": "Corporate: Aztechnology Annex 2x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_AztechAnnex",
+   "was": "Aztechnology Annex 2x2",
+   "category": "Corporate",
+   "display": "Corporate: Aztechnology Annex 2x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_TBirdHangar",
+   "was": "Old Hangar 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Old Hangar 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_TBirdHangar",
+   "was": "Old Hangar 3x2",
+   "category": "Industrial",
+   "display": "Industrial: Old Hangar 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_RenrakuNode",
+   "was": "Renraku Matrix Node 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Renraku Matrix Node 3x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_RenrakuNode",
+   "was": "Renraku Matrix Node 3x2",
+   "category": "Corporate",
+   "display": "Corporate: Renraku Matrix Node 3x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_PenroseLibrary",
+   "was": "Penrose Library 4x3",
+   "category": "Civic",
+   "display": "Civic: Penrose Library 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_PenroseLibrary",
+   "was": "Penrose Library 4x3",
+   "category": "Civic",
+   "display": "Civic: Penrose Library 4x3 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2691,7 +2771,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 112
+    "blueprints": 117
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6469,6 +6549,31 @@
    {
     "resref": "ek_fz_koshx",
     "name": "Koshari Trading House",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_wuxtx",
+    "name": "Wuxing Freight Terminal",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_aztcx",
+    "name": "Aztechnology Annex",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_tbrdx",
+    "name": "Old Hangar",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_renrx",
+    "name": "Renraku Matrix Node",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_penrx",
+    "name": "Penrose Library",
     "to": "Shadowrun City > Building Parts"
    }
   ]
