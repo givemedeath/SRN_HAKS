@@ -1,5 +1,6 @@
 """The client check of a bake: a fixture spec made from the bake's folder, one actor per pose, the camera round each."""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -164,6 +165,7 @@ class PosesTests(unittest.TestCase):
         self.assertTrue(all(part['families'] == ['security'] and part['set'] == part['group'] == 'ak-poses' for part in family))
         self.assertTrue(all('set' not in part and part['families'] == ['accessory'] for part in poses.entries(['chest'], 1200, 2) + checked))
 
+    @mock.patch.dict(os.environ, {'SRN_CLIENT_LIMIT': '1'})
     def test_waiting_for_the_client_needs_it_closed_twice_running(self):
         seen = iter([[7], [], [8], [], []])
         with mock.patch.object(client, 'running', lambda: next(seen)), mock.patch.object(client.time, 'sleep', lambda seconds: None):

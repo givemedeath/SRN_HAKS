@@ -196,7 +196,7 @@ class ScriptedShotTests(unittest.TestCase):
             slow = lambda pid: time.sleep(SHOT_HOLD + .1)   # a stalled window grab
             save = lambda image, path: Path(path).write_bytes(b'png')
             process = type('P', (), {'pid': 1, 'poll': lambda self: None})()
-            with patch('tools.armorkit.client.start', return_value=process), patch('tools.armorkit.client.stop'), patch('tools.armorkit.client.running', return_value=[]), \
+            with patch('tools.armorkit.client.start', return_value=process), patch('tools.armorkit.client.stop'), patch('tools.armorkit.client.busy', return_value=None), \
                  patch('tools.armorkit.client.log_lines', side_effect=log_lines), patch('tools.armorkit.client.LogTail', side_effect=lambda *_: Tail(log_lines)), patch('tools.armorkit.client.grab', side_effect=slow), patch('tools.armorkit.client.save', side_effect=save):
                 result = client_capture.run(root, root, root/'captures', timeout=30, frames=1, gap=0, settle=0)
             self.assertEqual(result['shots'][0]['rejected'], 'burst overran the shot hold')
@@ -218,7 +218,7 @@ class ScriptedShotTests(unittest.TestCase):
                 reads.append(1); return [] if len(reads) < 2 else both if len(reads) < 4 else both + [client_capture.DONE]
             taken = []; save = lambda image, path: (taken.append(Path(path).name), Path(path).write_bytes(b'png'))
             process = type('P', (), {'pid': 1, 'poll': lambda self: None})()
-            with patch('tools.armorkit.client.start', return_value=process), patch('tools.armorkit.client.stop'), patch('tools.armorkit.client.running', return_value=[]), \
+            with patch('tools.armorkit.client.start', return_value=process), patch('tools.armorkit.client.stop'), patch('tools.armorkit.client.busy', return_value=None), \
                  patch('tools.armorkit.client.log_lines', side_effect=log_lines), patch('tools.armorkit.client.LogTail', side_effect=lambda *_: Tail(log_lines)), patch('tools.armorkit.client.grab'), patch('tools.armorkit.client.save', side_effect=save):
                 result = client_capture.run(root, root, root/'captures', timeout=30, frames=1, gap=0, settle=0)
             self.assertEqual([(s['shot'], s['captures'], s.get('rejected')) for s in result['shots']],

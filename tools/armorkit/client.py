@@ -78,7 +78,7 @@ def ours():
 
 def busy(user_directory=None, size=SIZE):
     """Why no client may start now, or None. Ask this and not `running()`: a second client may start beside one that can
-    be told apart, where the environment asks for two."""
+    be told apart, unless the environment asks for one at a time."""
     if guard.limit() == 1: return 'it is not ours to reuse or close' if running() else None
     try:
         with guard.starting(): return guard.beside(user_directory, size) or guard.full()
@@ -87,7 +87,7 @@ def busy(user_directory=None, size=SIZE):
 
 def wait_free(timeout, poll=5.0, calm=2):
     """Wait until a client may start for `calm` polls in a row, `poll` seconds apart, at most `timeout` seconds. That is
-    while no other runs, or, where two are asked for, while the other can be told apart and the PC has room (`busy`).
+    while no other runs, or while the other can be told apart and the PC has room (`busy`).
 
     Other sessions share the machine and start their own clients; one that closes may be followed at once by the
     next, so a single empty poll is not enough. A client that is still running then is not ours, and the run is

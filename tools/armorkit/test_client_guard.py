@@ -78,8 +78,9 @@ class Folders(unittest.TestCase):
 
 
 class LimitTests(unittest.TestCase):
-    def test_one_client_unless_two_are_asked_for_and_never_three(self):
-        for text, most in (('', 1), ('1', 1), ('2', 2), (' 2 ', 2)):
+    def test_two_clients_unless_one_is_asked_for_and_never_three(self):
+        with mock.patch.dict(os.environ): os.environ.pop(guard.LIMIT, None); self.assertEqual(guard.limit(), 2)
+        for text, most in (('', 2), ('1', 1), ('2', 2), (' 2 ', 2)):
             with mock.patch.dict(os.environ, {guard.LIMIT: text}): self.assertEqual(guard.limit(), most)
         for text in ('3', '0', 'two', '2.0'):
             with mock.patch.dict(os.environ, {guard.LIMIT: text}), self.assertRaisesRegex(ValueError, 'only 1 and 2'): guard.limit()
@@ -137,6 +138,15 @@ class NameTests(Folders):
 
 class RuleTests(Folders):
     def one(self, folder=None, **more): return guard.Seen(7, 1, 'nwmain.exe', folder or self.a, **more)
+
+    def test_none_starts_beside_the_game_the_user_plays_themself(self):
+        home = self.root / 'Neverwinter Nights'; home.mkdir(); (home / 'nwn.ini').write_text(f'[Alias]\nHD0={home}\n')
+        for told in ([], ['-userdirectory', str(home)]):
+            native = FakeNative({7: [1, 'C:\\nwmain.exe', True, told]}, documents=self.root); clients, _ = guard.look(native)
+            with self.subTest(told):
+                self.assertIsNone(clients[0].problem)
+                self.assertIn("the user's own game", guard.problem(clients, folder=self.b))
+                self.assertIsNone(guard.clash(clients, self.b))       # one that runs already is not closed when the user starts theirs
 
     def test_a_second_client_starts_beside_a_named_one_on_another_folder(self):
         self.assertIsNone(guard.problem([self.one()], folder=self.b, free=6 * GB))
@@ -201,7 +211,7 @@ class LockTests(Folders):
         with self.assertRaisesRegex(ValueError, 'start lock'), guard.starting(wait=0): pass
         held.drop()
         with self.assertRaises(KeyError), guard.admitted(self.a, (1, 1), lambda: []): raise KeyError
-        with self.assertRaisesRegex(ValueError, 'already running; it is not ours'), guard.admitted(self.a, (1, 1), lambda: [5]): pass
+        with mock.patch.dict(os.environ, {guard.LIMIT: '1'}), self.assertRaisesRegex(ValueError, 'already running; it is not ours'), guard.admitted(self.a, (1, 1), lambda: [5]): pass
         with guard.admitted(self.a, (1, 1), lambda: []) as lease: pass
         lease.drop()
 
@@ -312,7 +322,8 @@ class ClientTests(Folders):
 
     def test_the_client_starts_only_while_it_is_let_in_and_holds_its_place_until_it_stops(self):
         started = Process(4)
-        with mock.patch.object(client.sys, 'platform', 'win32'), mock.patch.object(client, 'running', return_value=[]), mock.patch.object(client, 'Popen', return_value=started):
+        with mock.patch.dict(os.environ, {guard.LIMIT: '1'}), mock.patch.object(client.sys, 'platform', 'win32'), mock.patch.object(client, 'running', return_value=[]), \
+                mock.patch.object(client, 'Popen', return_value=started):
             self.assertIs(client.start('game', self.a, 'm'), started)
             self.assertFalse(guard.Lock('folder-x').path.exists()); self.assertEqual(client.ours(), [4])
             with self.assertRaisesRegex(ValueError, 'another session uses'): client.start('game', self.a, 'm')
@@ -342,8 +353,8 @@ class ClientTests(Folders):
 
     def test_a_wait_ends_when_there_is_a_place_not_when_nobody_runs(self):
         with mock.patch.object(client, 'running', return_value=[7]):
-            self.assertIn('not ours', client.busy())
-            with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(guard, 'beside', side_effect=['0.8 GB', None, None]), mock.patch.object(client.time, 'sleep'): client.wait_free(10)
+            with mock.patch.dict(os.environ, {guard.LIMIT: '1'}): self.assertIn('not ours', client.busy())
+            with mock.patch.object(guard, 'beside', side_effect=['0.8 GB', None, None]), mock.patch.object(client.time, 'sleep'): client.wait_free(10)
             with mock.patch.dict(os.environ, {guard.LIMIT: '2'}), mock.patch.object(guard, 'beside', return_value='0.8 GB'), self.assertRaisesRegex(ValueError, '0.8 GB'): client.wait_free(0)
 
     def test_a_wait_goes_on_while_one_that_must_be_alone_holds_the_places(self):

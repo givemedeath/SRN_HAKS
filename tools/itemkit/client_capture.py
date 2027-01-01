@@ -5,8 +5,8 @@
 FIXTURE_DIR is the folder holding `fixture.json` (the fixture stage's output). The fixture's entry script carries a
 dormant shot sequence (fixture.SHOTS): this driver switches it on with a 2DA in the fixture's own override folder,
 starts the client through armorkit's client module, saves a short burst of window captures after every
-`ITEMKIT_SHOT` line and stops the client it started. A client that is already running blocks the run, unless two are
-asked for (docs/armorkit/two-clients.md); `--wait` waits that long for a place first. `review_session` runs many fixtures in one client start.
+`ITEMKIT_SHOT` line and stops the client it started. It runs beside one other client at most
+(docs/armorkit/two-clients.md); `--wait` waits that long for a place first. `review_session` runs many fixtures in one client start.
 
 The result is evidence to review, never a review: `evidence-draft.json` lists the captures and log per body and
 required check with `result: "unreviewed"`. A person looks at the pictures and writes the client evidence.

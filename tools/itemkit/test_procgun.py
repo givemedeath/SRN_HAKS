@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -369,6 +370,7 @@ class Fixture(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r'wbwsl_b_105\.mdl.*t_105'): fixture.build(folder / 'out', gun, ['t_105', 105], folder, packs, folder)
             self.assertFalse((folder / 'out').exists())
 
+    @mock.patch.dict(os.environ, {'SRN_CLIENT_LIMIT': '1'})
     def test_a_client_that_cannot_be_checked_is_closed(self):
         class Client:
             closed = 0
@@ -421,6 +423,7 @@ class Fixture(unittest.TestCase):
             return Image.new('RGB', (4, 4))
         with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(RuntimeError, 'No picture was taken of one$'): self.filmed(folder, clock, grab, self.SCRIPT)
 
+    @mock.patch.dict(os.environ, {'SRN_CLIENT_LIMIT': '1'})
     def test_a_client_that_slips_in_is_waited_for_and_never_joined(self):
         class Process: pid = 7
         class Client:

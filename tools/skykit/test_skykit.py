@@ -266,7 +266,7 @@ class LiveModule(unittest.TestCase):
         from tools.armorkit import client
         from tools.skykit import client_fixture
         for given in (['--live', '8'], ['--play'], ['--transition'], []):
-            with mock.patch.object(client_fixture, 'build') as built, mock.patch.object(client, 'running', return_value=[1]):
+            with mock.patch.object(client_fixture, 'build') as built, mock.patch.object(client, 'busy', return_value='two run already'):
                 with self.assertRaisesRegex(RuntimeError, 'already running'):
                     client_fixture.main(['--nwn-root', 'none', *given])
                 with mock.patch.object(client, 'wait_free', side_effect=ValueError('still there')), self.assertRaisesRegex(ValueError, 'still there'):
@@ -309,7 +309,7 @@ class LiveModule(unittest.TestCase):
         from tools.armorkit import client
         from tools.skykit import client_fixture
         for given in (['--live', '8'], ['--play']):
-            with tempfile.TemporaryDirectory() as temporary, mock.patch.object(client_fixture, 'build', return_value=(Path(temporary), 0)), mock.patch.object(client, 'running', return_value=[]), \
+            with tempfile.TemporaryDirectory() as temporary, mock.patch.object(client_fixture, 'build', return_value=(Path(temporary), 0)), mock.patch.object(client, 'busy', return_value=None), \
                     mock.patch.object(client, 'start'), mock.patch.object(client_fixture.json, 'dumps', return_value=''), mock.patch('builtins.print'):
                 client_fixture.main(['--nwn-root', 'none', *given])
                 text = (Path(temporary) / 'settings.tml').read_text(encoding='utf-8')
