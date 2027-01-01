@@ -6,8 +6,8 @@
   "updated": "2026-12-31",
   "weaponDesigns": 190,
   "blueprints": 192,
-  "weaponResources": 1094,
-  "publicationPins": 1065,
+  "weaponResources": 1050,
+  "publicationPins": 1036,
   "modelsDecoded": 325,
   "imagesChecked": 375,
   "textureDependenciesResolved": true,
@@ -18,8 +18,8 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1094,
-      "sha256": "73574074f163f06ff018cd55fbacbd49585a03128499e96994afed6902a28761",
+      "resources": 1050,
+      "sha256": "6ea7fe52aca35b5deca4ac860eb873939285a4e724ea725186903db938e47458",
       "exactPayload": true
     },
     {
@@ -1629,8 +1629,29 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        "sr4-throwing-knife-2273b8c3cf",
+        "sr4-shuriken-d066df7e74",
+        "sr4-boomerang-00d9c20be1",
+        "sr4-harpoon-javelin-8568b11a61",
+        "sr4-riot-shield-800e3413e3",
+        "sr4-nunchaku-ad74a361ab",
+        "sr4-kusarigama-8f71120a2d",
+        "sr4-weighted-chain-6f538ad7fb",
+        "sr4-whip-eab35fc25c",
+        "sr4-monofilament-whip-c44bfed9d4"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
     }
   ],
-  "ddsTwinsChecked": 29,
+  "ddsTwinsChecked": 0,
   "compressedPicturesChecked": 142
 }
