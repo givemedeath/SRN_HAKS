@@ -1,0 +1,10 @@
+# What the code-built melee weapons keep from the published models
+
+ASCII models, the published ones without the meshes that `tools/itemkit` builds anew. `melee_build` puts the new meshes in.
+
+- `nunchaku`, `kusarigama`, `chain`, `whip`, `monowhip`: the joints and all clips of the middle part; `monowhip` also has the
+  glowing line and its halo.
+- `throwknife-flying`: the turning node's clips and the trail of `wthax_001`, the projectile the game throws.
+- `riotshield`: the two points where a blow lands.
+
+They were written on 2026-12-31 from the models in `srn_weapon`. The game does not read them.

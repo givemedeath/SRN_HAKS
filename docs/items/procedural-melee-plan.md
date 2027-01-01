@@ -64,6 +64,15 @@ Grips are therefore thinner than `cougar-approved-grip-v1`, the Cougar Knife's o
 answered "Sizes are right" on 2026-12-31, for all 27.
 The bat is also thinner than its picture, and the katar's blade shorter, because its frame has to clear the fist.
 
+**What sets 5 and 6 keep from the published models.** The text files in `sources/srn_weapon/melee-rigs` are the published models without the
+meshes built here. They hold the joints and every clip of the chains and whips, the glowing line of the Monofilament Whip, the two points
+where a blow lands on the shield, and the turning node, clips and trail of the Throwing Knife's flying copy (`wthax_001`, the game's own thrown-axe
+projectile). A chain is one model, the middle part; the two empty parts beside it and the icons stay as published.
+
+**The shield on the arm.** The game hangs it on the left forearm, which runs along z. Measured on both Human bodies on 2026-12-31: the forearm
+is 10 to 11 cm wide at the strap, and the fists' middles are 16 and 21 cm behind the hook. The grip stands between the two, the strap goes round
+the larger arm, and nothing of the handle reaches through the clear pane (a test holds both).
+
 ## Progress
 
 | Set | State |
@@ -72,7 +81,9 @@ The bat is also thinner than its picture, and the katar's blade shorter, because
 | 2. Knives | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
 | 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
 | 4. Axes and long shafts | all eight built 2026-12-31 (`melee_shafts.py`), at real lengths from the start, A/B sheets made the same day; look and sizes approved and in `srn_weapon` the same day ("Yes", to "Approve the look and sizes of set 4, and replace all eight?") |
-| 5-7 | not started, apart from the pilot's sickle |
+| 5. Thrown and shield | all five built 2026-12-31 (`melee_thrown.py`, `melee_shield.py`), A/B sheets and both Human hands in the game shown the same day; look and sizes approved ("Yes", to "Do you approve the looks and sizes of all ten weapons, and should I replace the published ones in `srn_weapon` with them?"); replacement under way |
+| 6. Chains and whips | all five built 2026-12-31 (`melee_chains.py`), A/B sheets, hands and blows in the game shown the same day; look and sizes approved with set 5's; replacement under way |
+| 7. Bow and crossbows | not started |
 
 ## What the published ones measure
 
@@ -84,7 +95,8 @@ Read from the compiled models on 2026-12-31. Triangles are the visible ones.
 | Knives | 4,900-9,500 | 1,570-3,580 (all nine) |
 | Clubs and batons | 6,000-22,500 | 770-5,140 (all nine) |
 | Axes and long shafts | 10,000-22,300 | 770-5,860 (all eight) |
-| Chains and whips | 2,300-11,400 | sickle with chain 4,432 |
+| Thrown weapons and the shield | 4,200-16,800 | 1,040-3,470 (all five) |
+| Chains and whips | 2,300-11,400 | 1,860-4,060 (all five) |
 
 ## Known weak points
 
