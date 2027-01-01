@@ -152,7 +152,7 @@ def package(name, out, repo=REPO):
     flying = [told['flying']] if 'flying' in told else []; resources = [f for p in model_names(name) for f in (f'{p}.mdl', f'i{p}.tga')] + [f'{f}.mdl' for f in flying] + [f'{told["texture"]}.tga'] + told.get('kept', [])
     files = [out / 'resources' / f for f in resources] + [uti]
     folder = out / 'packages' / name / 'native'; folder.mkdir(parents=True); hak = folder / f'{blueprint}h.hak'; write_verified_hak(hak, files)
-    native = {'kind': publish.MELEE, 'item': told['item'], 'displayName': item['name'], 'blueprint': blueprint, 'baseItem': fields['BaseItem'], 'itemClass': prefix, 'projectiles': flying, 'replacesStock': item.get('replacesStock', []), 'hak': {'path': hak.name, 'sha256': publish.sha(hak.read_bytes())}}
+    native = {'kind': publish.MELEE, 'item': told['item'], 'displayName': item['name'], 'blueprint': blueprint, 'baseItem': fields['BaseItem'], 'itemClass': prefix, 'projectiles': flying, 'replacesStock': sorted({*item.get('replacesStock', []), *(f'{f}.mdl' for f in flying)}), 'hak': {'path': hak.name, 'sha256': publish.sha(hak.read_bytes())}}
     (folder / 'native.json').write_text(json.dumps(native, indent=2) + '\n', encoding='utf-8', newline='\n'); return folder.parent
 
 

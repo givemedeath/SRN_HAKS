@@ -171,8 +171,8 @@ class Weapons(unittest.TestCase):
                 out = Path(folder); (out / 'resources').mkdir()
                 for f in (self.out / 'resources').iterdir(): (out / 'resources' / f.name).write_bytes(f.read_bytes())
                 for f in (self.out / 'ascii').iterdir(): (out / 'resources' / f.name).write_bytes(b'\0\0\0\0' + f.read_bytes())       # stands for the compiled one
-                stock = {f'wswls_{s}_091.mdl' for s in 'bmt'}       # the base game's: the published AZ-150 already takes them, and the new one says so too
-                package, = publish.plan(melee_build.REPO, [(told['item'], melee_build.package(name, out))], stock, replace=True)[0]; self.assertEqual(set(package.replaces_stock), stock if name == 'az150' else set())
+                stock = {f'wswls_{s}_091.mdl' for s in 'bmt'} | {'wthax_001.mdl'}       # the base game's: the published AZ-150 already takes them, and the new one says so too
+                package, = publish.plan(melee_build.REPO, [(told['item'], melee_build.package(name, out))], stock, replace=True)[0]; self.assertEqual(set(package.replaces_stock), {n for n in stock if n in package.files})
                 self.assertEqual(len(package.files), 6 * len(told['models']) + 2 + ('flying' in told)); self.assertEqual(package.files[f'{package.blueprint}.uti'][0], (melee_build.REPO / f'srn_weapon/{package.blueprint}.uti').read_bytes())
         with self.assertRaisesRegex(ValueError, 'leave --ascii out'), tempfile.TemporaryDirectory() as folder: melee_build.build(Path(folder) / 'new', ['katana'], ascii_only=True, packages=True)
 

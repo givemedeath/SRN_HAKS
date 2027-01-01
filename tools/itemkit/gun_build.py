@@ -92,33 +92,35 @@ def write(gun, baked, converted, old):
 
 
 BIRTHRATE = 88      # the controller of an emitter's birthrate in a binary model
+TIMED = {BIRTHRATE: 'birthrate', 128: 'fps', 144: 'lifeexp', 192: 'velocity'}      # what an emitter's clip may change over time
 
 
-def birthrates(text):
-    """{(clip, emitter): [(time, particles a second), ...]} of the birthrate keys in an ASCII model."""
+def birthrates(text, name='birthrate'):
+    """{(clip, emitter): [(time, particles a second), ...]} of the birthrate keys in an ASCII model, or of another key in `TIMED`."""
     found = {}
     for clip, body in re.findall(r'(?ims)^\s*newanim\s+(\S+)(.*?)^\s*doneanim\b', text):
         for node, inner in re.findall(r'(?ims)^\s*node\s+emitter\s+(\S+)(.*?)^\s*endnode\b', body):
-            keys = re.search(r'(?im)^\s*birthratekey\b.*\n((?:\s*[-+.\d][^\n]*\n)+)', inner)
+            keys = re.search(rf'(?im)^\s*{name}key\b.*\n((?:\s*[-+.\d][^\n]*\n)+)', inner)
             if keys: found[clip.lower(), node.lower()] = [tuple(float(v) for v in row.split()) for row in keys[1].strip().splitlines()]
     return found
 
 
 def wrong(binary, source):
-    """What a compiled gun has otherwise than its ASCII source. The compiler's own audit cannot read birthrate keys (the
-    timed smoke, flash and late cases) and fails every clip that has them; here they are compared."""
+    """What a compiled gun has otherwise than its ASCII source. The compiler's own audit cannot read an emitter's keys (the
+    timed smoke, flash and late cases, a thrown knife's trail) and fails every clip that has them; here they are compared."""
     from tools.phenomorpher.phenomorpher.engine.rig_native import compare, load_model
     told = compare(binary, source); limit = told['tolerances']; out = [f'{k}: {a} != {b}' for k, (a, b) in told['headerDifferences'].items()] + list(told['staticRig']['differences'])
     for clip in told['failures']:
         row = told['clips'][clip]
-        if not (row.get('notComparedControllers') == [f'controller{BIRTHRATE}'] and row['structure'] and row['metadata'] and not any(row['invalidControllers'].values()) and row['positionMetres'] <= limit['positionMetres']
+        if not (row.get('notComparedControllers') and set(row['notComparedControllers']) <= {f'controller{k}' for k in TIMED} and row['structure'] and row['metadata'] and not any(row['invalidControllers'].values()) and row['positionMetres'] <= limit['positionMetres']
                 and row['rotationDegrees'] <= limit['rotationDegrees'] and row['otherMax'] <= limit['otherControllers']): out.append(clip)
-    made = {(clip.lower(), node.lower()): np.column_stack((row['controls'][BIRTHRATE]['times'], np.reshape(row['controls'][BIRTHRATE]['values'], (len(row['controls'][BIRTHRATE]['times']), -1))))
-            for clip, moves in load_model(binary)['clips'].items() for node, row in moves['nodes'].items() if BIRTHRATE in row['controls']}
-    meant = birthrates(Path(source).read_text(encoding='cp1252'))
-    for key in sorted(set(made) | set(meant)):
-        a, b = made.get(key), np.asarray(meant.get(key, ()), float)
-        if a is None or a.shape != b.shape or not np.allclose(a, b, rtol=1e-5, atol=1e-4): out.append(f'{key[0]}: birthrate of {key[1]}')
+    clips = load_model(binary)['clips']; text = Path(source).read_text(encoding='cp1252')
+    for number, name in TIMED.items():
+        made = {(clip.lower(), node.lower()): np.column_stack((c['times'], np.reshape(c['values'], (len(c['times']), -1)))) for clip, moves in clips.items() for node, row in moves['nodes'].items() if (c := row['controls'].get(number))}
+        meant = birthrates(text, name)
+        for key in sorted(set(made) | set(meant)):
+            a, b = made.get(key), np.asarray(meant.get(key, ()), float)
+            if a is None or a.shape != b.shape or not np.allclose(a, b, rtol=1e-5, atol=1e-4): out.append(f'{key[0]}: {name} of {key[1]}')
     return out
 
 
