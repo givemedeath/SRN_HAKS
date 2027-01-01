@@ -210,9 +210,9 @@ class LockTests(Folders):
         held = guard.Lock('start'); self.assertTrue(held.take())
         with self.assertRaisesRegex(ValueError, 'start lock'), guard.starting(wait=0): pass
         held.drop()
-        with self.assertRaises(KeyError), guard.admitted(self.a, (1, 1), lambda: []): raise KeyError
+        with self.assertRaises(KeyError), guard.admitted(self.a, (1, 1), lambda: [], native=FakeNative()): raise KeyError
         with mock.patch.dict(os.environ, {guard.LIMIT: '1'}), self.assertRaisesRegex(ValueError, 'already running; it is not ours'), guard.admitted(self.a, (1, 1), lambda: [5]): pass
-        with guard.admitted(self.a, (1, 1), lambda: []) as lease: pass
+        with guard.admitted(self.a, (1, 1), lambda: [], native=FakeNative()) as lease: pass
         lease.drop()
 
     def test_two_are_let_in_only_where_the_limit_says_so(self):
