@@ -124,7 +124,7 @@ void Begin(object pc,int tries){
   Stand(male); Stand(female);
   WriteTimestampedLogEntry("MGUN_READY"); DelayCommand(3.0,View(pc,0));
 }
-void main(){ object pc=GetEnteringObject(); if(GetIsPC(pc)) DelayCommand(1.0,Begin(pc,20)); }
+void main(){ object pc=GetEnteringObject(); if(GetIsPC(pc)) DelayCommand(1.0,Begin(pc,240)); }
 '''
 
 

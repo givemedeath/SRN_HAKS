@@ -333,7 +333,8 @@ def enter_script(shots, start=START, hold=HOLD, arrive=ARRIVE, more=None):
     camera set. Each view writes envkit's shot line a second after its camera is set, which is what a capture waits
     for; a view in another area than the last is given `arrive` seconds first. The line says valid=0 where the player
     is not standing in the view's area by then (`capture` names those views). more: (functions, statement), script of a
-    caller's own (`walk`'s walkers): the functions are written before `main`, which runs the statement as it enters."""
+    caller's own (`walk`'s walkers): the functions are written before `main`, and the statement runs once the player stands
+    in the loaded entry area, from when `start` counts too."""
     require(all(prop_fixture.LABEL.fullmatch(shot['label']) for shot in shots), 'A view\'s label is letters, digits, - and _')
     prefix = prop_fixture.LOG_PREFIX
     lines = ['void Line(object pc,int n,string label,string area) {',
@@ -347,10 +348,11 @@ def enter_script(shots, start=START, hold=HOLD, arrive=ARRIVE, more=None):
               '  DelayCommand(wait,SetCameraHeight(pc,height)); DelayCommand(wait,AssignCommand(pc,SetCameraFacing(facing,distance,pitch,CAMERA_TRANSITION_TYPE_SNAP)));',
               f'  DelayCommand(wait+{prop_fixture.LINE_DELAY:.1f},Line(pc,n,label,area));',
               f'  DelayCommand(wait+{hold:.1f},Shot(pc,n+1));', '}', *([more[0]] if more else []),
+              *client_fixture.ready_script(prefix, [*(['  ' + more[1]] if more else []), f'  DelayCommand({start:.1f},Shot(pc,0));']),
               'void main() {', '  object pc=GetEnteringObject(); if(!GetIsPC(pc)) return;', f'  SetCameraLimits(pc,1.0,{PITCH_LIMIT:.1f},0.5,{DISTANCE_LIMIT:.1f});',
               '  ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectVisualEffect(VFX_DUR_CUTSCENE_INVISIBILITY),pc);',
-              *(['  ' + more[1]] if more else []), '  SetCutsceneMode(pc,TRUE,FALSE);', f'  WriteTimestampedLogEntry("{prefix} enter shots={len(shots)}");',
-              f'  DelayCommand({start:.1f},Shot(pc,0));', '}']
+              '  SetCutsceneMode(pc,TRUE,FALSE);', f'  WriteTimestampedLogEntry("{prefix} enter shots={len(shots)}");',
+              '  Ready(pc);', '}']
     return '\n'.join(lines) + '\n'
 
 

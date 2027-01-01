@@ -149,7 +149,7 @@ void StartReview(object pc,int retries) {
 void main() {
   object pc=GetEnteringObject(); if(!GetIsPC(pc)) return;
   @PRIOR@
-  DelayCommand(0.5,StartReview(pc,20));
+  DelayCommand(0.5,StartReview(pc,240));
 }
 '''
 

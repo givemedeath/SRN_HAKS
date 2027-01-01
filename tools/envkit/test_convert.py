@@ -1276,6 +1276,12 @@ class FixtureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'shot label'):
                 fixture.enter_script([{'label': label, 'stand': [30, 38]}])
 
+    def test_the_first_shot_is_counted_from_the_loaded_area(self):
+        script = fixture.enter_script([{'label': 'a', 'stand': [30, 38]}], start=9.0)
+        ready, main = script.split('void Ready(')[1].split('void main()')
+        self.assertLess(ready.index('if(!GetIsObjectValid(GetArea(pc))) { DelayCommand(0.5,Ready(pc)); return; }'), ready.index('DelayCommand(9.0,Shot(pc,0));'))
+        self.assertIn('Ready(pc);', main); self.assertNotIn('Shot(', main)
+
 
 class GhostRidersTests(unittest.TestCase):
     """What the Ghost Riders sheet added (2026-11-15): a fire the game draws, a wedge laid flat, a blank door found."""

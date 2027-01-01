@@ -183,6 +183,13 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'label is letters'):
             review.enter_script([review._shot('tkbd', 'two words', 5, 5, 90, 30, 50)])
 
+    def test_the_first_view_and_a_callers_own_script_wait_for_the_loaded_area(self):
+        script = review.enter_script([review._shot('tkbd', 'one', 5, 5, 90, 30, 50)], start=9.0, more=('void Walk() { }', 'DelayCommand(12.0,Walk());'))
+        ready, main = script.split('void Ready(')[1].split('void main()'); wait = ready.index('if(!GetIsObjectValid(GetArea(pc))) { DelayCommand(0.5,Ready(pc)); return; }')
+        for late in ('DelayCommand(9.0,Shot(pc,0));', 'DelayCommand(12.0,Walk());'):
+            self.assertLess(wait, ready.index(late)); self.assertNotIn(late, main)
+        self.assertIn('Ready(pc);', main)
+
     def test_an_area_is_laid_and_lit_as_asked(self):
         laid = {(column, row): (column + row * 2, row) for column in range(2) for row in range(3)}
         made = review.area_documents('tkbn', 'Block, night', 'tst01', 2, 3, laid, 'night'); are = made['tkbn.are']

@@ -82,7 +82,7 @@ class Walkers(unittest.TestCase):
         self.assertIn(',15104);', functions); self.assertEqual(statement, 'DelayCommand(12.0,Walk());')
         self.assertEqual(functions.count('SetLocalInt(c,"LAST",2);'), 2); self.assertIn('!GetLocalInt(OBJECT_SELF,"WALKED")', functions)  # traced to the last leg
         text = review.enter_script([{'area': 'wlk', 'label': 'row0', 'stand': [10.0, 20.0], 'facing': 90, 'distance': 70, 'pitch': 35, 'height': 1}], more=(functions, statement))
-        self.assertLess(text.index('void Walk()'), text.index('void main()')); self.assertLess(text.index('void main()'), text.index(statement))
+        self.assertLess(text.index('void Walk()'), text.index('void main()')); self.assertLess(text.index('void Ready('), text.index(statement))
         self.assertNotIn('Walk', review.enter_script([{'area': 'wlk', 'label': 'row0', 'stand': [10.0, 20.0], 'facing': 90, 'distance': 70, 'pitch': 35, 'height': 1}]))
 
     def test_a_walker_that_waits_sets_off_later_and_is_given_the_time(self):

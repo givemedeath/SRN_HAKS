@@ -84,4 +84,6 @@ Run on 2026-12-31 with the code of PR 340, on one 3840 x 2160 screen: `wear` of 
 * A opened in the middle of the screen and was moved to the corner by hand, or B would have had no room. A's first two
   pictures, taken before B was started, showed the loading screen and bare ground: the shots were counted from the player's
   entry, and the server stood still while the area loaded. Both are mended since: the window goes to the corner by itself,
-  and `armorkit`'s fixture counts from when the player stands in the loaded area.
+  and the fixtures of `armorkit`, `envkit` and `tilekit` count from when the player stands in the loaded area
+  (`client_fixture.ready_script`). The `itemkit` ones always did, but gave up after 10 seconds; they now wait two minutes.
+  `skykit`'s still count from the entry.
