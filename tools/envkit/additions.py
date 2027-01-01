@@ -634,6 +634,7 @@ def packed(models, source, text, data, pack, *, read=None, palette=None, built=N
         wrong += [f'{resref}: listed in the palette and not catalogued' for resref in sorted(palette or {}) if resref.startswith(prefix) and resref not in entries]
         known = set(models) | set(entries) | {convert.HALO_OUT}
         parts = {f'{name}p{index}' for name in models for index in range(1, convert.MAX_PARTS + 1)} | {f'{name}q{index}' for name in models for index in range(2, models[name].get('pages', 0) ** 2 + 1)}
+        parts |= {f'{name}q{index}' for name in set(entries) - set(models) for index in range(2, convert.MAX_PAGES ** 2 + 1)}  # another set's, whose pages are not known here
         stray = sorted({path.name for path in pack.iterdir() if path.is_file() and path.stem.lower().startswith(prefix)
                         and not any(_owned(path.stem.lower(), name, ()) for name in known | parts)})
         wrong += [f'{name}: a file in {pack.name} that is no known model\'s' for name in stray]
