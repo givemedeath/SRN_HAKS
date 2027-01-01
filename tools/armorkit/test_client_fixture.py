@@ -76,6 +76,20 @@ class FixtureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'A shot is'):
                 fixture.enter_script('ak_t', bad)
 
+    def test_nothing_is_counted_or_shown_before_the_player_stands_in_the_loaded_area(self):
+        """The server stood still for 13 s while the area loaded, so that 8 s from the player's entry were over at once: the
+        first picture showed the loading screen and the second bare ground (two-client test, 2026-12-31)."""
+        text = fixture.enter_script('ak_t', [{'actor': 0}], start=9.0)
+        ready, main = text[text.index('void Ready('):text.index('void main()')], text[text.index('void main()'):]
+        for late in ('Shot(pc,0)', 'AttachCamera'):
+            self.assertIn(late, ready); self.assertNotIn(late, main)
+        self.assertIn('  Ready(pc);', main)
+        wait, go = ready.index('if(!GetIsObjectValid(GetArea(pc))) { DelayCommand(0.5,Ready(pc)); return; }'), ready.index('DelayCommand(9.0,Shot(pc,0));')
+        self.assertLess(wait, ready.index('DelayCommand(6.0,AttachCamera(pc,GetObjectByTag("ak_t_a0")));')); self.assertLess(wait, go)
+        self.assertIn('if(!GetIsObjectValid(pc)) return;', ready)        # a player who left is not waited for
+        self.assertLess(wait, ready.index('WriteTimestampedLogEntry("ARMORKIT area-loaded");'))
+        self.assertNotIn('AttachCamera', fixture.enter_script('ak_t', []).split('void Ready(')[1])      # no shot, no actor to go to
+
     def test_fixture_names_leave_room_for_the_resources_built_from_them(self):
         self.assertTrue(fixture.NAME.fullmatch('abcdefghijk'))
         self.assertFalse(fixture.NAME.fullmatch('abcdefghijkl'))
