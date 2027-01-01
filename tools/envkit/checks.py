@@ -24,7 +24,7 @@ import time
 from pathlib import Path
 
 from tools.armorkit import client
-from tools.armorkit.client_fixture import field, gff_float
+from tools.armorkit.client_fixture import field, gff_float, ready_script
 from tools.replace_archive import replacing
 
 from . import PROP_PACKS, convert, prop_fixture as fixture, require, tile
@@ -671,8 +671,9 @@ def chained(doors, *, step=STEP):
 def watch_script(count, facing, ticks, begin):
     """The module's entry script: the player stood free at the first door's waypoint, in whichever area that is (the
     module's entry area need not be one with a door), each door probed, and their place logged every two seconds for
-    `ticks` ticks."""
+    `ticks` ticks. `begin`: seconds from when the entry area is loaded until they are stood there."""
     probes = ' '.join(f'Probe("ek_d{index + 1}");' for index in range(count))
+    ready = '\n'.join(ready_script(fixture.LOG_PREFIX, [f'  DelayCommand({begin:.1f},Place(pc));']))
     return f'''void Watch(object pc,int n) {{
   object a=GetArea(pc); vector at=GetPosition(pc);
   WriteTimestampedLogEntry("{fixture.LOG_PREFIX} watch="+IntToString(n)+" area="+GetTag(a)+" x="+FloatToString(at.x,7,3)+" y="+FloatToString(at.y,7,3)+" z="+FloatToString(at.z,7,3));
@@ -689,12 +690,13 @@ void Place(object pc) {{
   {probes}
   DelayCommand(2.0,Watch(pc,0));
 }}
+{ready}
 void main() {{
   object pc=GetEnteringObject(); if(!GetIsPC(pc)) return;
   if(GetLocalInt(pc,"ekdr")) return; SetLocalInt(pc,"ekdr",1);
   SetCameraLimits(pc,1.0,89.0,0.5,60.0);
   WriteTimestampedLogEntry("{fixture.LOG_PREFIX} enter");
-  DelayCommand({begin:.1f},Place(pc));
+  Ready(pc);
 }}
 '''
 

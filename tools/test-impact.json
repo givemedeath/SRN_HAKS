@@ -3008,7 +3008,9 @@
       "tools/itemkit/__init__.py",
       "tools/itemkit/client_capture.py",
       "tools/itemkit/firearms.py",
-      "tools/itemkit/fixture.py"
+      "tools/itemkit/fixture.py",
+      "tools/itemkit/moving_gun_fixture.py",
+      "tools/itemkit/review_session.py"
     ],
     "tools/itemkit/test_greatsword.py": [
       "docs/items/weapon-grip-standard-v1.json",

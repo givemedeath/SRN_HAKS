@@ -87,10 +87,11 @@ def enter_script(shots, start=START, hold=HOLD, functions=''):
               '  SetCameraHeight(pc,height); AssignCommand(pc,SetCameraFacing(facing,distance,pitch,CAMERA_TRANSITION_TYPE_SNAP));',
               f'  DelayCommand({LINE_DELAY:.1f},WriteTimestampedLogEntry("{LOG_PREFIX} shot="+IntToString(n)+" target="+label+" valid=1"));',
               f'  DelayCommand({hold:.1f},Shot(pc,n+1));', '}',
+              *client_fixture.ready_script(LOG_PREFIX, [f'  DelayCommand({start:.1f},Shot(pc,0));']),
               'void main() {', '  object pc=GetEnteringObject(); if(!GetIsPC(pc)) return;', '  SetCameraLimits(pc,1.0,89.0,0.5,60.0);',
               '  ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectVisualEffect(VFX_DUR_CUTSCENE_INVISIBILITY),pc);',
               '  SetCutsceneMode(pc,TRUE,FALSE);', f'  WriteTimestampedLogEntry("{LOG_PREFIX} enter shots={len(shots)}");',
-              f'  DelayCommand({start:.1f},Shot(pc,0));', '}']
+              '  Ready(pc);', '}']
     return '\n'.join(lines) + '\n'
 
 
