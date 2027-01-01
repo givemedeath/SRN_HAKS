@@ -44,8 +44,8 @@ AREA, MARGIN = 9, 3  # tiles across a check area at least, and of plain ground r
 DOOR_OUT = 1.2  # metres out of its door a walker is sent to
 
 
-def wait_for_clients(limit=1500.0, *, running=client.running, sleep=time.sleep):
-    """Wait while another session's game client runs; it is never closed."""
+def wait_for_clients(limit=1500.0, *, running=client.busy, sleep=time.sleep):
+    """Wait while no client may start: another session's runs, and it is never closed (`client.busy`)."""
     deadline = time.monotonic() + limit
     while running():
         require(time.monotonic() < deadline, f'Another game client is still running after {int(limit / 60)} minutes')

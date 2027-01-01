@@ -398,7 +398,7 @@ def capture(session, captures, nwn_root, *, wait=0, only=None, again=False, time
     toggle = user/'override'/f'{SHOT_TOGGLE}.2da'; table = user/'override'/f'{ITEMS_TABLE}.2da'
     require(not toggle.exists(), 'A scripted-shot toggle is already in this session; another capture may be running')
     if wait: client.wait_free(wait)
-    require(not client.running(), 'A game client is already running; it is not ours to reuse or close (--wait SECONDS waits for it)')
+    refused = client.busy(user); require(not refused, f'A game client is already running; {refused} (--wait SECONDS waits for it)')
     captures.mkdir(parents=True, exist_ok=True)
     (user/'settings.tml').write_text(client.SETTINGS.format(width=1600, height=900), encoding='utf-8')
     table.write_bytes(items_table(todo)); toggle.write_bytes(cc.TOGGLE_TABLE.encode('ascii'))

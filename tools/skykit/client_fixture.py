@@ -273,7 +273,7 @@ def wait_for_client(wait):
     from tools.armorkit import client
     if wait:
         client.wait_free(wait)
-    elif client.running():
+    elif client.busy():
         raise RuntimeError('A game client is already running; close it, or give --wait')
 
 
@@ -304,7 +304,7 @@ def capture(nwn_root, out, wait=0, transition=False):
                 values = client.parse_line(line)
                 if 'shot' in values:
                     path = captures / f"{int(values['shot']):02d}-{values['name']}-{values['facing'].split()[0]}.png"
-                    client.capture(process.pid, path)
+                    client.capture(process.pid, path, tries=1)
                     taken.append({'line': line, 'file': path.name})
                 if line.startswith(PREFIX + ' done'):
                     done = True
