@@ -6,7 +6,7 @@
   "updated": "2026-12-31",
   "weaponDesigns": 190,
   "blueprints": 192,
-  "weaponResources": 1134,
+  "weaponResources": 1094,
   "publicationPins": 1065,
   "modelsDecoded": 325,
   "imagesChecked": 375,
@@ -18,14 +18,14 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1134,
-      "sha256": "81816fa37a4698820c2d21f7b54a4f9d78608346fd76adcc800ec7ec2d11ad37",
+      "resources": 1094,
+      "sha256": "73574074f163f06ff018cd55fbacbd49585a03128499e96994afed6902a28761",
       "exactPayload": true
     },
     {
       "archive": "srn_2da.hak",
       "resources": 38,
-      "sha256": "83e167e99fda91eb9683fee4f7826eda329a683d236e26f1abea0da916de6397",
+      "sha256": "0ee6b2e5b38fa2f1aa54bed6af6e302fffd7d5c590debea43a2095dfa118f476",
       "exactPayload": true
     },
     {
@@ -43,7 +43,7 @@
     {
       "archive": "sw_weapon_w2.mod",
       "resources": 416,
-      "sha256": "fe3e23a0ada9ed7be5f34c5b4f4b28b0add0590bed4126286fb74c407c9cea36",
+      "sha256": "2bcc0c3d3bdbfbf074f8ff88fb4c1727c79f30010f3dcfbea70a7dab5351baf4",
       "exactPayload": true
     }
   ],
@@ -1603,6 +1603,25 @@
         "sr4-jupiter-taser-club-e35e6a838a",
         "sr4-tonfa-0cf54e380b",
         "sr4-rattan-stick-1f8c423340"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        "sr4-tomahawk-707e3f392c",
+        "sr4-combat-axe-3870814348",
+        "sr4-macauitl-76b21d59a8",
+        "sr4-pole-arm-68ca996c08",
+        "sr4-spear-2febc2a88a",
+        "sr4-staff-dc4c1668ea",
+        "sr4-stun-staff-00af501c83",
+        "sr4-telescopic-staff-323c015a0e"
       ],
       "payloadsByteIdenticalToNativePackages": true,
       "rebuiltArchivesPayloadExact": true,

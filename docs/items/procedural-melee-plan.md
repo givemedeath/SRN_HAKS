@@ -71,7 +71,7 @@ The bat is also thinner than its picture, and the katar's blade shorter, because
 | 1. Swords | all nine built, A/B sheets made 2026-12-31; look approved the same day ("Approve all nine"), sizes too ("Sizes are right"); in `srn_weapon` in place of the published nine ("Replace the swords") |
 | 2. Knives | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
 | 3. Clubs and batons | all nine built, A/B sheets made 2026-12-31, sizes approved with set 1's; look approved and in `srn_weapon` the same day ("Approve and replace") |
-| 4. Axes and long shafts | all eight built 2026-12-31 (`melee_shafts.py`), at real lengths from the start; look not yet approved |
+| 4. Axes and long shafts | all eight built 2026-12-31 (`melee_shafts.py`), at real lengths from the start, A/B sheets made the same day; look and sizes approved and in `srn_weapon` the same day ("Yes", to "Approve the look and sizes of set 4, and replace all eight?") |
 | 5-7 | not started, apart from the pilot's sickle |
 
 ## What the published ones measure

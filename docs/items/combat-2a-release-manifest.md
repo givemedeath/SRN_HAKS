@@ -399,21 +399,21 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwbwxh_t_147.tga` | sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee | 32812 | `187f1f65b07bd3f9a5b8568d974829afb51332a730d81f33dbf744e2e313c7f5` |  | yes |
 | `srn_weapon/iwbwxh_t_148.tga` | sr4-ge-vindicator-minigun-4c3c151584 | 32812 | `31bb3a6e4a779ec9147310392bc49e9505d6fd7a185a0995ff45366e93b2af0a` |  | yes |
 | `srn_weapon/iwbwxh_t_149.tga` | sr4-ares-desert-strike-f6d113523a | 32812 | `c4901127f7b13abb52de3cbb381141354326087b44e689da09ca37576c5f1cf7` |  | yes |
-| `srn_weapon/iwdbqs_b_061.tga` | sr4-staff-dc4c1668ea | 16428 | `efed297a5a64a38777453ba87b746c204e2bd2ce3ec816f7509f5b43e12ff474` |  | yes |
-| `srn_weapon/iwdbqs_b_071.tga` | sr4-spear-2febc2a88a | 16428 | `cc7ac4b97556187ce06d4fefaf337002200b488935551078a11ab038b75aaa6e` |  | yes |
-| `srn_weapon/iwdbqs_b_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `d809c315e5b27807b329aae63960c3dffde6fa01e50f6e39ba931435879be35d` |  | yes |
-| `srn_weapon/iwdbqs_b_091.tga` | sr4-pole-arm-68ca996c08 | 16428 | `ee8ddf78bca66605f02a1fccec08e0dd3d0d0ab774f871327b0e106699ba9aef` |  | yes |
-| `srn_weapon/iwdbqs_b_101.tga` | sr4-telescopic-staff-323c015a0e | 16428 | `7f1278615958f56f8584b735b675920c2b22f2400735492aa09372ee0d42954c` |  | yes |
-| `srn_weapon/iwdbqs_m_061.tga` | sr4-staff-dc4c1668ea | 16428 | `b877aa6db26f90f8cff76c07ead2abf4e309109442dc00bcff08e31e0346db29` |  | yes |
-| `srn_weapon/iwdbqs_m_071.tga` | sr4-spear-2febc2a88a | 16428 | `915703c1e40092bd62d13188c803de3b4673c4b4ebf40eb4fc2613eeda8034ce` |  | yes |
-| `srn_weapon/iwdbqs_m_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `1508e31a99c8c22569047da878ad3fab94cef9084d34b7fc6ccc1911e6a79344` |  | yes |
-| `srn_weapon/iwdbqs_m_091.tga` | sr4-pole-arm-68ca996c08 | 16428 | `e6104861034f8d4e3c938c6fbd305b57d91735513a0cca4492f792e9f4c35e9c` |  | yes |
-| `srn_weapon/iwdbqs_m_101.tga` | sr4-telescopic-staff-323c015a0e | 16428 | `a0d52f378553cc3174c9f5d661e4b4243edf8e6c7e2c488e0efeffdfad6c9bb0` |  | yes |
-| `srn_weapon/iwdbqs_t_061.tga` | sr4-staff-dc4c1668ea | 16428 | `891b6f7168315ead516623a995d2e76f336537011a20803f96894809964608c9` |  | yes |
-| `srn_weapon/iwdbqs_t_071.tga` | sr4-spear-2febc2a88a | 16428 | `94f241bbdbf15070a271479a4c87fb031990b9840df2c239270188e8ac012974` |  | yes |
-| `srn_weapon/iwdbqs_t_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `cfd54de92941646d88cfddf04fad384d0728cf84c23d57d305f6617c1e337373` |  | yes |
-| `srn_weapon/iwdbqs_t_091.tga` | sr4-pole-arm-68ca996c08 | 16428 | `66191234ded4661176551221d1a0306f88a70367e6b23b716e90cd7e2457f7c1` |  | yes |
-| `srn_weapon/iwdbqs_t_101.tga` | sr4-telescopic-staff-323c015a0e | 16428 | `64e961cf4749cf15495780e068b3a3106c2490cc0f35524850cb804911475048` |  | yes |
+| `srn_weapon/iwdbqs_b_061.tga` | sr4-staff-dc4c1668ea | 16428 | `f054cc8274720f8ecd1ec069de32fb10aea601da49137f442066dadb70e8ab73` |  | yes |
+| `srn_weapon/iwdbqs_b_071.tga` | sr4-spear-2febc2a88a | 16428 | `7605cd989c6d856ed7109525f3d29d762ac996745b9d3a2f40a27f5330fb8427` |  | yes |
+| `srn_weapon/iwdbqs_b_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `53e0f862210c4615c1393a349d2fa45460eddf5186a5a886d50e244eb404d4b6` |  | yes |
+| `srn_weapon/iwdbqs_b_091.tga` | sr4-pole-arm-68ca996c08 | 16428 | `b463153627c95f6bb0d922d772eb87f242979679c574514b000e2d7fef968f0f` |  | yes |
+| `srn_weapon/iwdbqs_b_101.tga` | sr4-telescopic-staff-323c015a0e | 16428 | `676505920745d3ffc488a16094249deb10cac31b96d320314cba084dd15172e0` |  | yes |
+| `srn_weapon/iwdbqs_m_061.tga` | sr4-staff-dc4c1668ea | 16428 | `dd15652a62644e6ac08e412c7b787fe738dd7749c1d22b3f7ad3869cc1769e37` |  | yes |
+| `srn_weapon/iwdbqs_m_071.tga` | sr4-spear-2febc2a88a | 16428 | `f9300485609f72d7498f62833a18406ff5ae10b43fb975d3b930efc8bd4ca1c4` |  | yes |
+| `srn_weapon/iwdbqs_m_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `7ded8987b99de7f1b0d68e6a4f99fd5d6bb5e25adc75be3e92f73e85b0a4c4c6` |  | yes |
+| `srn_weapon/iwdbqs_m_091.tga` | sr4-pole-arm-68ca996c08 | 16428 | `650635da42817a999f15f020d5cfbd2b7a41569c92e0bd92f3d231e1442e3f74` |  | yes |
+| `srn_weapon/iwdbqs_m_101.tga` | sr4-telescopic-staff-323c015a0e | 16428 | `6d5372ec4079d5a0adf4a7234f515d1c803b31532b425c600d9490abd2817c7e` |  | yes |
+| `srn_weapon/iwdbqs_t_061.tga` | sr4-staff-dc4c1668ea | 16428 | `cedbedfd322369f044d295ab584244ce9862e5a331e7735bb6a053260ba33b5f` |  | yes |
+| `srn_weapon/iwdbqs_t_071.tga` | sr4-spear-2febc2a88a | 16428 | `fb113b5af4f1bbd43d1c1c0c0f5cd0876a61de352ded6f0debfc648e1bc237e4` |  | yes |
+| `srn_weapon/iwdbqs_t_081.tga` | sr4-stun-staff-00af501c83 | 16428 | `d13e88f8efdfe20a1f22434a6783a83aa404e41985f7f8fab7e1f98c140066f9` |  | yes |
+| `srn_weapon/iwdbqs_t_091.tga` | sr4-pole-arm-68ca996c08 | 16428 | `bc960765bc6762f8c1a00c51b8a41f1486b3724feb525e28948f482256e0399f` |  | yes |
+| `srn_weapon/iwdbqs_t_101.tga` | sr4-telescopic-staff-323c015a0e | 16428 | `baf733dcdbe571db8fa74bf5321c4e0e00b1a3fe57f55032a1af204f058adb10` |  | yes |
 | `srn_weapon/iwswdg_b_071.tga` | cougar-fineblade-knife | 4140 | `2d318e7795081098cf636512b39675af52dd9c48a5ed7215d76399ba3e58a0e8` |  | yes |
 | `srn_weapon/iwswdg_b_081.tga` | cougar-fineblade-longblade | 4140 | `9fc33f0d6db72b488c0c9172fd907ed8f5265f9c3c636d2eab55b04988954190` |  | yes |
 | `srn_weapon/iwswdg_b_091.tga` | sr4-survival-knife-1243dd1af8 | 4140 | `0be5f93b73a3b3e876dc7dd4b7399fe86a533dfa9149b995e9b62c296dede339` |  | yes |
@@ -447,17 +447,17 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswgs_b_061.tga` | sr4-katana-f7ac8ecfb3 | 65580 | `9f9a35620f01f52430e77cf9806b804cb92736c43b6db0b681ea89b01eef4f57` |  | yes |
 | `srn_weapon/iwswgs_b_081.tga` | sr4-claymore-f91fc563dc | 65580 | `f5bb55cc1400774d7f2da87a0b947a8b5e3648a28f703b9149413b1940e731a6` |  | yes |
 | `srn_weapon/iwswgs_b_091.tga` | sr4-baseball-bat-202ef7e755 | 65580 | `2e9a3a6038beec479e06ef66af7ec9b4cdde277804ed4fac2a4a3cf37347e13e` |  | yes |
-| `srn_weapon/iwswgs_b_101.tga` | sr4-combat-axe-3870814348 | 65580 | `f17b5f46565d420ef782dc10358dbe1bcb92efe7bdb72874563673813e4ac20f` |  | yes |
+| `srn_weapon/iwswgs_b_101.tga` | sr4-combat-axe-3870814348 | 65580 | `e1896fda3e9539cda369a4d9bce1e5aeb44a5199acd502461f20eb59d52bf87c` |  | yes |
 | `srn_weapon/iwswgs_b_111.tga` | sr4-nodachi-92b43582ff | 65580 | `6f2381a293880d5209ea7fb2c993fadbfdc427a595389bc2f1e019d129d78905` |  | yes |
 | `srn_weapon/iwswgs_m_061.tga` | sr4-katana-f7ac8ecfb3 | 65580 | `b25e6287c96409624ceea7db6ce78d7beee02222b854a320d168c0fb364edb28` |  | yes |
 | `srn_weapon/iwswgs_m_081.tga` | sr4-claymore-f91fc563dc | 65580 | `262195d8e5ddb15c81e94ae6cbba1fb6cc930a9e37b129fc342a4af64af4106d` |  | yes |
 | `srn_weapon/iwswgs_m_091.tga` | sr4-baseball-bat-202ef7e755 | 65580 | `c43268052f58bf77a6137c13e7703d731daa5bc53a12612e2da3106739b01911` |  | yes |
-| `srn_weapon/iwswgs_m_101.tga` | sr4-combat-axe-3870814348 | 65580 | `20bc1f3ca01916e622fae79a4579f514c19603d4b4a9ecc196492635b9b875e0` |  | yes |
+| `srn_weapon/iwswgs_m_101.tga` | sr4-combat-axe-3870814348 | 65580 | `4221b515184faf794e85e7793e7022b40e6557eb441f155b6bd1074c72c98b7f` |  | yes |
 | `srn_weapon/iwswgs_m_111.tga` | sr4-nodachi-92b43582ff | 65580 | `544d828f4b8158f72ffca0bda001ce2da8f5f290cde28ae8a8d58b33a5784d8c` |  | yes |
 | `srn_weapon/iwswgs_t_061.tga` | sr4-katana-f7ac8ecfb3 | 65580 | `8b2f9473261fa2b288761f03f3bc98716c28162f4786bb16925e83f5238ae3c5` |  | yes |
 | `srn_weapon/iwswgs_t_081.tga` | sr4-claymore-f91fc563dc | 65580 | `50e66d2c8fef77df5664635131c24a92fceb283769ef42b0187831dc414749de` |  | yes |
 | `srn_weapon/iwswgs_t_091.tga` | sr4-baseball-bat-202ef7e755 | 65580 | `871ba9938f96fb1904aa4eb42c46adb48643a3fb678f7065e88376429357371b` |  | yes |
-| `srn_weapon/iwswgs_t_101.tga` | sr4-combat-axe-3870814348 | 65580 | `146bf58f5d2a2bec75232d6723662e6ba78360956256d7dda1db81e67d063fb6` |  | yes |
+| `srn_weapon/iwswgs_t_101.tga` | sr4-combat-axe-3870814348 | 65580 | `c2fdf8dff80247dc7eb1b5f64df338d6591e4f47b9a70dbf0db4f2f07e65c219` |  | yes |
 | `srn_weapon/iwswgs_t_111.tga` | sr4-nodachi-92b43582ff | 65580 | `ff1cc323ba0c77140bc7409dafdc9674109a0d7cec383f2b189ac40954468dfc` |  | yes |
 | `srn_weapon/iwswls_b_091.tga` | sr4-az-150-stun-baton-6814da7647 | 16428 | `a93ca7cc921361b2276d1edf9b61a151a77f398238a1cf3c5224229da88fee27` |  | yes |
 | `srn_weapon/iwswls_b_101.tga` | cougar-fineblade-longsword | 16428 | `d9d2aea3877eebe380ac33ed9cbbbce6e811037eb131d7419bacaf3d023772e6` |  | yes |
@@ -468,10 +468,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswls_b_151.tga` | sr4-monofilament-sword-463d9cc9c1 | 16428 | `f722a7fe9fff4e328ef7fa96648d4c165a30da99e6de80273f540822641c5b10` |  | yes |
 | `srn_weapon/iwswls_b_161.tga` | sr4-jupiter-taser-club-e35e6a838a | 16428 | `1e1ea327aa8e1b7627dbfe1ed1879c090510805387ae711780c51caa06ed896f` |  | yes |
 | `srn_weapon/iwswls_b_171.tga` | sr4-extendable-baton-aa91d3d2e3 | 16428 | `ecbcc4f158b7dd05be11a4d6853a089e1358611e1bfa1e436e7f8d545d1183ab` |  | yes |
-| `srn_weapon/iwswls_b_181.tga` | sr4-tomahawk-707e3f392c | 16428 | `1b6d6249a99e50b0dba0922b59e5fe3c00eb0552819faf44b9b647d603233393` |  | yes |
+| `srn_weapon/iwswls_b_181.tga` | sr4-tomahawk-707e3f392c | 16428 | `626f1c6cff9c24620486f4ca7eef963e818e26f82eb14b3b4fe12c8efdbd20f2` |  | yes |
 | `srn_weapon/iwswls_b_191.tga` | sr4-rapier-c89da3d7df | 16428 | `37b57c629727bdc7f9640415644db74938f32c7384c09a3f74f84e8784de7319` |  | yes |
 | `srn_weapon/iwswls_b_201.tga` | sr4-mace-cc01910405 | 16428 | `21b07e17541b79f2f6959b0e1dec025de36f26fe8b9475bb88f42758d4c84619` |  | yes |
-| `srn_weapon/iwswls_b_211.tga` | sr4-macauitl-76b21d59a8 | 16428 | `1a07f0b65faa397be1b9380f3899b36069907c400db46612a82b9d9dc37f6dc3` |  | yes |
+| `srn_weapon/iwswls_b_211.tga` | sr4-macauitl-76b21d59a8 | 16428 | `2d8c2e04624ae29f17ad05e9bf364399ad94c99eefe4b8eb0cd3d42c657648e1` |  | yes |
 | `srn_weapon/iwswls_b_221.tga` | sr4-tonfa-0cf54e380b | 16428 | `8b2fdf429dffa7ccffa5b90f9690af12467c3157df7df406da274332cf0ecf0b` |  | yes |
 | `srn_weapon/iwswls_b_231.tga` | sr4-rattan-stick-1f8c423340 | 16428 | `b368c3e252f9c16c7bd89d7e68edb309e795ef1272e199ce07fac22766b18900` |  | yes |
 | `srn_weapon/iwswls_b_241.dds` | sr4-nunchaku-ad74a361ab | 5540 | `28acbdf6426dcb6a5ffa48fb7b606abceb541ecea3ef7ff69565083ce7b388c0` |  | yes |
@@ -485,10 +485,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswls_m_151.tga` | sr4-monofilament-sword-463d9cc9c1 | 16428 | `e1e7da3d8053b1c230cfcae05c79e00dcd99aeaf272d02bde2a798b9d0c141e0` |  | yes |
 | `srn_weapon/iwswls_m_161.tga` | sr4-jupiter-taser-club-e35e6a838a | 16428 | `9ad4b9e58ac4eac03dbb92f5bd6cbdcc7b7d6bbab07e9d934bc52fe4179cb5a8` |  | yes |
 | `srn_weapon/iwswls_m_171.tga` | sr4-extendable-baton-aa91d3d2e3 | 16428 | `585364bf71c031a3101ef3f0fbc84d608b45f26f1d3a2d892cd43717da72ef76` |  | yes |
-| `srn_weapon/iwswls_m_181.tga` | sr4-tomahawk-707e3f392c | 16428 | `db72027e7765efea7ebc4e0640cda71ef3bc157e6b2cbe289c270ff2ae250b9f` |  | yes |
+| `srn_weapon/iwswls_m_181.tga` | sr4-tomahawk-707e3f392c | 16428 | `88cdacabfa22a3341a83205f60d2c800444acc4c53786ff6a272a39feafaf50d` |  | yes |
 | `srn_weapon/iwswls_m_191.tga` | sr4-rapier-c89da3d7df | 16428 | `3cf5ed98360d4330701ee8ec2ae7b25c4f2201a0d59c551ff3d1cea06e126243` |  | yes |
 | `srn_weapon/iwswls_m_201.tga` | sr4-mace-cc01910405 | 16428 | `9f44213a83dbf2f48084ef673391a228c26adca93f7674697e81b83e5a144198` |  | yes |
-| `srn_weapon/iwswls_m_211.tga` | sr4-macauitl-76b21d59a8 | 16428 | `13f62ee2a071526bfe9e810718cd9d43bcdd3a95921e6f6689a01434ce3f04e8` |  | yes |
+| `srn_weapon/iwswls_m_211.tga` | sr4-macauitl-76b21d59a8 | 16428 | `fa2359944100d2350f23572dcdc9b532f99fb46249d27e2d72843cafae015753` |  | yes |
 | `srn_weapon/iwswls_m_221.tga` | sr4-tonfa-0cf54e380b | 16428 | `fdf296b7fb71b336cd022d4cddc8b18bfe4346a8e8f169789986707798f43875` |  | yes |
 | `srn_weapon/iwswls_m_231.tga` | sr4-rattan-stick-1f8c423340 | 16428 | `89411abec42a1747e6bb647703ef39bc99ef9f2d604d7957218e841d82657c32` |  | yes |
 | `srn_weapon/iwswls_m_241.dds` | sr4-nunchaku-ad74a361ab | 5540 | `9cd22daf07159626d8cf63db2dd6ad55f2fac1df0aa86a70ad66bf15be06b755` |  | yes |
@@ -502,10 +502,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/iwswls_t_151.tga` | sr4-monofilament-sword-463d9cc9c1 | 16428 | `241484fda2649b03aa4bd3aa6c35d1d0323981bda6469c0e27021590ac8af9eb` |  | yes |
 | `srn_weapon/iwswls_t_161.tga` | sr4-jupiter-taser-club-e35e6a838a | 16428 | `593357bd811f6ca74bab8c45fdae41cd7e93240469a2004fd0c62f8263669f41` |  | yes |
 | `srn_weapon/iwswls_t_171.tga` | sr4-extendable-baton-aa91d3d2e3 | 16428 | `fe8edf1247cfce301498858cef1e53fbcee649df94b1dcc705d57f244c75e7a5` |  | yes |
-| `srn_weapon/iwswls_t_181.tga` | sr4-tomahawk-707e3f392c | 16428 | `14a89779131563a60a4c1af1bff737552614bc50355e8bca9ea986de963d18c4` |  | yes |
+| `srn_weapon/iwswls_t_181.tga` | sr4-tomahawk-707e3f392c | 16428 | `8f87a8bbbb9ae6fa23ee6d3eae645425e973202d36f167df67af947f7d5d69a8` |  | yes |
 | `srn_weapon/iwswls_t_191.tga` | sr4-rapier-c89da3d7df | 16428 | `8529a4298f20a4b20c3517fc5c037b9b2ec0bfbcd10eec0758b9145b4db648a2` |  | yes |
 | `srn_weapon/iwswls_t_201.tga` | sr4-mace-cc01910405 | 16428 | `1395d9693079f53b3a8637e2832862210560c8b1e410f2bab48e44af38abad32` |  | yes |
-| `srn_weapon/iwswls_t_211.tga` | sr4-macauitl-76b21d59a8 | 16428 | `bd9e84166632e44fab87611e19e7e20652368c4a0570522a60210d87cb53a6cf` |  | yes |
+| `srn_weapon/iwswls_t_211.tga` | sr4-macauitl-76b21d59a8 | 16428 | `c01a930a20ac3339b72a4aa3cdf9b53d5784195847b932e39d941713297a7ca4` |  | yes |
 | `srn_weapon/iwswls_t_221.tga` | sr4-tonfa-0cf54e380b | 16428 | `b4bd60bbf177e9557ec071526841946778bd09c977560b27f29434d2a65fcb43` |  | yes |
 | `srn_weapon/iwswls_t_231.tga` | sr4-rattan-stick-1f8c423340 | 16428 | `da291b167cdc30cbfe2b53d6b778c59b48f3bbb7951753ca69e5b59c5f504165` |  | yes |
 | `srn_weapon/iwswls_t_241.dds` | sr4-nunchaku-ad74a361ab | 5540 | `28acbdf6426dcb6a5ffa48fb7b606abceb541ecea3ef7ff69565083ce7b388c0` |  | yes |
@@ -562,12 +562,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr0507d285_077.dds` | sr4-sernopal-vz-88v-0507d28557 | 2796236 | `0cdbbff1f8f3ab19e3bbc2accd8b2ef468cf64234625fec1e868249385a70a38` |  | yes |
 | `srn_weapon/sr0507d285_7.uti` | sr4-sernopal-vz-88v-0507d28557 | 728 | `7008d1571f98025b39246ab8da1cc3b8bb45d374f8fd7d8b5ee4a2ec7d7d9aa0` |  | yes |
 | `srn_weapon/sr05afd23e.uti` | sr4-stun-staff-00af501c83 | 736 | `44ee3a03288174d004e03d890b5d8f338ef5466fd466acbe3d8f91753a9a5783` |  | yes |
-| `srn_weapon/sr05afd23e_08.dds` | sr4-stun-staff-00af501c83 | 699192 | `2e587eff4a32aa64307c3d093bf50ed76c21b33f1a6bcedd909129e2b9635255` |  | **NO** |
-| `srn_weapon/sr05afd23e_08.mtr` | sr4-stun-staff-00af501c83 | 158 | `acb40a1cf1b81bc042ca4206cf47f4b0582c56d7500ba9ccc48a7c39eee297ed` |  | **NO** |
-| `srn_weapon/sr05afd23e_08.tga` | sr4-stun-staff-00af501c83 | 3145772 | `a889fe558123e13331c71877e69812c04a923a880c649e1f1fd3bf115af0f56f` |  | yes |
-| `srn_weapon/sr05afd23e_08_n.dds` | sr4-stun-staff-00af501c83 | 349680 | `fc1b2a0ec23e311475d757e727fa41518f06bcef04e99838db031aab3996a5a0` |  | **NO** |
-| `srn_weapon/sr05afd23e_08_r.dds` | sr4-stun-staff-00af501c83 | 174904 | `e86cc15120891bc3ec1aa07c26d1eceaca86ee1e690cf513eb3d45edecc29443` |  | **NO** |
-| `srn_weapon/sr05afd23e_08_s.dds` | sr4-stun-staff-00af501c83 | 174904 | `cb5a942844d62cecf1c07b0875f8056da6ad925faa12bf72e47530198d0038c5` |  | **NO** |
+| `srn_weapon/sr05afd23e_08.tga` | sr4-stun-staff-00af501c83 | 1572908 | `d88b0b4d6e33ae8e33100d6220dab4c58b5629499993db4f18a1dc2e70c6abc4` |  | yes |
 | `srn_weapon/sr06985334_075.dds` | sr4-ares-redline-06985334a5 | 2796236 | `d7900796bca1d7c0e56fd5b4d43c640f50ec497173c09a21c53b6d17621e5fd9` |  | yes |
 | `srn_weapon/sr06985334_5.uti` | sr4-ares-redline-06985334a5 | 735 | `3d450195ffeb87e95e9488de56f7a98f8c010820b5ab3ac51828a0d6d8211776` |  | yes |
 | `srn_weapon/sr0d65eaef_063.dds` | sr4-ww-infiltrator-0d65eaef6e | 2796236 | `de52c1af9caf64d5c997c8d1ec97ad19d01bedbb552e6348411e4fe4072ae638` |  | yes |
@@ -628,12 +623,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr2f18f55a_076.dds` | sr4-hk-g12a3z-2f18f55ad3 | 2796236 | `abaf8e74ee2f9a48880be8d14af8e71b59de2064a89fd4b1ad729efad60c27ec` |  | yes |
 | `srn_weapon/sr2f18f55a_6.uti` | sr4-hk-g12a3z-2f18f55ad3 | 716 | `c4596a543aac04da7b955566905304af8e60c16b001d5d98304eb38e58abdd64` |  | yes |
 | `srn_weapon/sr2febc2a8.uti` | sr4-spear-2febc2a88a | 731 | `865bf43d61e6dc8982a26b2cb8b3a00d27dd961023809ed66d4d94d06b0a0f06` |  | yes |
-| `srn_weapon/sr2febc2a8_07.dds` | sr4-spear-2febc2a88a | 699192 | `31a6bb17af1e4f1f6033ce9c49cfe306627a61eb957a176465dd24f320cad54d` |  | **NO** |
-| `srn_weapon/sr2febc2a8_07.mtr` | sr4-spear-2febc2a88a | 158 | `70f750ad8dd3b5387c68d010c0e66de55ec83bac0420b1acc71610b8d59af2ba` |  | **NO** |
-| `srn_weapon/sr2febc2a8_07.tga` | sr4-spear-2febc2a88a | 3145772 | `e9412e62544421fbdc815620642b6694490a799d9171e54799a84a5907d7da73` |  | yes |
-| `srn_weapon/sr2febc2a8_07_n.dds` | sr4-spear-2febc2a88a | 349680 | `d5b5a79c5c314687c787d6c305eaa97b7cb8672b288b89621f3d9bcfcc0f6efe` |  | **NO** |
-| `srn_weapon/sr2febc2a8_07_r.dds` | sr4-spear-2febc2a88a | 174904 | `e86cc15120891bc3ec1aa07c26d1eceaca86ee1e690cf513eb3d45edecc29443` |  | **NO** |
-| `srn_weapon/sr2febc2a8_07_s.dds` | sr4-spear-2febc2a88a | 174904 | `c8edef445bde4e23af029502106ef45528ed7446f5eaa6d9493418e49184b85d` |  | **NO** |
+| `srn_weapon/sr2febc2a8_07.tga` | sr4-spear-2febc2a88a | 3145772 | `9736b32a4da8093590704f087df2035b479e2d9d4adfef4e5d1de3cbd335ebc4` |  | yes |
 | `srn_weapon/sr32dc7d7e_017.dds` | sr4-ak-97-32dc7d7ec4 | 2796236 | `ed71f82f73473e59ea8d2dc54ec94254c09e4faeaf4f56d6bb35d60d3a9cbb71` |  | yes |
 | `srn_weapon/sr32dc7d7e_7.uti` | sr4-ak-97-32dc7d7ec4 | 735 | `fd1bef0d7f4bf6c4ed3b071648e6f0fb2d5bd0fb33eb6270753952490dafbe5a` |  | yes |
 | `srn_weapon/sr351213c4_099.dds` | sr4-steyr-tmp-351213c494 | 2796236 | `6de53cf7727370ae2523fcea132a2194af1952f882a27364667451e7c9d2d452` |  | yes |
@@ -770,12 +760,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr883ca11b_086.dds` | sr4-hk-xm30-carbine-883ca11bfc | 2796236 | `a9110e297f3799da7380f320496165d18d7fb2e92894f28e83c95eb08488ca69` |  | yes |
 | `srn_weapon/sr883ca11b_6.uti` | sr4-hk-xm30-carbine-883ca11bfc | 728 | `7bf7969ef8a1564e07d90b7a463e71a7a95f8690e8f1f74c166f87b1f79dc3a2` |  | yes |
 | `srn_weapon/sr893e13e4.uti` | sr4-telescopic-staff-323c015a0e | 742 | `8550b1071b01cfc3224ca6cd8bbf9599a84bb4c878a38c283f1bf6636e28bcca` |  | yes |
-| `srn_weapon/sr893e13e4_10.dds` | sr4-telescopic-staff-323c015a0e | 699192 | `6e419e20829625a217dbf4426e096c9bd0c0ed3787a605e5f756b2725f92a0e6` |  | **NO** |
-| `srn_weapon/sr893e13e4_10.mtr` | sr4-telescopic-staff-323c015a0e | 158 | `986e25372c17479e5e02b933acc53ee1ff94b60fccf40ee224bc3d370775bbbc` |  | **NO** |
-| `srn_weapon/sr893e13e4_10.tga` | sr4-telescopic-staff-323c015a0e | 3145772 | `584004c7792b28c6cf0235034db856276f1a49650e2aac59859f82c0b0193727` |  | yes |
-| `srn_weapon/sr893e13e4_10_n.dds` | sr4-telescopic-staff-323c015a0e | 349680 | `1d77fcb7a17c934d990c8d05e79ad66ed49d7da31e82efb2873a7ce1679bc146` |  | **NO** |
-| `srn_weapon/sr893e13e4_10_r.dds` | sr4-telescopic-staff-323c015a0e | 174904 | `ddd1978942d43acf341c56318fe9c329d80cd3c486bc57a96b7dfe0e1b20230f` |  | **NO** |
-| `srn_weapon/sr893e13e4_10_s.dds` | sr4-telescopic-staff-323c015a0e | 174904 | `b37a72f6a0162f8327f876a8b8294457de4973387d6495684d8201f69cefe40c` |  | **NO** |
+| `srn_weapon/sr893e13e4_10.tga` | sr4-telescopic-staff-323c015a0e | 1572908 | `2bc7d556a801206bf4c8da3445e6abb7a30d67be5c810c1d163a3b50f363fdb3` |  | yes |
 | `srn_weapon/sr8af5187e_068.dds` | sr4-sandler-tmp-8af5187ebb | 2796236 | `e23948de69cdd0ecb2d35130d6528e0cc4903b91957f0b1c405ee8b0bf365f3f` |  | yes |
 | `srn_weapon/sr8af5187e_8.uti` | sr4-sandler-tmp-8af5187ebb | 720 | `09ecc3572a9d3dfde7f8cb1fd6e85f34bca3b8d6be2f8f7a6afb5bd73090c1fc` |  | yes |
 | `srn_weapon/sr8b2058e3_047.dds` | sr4-aztechnology-striker-8b2058e3f9 | 2796236 | `ccd1e08898d5d6d697ef3c7db94c8f68e883ef5fc804612b35019a6fccfadb26` |  | yes |
@@ -809,19 +794,9 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sr96ea0345_048.dds` | sr4-savalette-guardian-96ea03454f | 2796236 | `03924d849cdb4ed61834901f252d879cf7c7bdf19c94ba764dd6150c1bc6799f` |  | yes |
 | `srn_weapon/sr96ea0345_8.uti` | sr4-savalette-guardian-96ea03454f | 748 | `73f791061456a30134825593b8aa93699417c05265edc58d33dfee4d974f6c34` |  | yes |
 | `srn_weapon/sr9849b566.uti` | sr4-combat-axe-3870814348 | 736 | `8456d676beaf3f1af0ee8e8516700de54a296c5a8ae340ae6f9afcb4f7beed8a` |  | yes |
-| `srn_weapon/sr9849b566_10.dds` | sr4-combat-axe-3870814348 | 699192 | `d9cb0a5b0d4209105f0f2045fb6fa47a7c37f5664695e608b100c61d0fb715e1` |  | **NO** |
-| `srn_weapon/sr9849b566_10.mtr` | sr4-combat-axe-3870814348 | 158 | `45ccb4672621f3a3773b8e058a9dbb42b196f46e69cd6dc124834d810d0e121e` |  | **NO** |
-| `srn_weapon/sr9849b566_10.tga` | sr4-combat-axe-3870814348 | 3145772 | `e2292d2668bb445df47dfb062cb6048b6395fb7661b63afc2f0db5f667042cb7` |  | yes |
-| `srn_weapon/sr9849b566_10_n.dds` | sr4-combat-axe-3870814348 | 349680 | `95805ebafdef536443854ed41cda25748ce0dd73622c96f6553d8518219c814e` |  | **NO** |
-| `srn_weapon/sr9849b566_10_r.dds` | sr4-combat-axe-3870814348 | 174904 | `e86cc15120891bc3ec1aa07c26d1eceaca86ee1e690cf513eb3d45edecc29443` |  | **NO** |
-| `srn_weapon/sr9849b566_10_s.dds` | sr4-combat-axe-3870814348 | 174904 | `366b1c27045c02295d93229019da482151a84fcc153269642287f844a9f7a549` |  | **NO** |
+| `srn_weapon/sr9849b566_10.tga` | sr4-combat-axe-3870814348 | 3145772 | `fa0d96a93bafa087c5a04db92bc77afd326dadc51fc00c70ca9fd396334e4ca9` |  | yes |
 | `srn_weapon/sr994ca81b.uti` | sr4-macauitl-76b21d59a8 | 734 | `5ed8a6018c4398f92881d7e231cf98b4e4952842dff305552ea9bf9af8eea94f` |  | yes |
-| `srn_weapon/sr994ca81b_21.dds` | sr4-macauitl-76b21d59a8 | 699192 | `f85df32576f21b74deb2a44151d392060ecf9b1e0f7bdafc95aeab7c6a7b0f26` |  | **NO** |
-| `srn_weapon/sr994ca81b_21.mtr` | sr4-macauitl-76b21d59a8 | 158 | `8878dec8b61860a4401f35351cf924ea2cc6aea00949199128b1e118b7fe9def` |  | **NO** |
-| `srn_weapon/sr994ca81b_21.tga` | sr4-macauitl-76b21d59a8 | 3145772 | `d110bb45d316fd83f493f8754bdbe978a27bb6b3f571c5a2a5bb91c1f9807f94` |  | yes |
-| `srn_weapon/sr994ca81b_21_n.dds` | sr4-macauitl-76b21d59a8 | 349680 | `f80233fba30f8a8bdc7e1c0a139eb98b685b21d858134e6564f36bae831a2d84` |  | **NO** |
-| `srn_weapon/sr994ca81b_21_r.dds` | sr4-macauitl-76b21d59a8 | 174904 | `95917fab7d54234ce4ca76a87cbe3fc1c74d9e8b41e808e5931204321cce0f8b` |  | **NO** |
-| `srn_weapon/sr994ca81b_21_s.dds` | sr4-macauitl-76b21d59a8 | 174904 | `a61a33dc46c9e2b402d5356cc5fddd518a6975fae2992c03688dd4071f0f13ff` |  | **NO** |
+| `srn_weapon/sr994ca81b_21.tga` | sr4-macauitl-76b21d59a8 | 3145772 | `d77ad7b4fd4930cc637b3dca0a63f6fe126ea49be8795f682e59d8f5bcf876dd` |  | yes |
 | `srn_weapon/sr9991dbc4_133.dds` | sr4-ultimax-hmg-2-9991dbc445 | 2796236 | `f4587e2d8d1d8ad716ebd3680ebca21f499d35d710d33a17c317dcc447a9c394` |  | yes |
 | `srn_weapon/sr9991dbc4_3.uti` | sr4-ultimax-hmg-2-9991dbc445 | 724 | `983f78f72bf680aa60e1d80e5580eaea71362802fa73e26456e001921f1b94f6` |  | yes |
 | `srn_weapon/sr9da71225_034.dds` | sr4-walther-secura-9da71225d6 | 2796236 | `09577357fec0095e0048053a08ff9fb7f0dd0a1e288f363df3384145b46fb6bf` |  | yes |
@@ -887,12 +862,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/src11ceb89_135.dds` | sr4-ares-thunderstruck-gauss-rifle-c11ceb89f3 | 2796236 | `b27149cc05db2b739ccc4fd2c547c68ba2ff770dd35adf1ea575144dbee1d3b3` |  | yes |
 | `srn_weapon/src11ceb89_5.uti` | sr4-ares-thunderstruck-gauss-rifle-c11ceb89f3 | 758 | `ae63f7a609efbd5c78a8b91e283b7dde46b15c0ab39077807477d3dd35676b21` |  | yes |
 | `srn_weapon/src3ccd3b0.uti` | sr4-pole-arm-68ca996c08 | 734 | `18c87343a24a18a9e7d674cccf595ec6e25e9a703e42fd2cf08f07a44107fa0c` |  | yes |
-| `srn_weapon/src3ccd3b0_09.dds` | sr4-pole-arm-68ca996c08 | 699192 | `ee3eb35cbf5aa4e3d5beaee2d96c08fe92d481b0fb85ff97d9c3f34e1fd0a873` |  | **NO** |
-| `srn_weapon/src3ccd3b0_09.mtr` | sr4-pole-arm-68ca996c08 | 158 | `89e907940bd6314ff3c3543e8652092aeefdc0c6b21df66fb3a3b1a5fd539888` |  | **NO** |
-| `srn_weapon/src3ccd3b0_09.tga` | sr4-pole-arm-68ca996c08 | 3145772 | `b99c9bace9c0b9309f8868df60c5b78c771bedf5672d21062355174ac1c7aa62` |  | yes |
-| `srn_weapon/src3ccd3b0_09_n.dds` | sr4-pole-arm-68ca996c08 | 349680 | `911896d2d29be77dc973f678ce00348c8c05de58efafce0db774bd3e786a24c0` |  | **NO** |
-| `srn_weapon/src3ccd3b0_09_r.dds` | sr4-pole-arm-68ca996c08 | 174904 | `e86cc15120891bc3ec1aa07c26d1eceaca86ee1e690cf513eb3d45edecc29443` |  | **NO** |
-| `srn_weapon/src3ccd3b0_09_s.dds` | sr4-pole-arm-68ca996c08 | 174904 | `77279c2562f38df8e49bc88059edb3b37ebc48f298ad4e706f69e1966e34ed6f` |  | **NO** |
+| `srn_weapon/src3ccd3b0_09.tga` | sr4-pole-arm-68ca996c08 | 3145772 | `eff8ac7ddf06dc611d5eb85990a51057c81c08fe3c03630e2c86a19304ab9770` |  | yes |
 | `srn_weapon/src3eaecaa_089.dds` | sr4-colt-manhunter-c3eaecaa8e | 2796236 | `273da5b6a8b6f9e4f2218957739cb82ba34b23cc0e8496c1cb0df4fabc88ae3f` |  | yes |
 | `srn_weapon/src3eaecaa_9.uti` | sr4-colt-manhunter-c3eaecaa8e | 744 | `4f353d09e3ab0fea9627c53c3c0aae48fed42aa819de46a86fa290c35fb3f88f` |  | yes |
 | `srn_weapon/src4eb1bc3_027.dds` | sr4-hk-227x-c4eb1bc311 | 2796236 | `856e29360fb0df13e06770dcdf56776b20de7412b4daa8316d1afb457643013a` |  | yes |
@@ -926,12 +896,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/srdbe156ff_066.dds` | sr4-fichetti-tiffani-self-defender-dbe156fffd | 2796236 | `a6f73abb52a470a0459b1282d7f4ee222c19785f1557d90c8f51a383ce15113d` |  | yes |
 | `srn_weapon/srdbe156ff_6.uti` | sr4-fichetti-tiffani-self-defender-dbe156fffd | 765 | `3319d627ea6027890cf97e65149f2684ce171048cf2660d2c0fe7a6a9e9c8c62` |  | yes |
 | `srn_weapon/srdc4c1668.uti` | sr4-staff-dc4c1668ea | 731 | `6bb07ba99dc56fe2490c0676fe3b0ba67a82ab63f6c279f8037bb8f259279ead` |  | yes |
-| `srn_weapon/srdc4c1668_06.dds` | sr4-staff-dc4c1668ea | 699192 | `03c32c8f81036229925d87d09ee819bb7ada48b18b84e8f5293ab5d86b21fcbc` |  | **NO** |
-| `srn_weapon/srdc4c1668_06.mtr` | sr4-staff-dc4c1668ea | 158 | `030d7fcd914ccfe8febac9ace3094f1eb49ad247fa8cc9cca353065cace63a8a` |  | **NO** |
-| `srn_weapon/srdc4c1668_06.tga` | sr4-staff-dc4c1668ea | 3145772 | `a4fdabda3e02e6eebea8c5876b959c3a4b75a3dcfeed7bc9262c1d995b4b0d73` |  | yes |
-| `srn_weapon/srdc4c1668_06_n.dds` | sr4-staff-dc4c1668ea | 349680 | `8e058fbca5eedb09fa794e8d86fc380810412e4cd5229dffd6f25522eaa773e3` |  | **NO** |
-| `srn_weapon/srdc4c1668_06_r.dds` | sr4-staff-dc4c1668ea | 174904 | `b19bba0b3931c6ca7119ab1640d5e90abf6703f2cce72b186ca4e616d09f3b35` |  | **NO** |
-| `srn_weapon/srdc4c1668_06_s.dds` | sr4-staff-dc4c1668ea | 174904 | `e84d3ad7c8566b71d7fbf408a440e1aea5e3d8039466852b1cb75c837b554eb8` |  | **NO** |
+| `srn_weapon/srdc4c1668_06.tga` | sr4-staff-dc4c1668ea | 1572908 | `fd9bbdc8c38115638380b79e7c5cf0745d68ebe1c8353c9c07be2b4c855d1179` |  | yes |
 | `srn_weapon/srdd781915_025.dds` | sr4-ingram-warrior-10-dd781915a9 | 2796236 | `47fcc46b5b739af031bac3b1fae145aabff1e2c4ea2300ab2e363be10c53557f` |  | yes |
 | `srn_weapon/srdd781915_5.uti` | sr4-ingram-warrior-10-dd781915a9 | 747 | `17d3cb4e6a32187130a4482fc713990ef73d133871a6630f907c8eba1de6aef7` |  | yes |
 | `srn_weapon/srdd7dc09.uti` | sr4-bow-dd7dc09f67 | 727 | `f7bee0e0e4f5cc7abec228d439ecf7b291b05026a3cacf5fa238ce9f55ca4556` |  | yes |
@@ -960,12 +925,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/sre91711d7_108.dds` | sr4-boyd-richards-desperado-e91711d7df | 2796236 | `b80b2da4f918653ec4263a7b43b2149a95b1af25011857e4aaa3b20a59a6b1fe` |  | yes |
 | `srn_weapon/sre91711d7_8.uti` | sr4-boyd-richards-desperado-e91711d7df | 748 | `a5d54d0d75aa1d041517c8a45dd608a5a8ddf2158d748b8ba856c982030a31bd` |  | yes |
 | `srn_weapon/sre99544ae.uti` | sr4-tomahawk-707e3f392c | 734 | `e703e8411be3d5bc600af7ef213bffb60ab8d256a58597c8cb79fbcc4e0ec04c` |  | yes |
-| `srn_weapon/sre99544ae_18.dds` | sr4-tomahawk-707e3f392c | 699192 | `74c6cbdcbe573bd366cc92134a0df51cbda2cf2ef3540d2ee79d0932290a7871` |  | **NO** |
-| `srn_weapon/sre99544ae_18.mtr` | sr4-tomahawk-707e3f392c | 158 | `48f67bf5be36357a36f27d165237f289be8d3a38e9b7f534a459af14613a0e6f` |  | **NO** |
-| `srn_weapon/sre99544ae_18.tga` | sr4-tomahawk-707e3f392c | 3145772 | `32f83d251e709dd76c366de722437beca14698537878387d6a80fa4659f8f2db` |  | yes |
-| `srn_weapon/sre99544ae_18_n.dds` | sr4-tomahawk-707e3f392c | 349680 | `8a68149f16bdf00d25765f5bc0058e421bbe734956e72752394ea0e3b13786a7` |  | **NO** |
-| `srn_weapon/sre99544ae_18_r.dds` | sr4-tomahawk-707e3f392c | 174904 | `95917fab7d54234ce4ca76a87cbe3fc1c74d9e8b41e808e5931204321cce0f8b` |  | **NO** |
-| `srn_weapon/sre99544ae_18_s.dds` | sr4-tomahawk-707e3f392c | 174904 | `3156d5052bf927a8589a81e27f71d70069b2eb802a2006009e4d81d178f6191a` |  | **NO** |
+| `srn_weapon/sre99544ae_18.tga` | sr4-tomahawk-707e3f392c | 3145772 | `7e59ee312060157c8f3a078d302ccb6f13e45ea8b1028aabbceb86a706579544` |  | yes |
 | `srn_weapon/sre9a211be_023.dds` | ingram-smartgun-x | 2796236 | `439ffdd44ce03a49b1a55f148b48b10bf59cd201baadce186e2ae796bbb76799` |  | yes |
 | `srn_weapon/sre9a211be_3.uti` | ingram-smartgun-x | 747 | `33587499d6b4c8fa75c1c65afdc8b5fb311c4d8e89ce9f5c65403c4da4d78738` |  | yes |
 | `srn_weapon/sreab35fc.uti` | sr4-whip-eab35fc25c | 728 | `f562c598b61ca6c121095cf0d8c3bc26db583061e58c883ef29d2f52928868fb` |  | yes |
@@ -1211,21 +1171,21 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wbwxh_t_147.mdl` | sr4-steyr-aug-csl-submachine-gun-3bdcd4f7ee | 954102 | `8aa22f6d4ad61b487388dc6e5df3be290848534704d5f5d3b315b9068460c5d6` | sr3bdcd4f7_147, srn_chrome, srn_shell_rfl | yes |
 | `srn_weapon/wbwxh_t_148.mdl` | sr4-ge-vindicator-minigun-4c3c151584 | 1173684 | `bcc149084717a48530e6b704f0f6b0bbfe265a27e1f860224f3a22b0e8d3a5dc` | sr4c3c1515_148, srn_chrome, srn_shell_rfl | yes |
 | `srn_weapon/wbwxh_t_149.mdl` | sr4-ares-desert-strike-f6d113523a | 1119712 | `d24cbaed98f5ef11d1ed558cb8de254b41a07afcf9451c23cd33a70eae807c29` | srf6d11352_149, srn_chrome, srn_shell_rfl | yes |
-| `srn_weapon/wdbqs_b_061.mdl` | sr4-staff-dc4c1668ea | 191108 | `a20fe05a26dc5d318bd6833e371b4ecfa83a726ffbc4786be1ebe1c76b3a3acd` | srdc4c1668_06 | yes |
-| `srn_weapon/wdbqs_b_071.mdl` | sr4-spear-2febc2a88a | 147736 | `2a5d3746c02346940e2323d8c5b0220e22327806225cc88aa5f2e85f370b418f` | sr2febc2a8_07 | yes |
-| `srn_weapon/wdbqs_b_081.mdl` | sr4-stun-staff-00af501c83 | 321240 | `6ba491cfce7d5c185b863245d463fa04c2a576a6e5a0a07eaa5cccd6bc83f2e5` | sr05afd23e_08 | yes |
-| `srn_weapon/wdbqs_b_091.mdl` | sr4-pole-arm-68ca996c08 | 147608 | `4cecd5e97b9244367da6586941d07ea7f75d21fc34ac9418dc6e4547f4bba2f0` | src3ccd3b0_09 | yes |
-| `srn_weapon/wdbqs_b_101.mdl` | sr4-telescopic-staff-323c015a0e | 151384 | `bffd55aaa36e9416aa5e4e5a9dbd286529d848d4b32bc57b54c53e97752691f1` | sr893e13e4_10 | yes |
-| `srn_weapon/wdbqs_m_061.mdl` | sr4-staff-dc4c1668ea | 254076 | `48c426c70f0d7ab42502767adc57b211eed2ff53aabae19b3b497dd40261b7ad` | srdc4c1668_06 | yes |
-| `srn_weapon/wdbqs_m_071.mdl` | sr4-spear-2febc2a88a | 149240 | `348fa270233ae98dc937ed21662170e63aaa3ea448600414eccb1b388a6452ef` | sr2febc2a8_07 | yes |
-| `srn_weapon/wdbqs_m_081.mdl` | sr4-stun-staff-00af501c83 | 141492 | `18196b583ce528aa09562e0914f5840992e1d672687203ec570f5f58025cab08` | sr05afd23e_08 | yes |
-| `srn_weapon/wdbqs_m_091.mdl` | sr4-pole-arm-68ca996c08 | 160840 | `6c23c1fdfc9b6aaa651d56b29c5e51a08d29feec4e68d11de02f59f03a30185a` | src3ccd3b0_09 | yes |
-| `srn_weapon/wdbqs_m_101.mdl` | sr4-telescopic-staff-323c015a0e | 265592 | `feded320356a2adf71925fd097296a3cf6b531a594a3bede46fe802f6623a641` | sr893e13e4_10 | yes |
-| `srn_weapon/wdbqs_t_061.mdl` | sr4-staff-dc4c1668ea | 200628 | `a5b2475bea1bf125cf8dbef8b62075cd99437c8a54872f4c68fc5c7277eae5a0` | srdc4c1668_06 | yes |
-| `srn_weapon/wdbqs_t_071.mdl` | sr4-spear-2febc2a88a | 494132 | `0cb9fed24e8bf713e052f67d6852049c11b8d18053538af079ed1cfa9be5560c` | sr2febc2a8_07 | yes |
-| `srn_weapon/wdbqs_t_081.mdl` | sr4-stun-staff-00af501c83 | 1040812 | `3975393625e0bd898f55874a4bf8f7f89b546ad25fd22bc0024fa6c57ff57c68` | sr05afd23e_08 | yes |
-| `srn_weapon/wdbqs_t_091.mdl` | sr4-pole-arm-68ca996c08 | 988076 | `1954f133b91c8b402f861e8fe86a12f2c1070eda4d82eed8164d04ecca6165c7` | src3ccd3b0_09 | yes |
-| `srn_weapon/wdbqs_t_101.mdl` | sr4-telescopic-staff-323c015a0e | 917260 | `fa2915db8ec841e016ae6eaf5bcb6e3841878367c3409e3c17962535b733dc2d` | sr893e13e4_10 | yes |
+| `srn_weapon/wdbqs_b_061.mdl` | sr4-staff-dc4c1668ea | 45260 | `a62c0c15fe927cbc9cc8b787d699ed2369d6c496fbf293ade21f4232b288128b` | srdc4c1668_06 | yes |
+| `srn_weapon/wdbqs_b_071.mdl` | sr4-spear-2febc2a88a | 41620 | `d6710843a8fb3ccc967c9690e0593929725e2724bf74949e06662f331402f241` | sr2febc2a8_07 | yes |
+| `srn_weapon/wdbqs_b_081.mdl` | sr4-stun-staff-00af501c83 | 146688 | `ce38bae7515499e957f5cb3f905cbcc3140f671c228bcf40da427efa6df7532d` | sr05afd23e_08 | yes |
+| `srn_weapon/wdbqs_b_091.mdl` | sr4-pole-arm-68ca996c08 | 82148 | `43c720a1d82bd7327e88ed95a16cf9c87c5f5d84099bba531988c7333ab8a5df` | src3ccd3b0_09 | yes |
+| `srn_weapon/wdbqs_b_101.mdl` | sr4-telescopic-staff-323c015a0e | 129192 | `c530015ee65811012312973d211a7353dbeece447c8845da2d1e4005e2db9f34` | sr893e13e4_10 | yes |
+| `srn_weapon/wdbqs_m_061.mdl` | sr4-staff-dc4c1668ea | 29012 | `dc54d4d504435d512e2d47abb8ca07e846a132671254243ee48bf926c19be8e7` | srdc4c1668_06 | yes |
+| `srn_weapon/wdbqs_m_071.mdl` | sr4-spear-2febc2a88a | 31028 | `132e75a645e322e8105a912be48044775b6eb782da25b53e07a104c0dfc1e2ef` | sr2febc2a8_07 | yes |
+| `srn_weapon/wdbqs_m_081.mdl` | sr4-stun-staff-00af501c83 | 143812 | `389f3a2797c1e60081e38e9804b6a2fdf954ecddfe533b9c8502ac057d75b2c6` | sr05afd23e_08 | yes |
+| `srn_weapon/wdbqs_m_091.mdl` | sr4-pole-arm-68ca996c08 | 64860 | `a4a999fd944e77ca03aad4f93e9d2300d750f4eb206538298bab738f01b4d6ba` | src3ccd3b0_09 | yes |
+| `srn_weapon/wdbqs_m_101.mdl` | sr4-telescopic-staff-323c015a0e | 72068 | `178d92b6d3f91d529dc6cbb54ec5fb8ea14d9f45e8ea3cb2d2abed1c1c913524` | sr893e13e4_10 | yes |
+| `srn_weapon/wdbqs_t_061.mdl` | sr4-staff-dc4c1668ea | 38772 | `994e94f353f937e99e58d2c77e5aad48cb19cef0b17731a1e77843ec1d603e75` | srdc4c1668_06 | yes |
+| `srn_weapon/wdbqs_t_071.mdl` | sr4-spear-2febc2a88a | 110056 | `1eb8bc0ca407762f23c8683c9ad7b4ae6f05c2bd2d0433688c69e81f5ab3886d` | sr2febc2a8_07 | yes |
+| `srn_weapon/wdbqs_t_081.mdl` | sr4-stun-staff-00af501c83 | 149824 | `be7db3543e91e0ea9ce4785b3bc51b898653e943925ad113eda79d63ae176cb0` | sr05afd23e_08 | yes |
+| `srn_weapon/wdbqs_t_091.mdl` | sr4-pole-arm-68ca996c08 | 116176 | `e4d912131b1b6afccdfc79542d5b4b8bf3c95b0efb7a330bbbc9406839955390` | src3ccd3b0_09 | yes |
+| `srn_weapon/wdbqs_t_101.mdl` | sr4-telescopic-staff-323c015a0e | 140244 | `ec77a56ff85ef2532c8d5aec845eb36a150148b68d5c9f805f2fc0709b92b06e` | sr893e13e4_10 | yes |
 | `srn_weapon/wswdg_b_071.mdl` | cougar-fineblade-knife | 81144 | `9c483f21dd32874ab0346aeb5bcc8fcbda21032a35101e0987d31dfba7c273a1` | sr_cfk_07 | yes |
 | `srn_weapon/wswdg_b_081.mdl` | cougar-fineblade-longblade | 113592 | `dd553904b8ab8e7b7870a2f263fcbd13b1c1087eb8cec5eb95659c37626ac716` | sr_cfl_07 | yes |
 | `srn_weapon/wswdg_b_091.mdl` | sr4-survival-knife-1243dd1af8 | 129428 | `b98267f117a4fb98010699c07d5629795071b937f0b45e375d63a5d76ce6442a` | sr1243dd1a_09 | yes |
@@ -1259,17 +1219,17 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswgs_b_061.mdl` | sr4-katana-f7ac8ecfb3 | 116000 | `2bd84f81d78d6fbd07c2700db2d8d7f743b61a75234587e7386b68ccebe5dc70` | srf7ac8ec_06 | yes |
 | `srn_weapon/wswgs_b_081.mdl` | sr4-claymore-f91fc563dc | 71292 | `949b5bcd9cc88b8ace634a9e58a37b22f9cdbbf701a9f9a12682e1cf949f34d5` | srf91fc563_08 | yes |
 | `srn_weapon/wswgs_b_091.mdl` | sr4-baseball-bat-202ef7e755 | 52440 | `78e9d5e723d95cb60b7a88acd163c5be888ac33962525f2d506cf5427fd8e699` | sr1d8f6e60_09 | yes |
-| `srn_weapon/wswgs_b_101.mdl` | sr4-combat-axe-3870814348 | 113916 | `25ba8e2a604dd37873b9452593e6e84102ae7c210db1acd5633bb5eda9f3aa29` | sr9849b566_10 | yes |
+| `srn_weapon/wswgs_b_101.mdl` | sr4-combat-axe-3870814348 | 51988 | `d2fc38e37df7a6fdf964b2aeee8bf0e2c33618dfca21c8feb4f917b6aeaa7666` | sr9849b566_10 | yes |
 | `srn_weapon/wswgs_b_111.mdl` | sr4-nodachi-92b43582ff | 79740 | `48f08b215a50681a88330aa89aa355e1ad0a75c83f35433c090448455ea719d3` | sr36b5c592_11 | yes |
 | `srn_weapon/wswgs_m_061.mdl` | sr4-katana-f7ac8ecfb3 | 48616 | `bbf04b79c1a9306b3bccf1077c26f2e4ef097a0eb62b6e549a164a51a3abf299` | srf7ac8ec_06 | yes |
 | `srn_weapon/wswgs_m_081.mdl` | sr4-claymore-f91fc563dc | 78320 | `c37d20d36f58b91480a5637300d24ac74e17556d5464a31ee9398f60d8c986ea` | srf91fc563_08 | yes |
 | `srn_weapon/wswgs_m_091.mdl` | sr4-baseball-bat-202ef7e755 | 50772 | `49df7852e502492f011e5e7de94305add62ff7320f873241db64254277bd4f88` | sr1d8f6e60_09 | yes |
-| `srn_weapon/wswgs_m_101.mdl` | sr4-combat-axe-3870814348 | 267224 | `549f43a17ac688f7f74f39670230b826e8cdb57faf725af5d85149ac2b8937e6` | sr9849b566_10 | yes |
+| `srn_weapon/wswgs_m_101.mdl` | sr4-combat-axe-3870814348 | 82860 | `b4150e119095aa4c8b4ec0ec34c701987da6f87b46895a66291fbd3ae70fe600` | sr9849b566_10 | yes |
 | `srn_weapon/wswgs_m_111.mdl` | sr4-nodachi-92b43582ff | 47084 | `25d29aa3362eeef68c5263c5f9ec2f58409ff4672291f7d865bb35b5da94a5ad` | sr36b5c592_11 | yes |
 | `srn_weapon/wswgs_t_061.mdl` | sr4-katana-f7ac8ecfb3 | 37328 | `c623f27811eb8e8a2b5fbd426b7ff6c6ca53ede78b0d152548e72e6e14ec4c89` | srf7ac8ec_06 | yes |
 | `srn_weapon/wswgs_t_081.mdl` | sr4-claymore-f91fc563dc | 59036 | `de0bb6cef9d7b5eefc1e54b0425596de0ce430672e8123acf84b010c5894c0f6` | srf91fc563_08 | yes |
 | `srn_weapon/wswgs_t_091.mdl` | sr4-baseball-bat-202ef7e755 | 75220 | `609c5a44b1db143dc7373f2639ec2e3734d9e91cf6b347ed4987d4329bc6ac6b` | sr1d8f6e60_09 | yes |
-| `srn_weapon/wswgs_t_101.mdl` | sr4-combat-axe-3870814348 | 968364 | `4e6273062c0fcc364f7dfb34673857bb48bd55ccaff4324b79109d8f23f25527` | sr9849b566_10 | yes |
+| `srn_weapon/wswgs_t_101.mdl` | sr4-combat-axe-3870814348 | 95056 | `90136b15ced620344d825823d1ed09d5f6ea45a62fe256bf5e477e050835274c` | sr9849b566_10 | yes |
 | `srn_weapon/wswgs_t_111.mdl` | sr4-nodachi-92b43582ff | 38748 | `0daad01a30e32d0c0c9a48ff021bd13d252ac45f436a341b9336d125b762f155` | sr36b5c592_11 | yes |
 | `srn_weapon/wswls_b_091.mdl` | sr4-az-150-stun-baton-6814da7647 | 106884 | `91baae5b2c5b43b4c088580f6f1c9d35566cbafcc291caf92e8fc76904b0c0e1` | sr01fdfcd3_09 | yes |
 | `srn_weapon/wswls_b_101.mdl` | cougar-fineblade-longsword | 102404 | `9e90e967636d8a8859d1ca405a8f3688e12134f2671ad77cea0917c919cf37cb` | sr_cfs_10 | yes |
@@ -1280,10 +1240,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswls_b_151.mdl` | sr4-monofilament-sword-463d9cc9c1 | 72040 | `b1b322bcecff5af84a9f3c5464b4db6dcac7556cb5ac63aad381c6fc13b94088` | sr79104ee8_15 | yes |
 | `srn_weapon/wswls_b_161.mdl` | sr4-jupiter-taser-club-e35e6a838a | 76476 | `40cb540273443d34dfdd9c4882bc22328e946b911cd4a8963b6c4296b4fc74c5` | srd88e01a2_16 | yes |
 | `srn_weapon/wswls_b_171.mdl` | sr4-extendable-baton-aa91d3d2e3 | 56480 | `f0bfd8f796644f9947fab1031bfa493e842f6ba119f95936c08f39a6467e4699` | srd1aaa8cd_17 | yes |
-| `srn_weapon/wswls_b_181.mdl` | sr4-tomahawk-707e3f392c | 115356 | `61788cf5139305f9c068301bd977e93863e10e04aa67a0494afee5d076772f7d` | sre99544ae_18 | yes |
+| `srn_weapon/wswls_b_181.mdl` | sr4-tomahawk-707e3f392c | 104800 | `794166e97d30946268d6d75068b5e7e3a752abde49c1a319192527b6c26ef486` | sre99544ae_18 | yes |
 | `srn_weapon/wswls_b_191.mdl` | sr4-rapier-c89da3d7df | 99700 | `a7ac27047fa1a1c017b6e4c5afd921bae6eda46efb24badb55164402eae3da72` | sr84ad1333_19 | yes |
 | `srn_weapon/wswls_b_201.mdl` | sr4-mace-cc01910405 | 240916 | `672f87da76500cc97d52f49c41d2d77b389f2f751e14a6e211c6efb4854a51a8` | sr4c45ec83_20 | yes |
-| `srn_weapon/wswls_b_211.mdl` | sr4-macauitl-76b21d59a8 | 114300 | `c55e6c0f3ebf2b5be7bdfec2cfcb3e71e10fc440b7987fa6615907b50a377883` | sr994ca81b_21 | yes |
+| `srn_weapon/wswls_b_211.mdl` | sr4-macauitl-76b21d59a8 | 42072 | `fcfaba302d876cec9fe2bc347d30034b9570694931db6582b73a5a10a9124cec` | sr994ca81b_21 | yes |
 | `srn_weapon/wswls_b_221.mdl` | sr4-tonfa-0cf54e380b | 151824 | `de15e7b29806acd64f9c24988e0a15c58cc05627bb251c8b92c269122f2d8275` | srb8bdf709_22 | yes |
 | `srn_weapon/wswls_b_231.mdl` | sr4-rattan-stick-1f8c423340 | 45132 | `d72f975946cc3e2fb4972c5366fc7d2f924d52736dd266f8d30b6ea4f0ae7c95` | sr48d86616_23 | yes |
 | `srn_weapon/wswls_b_241.mdl` | sr4-nunchaku-ad74a361ab | 1186 | `6d0086f719c090e2d78f71c1e2bf1bdb8989d345478a3bb9b787c0a468563cbc` | (invisible part) | yes |
@@ -1296,10 +1256,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswls_m_151.mdl` | sr4-monofilament-sword-463d9cc9c1 | 49392 | `ee417245d8511a8c9fa6a816c9b2dc68aa1eec56f9e01f447022b6a5d925638b` | sr79104ee8_15 | yes |
 | `srn_weapon/wswls_m_161.mdl` | sr4-jupiter-taser-club-e35e6a838a | 57048 | `c3ead75e0d174b1067841f25a4c5fd7c40bda1894810607a7683692f48fc472e` | srd88e01a2_16 | yes |
 | `srn_weapon/wswls_m_171.mdl` | sr4-extendable-baton-aa91d3d2e3 | 69088 | `d787890dbff41fa982f58d3e5cdda9b7cc86b658313ed7e39a975cf2716d87d6` | srd1aaa8cd_17 | yes |
-| `srn_weapon/wswls_m_181.mdl` | sr4-tomahawk-707e3f392c | 216748 | `114709ff7bbb1a68a1df4c7d2a5ebb5bf3599e0db57a17dd84df3e609715edf2` | sre99544ae_18 | yes |
+| `srn_weapon/wswls_m_181.mdl` | sr4-tomahawk-707e3f392c | 86052 | `45c66a208758fe7bf009e0156f02d248fb4aadbe23cb35dbc8fda0737a568160` | sre99544ae_18 | yes |
 | `srn_weapon/wswls_m_191.mdl` | sr4-rapier-c89da3d7df | 177016 | `e32c772fff7f3915860143a1ce53983553dd07af634c5c6d5659e07d114767e3` | sr84ad1333_19 | yes |
 | `srn_weapon/wswls_m_201.mdl` | sr4-mace-cc01910405 | 48340 | `b16e8ce5b9e8deee79487a8d8c9f5c0ea92b100589fac2fb5b80240dadeee6f4` | sr4c45ec83_20 | yes |
-| `srn_weapon/wswls_m_211.mdl` | sr4-macauitl-76b21d59a8 | 196428 | `086bee5cc06af4e36c31161cb50dceb0d5fcc44052c3e646bf4b544b7427f75c` | sr994ca81b_21 | yes |
+| `srn_weapon/wswls_m_211.mdl` | sr4-macauitl-76b21d59a8 | 51612 | `533d5cf27a59935463f12c5471cd09e9cd753d5f82c96c702b8a4d9d3dfbd8c4` | sr994ca81b_21 | yes |
 | `srn_weapon/wswls_m_221.mdl` | sr4-tonfa-0cf54e380b | 91780 | `1fb5122c4233dd4405d718f0c5940e3c9880470a44fe03bd360ba5507bb2abb7` | srb8bdf709_22 | yes |
 | `srn_weapon/wswls_m_231.mdl` | sr4-rattan-stick-1f8c423340 | 23508 | `c664c399d1e1e295ec064f68e13adcba863c6381520293e4c22491d79993fd07` | sr48d86616_23 | yes |
 | `srn_weapon/wswls_m_241.mdl` | sr4-nunchaku-ad74a361ab | 410824 | `ffab502a023c09a1a16369451e11446c566e1cabc94499c08fec5fa1426f2496` | srebeced92_24 | yes |
@@ -1312,10 +1272,10 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 | `srn_weapon/wswls_t_151.mdl` | sr4-monofilament-sword-463d9cc9c1 | 79628 | `e807907da6f34fd26e5051a91591992cab813d4ef5cac26821117c6809b46e9c` | sr79104ee8_15 | yes |
 | `srn_weapon/wswls_t_161.mdl` | sr4-jupiter-taser-club-e35e6a838a | 92884 | `5207dd2e601dc11048c36dec3db5ff57fc4a33061ccd3fcc06753534c4a96831` | srd88e01a2_16 | yes |
 | `srn_weapon/wswls_t_171.mdl` | sr4-extendable-baton-aa91d3d2e3 | 60924 | `8cec540312f7ee29ad61e45fc929955eb75ec7564e87118d8a380c9c1160d64c` | srd1aaa8cd_17 | yes |
-| `srn_weapon/wswls_t_181.mdl` | sr4-tomahawk-707e3f392c | 746524 | `fe6737f5fc3279d5b7571e0c5220fed3c79edb9e76098691d461bd0a132e153f` | sre99544ae_18 | yes |
+| `srn_weapon/wswls_t_181.mdl` | sr4-tomahawk-707e3f392c | 50952 | `6bc476f6c69fa6f1f968392b44c85c13b9990f9b633ef447f7e4a3b742a893f9` | sre99544ae_18 | yes |
 | `srn_weapon/wswls_t_191.mdl` | sr4-rapier-c89da3d7df | 45600 | `d406acbb196d36ddd90cf4e40b647a12837a7b858a5006cefe25e747ca33ec38` | sr84ad1333_19 | yes |
 | `srn_weapon/wswls_t_201.mdl` | sr4-mace-cc01910405 | 110680 | `3147eb02dcffd283e8caf1ac75c19bffb985925ce8e4efa74288ea31fe172a50` | sr4c45ec83_20 | yes |
-| `srn_weapon/wswls_t_211.mdl` | sr4-macauitl-76b21d59a8 | 830012 | `11212eb73ebcd1212e80fd54430be3e04639b14f39a139bb1ba4f52630d785d2` | sr994ca81b_21 | yes |
+| `srn_weapon/wswls_t_211.mdl` | sr4-macauitl-76b21d59a8 | 206588 | `50833c2d3706e21830af14d5cb05aace4d100c913c6714253286f31bb64767a9` | sr994ca81b_21 | yes |
 | `srn_weapon/wswls_t_221.mdl` | sr4-tonfa-0cf54e380b | 129188 | `36994988e0991d7f1a7e38d05eb21cdca49778de35d6f05985340ce19f304193` | srb8bdf709_22 | yes |
 | `srn_weapon/wswls_t_231.mdl` | sr4-rattan-stick-1f8c423340 | 42888 | `cdf2b9899ed9d3045b79521b59c8f44f5aab812b1c0239356a48bb0581a0f311` | sr48d86616_23 | yes |
 | `srn_weapon/wswls_t_241.mdl` | sr4-nunchaku-ad74a361ab | 1186 | `e299dec71845c6e37282c6a1bc810650154dc360a5079f6db26474822c040533` | (invisible part) | yes |
@@ -1372,7 +1332,7 @@ Each item closure (blueprint, part models, icons, diffuse maps) matches the publ
 
 ## Pinned commit vs HEAD
 
-At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 1136 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
+At `5394878`: `srn_weapon` registered: False; `srn_2da` registered: True; TLK nextId 136. Present there: `srn_tlk/allocations.json`, `srn_tlk/srn.tlk.json`. Absent there: 1096 of the slice's paths (every weapon resource, `baseitems.2da` and the publication manifest). The weapon slice exists only after the pinned commit (added in #57).
 
 ## Collisions
 
