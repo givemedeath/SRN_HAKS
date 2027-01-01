@@ -35,7 +35,7 @@ what its other blueprints show stays, so each finish needs its own package and r
 file (srn_chrome) may change too, when every published gun that uses it is replaced in the same run.
 
 A code-built melee weapon (user, 2026-12-31: "Replace the swords") is replaced the same way from the package folder that
-`melee_build --package` writes. It carries all three parts, and every other model the published item owns.
+`melee_build --package` writes. It carries all three parts (a shield's one), and every other file the published item owns.
 
 The code-built guns' pictures ship as DDS files (user, 2026-12-29): run `python -m tools.itemkit.compress_pictures` after a
 publication, which adds TGAs. A package that would take srn_weapon over its size limit is refused before anything is written.
@@ -267,19 +267,22 @@ def survey_firearm(item, run):
 
 
 def survey_melee(item, run, native):
-    """The package of a code-built melee weapon: its verified HAK, whose blueprint shows three compiled models it carries."""
+    """The package of a code-built melee weapon: its verified HAK, whose blueprint shows compiled models it carries:
+    three parts, or a shield's one. `projectiles` in native.json names models that only fly and have no icon."""
     hak = run/'native'/Path(native['hak']['path']).name
     require(hak.is_file() and sha(hak.read_bytes()) == native['hak']['sha256'], f'{item}: native HAK missing or changed: {hak}')
     require(native['item'] == item, f'{item}: the package is of {native["item"]}')
-    resources = read_erf(hak); odd = sorted(f'{n}.{EXT.get(k, k)}' for n, k in resources if EXT.get(k) not in ('mdl', 'tga', 'uti')); require(not odd, f'{item}: unexpected resources in {hak.name}: {odd}')
+    resources = read_erf(hak); odd = sorted(f'{n}.{EXT.get(k, k)}' for n, k in resources if EXT.get(k) not in ('mdl', 'tga', 'txi', 'uti')); require(not odd, f'{item}: unexpected resources in {hak.name}: {odd}')
     blueprint = native['blueprint']; found = [n for n, k in resources if EXT[k] == 'uti']; require(found == [blueprint], f'{item}: the package carries the blueprints {found}, not {blueprint} alone')
     fields = crm.parse_gff(resources[blueprint, TYPE['uti']]); parts = [fields.get(f'ModelPart{i}') for i in (1, 2, 3)]; prefix = native['itemClass']
     require(fields.get('BaseItem') == native['baseItem'] and all(type(n) is int for n in parts), f'{item}: blueprint {blueprint} does not show {prefix} of base item {native["baseItem"]}')
     models = {n: body for (n, k), body in resources.items() if EXT[k] == 'mdl'}; pictures = {n for n, k in resources if EXT[k] == 'tga'}
-    missing = [n for slot, number in zip('bmt', parts) if (n := f'{prefix}_{slot}_{number:03}') not in models]; require(not missing, f'{item}: the blueprint shows models the package does not carry: {missing}')
+    shown = [f'{prefix}_{parts[0]:03}'] if parts[1:] == [0, 0] else [f'{prefix}_{slot}_{number:03}' for slot, number in zip('bmt', parts)]; flying = set(native.get('projectiles', []))
+    missing = [n for n in [*shown, *sorted(flying)] if n not in models]; require(not missing, f'{item}: the blueprint shows models the package does not carry: {missing}')
     plain = sorted(n for n, body in models.items() if not body.startswith(b'\0\0\0\0')); require(not plain, f'{item}: models that are not compiled: {plain}')
-    bare = sorted(n for n in models if f'i{n}' not in pictures); require(not bare, f'{item}: models without an inventory icon: {bare}')
-    icons = {f'i{n}' for n in models}; dark = sorted(n for n, body in models.items() if not any(t.encode() in body.lower() for t in pictures - icons)); require(not dark, f'{item}: models that name no picture of the package: {dark}')
+    bare = sorted(n for n in models if n not in flying and f'i{n}' not in pictures); require(not bare, f'{item}: models without an inventory icon: {bare}')
+    icons = {f'i{n}' for n in models}; unseen = {n for n, body in models.items() if len(body) <= PLACEHOLDER and n in shown and n != shown[len(shown) // 2]}      # a chain's two empty parts
+    dark = sorted(n for n, body in models.items() if n not in unseen and not any(t.encode() in body.lower() for t in pictures - icons)); require(not dark, f'{item}: models that name no picture of the package: {dark}')
     package = Package(item, run, native['displayName'], blueprint, native['baseItem'], max(parts), hak, run/'native/native.json', archives={hak.name: sha(hak.read_bytes())}, melee=True, replaces_stock=list(native.get('replacesStock', [])))
     package.files = {f'{n}.{EXT[k]}': (body, hak.name) for (n, k), body in resources.items()}; stray = sorted(set(package.replaces_stock) - set(package.files))
     require(not stray, f'{item}: the recorded stock replacement names files the package does not carry: {stray}'); return package
@@ -820,7 +823,7 @@ def plan(repo, items, stock=None, replace=False):
     require(not ranged, f'Ranged weapons other than firearm packages and thrown weapons are not published by this command: {ranged}')
     slots = {p.item: rows[p.base_item].get('EquipableSlots', '****') for p in packages}
     left = [item for item, value in slots.items() if value != '****' and not int(value, 16) & 0x10]
-    require(not left, f'Items that cannot go in the right hand are not published by this command: {left}')   # 0x10: right hand
+    require(replace or not left, f'Items that cannot go in the right hand are not published by this command: {left}')   # 0x10: right hand
     overrides = stock_overrides(packages, stock) if stock is not None else {}
     needs = maxrange_needs(repo, packages); require(not (replace and needs), f'A replacement needs no wider table row: {needs}')
     return packages, needs, overrides

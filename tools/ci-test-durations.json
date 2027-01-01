@@ -433,6 +433,7 @@
   "tools/itemkit/test_procgun.py": 3.4,
   "tools/itemkit/test_pump_clips.py": 30.0,
   "tools/itemkit/test_traced_pistols.py": 2.0,
+  "tools/itemkit/test_whip_motion.py": 2.0,
   "tools/tailorkit/test_unpublish.py": 0.2,
   "tools/tailorkit/test_workwear.py": 21.0
  }
