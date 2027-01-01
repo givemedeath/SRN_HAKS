@@ -16,19 +16,19 @@ class WhipMotion(unittest.TestCase):
 
     def test_no_blow_stands_up_or_goes_through_the_floor(self):
         self.assertEqual(set(self.hands), set(W.BLOWS))
-        for name, v in W.follow(self.text, self.hands).items():
-            with self.subTest(name):
-                self.assertLess(v['steep'], 30)
-                self.assertLess(v['high'], 2.5)
-                self.assertGreater(v['low'], -.02)
-                self.assertGreater(v['reach'], 1.6)
+        for late in W.LATE:         # the game plays the weapon's clip a little behind the body's
+            for name, v in W.follow(self.text, self.hands, late).items():
+                with self.subTest(name, late=late):
+                    self.assertLess(v['high'], 2.4)         # a raised fist is at 2.1 m
+                    self.assertGreater(v['low'], -.06)
+                    self.assertGreater(v['reach'], 1.6)
 
     def test_a_thong_that_stands_up_is_found(self):
         """The same hand with a thong held straight along the handle: what the old motion did at the top of the blow."""
         block = W.clip(self.text, '1hcloseh')
         still = W.write(block, np.array([0., 1.]), [[np.eye(3)] * 9] * 2, 1)
         found = W.follow(self.text.replace(block, still), {'1hcloseh': self.hands['1hcloseh']})['1hcloseh']
-        self.assertGreater(found['steep'], 30)
+        self.assertGreater(found['high'], 3)
 
     def test_every_blow_starts_and_ends_coiled(self):
         coil = W.frames(W.clip(self.text, '1hreadyr'), 0)

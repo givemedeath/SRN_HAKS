@@ -17,9 +17,11 @@ RIG = Path(__file__).resolve().parents[2] / 'sources/srn_weapon/melee-rigs/whip.
 HANDS = RIG.with_name('whip-hands.json')
 BONES = ['whipbone0', *(f'whipbone0{i}' for i in range(1, 9))]
 REST = np.array([0, 1., 0])
-# clip: (release, recoil, share of the speed lost a second, most a joint may bend in degrees), searched for a low, far and even swing
-BLOWS = {'1hreach': (.23, .82, 4., 120), '1hslasho': (.17, .6, 4., 75), '2wslashr': (.17, .6, 4., 75), '1hcloseh': (.2, .9, .6, 130),
-         '2wslasho': (.23, .82, 1.2, 95), '2wclosel': (.1, .78, 1.2, 75), '1hclosel': (.2, .9, .6, 130)}
+# clip: (release, recoil, share of the speed lost a second, most a joint may bend in degrees, seconds the keys are written early),
+# searched for a low, far and even swing that stays so at every delay in LATE
+BLOWS = {'1hreach': (.29, .88, 4, 125, 0), '1hslasho': (.17, .6, 1.2, 75, 0), '2wslashr': (.1, .6, 4, 100, .035), '1hcloseh': (.23, .88, 1.2, 100, 0),
+         '2wslasho': (.23, .88, 1.2, 75, .07), '2wclosel': (.23, .88, 1.2, 75, 0), '1hclosel': (.23, .88, 1.2, 100, 0)}
+LATE = (0, .0175, .035, .0525, .07)     # seconds the game may play the weapon's clip behind the body's (.035 measured in the film, 2027-01-01)
 
 
 def clip(text, name):
@@ -88,8 +90,8 @@ class Thong(cm.Chain):
         p[2:, 2] = np.maximum(p[2:, 2], cm.FLOOR); self.p = p[1:]
 
 
-def swing(track, length, coil, off, release, recoil, drag, fold, keys=30):
-    """(key times, each bone's turn in its parent at each key) of one blow."""
+def swing(track, length, coil, off, release, recoil, drag, fold, lead=0, keys=30):
+    """(key times, each bone's turn in its parent at each key, the last still key) of one blow, written `lead` seconds early."""
     count = int(round(length * keys)) + 1; times = np.linspace(0, length, count); hold = int(round(release * (count - 1)))
     chain = Thong(np.linalg.norm(off[1:], axis=1), np.linspace(1, .15, len(BONES)), off[0]); chain.fold = fold; usual, cm.DRAG = cm.DRAG, drag
     hands = [cm.at(track, t)[0] for t in times]; time = times[hold]
@@ -106,7 +108,7 @@ def swing(track, length, coil, off, release, recoil, drag, fold, keys=30):
             world, before = now, hand; g = np.clip((times[k] / length - recoil) / (1 - recoil), 0, 1); g = g * g * (3 - 2 * g)
             out.append([slerp(a, b, g) for a, b in zip(local([hand.T @ f for f in now]), rest)])
     finally: cm.DRAG = usual
-    return times, out, hold
+    return (np.r_[0, times[hold:] - lead, length], [rest, *out[hold:], rest], 1) if lead else (times, out, hold)
 
 
 def write(block, times, out, hold):
@@ -126,12 +128,12 @@ def facts(points):
     return {'steep': float(np.where(s > 1.1, steep, -90).max()), 'low': float(points[:, :, 2].min()), 'high': float(points[:, :, 2].max()), 'reach': float(d[:, 1].max())}
 
 
-def follow(text, hands):
-    """facts of every blow whose hand path is given."""
+def follow(text, hands, late=0):
+    """facts of every blow whose hand path is given, the thong `late` seconds behind the hand."""
     off = offsets(text); found = {}
     for name, h in hands.items():
         block = clip(text, name); n = len(h['hand'])
-        found[name] = facts(np.array([joints(np.array(m), frames(block, h['length'] * k / (n - 1)), off) for k, m in enumerate(h['hand'])]))
+        found[name] = facts(np.array([joints(np.array(m), frames(block, max(0, h['length'] * k / (n - 1) - late)), off) for k, m in enumerate(h['hand'])]))
     return found
 
 
@@ -145,7 +147,8 @@ def main():
         text = text.replace(old, write(old, *swing(track, length, coil, off, *settings)))
         hands[name] = {'length': length, 'hand': [[[round(float(v), 5) for v in r] for r in cm.at(track, t)[0]] for t in np.linspace(0, length, 31)]}
     a.rig.write_text(text, encoding='ascii', newline='\n'); a.rig.with_name(HANDS.name).write_text(json.dumps(hands) + '\n', encoding='ascii', newline='\n')
-    for name, v in follow(text, hands).items(): print(name, {k: round(x, 2) for k, x in v.items()})
+    for late in LATE:
+        for name, v in follow(text, hands, late).items(): print(late, name, {k: round(x, 2) for k, x in v.items()})
 
 
 if __name__ == '__main__': main()
