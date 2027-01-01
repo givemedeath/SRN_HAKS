@@ -245,6 +245,14 @@ class JoinedTests(unittest.TestCase):
         way = np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]], vertices[faces[:, 2]] - vertices[faces[:, 0]]); way /= np.linalg.norm(way, axis=1, keepdims=True); leans = (vertices[faces][:, :, 0] < -11.9).all(1) & (np.abs(way[:, 2]) < 0.5); self.assertGreater(float((way[leans] * normals[faces[leans, 0]]).sum(1).min()), 0.999)  # each looks the way it lies
         spots = np.array([[-15 + 2.9, 0, 0.1], [-15 + 2.9, 0, 3.0], [-15 + 2.2, 0, 2.7]]) - [-15, 0, 0]; block = building.blocks(self.spec)[1][1]; np.testing.assert_array_equal(building._filled(block, spots), [True, False, True])
 
+    def test_a_picture_on_a_long_leaning_wall_stays_straight(self):
+        """The Renraku node's rear door (2027-01-01): each half-metre trapezium of its 24-metre wall bent its frame by five centimetres."""
+        block = {'size': [24.0, 14.0, 6.0], 'lean': 1.3, 'walls': {wall: 'side' for wall in building.WALLS}, 'roof': {'picture': 'tar'}}; across, heights, _ = building.grid(block)
+        for wall, wide in (('front', 24.0), ('right', 14.0)):
+            shrink = 2 * 1.3 * np.diff(heights).max() / 6.0  # metres a whole row narrows by, its cells each by their share; a place half way along one is off by a quarter of that
+            self.assertLessEqual(np.diff(across[wall]).max() / wide * shrink / 4, building.BEND + 1e-6)
+        self.assertEqual(len(building.grid({**block, 'lean': 0.0})[0]['front']), 2)
+
     def test_a_tall_lamp_on_a_wall_that_leans_is_refused_for_the_bare_wall_in_its_light(self):
         # Review of PR 335, 2026-12-30: its box is square to the axes, and as wide as the lamp is slanted.
         def spilt(lean, box, on='front', more=()):

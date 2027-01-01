@@ -484,7 +484,7 @@
       ]
      ],
      "saturation": 0,
-     "value": 0.62,
+     "value": 0.45,
      "halo": false
     },
     {
@@ -502,7 +502,7 @@
       ]
      ],
      "saturation": 0,
-     "value": 0.62,
+     "value": 0.45,
      "halo": false
     },
     {
@@ -520,7 +520,25 @@
       ]
      ],
      "saturation": 0,
-     "value": 0.62,
+     "value": 0.45,
+     "halo": false
+    },
+    {
+     "part": "customs sign",
+     "box": [
+      [
+       0.14,
+       11.98,
+       4.2
+      ],
+      [
+       4.44,
+       12.28,
+       5.1
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45,
      "halo": false
     }
    ],
@@ -1137,7 +1155,7 @@
       ]
      ],
      "saturation": 0,
-     "value": 0.62,
+     "value": 0.45,
      "halo": false
     },
     {
@@ -1155,7 +1173,7 @@
       ]
      ],
      "saturation": 0,
-     "value": 0.62,
+     "value": 0.45,
      "halo": false
     },
     {
@@ -1173,7 +1191,25 @@
       ]
      ],
      "saturation": 0,
-     "value": 0.62,
+     "value": 0.45,
+     "halo": false
+    },
+    {
+     "part": "customs sign",
+     "box": [
+      [
+       0.14,
+       11.98,
+       4.2
+      ],
+      [
+       4.44,
+       12.28,
+       5.1
+      ]
+     ],
+     "saturation": 0,
+     "value": 0.45,
      "halo": false
     }
    ],

@@ -13309,7 +13309,7 @@
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "b35734559b93164b",
+    "set": "52bfcafabfe92d0b",
     "converter": "b4164b857a0650db"
    }
   },
@@ -15391,7 +15391,7 @@
    "provenance": "Five company and campus buildings, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
    "added": "2026-12-31",
    "built": {
-    "set": "b35734559b93164b",
+    "set": "52bfcafabfe92d0b",
     "converter": "b4164b857a0650db"
    }
   },

@@ -111,6 +111,7 @@ SPILT = 0.01  # square metres of something else that a glowing part would light
 SPILT_GLASS = 0.1  # and of an unlit part that a strip of glass, or a lamp on a leaning wall, would: what only grazes its box does not show
 SIDES = 10
 LEAN = 0.5  # metres between the levels a leaning wall is cut at: a picture on one tall trapezium would bend along its diagonal
+BEND = 0.01  # metres a picture on a leaning wall may be bent by still: each level of a long one is cut across until no piece bends more
 GLASS_ROUGHNESS = 0.3
 MOST, MOST_JOINED = 400, 480  # parts of a block, and of a building of several
 
@@ -286,7 +287,8 @@ def grid(spec):
     are every wall's, so that what goes round a corner meets."""
     size = spec['size']; relief = spec.get('relief', {}); tidy = lambda values: np.array(sorted({round(float(one), 4) for one in values}))
     walls = _sides(spec); corners = _Line(spec).at if 'line' in spec else ()  # a strip of a rounded wall is flat: its cells end at the strip's
-    across = {wall: tidy([0, length(size, wall), *corners, *(edge for one in relief.get(wall, []) for edge in (one['at'][0], one['at'][2]))]) for wall in walls}
+    lean = abs(spec.get('lean', 0.0)) if 'line' not in spec else 0.0; pieces = max(1, int(np.ceil(lean * LEAN / size[2] / 2 / BEND)))  # a level narrows by twice what it leans, and bends by a quarter of that
+    across = {wall: tidy([*np.linspace(0, length(size, wall), pieces + 1), *corners, *(edge for one in relief.get(wall, []) for edge in (one['at'][0], one['at'][2]))]) for wall in walls}
     heights = tidy([0, size[2], *(edge for wall in walls for one in relief.get(wall, []) for edge in (one['at'][1], one['at'][3])), *(np.arange(LEAN, size[2] - LEAN / 2, LEAN) if spec.get('lean') else ())]); out = {}
     for wall in walls:
         cells = np.zeros((len(across[wall]) - 1, len(heights) - 1)); middle, level = (across[wall][1:] + across[wall][:-1]) / 2, (heights[1:] + heights[:-1]) / 2
