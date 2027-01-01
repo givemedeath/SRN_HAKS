@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_fz_kosh
+texture1 ek_fz_kosh_n
+texture2 ek_fz_kosh_s
+texture3 ek_fz_kosh_r
+texture4 null
+texture5 ek_fz_kosh_i

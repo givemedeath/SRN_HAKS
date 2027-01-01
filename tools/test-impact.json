@@ -637,6 +637,7 @@
     "tools/envkit/building.py": [
       "tools/envkit/blocks.py",
       "tools/envkit/built.py",
+      "tools/envkit/convert.py",
       "tools/envkit/local.py",
       "tools/envkit/reference.py",
       "tools/envkit/shed.py",
@@ -807,6 +808,7 @@
       "tools/envkit/sets/free-zone-2-game.json",
       "tools/envkit/sets/free-zone-3-game.json",
       "tools/envkit/sets/free-zone-game.json",
+      "tools/envkit/sets/lakeside-game.json",
       "tools/envkit/sets/mitsuhama-lab-buildings-game.json",
       "tools/envkit/sets/street-fronts-2-game.json",
       "tools/envkit/sets/street-fronts-game.json",

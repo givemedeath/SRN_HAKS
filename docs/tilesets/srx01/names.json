@@ -2583,6 +2583,70 @@
    "category": "Corporate",
    "display": "Corporate: Mitsuhama Lab 3x2 (suburb)",
    "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_ChavezCasino",
+   "was": "Chavez Casino 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Chavez Casino 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_ChavezCasino",
+   "was": "Chavez Casino 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Chavez Casino 4x3 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CentennialTower",
+   "was": "Centennial Control Tower 1x1",
+   "category": "Civic",
+   "display": "Civic: Centennial Control Tower 1x1",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CentennialTower",
+   "was": "Centennial Control Tower 1x1",
+   "category": "Civic",
+   "display": "Civic: Centennial Control Tower 1x1 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_CentennialTerminal",
+   "was": "Centennial Executive Terminal 4x2",
+   "category": "Civic",
+   "display": "Civic: Centennial Executive Terminal 4x2",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_CentennialTerminal",
+   "was": "Centennial Executive Terminal 4x2",
+   "category": "Civic",
+   "display": "Civic: Centennial Executive Terminal 4x2 (suburb)",
+   "envkit": true
+  },
+  {
+   "set": "dgt04",
+   "name": "FZ_Koshari",
+   "was": "Koshari Trading House 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Koshari Trading House 4x3",
+   "envkit": true
+  },
+  {
+   "set": "udp1",
+   "name": "FZ_Koshari",
+   "was": "Koshari Trading House 4x3",
+   "category": "Commercial",
+   "display": "Commercial: Koshari Trading House 4x3 (suburb)",
+   "envkit": true
   }
  ],
  "placeables": {
@@ -2627,7 +2691,7 @@
    },
    {
     "name": "Building Parts",
-    "blueprints": 108
+    "blueprints": 112
    },
    {
     "name": "Shop and Workshop Fittings",
@@ -6385,6 +6449,26 @@
    {
     "resref": "ek_fz_labx",
     "name": "Mitsuhama Lab",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_chavx",
+    "name": "Chavez Casino",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_ctowx",
+    "name": "Airport Control Tower",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_cexex",
+    "name": "Airport Exec Terminal",
+    "to": "Shadowrun City > Building Parts"
+   },
+   {
+    "resref": "ek_fz_koshx",
+    "name": "Koshari Trading House",
     "to": "Shadowrun City > Building Parts"
    }
   ]

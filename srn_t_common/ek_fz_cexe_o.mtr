@@ -1,0 +1,8 @@
+renderhint NormalAndSpecMapped
+
+texture0 ek_fz_cexe
+texture1 ek_fz_cexe_n
+texture2 ek_fz_cexe_s
+texture3 ek_fz_cexe_r
+texture4 null
+texture5 null

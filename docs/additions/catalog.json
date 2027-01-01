@@ -11123,6 +11123,82 @@
    "added": "2026-12-31",
    "blueprint": "ek_fz_labx",
    "category": 217
+  },
+  {
+   "row": 23508,
+   "model": "ek_fz_chavx",
+   "label": "[envkit]Chavez Casino",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_chavx",
+    "out": "ek_fz_chavx_o",
+    "glow": "ek_fz_chavx_i",
+    "halo": "ek_fz_chavx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_chavx",
+   "category": 217
+  },
+  {
+   "row": 23509,
+   "model": "ek_fz_ctowx",
+   "label": "[envkit]Airport Control Tower",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_ctowx",
+    "out": "ek_fz_ctowx_o",
+    "glow": "ek_fz_ctowx_i",
+    "halo": "ek_fz_ctowx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_ctowx",
+   "category": 217
+  },
+  {
+   "row": 23510,
+   "model": "ek_fz_cexex",
+   "label": "[envkit]Airport Exec Terminal",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_cexex",
+    "out": "ek_fz_cexex_o",
+    "glow": "ek_fz_cexex_i",
+    "halo": "ek_fz_cexex_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_cexex",
+   "category": 217
+  },
+  {
+   "row": 23511,
+   "model": "ek_fz_koshx",
+   "label": "[envkit]Koshari Trading House",
+   "pack": "srn_envbuild",
+   "lights": {
+    "lit": "ek_fz_koshx",
+    "out": "ek_fz_koshx_o",
+    "glow": "ek_fz_koshx_i",
+    "halo": "ek_fz_koshx_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "blueprint": "ek_fz_koshx",
+   "category": 217
   }
  ],
  "tileGroups": [
@@ -12913,6 +12989,184 @@
    }
   },
   {
+   "tileset": "dgt04",
+   "group": 99,
+   "name": "FZ_ChavezCasino",
+   "label": "Chavez Casino 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758
+   ],
+   "models": [
+    "ek_fz_chav_t00",
+    "ek_fz_chav_t01",
+    "ek_fz_chav_t02",
+    "ek_fz_chav_t03",
+    "ek_fz_chav_t10",
+    "ek_fz_chav_t11",
+    "ek_fz_chav_t12",
+    "ek_fz_chav_t13",
+    "ek_fz_chav_t20",
+    "ek_fz_chav_t21",
+    "ek_fz_chav_t22",
+    "ek_fz_chav_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_chav",
+    "out": "ek_fz_chav_o",
+    "glow": "ek_fz_chav_i",
+    "halo": "ek_fz_chav_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "eaee9006066ade25",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 100,
+   "name": "FZ_CentennialTower",
+   "label": "Centennial Control Tower 1x1",
+   "rows": 1,
+   "columns": 1,
+   "tiles": [
+    759
+   ],
+   "models": [
+    "ek_fz_ctow_t00"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_ctow",
+    "out": "ek_fz_ctow_o",
+    "glow": "ek_fz_ctow_i",
+    "halo": "ek_fz_ctow_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "c63d642c2c2c98cf",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 101,
+   "name": "FZ_CentennialTerminal",
+   "label": "Centennial Executive Terminal 4x2",
+   "rows": 2,
+   "columns": 4,
+   "tiles": [
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767
+   ],
+   "models": [
+    "ek_fz_cexe_t00",
+    "ek_fz_cexe_t01",
+    "ek_fz_cexe_t02",
+    "ek_fz_cexe_t03",
+    "ek_fz_cexe_t10",
+    "ek_fz_cexe_t11",
+    "ek_fz_cexe_t12",
+    "ek_fz_cexe_t13"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_cexe",
+    "out": "ek_fz_cexe_o",
+    "glow": "ek_fz_cexe_i",
+    "halo": "ek_fz_cexe_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "7374119462824a80",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "dgt04",
+   "group": 102,
+   "name": "FZ_Koshari",
+   "label": "Koshari Trading House 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779
+   ],
+   "models": [
+    "ek_fz_kosh_t00",
+    "ek_fz_kosh_t01",
+    "ek_fz_kosh_t02",
+    "ek_fz_kosh_t03",
+    "ek_fz_kosh_t10",
+    "ek_fz_kosh_t11",
+    "ek_fz_kosh_t12",
+    "ek_fz_kosh_t13",
+    "ek_fz_kosh_t20",
+    "ek_fz_kosh_t21",
+    "ek_fz_kosh_t22",
+    "ek_fz_kosh_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_kosh",
+    "out": "ek_fz_kosh_o",
+    "glow": "ek_fz_kosh_i",
+    "halo": "ek_fz_kosh_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "0b4af515fd3f19cc",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
    "tileset": "udp1",
    "group": 106,
    "name": "Stuffer_Shack",
@@ -14587,6 +14841,184 @@
    "added": "2026-12-31",
    "built": {
     "set": "c422202bde0f88d2",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 147,
+   "name": "FZ_ChavezCasino",
+   "label": "Chavez Casino 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    981
+   ],
+   "models": [
+    "ek_fz_chav_t00",
+    "ek_fz_chav_t01",
+    "ek_fz_chav_t02",
+    "ek_fz_chav_t03",
+    "ek_fz_chav_t10",
+    "ek_fz_chav_t11",
+    "ek_fz_chav_t12",
+    "ek_fz_chav_t13",
+    "ek_fz_chav_t20",
+    "ek_fz_chav_t21",
+    "ek_fz_chav_t22",
+    "ek_fz_chav_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_chav",
+    "out": "ek_fz_chav_o",
+    "glow": "ek_fz_chav_i",
+    "halo": "ek_fz_chav_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "eaee9006066ade25",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 148,
+   "name": "FZ_CentennialTower",
+   "label": "Centennial Control Tower 1x1",
+   "rows": 1,
+   "columns": 1,
+   "tiles": [
+    982
+   ],
+   "models": [
+    "ek_fz_ctow_t00"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_ctow",
+    "out": "ek_fz_ctow_o",
+    "glow": "ek_fz_ctow_i",
+    "halo": "ek_fz_ctow_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "c63d642c2c2c98cf",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 149,
+   "name": "FZ_CentennialTerminal",
+   "label": "Centennial Executive Terminal 4x2",
+   "rows": 2,
+   "columns": 4,
+   "tiles": [
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990
+   ],
+   "models": [
+    "ek_fz_cexe_t00",
+    "ek_fz_cexe_t01",
+    "ek_fz_cexe_t02",
+    "ek_fz_cexe_t03",
+    "ek_fz_cexe_t10",
+    "ek_fz_cexe_t11",
+    "ek_fz_cexe_t12",
+    "ek_fz_cexe_t13"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_cexe",
+    "out": "ek_fz_cexe_o",
+    "glow": "ek_fz_cexe_i",
+    "halo": "ek_fz_cexe_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "7374119462824a80",
+    "converter": "df3f5f34d0121112"
+   }
+  },
+  {
+   "tileset": "udp1",
+   "group": 150,
+   "name": "FZ_Koshari",
+   "label": "Koshari Trading House 4x3",
+   "rows": 3,
+   "columns": 4,
+   "tiles": [
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001,
+    1002
+   ],
+   "models": [
+    "ek_fz_kosh_t00",
+    "ek_fz_kosh_t01",
+    "ek_fz_kosh_t02",
+    "ek_fz_kosh_t03",
+    "ek_fz_kosh_t10",
+    "ek_fz_kosh_t11",
+    "ek_fz_kosh_t12",
+    "ek_fz_kosh_t13",
+    "ek_fz_kosh_t20",
+    "ek_fz_kosh_t21",
+    "ek_fz_kosh_t22",
+    "ek_fz_kosh_t23"
+   ],
+   "pack": "srn_t_common",
+   "lights": {
+    "lit": "ek_fz_kosh",
+    "out": "ek_fz_kosh_o",
+    "glow": "ek_fz_kosh_i",
+    "halo": "ek_fz_kosh_h",
+    "dark": "ek_off"
+   },
+   "madeBy": "envkit",
+   "source": "tools/envkit/sets/lakeside-game.json",
+   "provenance": "Four buildings of the later districts, built in code (`srn_t_common`, `srn_t_dgt04`, `srn_t_udp1`, `srn_envbuild`, `srn_2da`; 2026-12-31)",
+   "added": "2026-12-31",
+   "built": {
+    "set": "0b4af515fd3f19cc",
     "converter": "df3f5f34d0121112"
    }
   }
