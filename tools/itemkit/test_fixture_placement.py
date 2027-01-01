@@ -134,6 +134,13 @@ class Tail:
 
 
 class ScriptedShotTests(unittest.TestCase):
+    def test_every_weapon_fixture_gives_a_slow_area_two_minutes_to_load(self):
+        """They waited 10 seconds for the area; the first load of a two-client test took 13 (2026-12-31)."""
+        from tools.itemkit import moving_gun_fixture, review_session
+        for script, call in ((entry_script('sr_blade'), 'StartReview(pc,{})'), (review_session.session_script(), 'StartReview(pc,{})'), (moving_gun_fixture.ENTER, 'Begin(pc,{})')):
+            self.assertIn('DelayCommand(0.5,' + call.format('retries-1' if 'Start' in call else 'tries-1') + ')', script)
+            self.assertIn(call.format(240) + ');', script); self.assertNotIn(call.format(20), script)
+
     def test_entry_script_carries_a_dormant_shot_sequence_for_every_check(self):
         from tools.itemkit.fixture import CHECKS, SHOTS, SHOT_TOGGLE, shot_script
         script = entry_script('sr_blade')

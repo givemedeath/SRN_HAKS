@@ -180,6 +180,16 @@ def creature(template, actor, name, index):
 DONE = 'ARMORKIT_DONE'  # the module's local int the entry script sets to 1 once its last shot has been held
 
 
+def ready_script(prefix, lines):
+    """Lines of script: `void Ready(object pc)`, which runs `lines` once the player stands in an area, that is, once the
+    client has loaded it, and logs it. An entry script calls it in place of laying its shots out from the entry: the
+    server can stand still while the area loads, and then everything laid out from the entry is due at once. One run's
+    first picture showed the loading screen and its second bare ground (2026-12-31)."""
+    return ['void Ready(object pc) {', '  if(!GetIsObjectValid(pc)) return;',
+            '  if(!GetIsObjectValid(GetArea(pc))) { DelayCommand(0.5,Ready(pc)); return; }',
+            f'  WriteTimestampedLogEntry("{prefix} area-loaded");', *lines, '}']
+
+
 def enter_script(name, shots, start=START, hold=HOLD):
     """The module entry script: hide the player, then step the camera through `shots`.
 
@@ -188,11 +198,7 @@ def enter_script(name, shots, start=START, hold=HOLD):
     after it fired, so the game stays that long on every shot even after a stall (shots laid out on the
     clock up front fire back to back once the client catches up). After the last it sets the module's `DONE`
     variable, for a spec's own script that has more to show to begin by. Facing 90 looks north, at the front of
-    an actor placed with the default facing.
-
-    `start` counts from when the player stands in the area, which is once the client has loaded it, and not from their
-    entry into the module. The server can stand still while the area loads, and then everything laid out from the entry
-    is due at once: one run's first picture showed the loading screen and its second bare ground (2026-12-31)."""
+    an actor placed with the default facing. `start` counts from the loaded area (`ready_script`)."""
     require(isinstance(shots, list) and start >= 3.0 and hold > 0, 'Shots are a list; start is at least 3 s and hold positive')
     lines = ['void Shot(object pc,int n) {',
              f'  if(n>={len(shots)}) {{ SetLocalInt(GetModule(),"{DONE}",1); WriteTimestampedLogEntry("ARMORKIT done"); return; }}',
@@ -209,13 +215,10 @@ def enter_script(name, shots, start=START, hold=HOLD):
               '  SetCameraHeight(pc,height); AssignCommand(pc,SetCameraFacing(facing,distance,pitch,CAMERA_TRANSITION_TYPE_SNAP));',
               '  WriteTimestampedLogEntry("ARMORKIT shot="+IntToString(n)+" target="+tag+" valid="+IntToString(GetIsObjectValid(t)));',
               f'  DelayCommand({hold:.1f},Shot(pc,n+1));',
-              '}',
-              'void Ready(object pc) {', '  if(!GetIsObjectValid(pc)) return;',
-              '  if(!GetIsObjectValid(GetArea(pc))) { DelayCommand(0.5,Ready(pc)); return; }',
-              '  WriteTimestampedLogEntry("ARMORKIT area-loaded");']
-    if shots:  # attach once ahead of the first shot, so its capture is not taken before the camera has moved
-        lines.append(f'  DelayCommand({start - 3.0:.1f},AttachCamera(pc,GetObjectByTag("{actor_tag(name, shots[0]["actor"])}")));')
-    lines += [f'  DelayCommand({start:.1f},Shot(pc,0));', '}',
+              '}']
+    # Attach once ahead of the first shot, so its capture is not taken before the camera has moved.
+    first = [f'  DelayCommand({start - 3.0:.1f},AttachCamera(pc,GetObjectByTag("{actor_tag(name, shots[0]["actor"])}")));'] if shots else []
+    lines += [*ready_script('ARMORKIT', [*first, f'  DelayCommand({start:.1f},Shot(pc,0));']),
               'void main() {', '  object pc=GetEnteringObject(); if(!GetIsPC(pc)) return;',
               '  SetCameraLimits(pc,1.0,89.0,0.5,40.0);',
               '  ApplyEffectToObject(DURATION_TYPE_PERMANENT,EffectVisualEffect(VFX_DUR_CUTSCENE_INVISIBILITY),pc);',

@@ -536,7 +536,9 @@ class CheckTests(unittest.TestCase):
         script = checks.watch_script(3, 270.0, 20, 8.0)
         self.assertIn('Probe("ek_d1"); Probe("ek_d2"); Probe("ek_d3");', script); self.assertIn('if(n>=20)', script)
         self.assertIn('JumpToLocation(GetLocation(GetWaypointByTag("ek_w1")))', script)  # the first door's waypoint, in whichever area it is
-        self.assertIn('DelayCommand(8.0,Place(pc))', script); script.encode('ascii')
+        ready, main = script.split('void Ready(')[1].split('void main()'); script.encode('ascii')
+        self.assertLess(ready.index('if(!GetIsObjectValid(GetArea(pc))) { DelayCommand(0.5,Ready(pc)); return; }'), ready.index('DelayCommand(8.0,Place(pc));'))
+        self.assertIn('Ready(pc);', main); self.assertNotIn('Place(', main)        # counted from the loaded area
         prefix = prop_fixture.LOG_PREFIX
         lines = [f'{prefix} enter', f'{prefix} probe=ek_d1 valid=1 doorarea=ektdg_a target=ek_w2 targetarea=ektdg_a z= 0.000',
                  f'{prefix} watch=0 area=ektdg_a x= 45.000 y= 53.500 z=  0.000', f'{prefix} watch=1 area=ektdg_a x= 45.100 y= 53.400 z=  0.000',
