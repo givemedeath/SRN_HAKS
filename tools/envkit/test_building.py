@@ -490,6 +490,21 @@ class BuildingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'names the pictures it shows'):
             building.check('hangar', spec(parts=[{**plate, 'top': 'nothing'}]))
 
+    def test_no_side_of_a_plate_is_drawn_out(self):
+        gable = Image.new('RGB', (440, 240), 'white'); ImageDraw.Draw(gable).polygon([(20, 220), (220, 20), (420, 220)], fill='navy'); plate = {'on': 'front', 'plate': [0.5, 4.6, 8.5, 6.6], 'front': 'sign'}
+        for more in ({'out': [-0.1, 0.1], 'skin': 'steel'}, {'out': [-6.0, 0], 'top': 'sheet'}):  # a board's back, and the underside of a roof
+            one = spec(parts=[{**plate, **more}]); one['pictures'] = {**one['pictures'], 'sheet': {'colour': [90, 60, 50], 'size': [9.0, 6.0]}}; vertices, _, uvs, faces, spans = building.mesh(one, {**pictures(), 'sign': gable})
+            low, high = spans[0]; own = (faces[:, 0] >= low) & (faces[:, 0] < high); least, _, area, _ = convert.picture_grain(vertices, uvs, faces); usual = np.median(least[area > 1e-8])
+            self.assertFalse((own & (area >= convert.STRETCH_AREA) & (least < usual * convert.STRETCH_SHARE)).any()); self.assertEqual(building._drawn(one, vertices, uvs, faces), {})
+
+    def test_a_building_the_converter_would_cut_to_pieces_is_refused(self):
+        one = spec(); one['pictures'] = {key: {**picture, 'fine': 0.1} if key == 'tar' else picture for key, picture in one['pictures'].items()}
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(building, 'DRAWN', 100):
+            pictures(folder)
+            with self.assertRaisesRegex(ValueError, r'so little of their picture.*tar \('):
+                building.build('hut', one, folder, Path(folder) / 'out')
+            self.assertFalse((Path(folder) / 'out').exists())
+
     def test_a_part_that_hangs_in_the_air_is_refused(self):
         adrift = spec(parts=[{'on': 'front', 'box': [1, 1, 2, 2], 'out': [0.5, 0.8], 'skin': 'steel', 'part': 'lamp'}])
         with tempfile.TemporaryDirectory() as folder:

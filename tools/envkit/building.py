@@ -98,6 +98,7 @@ KINDS = ('box', 'plate', 'pipe', 'turned', 'rail')
 FACES = ('skin', 'front', 'side', 'top', 'under', 'rear')  # what a part names pictures as
 SHADE, SHADE_REACH = 0.5, 0.22  # how much a deep recess is darkened, and over how many metres of its edge
 PROFILE = 64  # columns a plate's outline is cut in
+DRAWN = 30000  # pieces the converter may cut a building's drawn-out faces into
 LOOSE = 0.03
 END = 0.1  # metres a relief may be told past the end of a line, whose length is the sum of its strips'
 TURN = np.radians(15)  # the most a rounded corner turns in one flat strip
@@ -583,15 +584,17 @@ def _part(spec, part, made, images):
         if 'line' in spec and part['on'] != 'roof':  # it follows the line, and each strip of it looks as the line does there
             stands = np.array([put((one, 0, far)) for one in a]); steps = np.diff(stands, axis=0); ways = [(way, np.array([way[1], -way[0], 0.0])) for way in steps / np.linalg.norm(steps, axis=1, keepdims=True)]
         over = part.get('top'); run = np.r_[0, np.cumsum(np.hypot(np.diff(a), np.diff(hi)))]; run = run / run[-1] * size(over)[0] if over else run
+        strip = wide / PROFILE; start = lambda k: k * strip % max(size(skin)[0] - strip, 1e-6); behind = lambda k: [(start(k), 0), (start(k) + strip, 0), (start(k) + strip, size(skin)[1]), (start(k), size(skin)[1])]  # the skin from its foot to its top: a spot of it would be drawn out over the whole board
         for k in range(PROFILE):
             along, outward = ways[k]; j = k + 1; spots = lambda out: [put((a[k], lo[k], out)), put((a[j], lo[j], out)), put((a[j], hi[j], out)), put((a[k], hi[k], out))]
             made.face(name, spots(far), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])], outward)
-            made.face(skin or name, spots(near), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])] if not skin else [(0.1, 0.1), (0.2, 0.1), (0.2, 0.3), (0.1, 0.3)], -outward)
+            made.face(skin or name, spots(near), [(u[k], l[k]), (u[j], l[j]), (u[j], v[j]), (u[k], v[k])] if not skin else behind(k), -outward)
             for level, edge, inner, sign in ((hi, v, -0.02, 1), (lo, l, 0.02, -1)):
                 ends = [put((a[k], level[k], far)), put((a[j], level[j], far)), put((a[j], level[j], near)), put((a[k], level[k], near))]
                 if over and sign == 1:
                     made.face(over, ends, [(run[k], 0), (run[j], 0), (run[j], size(over)[1]), (run[k], size(over)[1])], up * (a[j] - a[k]) - along * (level[j] - level[k])); continue
-                made.face(name, ends, [(u[k], edge[k]), (u[j], edge[j]), (u[j], edge[j] + inner * h), (u[k], edge[k] + inner * h)], sign * (up * (a[j] - a[k]) - along * (level[j] - level[k])))
+                back = (lambda at: 0.0 if at > h / 2 else h) if over else (lambda at: at + inner * h)  # under a roof the picture from its edge to the other: a hem of it would be drawn out over the whole depth
+                made.face(name, ends, [(u[k], edge[k]), (u[j], edge[j]), (u[j], back(edge[j])), (u[k], back(edge[k]))], sign * (up * (a[j] - a[k]) - along * (level[j] - level[k])))
         for k, sign, inner in ((0, -1, 0.02), (PROFILE, 1, -0.02)):
             made.face(name, [put((a[k], lo[k], near)), put((a[k], lo[k], far)), put((a[k], hi[k], far)), put((a[k], hi[k], near))], [(u[k] + inner * w, l[k]), (u[k], l[k]), (u[k], v[k]), (u[k] + inner * w, v[k])], sign * ways[min(k, PROFILE - 1)][0])
     elif 'pipe' in part:
@@ -993,6 +996,19 @@ def _coplanar(every, corners, owner, pair):
     return {key: one for key, one in seen.items() if one[0] >= SPILT}
 
 
+def _drawn(spec, vertices, uvs, faces):
+    """{picture: pieces}: what the converter would cut the faces into whose picture is drawn out (`convert.relaid`), where it
+    comes to more than DRAWN in all. The Chavez Casino went from 8,380 triangles to 216,565 that way, and past what a building
+    may have, minutes into its conversion (2026-12-31)."""
+    from . import convert
+    least, _, area, _ = convert.picture_grain(vertices, uvs, faces); sound = area > 1e-8; spots, _ = layout(spec); found = {}
+    for one in np.nonzero(sound & (area >= convert.STRETCH_AREA) & (least < np.median(least[sound]) * convert.STRETCH_SHARE))[0]:
+        corners = vertices[faces[one]]; x, y = uvs[faces[one]].mean(0) * SIZE; side = np.linalg.norm(corners - np.roll(corners, -1, 0), axis=1).max()
+        name = next((key for key, (left, top, wide, high) in spots.items() if left - 1 <= x <= left + wide + 1 and top - 1 <= y <= top + high + 1), '?').split('#')[0]
+        found[name] = found.get(name, 0) + int(min(max(np.ceil(side / convert.RELAY_PIECE), 1), 40)) ** 2
+    return found if sum(found.values()) > DRAWN else {}
+
+
 def _flush(spec):
     """[(a block, another, a place)]: where walls or roofs of two blocks flicker in one plane."""
     every = blocks(spec); corners, owner = _shell(spec); return [(every[one][0], every[two][0], place) for (one, two), (_, place) in _coplanar(every, corners, owner, lambda one, two: one < two).items()]
@@ -1185,6 +1201,9 @@ def build(name, spec, references, output):
     require(not flush, f'{name}: walls or roofs of two blocks lie in one plane and would flicker: ' + ', '.join(f'{one} and {two} at {[round(float(value), 2) for value in (-place[0], -place[1], place[2])]}' for one, two, place in flush) + ' (across, back, up); move one of them two centimetres')
     level = _level(spec, vertices, faces, spans)
     require(not level, f'{name}: parts lie in one plane with a wall or a roof and would flicker: ' + ', '.join(f'{_called(spec, index)} at {[round(float(value), 2) for value in place]}' for index, place in level) + '; stand their faces two centimetres out of it or behind it')
+    drawn = _drawn(spec, vertices, uvs, faces)
+    require(not drawn, f'{name}: faces show so little of their picture that the converter would cut them into {sum(drawn.values())} pieces: ' + ', '.join(f'{key} ({count})' for key, count in sorted(drawn.items(), key=lambda one: -one[1]))
+            + '; give each a picture of its own, as large as the longest face it goes on, or a higher `fine`')
     with fresh(output) as folder:
         track.write_glb(folder / 'model.glb', vertices, normals, uvs, faces, generator='envkit building')
         for kind, picture in maps(spec, images).items():
