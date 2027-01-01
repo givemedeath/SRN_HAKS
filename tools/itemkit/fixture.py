@@ -285,7 +285,7 @@ void StartReview(object pc,int retries) {
 void main() {
   object pc=GetEnteringObject(); if(!GetIsPC(pc)) return;
   PRIOR
-  DelayCommand(0.5,StartReview(pc,20));
+  DelayCommand(0.5,StartReview(pc,240));
 }'''
     if equipment_slot == 'left':
         script = script.replace('INVENTORY_SLOT_RIGHTHAND', 'INVENTORY_SLOT_LEFTHAND').replace(' right=', ' left=')
