@@ -364,6 +364,7 @@ class TrialModuleTests(unittest.TestCase):
         self.assertIn('$PSVersionTable.PSVersion.Major -lt 6',ps1)
         self.assertIn("Join-Path $PSHOME 'Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1'",ps1)
         self.assertLess(ps1.index('Import-Module'),ps1.index('$Manifest ='))
+        self.assertLess(ps1.index('already runs on this folder'),ps1.index('Set-Content'));self.assertIn('Where-Object { $_.CommandLine',ps1)
         _,ps1=launch_scripts('m',"C:\\Games\\it's\\nwmain.exe")
         self.assertIn("[string]$Client = 'C:\\Games\\it''s\\nwmain.exe'",ps1)
 

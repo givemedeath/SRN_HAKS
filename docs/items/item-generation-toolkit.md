@@ -524,7 +524,7 @@ A built fixture can be photographed without anyone driving the client:
 `FIXTURE_DIR` holds the fixture stage's `fixture.json`. The fixture's entry script carries a dormant shot sequence
 (`fixture.SHOTS`): the driver switches it on with a 2DA in the fixture's own override folder, so the module bytes are
 the same for an interactive look and a capture run. It then starts the client through `tools/armorkit/client.py`,
-which refuses to start while any client is running and stops only the one it started. The player is hidden; the
+which refuses to start while any client is running, unless [two are asked for](../armorkit/two-clients.md), and stops only the one it started. The player is hidden; the
 camera is attached to each Human actor at stated moments of the existing motion sequence (four sides, hand close-up,
 shadow, unequipped and re-equipped, walk, run, two attack frames, shield, off-hand, armour and gloves). Three window
 captures are saved after each `ITEMKIT_SHOT` line. A shot that finds the camera in use is taken on the next cycle,

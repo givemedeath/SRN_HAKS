@@ -361,7 +361,7 @@ class CheckTests(unittest.TestCase):
             user = Path(scratch) / 'user'; (user / 'logs').mkdir(parents=True); captures = Path(scratch) / 'captures'; captures.mkdir()
             record = {'userDirectory': str(user), 'module': 'ekx.mod', 'start': 1.0, 'hold': 6.0, 'shots': ['a', 'b']}
 
-            def shoot(pid, path):
+            def shoot(pid, path, tries):
                 Path(path).write_bytes(b'png'); return path
 
             def go(stamps, **said):

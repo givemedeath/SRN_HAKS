@@ -5,8 +5,8 @@
 FIXTURE_DIR is the folder holding `fixture.json` (the fixture stage's output). The fixture's entry script carries a
 dormant shot sequence (fixture.SHOTS): this driver switches it on with a 2DA in the fixture's own override folder,
 starts the client through armorkit's client module, saves a short burst of window captures after every
-`ITEMKIT_SHOT` line and stops the client it started. A client that is already running blocks the run; `--wait`
-waits that long for it to close first. `review_session` runs many fixtures in one client start.
+`ITEMKIT_SHOT` line and stops the client it started. A client that is already running blocks the run, unless two are
+asked for (docs/armorkit/two-clients.md); `--wait` waits that long for a place first. `review_session` runs many fixtures in one client start.
 
 The result is evidence to review, never a review: `evidence-draft.json` lists the captures and log per body and
 required check with `result: "unreviewed"`. A person looks at the pictures and writes the client evidence.
@@ -151,7 +151,7 @@ def run(nwn_root, fixture_dir, captures, *, timeout=None, frames=FRAMES, gap=GAP
     timeout = 60 + 3 * SHOT_CYCLE * 6 if timeout is None else timeout
     # Before anything is written: a refused start must not leave an empty captures folder to block the next attempt.
     if wait: client.wait_free(wait)
-    require(not client.running(), 'A game client is already running; it is not ours to reuse or close (--wait SECONDS waits for it)')
+    refused = client.busy(user); require(not refused, f'A game client is already running; {refused} (--wait SECONDS waits for it)')
     toggle = user / 'override' / (SHOT_TOGGLE + '.2da'); toggle.parent.mkdir(exist_ok=True)
     require(not toggle.exists(), 'A scripted-shot toggle is already in this fixture; another capture may be running')
     captures.mkdir(parents=True, exist_ok=False)

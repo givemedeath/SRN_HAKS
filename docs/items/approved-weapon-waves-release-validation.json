@@ -3,11 +3,11 @@
   "status": "passed",
   "kind": "normal-weapon-release-validation",
   "date": "2026-11-03",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "weaponDesigns": 190,
   "blueprints": 192,
-  "weaponResources": 1266,
-  "publicationPins": 1077,
+  "weaponResources": 1134,
+  "publicationPins": 1065,
   "modelsDecoded": 325,
   "imagesChecked": 375,
   "textureDependenciesResolved": true,
@@ -18,8 +18,8 @@
   "builtArchives": [
     {
       "archive": "srn_weapon.hak",
-      "resources": 1266,
-      "sha256": "cdc8b09be9be612c7c2c0b46f4da5729f62f9c4ec1a6d4dc49c4d01ecfa27ee8",
+      "resources": 1134,
+      "sha256": "81816fa37a4698820c2d21f7b54a4f9d78608346fd76adcc800ec7ec2d11ad37",
       "exactPayload": true
     },
     {
@@ -1561,8 +1561,57 @@
       "comparisonReviewers": [],
       "replacement": true,
       "note": "The pictures of these guns ship as DDS files instead of TGAs (tools.itemkit.compress_pictures); models, icons and blueprints did not change."
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        "sr4-katana-f7ac8ecfb3",
+        "sr4-vibro-blades-sword-421b34c61a",
+        "sr4-nodachi-92b43582ff",
+        "sr4-claymore-f91fc563dc",
+        "sr4-sword-47885d5d1a",
+        "sr4-monofilament-sword-463d9cc9c1",
+        "sr4-rapier-c89da3d7df",
+        "cougar-fineblade-longblade",
+        "cougar-fineblade-longsword"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
+    },
+    {
+      "date": "2026-12-31",
+      "items": [
+        "sr4-knife-4951b06237",
+        "sr4-ceramic-knife-7f77d5dd6c",
+        "sr4-survival-knife-1243dd1af8",
+        "sr4-vibro-blades-knife-9604aa44b5",
+        "cougar-fineblade-knife",
+        "sr4-victorinox-memory-blade-92083024bb",
+        "sr4-kris-8c429f7ba5",
+        "sr4-sai-2bf38d5135",
+        "sr4-katar-6abae69983",
+        "sr4-mace-cc01910405",
+        "sr4-club-0eabace56a",
+        "sr4-baseball-bat-202ef7e755",
+        "sr4-extendable-baton-aa91d3d2e3",
+        "sr4-stun-baton-7f6ac2799c",
+        "sr4-az-150-stun-baton-6814da7647",
+        "sr4-jupiter-taser-club-e35e6a838a",
+        "sr4-tonfa-0cf54e380b",
+        "sr4-rattan-stick-1f8c423340"
+      ],
+      "payloadsByteIdenticalToNativePackages": true,
+      "rebuiltArchivesPayloadExact": true,
+      "baseitemTableChanged": false,
+      "comparisonReviewers": [],
+      "replacement": true,
+      "note": "Replaced with tools.itemkit.publish --replace, under the published names."
     }
   ],
-  "ddsTwinsChecked": 41,
+  "ddsTwinsChecked": 29,
   "compressedPicturesChecked": 142
 }

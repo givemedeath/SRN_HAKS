@@ -11,14 +11,22 @@
 - Read compact resume state from explicit ledger bindings. Reconcile missing, conflicting or stale bindings; do not choose the newest-looking filename. Preserve historical checkpoints and distinguish reference approval, working selection, native validation, client validation and production acceptance.
 - Select validation from changed files and their dependencies, including before PR readiness. Run focused affected tests for helper, configuration and documentation changes; when a helper shared by several kits changes, run those kits' whole suites (`tools/test_impact.py` selects them); run the full helper suite when shared infrastructure or a helper the root tools share changes. Run item-import regressions when item-import code or its dependencies change. Validate and rebuild affected HAK packs when pack inputs, assets or build tooling change. Reserve full repository scans and all-pack rebuilds for changes with unknown dependency coverage, repository-wide build changes, explicit release checks or a user request. Keep preview rendering at four threads; record timings before adding concurrency.
 
+## Game clients
+
+Start the game only through `tools/armorkit/client.py`, on a user folder made for the run, and stop only the process you
+started. One client runs at a time unless `SRN_CLIENT_LIMIT=2` is set and the other can be told apart; never three. Every run
+on the user's PC needs their yes. See `docs/armorkit/two-clients.md`.
+
 ## Firearms are built in code
 
 User decision, 2026-12-23: "We will replace all firearms creation using the new procgen process and will need to
 recreate all our existing published guns using it". New firearms are built by `tools/itemkit/procgun.py` and
 `procgun_traced.py`, with moving parts and a modelled case, not from a generated mesh. Published firearms are recreated
 the same way under their existing names; until its replacement is approved and published, each stays as it is. See
-`docs/items/procedural-pistol-experiment.md`. The grip standard below still applies. Melee weapons keep the generated
-route.
+`docs/items/procedural-pistol-experiment.md`. The grip standard below still applies. The other weapons
+follow in sets (user, 2026-12-31: "Start planning replacement of the remaining weapons with procedurally generated
+variants. Make sure to show the a/b comparisons for each set as they are completed for review."); see
+`docs/items/procedural-melee-plan.md`. Each published one stays as it is until its set's look is approved.
 
 ## Weapon grip sizing
 
